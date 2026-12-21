@@ -56,7 +56,28 @@ Dela saem três ideias que a prova costuma explorar:
 - **Barreiras variáveis:** as camadas são **diferentes entre si**; repetir o mesmo controle muitas vezes não dá diversidade.
 - **Várias camadas da organização:** a proteção atravessa rede, sistemas, aplicações, dados e as pessoas, e não só o perímetro.
 
-## 2. As camadas e seus controles
+## 2. Para que serve
+
+Em segurança, **todo controle um dia falha**: é contornado, é mal configurado, fica desatualizado ou simplesmente não foi pensado para aquele tipo de ataque. Apostar em um único controle forte, como um firewall muito bom no perímetro, é apostar que ele nunca falhará. A defesa em profundidade existe para que **a falha de um controle não vire um [incidente](../../glossario/#incidente)**.
+
+| Benefício | Como as camadas entregam | Exemplo |
+|---|---|---|
+| **Tolerar falhas** | Não há **ponto único de falha**: se uma camada cai, as outras seguem de pé | O firewall tem uma regra errada, mas o MFA ainda barra o login |
+| **Ganhar tempo** | Cada camada exige mais esforço do atacante, e esse tempo é usado para detectar e responder | Para chegar ao banco de dados, o invasor passa por filtro de e-mail, MFA, segmentação e cifragem |
+| **Detectar em mais pontos** | Cada camada é uma chance de perceber o ataque (controles detectivos) | O invasor passa pelo perímetro, mas o EDR vê o comportamento estranho no equipamento |
+| **Conter o estrago** | Camadas internas limitam até onde o atacante chega | [Segmentação](../../glossario/#segmentação-de-rede) e [menor privilégio](../menor-privilegio/) freiam o movimento lateral |
+| **Cobrir ameaças de naturezas diferentes** | Nenhuma camada protege de tudo: rede, pessoas, software e dados pedem controles distintos | O filtro de e-mail não impede um funcionário de ser enganado por telefone, mas o treinamento ajuda |
+| **Reduzir o [risco](../../glossario/#risco)** | Diminui a chance de o ataque ter sucesso e o tamanho do dano se tiver | O [backup](../../glossario/#backup) reduz o [impacto](../../glossario/#impacto) do *[ransomware](../../glossario/#ransomware)* mesmo quando o antivírus falha |
+
+**O que se paga por isso:** mais camadas significam mais **custo e complexidade** para operar e integrar. Por isso, a pergunta de projeto não é "quantas camadas?", e sim "onde uma falha seria mais cara e que controle **diferente** a cobriria?". Camadas mal integradas também geram brechas, e controles que se anulam entre si não ajudam.
+
+<Caixa tipo="prova">
+
+Se a questão perguntar **por que** adotar a defesa em profundidade, a resposta é: **nenhum controle é infalível**, então várias camadas independentes reduzem o risco de uma única falha comprometer tudo, ganham tempo para detectar e responder e limitam o dano.
+
+</Caixa>
+
+## 3. As camadas e seus controles
 
 | Camada | Protege | Exemplos de controles |
 |---|---|---|
@@ -86,7 +107,7 @@ O número de camadas **varia conforme o autor**. Muitos materiais de preparaçã
 
 </Caixa>
 
-## 3. Diversidade de controles
+## 4. Diversidade de controles
 
 Camadas só ajudam se **falharem de formas diferentes**. Colocar dois controles iguais, ou dependentes da mesma falha, não é profundidade de verdade. A combinação ideal mistura [categorias e tipos](../controles/) diferentes: um controle técnico que **previne**, outro que **detecta** e um procedimento que **corrige**.
 
@@ -104,7 +125,7 @@ Cinco camadas: cada uma cobre a falha da anterior.
 
 </Caixa>
 
-## 4. Pegadinhas
+## 5. Pegadinhas
 
 <Caixa tipo="pegadinha">
 
@@ -120,7 +141,7 @@ Procure a ideia de **múltiplas camadas independentes** e de **falha de uma cama
 
 </Caixa>
 
-## 5. Conceitos relacionados: onde estudar cada um
+## 6. Conceitos relacionados: onde estudar cada um
 
 A defesa em profundidade é a **visão geral**. Cada camada tem páginas próprias, com o detalhe.
 
@@ -140,7 +161,13 @@ A defesa em profundidade é a **visão geral**. Cada camada tem páginas própri
 
 Duas ligações para guardar: o **[Zero Trust](../zero-trust/)** leva a defesa em profundidade ao extremo (nenhuma camada é confiável por padrão), e o **[menor privilégio](../menor-privilegio/)** limita o estrago quando uma camada de identidade falha.
 
-## 6. Teste rápido
+## 7. Teste rápido
+
+<Teste pergunta="Qual problema a defesa em profundidade resolve?">
+
+O de **depender de um único controle**: como todo controle pode falhar, ser contornado ou mal configurado, as camadas garantem que a falha de uma não comprometa tudo, ganhando também tempo para detectar e responder.
+
+</Teste>
 
 <Teste pergunta="Certo ou errado: instalar um firewall muito robusto no perímetro dispensa outros controles internos, segundo a defesa em profundidade.">
 

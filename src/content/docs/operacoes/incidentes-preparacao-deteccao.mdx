@@ -1,0 +1,217 @@
+---
+title: "Resposta a incidentes: preparação e identificação"
+description: "O ciclo de resposta a incidentes, preparação (treinamento, testes, exercícios de mesa, playbooks, simulação, papéis) e identificação (detecção, avisos internos e externos, caça a ameaças)."
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Video from '../../../components/Video.astro';
+import Referencias from '../../../components/Referencias.astro';
+import Teste from '../../../components/Teste.astro';
+import DiagramaCicloIncidente from '../../../components/DiagramaCicloIncidente.astro';
+import DiagramaTabletopSimulacao from '../../../components/DiagramaTabletopSimulacao.astro';
+
+<Foco objetivo="4.7" item="Preparation: Training, Testing, Tabletop exercises, Playbooks, Simulation, Roles; Identification: Detection, Internal advisory, External advisory, Threat hunting" concursos="As fases na ordem; tabletop (só conversa) × simulação (mão na massa); os três papéis; as três fontes de identificação; caça a ameaças é proativa, o SOC é reativo." />
+
+<Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/incident-planning-sy0-701/" nota="Vídeo do SY0-701; a teoria de planejamento de incidentes é a mesma." />
+
+<Caixa tipo="resumo">
+
+- **Resposta a incidentes** é o processo estruturado e repetível que a organização segue quando algo dá errado em segurança. Tem **sete fases**: preparação, identificação, investigação, contenção, erradicação e recuperação, notificação e pós-incidente.
+- A **preparação** acontece **antes** do incidente e decide como todas as outras fases vão correr: treinamento, testes, exercícios de mesa, *playbooks*, simulação e papéis definidos.
+- A **identificação** é o momento em que um evento vira incidente, por **detecção**, **aviso interno** ou **aviso externo**; a **caça a [ameaças](../../glossario/#ameaça)** procura o que escapou dos alertas.
+
+</Caixa>
+
+## Antes de começar: termos usados nesta página
+
+| Termo | Em uma frase | Onde estudar |
+|---|---|---|
+| **[Incidente](../../glossario/#incidente)** | Evento que compromete (ou ameaça comprometer) a [confidencialidade](../../glossario/#confidencialidade), a [integridade](../../glossario/#integridade) ou a [disponibilidade](../../glossario/#disponibilidade) de um ativo | [Tríade CID](../../fundamentos/cia/) |
+| **Evento** | Qualquer ocorrência observável em um sistema; a maioria é rotina e só alguns viram incidente | Esta página |
+| **[Log](../../glossario/#log) e alerta** | O registro do que aconteceu e o aviso que uma ferramenta gera a partir dele | [Recursos, logs e alertas](../monitoramento-atividades/) |
+| **[SIEM](../../glossario/#siem)** | Ferramenta que reúne logs e correlaciona eventos para gerar alertas | [SIEM, protocolos e ferramentas](../monitoramento-ferramentas-protocolos/) |
+| **[EDR](../../glossario/#edr-xdr-e-antivírus)** | Ferramenta que registra e bloqueia atividade nos equipamentos | [Endpoints, MDM e NAC](../controles-endpoint-nac-mdm/) |
+| **[SOAR](../../glossario/#soar)** | Plataforma que executa *playbooks* de forma automática | [Automação e orquestração](../automacao-orquestracao/) |
+| **[Indicador de comprometimento](../../glossario/#indicador-de-comprometimento-ioc)** | Evidência de que houve ou há um ataque (um *[hash](../../glossario/#hash)*, um IP, um processo suspeito) | [Indicadores de comprometimento](../../ameacas/ataques-indicadores-comprometimento/) |
+| **Inteligência de ameaças** | Conhecimento sobre quem ataca, com quais táticas e técnicas | [Probabilidade e inteligência de ameaças](../../ameacas/ameacas-probabilidade-inteligencia/) |
+| **[Ator de ameaça](../../glossario/#ator-de-ameaça)** | Quem executa o ataque | [Atores de ameaça](../../ameacas/atores-de-ameaca/) |
+
+## 1. O que é e para que serve
+
+Todo ambiente conectado será, cedo ou tarde, atingido: um *malware*, um [phishing](../../glossario/#phishing) bem-sucedido, um notebook roubado, uma conta de nuvem sequestrada. A pergunta não é *se*, e sim **como a organização reage**. Sem um processo, cada incidente é improvisado: ninguém sabe quem decide, as evidências são apagadas sem querer e a empresa demora a voltar.
+
+A resposta a incidentes serve para **detectar rápido, limitar o dano, restabelecer a operação e aprender** com o ocorrido.
+
+| Benefício | Como a resposta estruturada entrega |
+|---|---|
+| **Menos tempo de exposição** | Quem sabe o que fazer age em minutos, e não em dias |
+| **Menos dano** | Contenção rápida impede que o ataque se espalhe |
+| **Decisões melhores sob pressão** | Papéis e *playbooks* já definidos evitam o improviso |
+| **Evidências preservadas** | Permitem entender o que houve e, se preciso, levar o caso à Justiça |
+| **Menos [risco](../../glossario/#risco) legal e de reputação** | Notificações feitas no prazo e com o conteúdo certo |
+| **Melhoria contínua** | As lições do incidente reforçam as defesas |
+
+<DiagramaCicloIncidente />
+
+<Caixa tipo="analogia">
+
+Pense em um **plano de evacuação de incêndio**. Ninguém aprende a sair do prédio durante as chamas: há saídas marcadas, brigadistas treinados, simulados periódicos e, depois de cada ocorrência, uma revisão do que falhou. A resposta a incidentes é o mesmo, para a segurança da informação.
+
+</Caixa>
+
+<Caixa tipo="exemplo">
+
+O **NIST** organiza o tema no guia **SP 800-61** (tratamento de incidentes). A versão 2 descrevia quatro fases (preparação; detecção e análise; contenção, erradicação e recuperação; atividade pós-incidente), e a revisão mais recente o alinha ao *Cybersecurity Framework* 2.0. O exame da CompTIA usa a divisão em **sete fases** acima; os nomes mudam, a lógica é a mesma.
+
+</Caixa>
+
+## 2. Preparação
+
+É a fase **antes de qualquer incidente** e a mais importante: se for pulada, todas as outras sofrem. Cinco atividades a compõem.
+
+| Atividade | O que é | Exemplo |
+|---|---|---|
+| **Treinamento** | Instrução formal para quem vai responder: técnica (SIEM, [EDR](../../glossario/#edr), forense) e de procedimento (o plano de resposta). Alcança também quem não é de TI | O *help desk* aprende a reconhecer e escalar um incidente; a diretoria sabe o que lhe cabe |
+| **Testes** | Verificar se a capacidade de resposta **funciona de verdade** | Restaurar um *[backup](../../glossario/#backup)* e conferir se o sistema sobe; checar se a árvore de contatos atende |
+| **Exercícios de mesa** (*tabletop*) | Discussão guiada de um cenário, **sem tocar nos sistemas** | A equipe conversa sobre "e se o *[ransomware](../../glossario/#ransomware)* cifrar o servidor de arquivos às 3h?" |
+| ***Playbooks*** | Procedimentos escritos, passo a passo, para **um tipo** de incidente | *Playbook* de *phishing*, de *ransomware*, de conta comprometida |
+| **Simulação** | Exercício **prático**, em ambiente controlado, com ferramentas e comandos reais | Testes de invasão, equipes vermelha e roxa, treino com tráfego de ataque |
+
+<DiagramaTabletopSimulacao />
+
+### Playbooks, runbooks e procedimentos
+
+Um ***playbook*** diz **o que fazer e quem decide** diante de um tipo de incidente; costuma trazer gatilho, classificação de gravidade, passos de contenção, contatos e critérios de encerramento. O *runbook* detalha **como executar** um passo técnico específico (por exemplo, isolar um equipamento no EDR) e o **[procedimento operacional padrão](../../glossario/#pop-e-sop)** (POP, ou *SOP*) descreve a rotina de forma geral. Com a [automação e orquestração](../automacao-orquestracao/), muitos *playbooks* viram fluxos de **SOAR** que rodam sozinhos, com aprovação humana nas ações de alto [impacto](../../glossario/#impacto). Esses documentos fazem parte da governança, tratada no domínio 5 (ainda sem página).
+
+### Papéis
+
+| Papel | O que faz |
+|---|---|
+| **Comandante do incidente** | Única autoridade que **conduz** a resposta: decide contenção, escalona e responde pela comunicação. Não precisa ser o mais técnico da sala |
+| **Analistas** | Mão na massa: analista de SOC, perito forense, analista de *malware*, caçador de ameaças; coletam logs, examinam equipamentos, capturam memória, identificam indicadores |
+| **[Partes interessadas](../../glossario/#partes-interessadas)** (*stakeholders*) | Quem está fora da equipe técnica, mas tem interesse: diretoria, jurídico, RH, comunicação, encarregado de dados (privacidade), CISO. **Decidem o negócio** e aprovam divulgações |
+
+<Caixa tipo="prova">
+
+**Tabletop × simulação:** o *tabletop* é **só conversa** (nenhum sistema é tocado); a simulação **usa ferramentas e comandos**. E os três papéis: o **comandante** conduz, os **analistas** executam, as **partes interessadas** decidem o negócio e as divulgações.
+
+</Caixa>
+
+## 3. Identificação
+
+Identificar é **reconhecer que o que se vê é um incidente**, classificá-lo e **iniciar o processo formal**. Sem isso, o resto do ciclo nem começa. Há três origens possíveis do gatilho.
+
+| Origem | Quem avisa | Exemplos |
+|---|---|---|
+| **Detecção** | As **próprias ferramentas** de monitoramento | Alerta do SIEM, do EDR, de [IDS](../../glossario/#ids-e-ips)/IPS ou de [DLP](../../glossario/#dlp); análise de comportamento de usuários |
+| **Aviso interno** | **Outra área** da própria organização | O *help desk* recebe uma enxurrada de chamados; o financeiro nota uma transferência não autorizada |
+| **Aviso externo** | Alguém **de fora** | Fornecedor que avisa de atualização maliciosa; órgãos como o CTIR Gov e o CERT.br, centros de compartilhamento ([ISAC](../../glossario/#isac)), pesquisadores, clientes, imprensa, serviços de inteligência de ameaças |
+
+Depois do gatilho, três perguntas rápidas orientam o resto:
+
+| Pergunta | Nome | Para que serve |
+|---|---|---|
+| **De que tipo é?** | **Categorização** | Escolhe o *playbook* certo (*malware*, conta comprometida, negação de serviço, vazamento, ameaça interna) |
+| **Qual o tamanho?** | **Escopo** | Quantos sistemas, usuários e dados estão envolvidos |
+| **Quão urgente?** | **Gravidade** | Define se espera o horário comercial ou se aciona a diretoria às 3h da manhã |
+
+Nem todo alerta vira incidente. Fechar um **falso positivo** com uma decisão **documentada** também é identificação bem-feita; o erro é ignorar o alerta sem registrar.
+
+## 4. Caça a ameaças (*threat hunting*)
+
+É a **busca proativa** por atividade maliciosa que passou pelas defesas automáticas: o caçador **parte do princípio de que já há um invasor dentro** e vai procurá-lo, em vez de esperar um alerta. Ela acontece na fase de identificação.
+
+| | SOC tradicional | Caça a ameaças |
+|---|---|---|
+| **Postura** | **Reativa**: acompanha painéis e trata alertas | **Proativa**: assume que as regras já falharam |
+| **Ponto de partida** | Um alerta | Uma **hipótese** |
+| **Resultado** | Incidente tratado ou alerta descartado | Um **novo incidente** ou **detecções melhores** |
+
+**Para que serve:** invasores modernos ficam quietos, usando ferramentas legítimas do próprio sistema (*[living off the land](../../glossario/#living-off-the-land-lolbins)*, como PowerShell, PsExec e WMI) e credenciais válidas roubadas, o que escapa de assinaturas. A caça **reduz o tempo em que o invasor permanece escondido** (*dwell time*).
+
+Ela se apoia em dois pilares:
+
+- **Investigação guiada por hipótese:** uma afirmação específica e testável, como "um invasor pode estar usando tarefas agendadas para manter acesso nos servidores de arquivos". Transforma uma preocupação vaga em busca estruturada.
+- **Inteligência de ameaças:** o conhecimento sobre as táticas e técnicas dos atacantes, em geral organizado no ***MITRE ATT&CK***, que sugere o que procurar.
+
+Os caçadores usam os dados que já existem (SIEM, telemetria de EDR, fluxo de rede, logs de DNS, de nuvem e de identidade) em busca de sinais como nova tarefa agendada, novo administrador local, conexão de saída inesperada, grande transferência de dados ou [movimentação lateral](../../glossario/#movimentação-lateral). A caça consome muito tempo especializado e é, às vezes, terceirizada a um serviço de **MDR** (*managed detection and response*).
+
+<Caixa tipo="prova">
+
+**Caça = proativa, assume que o ataque já ocorreu.** SOC = reativo. Associe *living off the land* (PowerShell, PsExec, WMI) e credenciais roubadas a ataques que escapam da assinatura e que a caça foi pensada para achar.
+
+</Caixa>
+
+## 5. Conceitos relacionados: onde estudar cada um
+
+| Conceito | Onde estudar |
+|---|---|
+| Logs, alertas e monitoramento | [Recursos, logs e alertas](../monitoramento-atividades/), [SIEM, protocolos e ferramentas](../monitoramento-ferramentas-protocolos/) |
+| *Playbooks* automatizados e SOAR | [Automação e orquestração](../automacao-orquestracao/) |
+| Indicadores de comprometimento | [Indicadores de comprometimento](../../ameacas/ataques-indicadores-comprometimento/) |
+| Inteligência de ameaças, MITRE ATT&CK e *[Kill Chain](../../glossario/#cyber-kill-chain)* | [Probabilidade e inteligência de ameaças](../../ameacas/ameacas-probabilidade-inteligencia/); o ATT&CK como fonte de auditoria é visto no domínio 5, ainda sem página |
+| Quem ataca | [Atores de ameaça](../../ameacas/atores-de-ameaca/) |
+| *Ransomware*, *malware* | [Ataques de *malware*](../../ameacas/ataques-malware/) |
+| *Backups* e recuperação (testes de restauração) | [Backups](../../arquitetura/resiliencia-backups/), [testes de DR e BC](../../arquitetura/resiliencia-testes-dr-bc/) |
+| Políticas e planos de resposta | Governança, no domínio 5 (ainda sem página) |
+| **Próximas fases** (investigação, contenção, erradicação, notificação, pós-incidente) | [Resposta a incidentes: contenção, recuperação e pós-incidente](../incidentes-contencao-recuperacao-pos/) |
+
+## 6. Teste rápido
+
+<Teste pergunta="Qual a diferença entre um exercício de mesa (tabletop) e uma simulação?">
+
+O *tabletop* é uma **discussão** de um cenário, sem tocar em nenhum sistema; a simulação é **prática**, com ferramentas e comandos usados em ambiente controlado.
+
+</Teste>
+
+<Teste pergunta="Cite os três papéis de uma equipe de resposta a incidentes.">
+
+**Comandante do incidente** (conduz e decide a contenção), **analistas** (trabalho técnico) e **partes interessadas** (decisões de negócio e divulgação).
+
+</Teste>
+
+<Teste pergunta="Um fornecedor avisa que uma atualização sua foi adulterada. De que origem de identificação se trata?">
+
+**Aviso externo.** Detecção vem das ferramentas da própria organização; aviso interno vem de outra área dela.
+
+</Teste>
+
+<Teste pergunta="Depois de identificar o incidente, quais três coisas a equipe precisa saber?">
+
+O **tipo** (categorização), o **tamanho** (escopo) e a **urgência** (gravidade).
+
+</Teste>
+
+<Teste pergunta="Por que a caça a ameaças existe, se já há SIEM e EDR?">
+
+Porque invasores usam ferramentas legítimas e credenciais válidas para **escapar de regras e assinaturas**. A caça parte da hipótese de que já há alguém dentro e procura ativamente, reduzindo o tempo em que ele fica escondido.
+
+</Teste>
+
+<Referencias
+	videos={[
+		{
+			titulo: 'Professor Messer — Incident Planning (SY0-701)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/incident-planning-sy0-701/',
+			nota: 'em inglês; o V8 não tem vídeo deste tema',
+		},
+		{
+			titulo: 'SN Informatica — Como criar plano de resposta a incidentes em 7 etapas',
+			url: 'https://www.youtube.com/watch?v=hZwdbKO_Kpw',
+			nota: 'em português; plano de resposta passo a passo',
+		},
+		{
+			titulo: 'Logicalis Brasil — Ep. 1: O que é Threat Hunter?',
+			url: 'https://www.youtube.com/watch?v=X_UHt_6pb1c',
+			nota: 'em português; caça a ameaças',
+		},
+	]}
+	links={[
+		{ titulo: 'Governo Federal (CISC) — Notificar incidente cibernético', url: 'https://www.gov.br/cisc/pt-br/notificar-incidente-cibernetico', nota: 'em português; como órgãos federais notificam incidentes' },
+		{ titulo: 'Governo Federal (CISC) — Implantação de ETIR', url: 'https://www.gov.br/cisc/pt-br/etir-as-a-service/implantacao-de-etir', nota: 'em português; a equipe de tratamento e resposta a incidentes' },
+		{ titulo: 'NIST SP 800-61 Rev. 3 — Incident Response Recommendations and Considerations', url: 'https://csrc.nist.gov/pubs/sp/800/61/r3/final', nota: 'em inglês; guia de referência do tema' },
+		{ titulo: 'MITRE ATT&CK', url: 'https://attack.mitre.org/', nota: 'em inglês; base de táticas e técnicas usada na caça' },
+		{ titulo: 'CompTIA — Security+ V8 e objetivos do exame', url: 'https://www.comptia.org/en-us/certifications/security/v8/', nota: 'em inglês' },
+	]}
+/>

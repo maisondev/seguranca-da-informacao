@@ -1,0 +1,31 @@
+<figure class="figura">
+	<svg class="dg" viewBox="0 0 760 300" role="img" aria-label="Ordem de volatilidade, da mais volátil para a menos volátil: registradores e cache, memória RAM, estado da rede e tabelas de roteamento, arquivos temporários e swap, discos, logs remotos, mídia de arquivamento. A coleta começa pelo topo.">
+		<defs>
+			<marker id="seta-vol" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+				<path d="M0 0 10 5 0 10z" class="seta"></path>
+			</marker>
+		</defs>
+		<rect x="20" y="10" width="420" height="36" rx="8" class="roxo"></rect>
+		<text x="36" y="33" class="t" style="font-size:13px">1. Registradores e cache da CPU</text>
+		<rect x="20" y="52" width="420" height="36" rx="8" class="roxo"></rect>
+		<text x="36" y="75" class="t" style="font-size:13px">2. Memória RAM</text>
+		<rect x="20" y="94" width="420" height="36" rx="8" class="ambar"></rect>
+		<text x="36" y="117" class="t" style="font-size:13px">3. Estado da rede e tabelas de roteamento</text>
+		<rect x="20" y="136" width="420" height="36" rx="8" class="ambar"></rect>
+		<text x="36" y="159" class="t" style="font-size:13px">4. Arquivos temporários e área de troca (swap)</text>
+		<rect x="20" y="178" width="420" height="36" rx="8" class="azul"></rect>
+		<text x="36" y="201" class="t" style="font-size:13px">5. Armazenamento não volátil (discos, SSD)</text>
+		<rect x="20" y="220" width="420" height="36" rx="8" class="azul"></rect>
+		<text x="36" y="243" class="t" style="font-size:13px">6. Logs remotos e de monitoramento</text>
+		<rect x="20" y="262" width="420" height="30" rx="8" class="verde"></rect>
+		<text x="36" y="282" class="t" style="font-size:13px">7. Mídias de arquivamento (fitas, impressos)</text>
+
+		<line x1="500" y1="20" x2="500" y2="284" class="linha" marker-end="url(#seta-vol)"></line>
+		<text x="520" y="40" class="t" style="font-size:13px">Mais volátil</text>
+		<text x="520" y="58" class="s" style="font-size:12px">some em segundos ou ao desligar</text>
+		<text x="520" y="150" class="s" style="font-size:12px">colete primeiro o que some primeiro</text>
+		<text x="520" y="268" class="t" style="font-size:13px">Menos volátil</text>
+		<text x="520" y="286" class="s" style="font-size:12px">dura anos</text>
+	</svg>
+	<figcaption>A <strong>ordem de volatilidade</strong> (RFC 3227): colete o que desaparece mais depressa antes do que dura mais. Por isso a memória é capturada <strong>antes</strong> de desligar o equipamento.</figcaption>
+</figure>

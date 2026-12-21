@@ -427,3 +427,9 @@ Avaliação franca do que foi construído hoje (domínio 2 completo, player de v
 - [x] Defesa em profundidade ganhou o vídeo do Messer (SY0-801) e passou a ser a primeira aula do 1.1, como no sumário de objetivos.
 - [x] Barra de progresso de leitura adicionada (script no `<head>` + CSS).
 - [x] Faixa `Foco` desalinhada: o Starlight aplicava margem ao segundo bloco.
+
+## Itens a validar do objetivo 4.7 (21/12/2026)
+
+- Os vídeos do 4.7 são do Professor Messer **SY0-701** (o V8 não tem vídeo de resposta a incidentes): Incident Planning, Incident Response e Digital Forensics.
+- Prazo da LGPD (3 dias úteis) tirado do regulamento da ANPD (Resolução CD/ANPD nº 15/2024) segundo resultados de busca; conferir o texto da resolução. Prazos de HIPAA (60 dias) e SEC (4 dias úteis) vêm do guia da Dion; os sites hhs.gov e sec.gov bloqueiam verificação automática, então não foram linkados.
+- Pedidos novos do usuário ainda não atendidos: **quiz central** (ver memória `project-quiz-central`) e **figuras/imagens** em mais páginas (só 20 de 74 páginas têm figura), com busca de imagens livres na web.

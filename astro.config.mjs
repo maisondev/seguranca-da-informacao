@@ -209,6 +209,13 @@ export default defineConfig({
 					label: '4.6 Automação e orquestração',
 					items: [{ label: '1. Automação, orquestração e SecOps', slug: 'operacoes/automacao-orquestracao' }],
 				},
+				{
+					label: '4.7 Resposta a incidentes',
+					items: [
+						{ label: '1. Preparação e identificação', slug: 'operacoes/incidentes-preparacao-deteccao' },
+						{ label: '2. Investigação, contenção e pós-incidente', slug: 'operacoes/incidentes-contencao-recuperacao-pos' },
+					],
+				},
 					],
 				},
 				{ label: 'Como estudar e fazer a prova', slug: 'como-estudar' },

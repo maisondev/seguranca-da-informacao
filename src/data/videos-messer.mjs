@@ -403,5 +403,20 @@ export const VIDEOS = {
  "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/network-appliances-sy0-701/": {
   "id": "WlOslEy3ztg",
   "titulo": "Network Appliances"
+ },
+ "https://www.youtube.com/watch?v=hZwdbKO_Kpw": {
+  "id": "hZwdbKO_Kpw",
+  "titulo": "Como criar plano de resposta a incidentes em 7 etapas",
+  "canal": "SN Informatica"
+ },
+ "https://www.youtube.com/watch?v=X_UHt_6pb1c": {
+  "id": "X_UHt_6pb1c",
+  "titulo": "Ep. 1 - O que é Threat Hunter?",
+  "canal": "Logicalis Brasil"
+ },
+ "https://www.youtube.com/watch?v=fE6id1RAeu8": {
+  "id": "fE6id1RAeu8",
+  "titulo": "Cadeia de custódia da prova digital",
+  "canal": "Alexandre Atheniense Advogados"
  }
 };

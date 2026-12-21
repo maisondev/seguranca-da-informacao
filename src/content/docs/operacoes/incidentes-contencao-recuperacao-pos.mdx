@@ -1,0 +1,248 @@
+---
+title: "Resposta a incidentes: investigação, contenção e pós-incidente"
+description: "Investigação (forense, cadeia de custódia, e-discovery, preservação), contenção, negociação, erradicação e recuperação, notificação e comunicação externa, lições aprendidas, causa raiz e relatório pós-incidente."
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Video from '../../../components/Video.astro';
+import Referencias from '../../../components/Referencias.astro';
+import Teste from '../../../components/Teste.astro';
+import DiagramaOrdemVolatilidade from '../../../components/DiagramaOrdemVolatilidade.astro';
+
+<Foco objetivo="4.7" item="Investigation: Digital forensics, Chain of custody, E-discovery, Preservation; Containment: Quarantine/isolation; Negotiation; Eradication/recovery; Notification/external reporting: Stakeholders, Customers, Law enforcement, Mandatory; Post-incident: Lessons learned, Root cause analysis, Post-incident reporting (PIR)" concursos="Quarentena × isolamento; cadeia de custódia, preservação e e-discovery; ordem de volatilidade; prazos de notificação (GDPR 72 h, LGPD 3 dias úteis); lição aprendida sem culpa; causa raiz × erro humano." />
+
+<Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/incident-response-sy0-701/" nota="Vídeo do SY0-701; a teoria das fases é a mesma." />
+
+<Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/digital-forensics-sy0-701/" nota="Vídeo do SY0-701, sobre a parte forense da investigação." />
+
+<Caixa tipo="resumo">
+
+- **Investigação:** descobre o que aconteceu, com **forense digital** (coleta e análise defensáveis), **cadeia de custódia** (quem guardou a evidência), **preservação** (nada muda) e *e-discovery* (entrega de dados em processo legal).
+- **Contenção** impede a propagação, por **quarentena** (segura a [ameaça](../../glossario/#ameaça)) ou **isolamento** (corta o sistema da rede). **Erradicação** remove a causa; **recuperação** devolve o negócio ao normal.
+- **Notificação** informa [partes interessadas](../../glossario/#partes-interessadas), clientes, polícia e órgãos reguladores nos prazos legais. O **pós-incidente** registra lições, causa raiz e relatório, que realimentam a preparação.
+
+</Caixa>
+
+## Antes de começar: termos usados nesta página
+
+| Termo | Em uma frase | Onde estudar |
+|---|---|---|
+| **Ciclo de resposta** | As sete fases; esta página cobre da 3ª à 7ª | [Preparação e identificação](../incidentes-preparacao-deteccao/) |
+| **Evidência** | Qualquer dado que ajude a provar o que ocorreu (disco, memória, log, e-mail) | Esta página |
+| **[Hash](../../glossario/#hash)** | "Impressão digital" de um arquivo; prova que ele não mudou | [Hash, *salting* e ofuscação](../../fundamentos/cripto-hash-salting-ofuscacao/) |
+| **[Ransomware](../../glossario/#ransomware)** | *Malware* que cifra dados e exige pagamento | [Ataques de *malware*](../../ameacas/ataques-malware/) |
+| **[Backup](../../glossario/#backup) e [RTO/RPO](../../glossario/#rto-e-rpo)** | Cópia para restaurar e as metas de tempo e de perda aceitável | [Backups](../../arquitetura/resiliencia-backups/), [métricas](../../arquitetura/resiliencia-metricas/) |
+| **[Segmentação de rede](../../glossario/#segmentação-de-rede)** | Dividir a rede em partes para limitar o alcance de um problema | [Segmentação](../../arquitetura/segmentacao/) |
+| **[Movimentação lateral](../../glossario/#movimentação-lateral)** | O invasor saltando de um sistema a outro | [Ataques físicos e de rede](../../ameacas/ataques-fisicos-e-rede/) |
+| **[LGPD](../../glossario/#lgpd) e [GDPR](../../glossario/#hipaa-gdpr-e-pci-dss)** | Leis de proteção de dados pessoais (Brasil e Europa) | [Ciclo de vida e conformidade de dados](../../arquitetura/dados-ciclo-vida-conformidade/) |
+| **Políticas e retenção legal** | Regras internas e ordens que mandam guardar ou apagar dados | Governança, no domínio 5 (ainda sem página) |
+
+## 1. Investigação
+
+É a fase em que se descobre **o que realmente aconteceu**: como o invasor entrou, o que tocou, o que levou, se ainda está lá e desde quando. Quatro conceitos se encaixam.
+
+| Conceito | O que é | Responde a |
+|---|---|---|
+| **Forense digital** | Coleta, análise e relato de evidências digitais de modo **tecnicamente sólido e defensável** | "O que aconteceu, e podemos provar?" |
+| **Cadeia de custódia** | Registro documentado de **quem** teve a evidência, **quando**, o que fez e como a guardou | "Quem teve a evidência e quando?" |
+| **Preservação** | Garantir que a evidência **não seja alterada, sobrescrita nem destruída**, desde o momento em que o [incidente](../../glossario/#incidente) é *suspeitado* | "Como evitamos que ela mude?" |
+| ***E-discovery*** (descoberta eletrônica) | Identificar, coletar e **produzir informação eletrônica** em resposta a um pedido legal; abrange e-mails, conversas, documentos em nuvem | "Como entregamos isso a um tribunal ou órgão?" |
+
+**Para que serve:** a evidência que não resiste a questionamentos é inútil, por mais que mostre. Por isso importa mais a **legalidade e a repetibilidade** do processo do que a habilidade técnica pura: prova colhida fora do rito pode ser descartada em juízo.
+
+### Como se faz forense
+
+1. **Identificar** o que pode ser evidência.
+2. **Coletar** com uma **cópia bit a bit** (imagem), calculando o ***hash*** para provar que nada mudou, e trabalhar **na cópia**.
+3. **Preservar** o original e registrar cada passo na cadeia de custódia.
+4. **Analisar** (disco, memória, rede e, cada vez mais, nuvem e [SaaS](../../glossario/#iaas-paas-e-saas)).
+5. **Relatar** de forma compreensível e reproduzível.
+
+<DiagramaOrdemVolatilidade />
+
+Dois instrumentos de preservação aparecem na prova:
+
+- **Ordem de volatilidade:** coleta-se primeiro o que some mais depressa (figura acima). **Sempre capture a RAM antes de desligar** o equipamento.
+- ***Write-blocker*:** dispositivo (de *hardware* ou *software*) entre a estação forense e o disco suspeito que **impede qualquer escrita**, para que o sistema operacional não altere datas nem arquivos.
+
+Na prática, preservar também significa **aumentar a retenção de logs, suspender rotinas de limpeza** e, se há litígio previsível, a área jurídica emite uma ***legal hold*** (retenção legal): ordem para **ninguém apagar nem alterar** dados possivelmente relevantes. Em seguida, plataformas de *e-discovery* pesquisam termos, eliminam duplicatas, ocultam o que é privilegiado e produzem o resto.
+
+<Caixa tipo="pegadinha">
+
+O erro mais caro: **reinstalar a máquina infectada antes de a forense coletar algo**. Destrói a evidência de que se precisa para saber como o ataque ocorreu e se há outros sistemas atingidos.
+
+</Caixa>
+
+<Caixa tipo="prova">
+
+**Memorize as perguntas:** cadeia de custódia = *quem teve a evidência e quando*; preservação = *como ela foi mantida sem mudar*; *e-discovery* = *como produzimos isso a um tribunal ou órgão*. A preservação **começa na suspeita**, não na confirmação. A investigação e a [coleta de dados e artefatos](../../glossario/#log) são aprofundadas no objetivo 4.8 (ainda sem página).
+
+</Caixa>
+
+## 2. Contenção
+
+Contenção é **erguer um muro** em volta da atividade do invasor, para que o resto do negócio continue funcionando. Duas técnicas básicas:
+
+| Técnica | O que faz | Exemplo |
+|---|---|---|
+| **Quarentena** | Move algo para um estado de **retenção controlada**: não pode causar dano, mas **não é destruído** | O [EDR](../../glossario/#edr-xdr-e-antivírus) isola um arquivo suspeito em cofre; o *gateway* de e-mail segura a mensagem para análise |
+| **Isolamento** | **Corta o sistema** da rede para que ele não se comunique | Desconectar o cabo, desativar a porta do *switch*, mover o equipamento a uma [VLAN](../../glossario/#vlan) de quarentena, aplicar regra no *[firewall](../../glossario/#firewall)* do equipamento |
+
+Além delas, a contenção inclui desativar contas comprometidas, revogar sessões e *[tokens](../../glossario/#token)*, trocar chaves de API expostas e bloquear IPs e domínios maliciosos no *firewall* e no DNS.
+
+### Negociação
+
+A contenção é uma **negociação entre a segurança e o negócio**: derrubar o sistema errado causa prejuízo real. Quatro pressões se equilibram: a **urgência** (cada hora dá mais tempo ao invasor), o **[impacto](../../glossario/#impacto) operacional**, a **exigência legal** (que às vezes manda isolar já) e a **preservação de evidências** (puxar o cabo cedo demais apaga memória). Organizações maduras **pré-autorizam** ações: define-se antes o que qualquer analista pode fazer na hora, o que exige o comandante e o que exige a diretoria.
+
+"Negociação" também aparece na **extorsão por *ransomware***: negociar com o criminoso, quando se considera pagar, é uma decisão da diretoria com o jurídico, **nunca da equipe técnica sozinha** (veja os [riscos](../../glossario/#risco) abaixo).
+
+## 3. Erradicação e recuperação
+
+**Erradicação** responde "a ameaça foi embora?"; **recuperação** responde "o negócio voltou?". Não se recupera sem erradicar, ou se entrega ao invasor um ambiente novo.
+
+| Alvo da erradicação | O que fazer |
+|---|---|
+| **Malware** | Remover todas as instâncias; o mais seguro em equipamento muito comprometido é **apagar e reconstruir a partir de uma imagem confiável** |
+| **[Vulnerabilidades](../../glossario/#vulnerabilidade)** | Corrigir a falha explorada, aplicar *[patches](../../glossario/#patch)* mais amplos, endurecer configurações e regras de *firewall* e identidade |
+| **Credenciais** | **Trocar tudo o que o invasor pode ter tocado**: senhas de usuários e de contas de serviço, chaves de API, *tokens*, chaves SSH, certificados. Em invasão profunda do Active Directory, até a conta `krbtgt` é trocada |
+
+**Recuperação** é reconstruir a partir de imagens limpas, restaurar dados de *backups* **anteriores à invasão**, validar a [integridade](../../glossario/#integridade), devolver à produção **com monitoramento reforçado** e confirmar que os processos de negócio funcionam de ponta a ponta. Ela depende da qualidade dos *backups*: os **imutáveis, segmentados e testados** a viabilizam; os que estavam na rede do invasor, ou cifrados pelo mesmo *ransomware*, podem inviabilizá-la.
+
+### Pagar o resgate?
+
+| Risco de pagar | Por quê |
+|---|---|
+| Sem garantia | A chave pode vir quebrada ou parcial |
+| Não erradica | O invasor guarda os dados roubados e pode extorquir de novo |
+| Financia o crime | Incentiva novos ataques |
+| Pode ser ilegal | Em especial se o grupo constar em lista de sanções (nos EUA, a OFAC) |
+| Fatores adicionais | Seguro, aprovação do conselho e coordenação com a polícia |
+
+Empresas maduras decidem a questão **antes**, com o jurídico e a diretoria, definindo condições, negociadores e contatos com a polícia. A regra segura: **restaurar de *backups* limpos**, sempre que possível.
+
+## 4. Notificação e comunicação externa
+
+Aqui o incidente sai da equipe de segurança e vira uma conversa com o mundo. O que se diz, a quem e quando afeta confiança, exposição legal e situação regulatória.
+
+| Público | O que precisa | Observações |
+|---|---|---|
+| **Partes interessadas** | Diretoria, conselho, jurídico, CISO, encarregado de dados, comunicação, RH, parceiros: atualizações claras, frequentes e honestas | Reuniões curtas e um relatório de situação diário |
+| **Clientes** | Saber se seus dados foram expostos e o que fazer: o que houve, que dados, o que a empresa faz, o que o cliente deve fazer | Comunicação precisa, oportuna e útil |
+| **Autoridades policiais** | Polícia e órgãos de investigação (no Brasil, a Polícia Federal; nos EUA, o FBI) | Sempre via **jurídico**, com decisão da diretoria |
+| **Obrigatória** (por lei ou contrato) | Reguladores e contratantes, com **prazos** específicos | Veja a tabela a seguir |
+
+| Norma | Quem notifica e em quanto tempo |
+|---|---|
+| **GDPR** (Europa) | Autoridade supervisora em até **72 horas** depois de tomar ciência de violação de dados pessoais |
+| **LGPD** (Brasil) | Controlador comunica a **ANPD** e os titulares afetados; o regulamento da ANPD fixa **3 dias úteis** para a comunicação, salvo prazo diferente em legislação específica |
+| **HIPAA** (EUA, saúde) | Indivíduos afetados e o HHS em até **60 dias** |
+| **SEC** (EUA, empresas abertas) | Incidente cibernético **material** no formulário 8-K em até **4 dias úteis** após decidir que é material |
+
+Regras práticas: **nunca especular em público**; passar toda comunicação externa pelo jurídico e pela comunicação; e manter a comunicação interna em um **canal alternativo (*out-of-band*) cifrado**, definido na preparação, caso o e-mail corporativo esteja comprometido e o invasor leia as atualizações.
+
+<Caixa tipo="prova">
+
+Decore: **GDPR = 72 horas; HIPAA = 60 dias; SEC (8-K) = 4 dias úteis após determinar materialidade**; no Brasil, **LGPD/ANPD = 3 dias úteis**. E: não especular em público, comunicar via jurídico e usar canal alternativo seguro.
+
+</Caixa>
+
+## 5. Pós-incidente
+
+É a fase em que o incidente **termina de verdade**: a ameaça foi erradicada, os sistemas voltaram, as notificações saíram. Seu objetivo é **sair melhor do que se entrou**, devolvendo as lições à preparação.
+
+| Atividade | O que é | Como fazer |
+|---|---|---|
+| **Lições aprendidas** (*lessons learned*; também *hotwash* ou retrospectiva) | Reunião estruturada, **sem culpados**, documentada, em até uma ou duas semanas | O que foi bem, o que foi mal, o que mudar; cada achado vira **ação com dono e prazo** |
+| **Análise de causa raiz** (RCA) | Investigação de **por que** o incidente ocorreu | Técnica dos **cinco porquês**: perguntar "por quê?" até chegar a uma causa que, se removida, teria evitado o incidente |
+| **Relatório pós-incidente** (PIR) | Registro formal escrito | Resumo executivo, linha do tempo, [ativos](../../glossario/#ativo) afetados, ações, constatações, RCA, plano de ação com donos, impacto financeiro e de negócio, notificações feitas |
+
+Uma boa análise de causa raiz documenta **várias causas contribuintes**, separa as técnicas das de processo e **não para no erro humano**: a causa verdadeira costuma estar nos sistemas e processos que deixaram um erro humano virar violação (por que um clique chegou a comprometer o domínio inteiro?). O relatório tem **duas camadas**: um **resumo executivo** não técnico (para diretoria, auditoria e reguladores) e um **aprofundamento técnico** (para futuros respondentes).
+
+Nada disso vale se os planos de ação ficarem no papel: programas maduros dão **dono** a cada ação, acompanham em um roteiro e **verificam** no próximo exercício ou incidente se houve melhora.
+
+<Caixa tipo="prova">
+
+A reunião de lições aprendidas é **sem culpados**: melhora o sistema, não pune pessoas. A causa raiz costuma ser **falha de processo ou de sistema**, não "o funcionário que clicou". Os três produtos: lições aprendidas, RCA e PIR.
+
+</Caixa>
+
+## 6. Conceitos relacionados: onde estudar cada um
+
+| Conceito | Onde estudar |
+|---|---|
+| Fases anteriores: preparação, papéis, *playbooks*, detecção e caça | [Resposta a incidentes: preparação e identificação](../incidentes-preparacao-deteccao/) |
+| *Hash* e integridade de evidências | [Hash, *salting* e ofuscação](../../fundamentos/cripto-hash-salting-ofuscacao/) |
+| Logs, [SIEM](../../glossario/#siem) e fontes de dados da investigação | [Recursos, logs e alertas](../monitoramento-atividades/), [SIEM e ferramentas](../monitoramento-ferramentas-protocolos/); a análise de artefatos é o objetivo 4.8 (ainda sem página) |
+| Quarentena, isolamento e controles de equipamento | [Endpoints, MDM e NAC](../controles-endpoint-nac-mdm/), [segmentação](../../arquitetura/segmentacao/) |
+| *Backups* imutáveis e recuperação | [Backups](../../arquitetura/resiliencia-backups/), [métricas (RTO/RPO)](../../arquitetura/resiliencia-metricas/), [testes de DR e BC](../../arquitetura/resiliencia-testes-dr-bc/) |
+| Resposta automatizada | [Automação e orquestração](../automacao-orquestracao/) |
+| Proteção de dados pessoais e prazos legais | [Ciclo de vida e conformidade de dados](../../arquitetura/dados-ciclo-vida-conformidade/) |
+| Política de resposta a incidentes, retenção legal, privacidade | Governança, no domínio 5 (ainda sem página) |
+
+## 7. Teste rápido
+
+<Teste pergunta="Qual a diferença entre quarentena e isolamento?">
+
+**Quarentena** segura a ameaça em um estado controlado para análise (sem destruí-la); **isolamento** corta o sistema da rede para que não se comunique.
+
+</Teste>
+
+<Teste pergunta="Antes de desligar um servidor comprometido, o que deve ser coletado e por quê?">
+
+A **memória RAM**, pela ordem de volatilidade: é a que mais depressa se perde, e ao desligar somem processos, conexões e chaves que a investigação precisaria.
+
+</Teste>
+
+<Teste pergunta="O que a cadeia de custódia prova?">
+
+**Quem** teve a evidência, **quando**, o que fez com ela e como a guardou. Qualquer lacuna pode servir para contestá-la.
+
+</Teste>
+
+<Teste pergunta="Pagar o resgate resolve o incidente de ransomware?">
+
+**Não.** Não há garantia de chave funcional, o invasor pode manter os dados roubados e extorquir de novo, e o pagamento pode ser ilegal. O caminho seguro é restaurar de *backups* limpos.
+
+</Teste>
+
+<Teste pergunta="Em quanto tempo o GDPR exige notificar a autoridade, e a SEC (8-K)?">
+
+**72 horas** após tomar ciência da violação (GDPR) e **4 dias úteis** após determinar que o incidente é material (SEC). Para a LGPD, o regulamento da ANPD fixa 3 dias úteis.
+
+</Teste>
+
+<Teste pergunta="Por que a reunião de lições aprendidas deve ser sem culpados e a causa raiz não deve parar no erro humano?">
+
+Porque o objetivo é **melhorar o sistema**, não punir. A causa raiz verdadeira está nos processos e controles que permitiram que um erro humano virasse violação.
+
+</Teste>
+
+<Referencias
+	videos={[
+		{
+			titulo: 'Professor Messer — Incident Response (SY0-701)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/incident-response-sy0-701/',
+			nota: 'em inglês; o V8 não tem vídeo deste tema',
+		},
+		{
+			titulo: 'Professor Messer — Digital Forensics (SY0-701)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/digital-forensics-sy0-701/',
+			nota: 'em inglês',
+		},
+		{
+			titulo: 'Alexandre Atheniense Advogados — Cadeia de custódia da prova digital',
+			url: 'https://www.youtube.com/watch?v=fE6id1RAeu8',
+			nota: 'em português; visão jurídica da cadeia de custódia',
+		},
+	]}
+	links={[
+		{ titulo: 'ANPD — Comunicação de incidente de segurança', url: 'https://www.gov.br/anpd/pt-br/assuntos/incidente-de-seguranca', nota: 'em português; como e quando comunicar à ANPD' },
+		{ titulo: 'Governo Federal (CISC) — Notificar incidente cibernético', url: 'https://www.gov.br/cisc/pt-br/notificar-incidente-cibernetico', nota: 'em português' },
+		{ titulo: 'NIST SP 800-61 Rev. 3 — Incident Response Recommendations and Considerations', url: 'https://csrc.nist.gov/pubs/sp/800/61/r3/final', nota: 'em inglês' },
+		{ titulo: 'IETF RFC 3227 — Guidelines for Evidence Collection and Archiving', url: 'https://www.rfc-editor.org/rfc/rfc3227', nota: 'em inglês; origem da ordem de volatilidade' },
+		{ titulo: 'GDPR, art. 33 — Notificação de violação à autoridade de controle', url: 'https://gdpr-info.eu/art-33-gdpr/', nota: 'em inglês' },
+		{ titulo: 'HIPAA — Breach Notification Rule (45 CFR, parte 164, subparte D)', url: 'https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-D', nota: 'em inglês' },
+		{ titulo: 'CompTIA — Security+ V8 e objetivos do exame', url: 'https://www.comptia.org/en-us/certifications/security/v8/', nota: 'em inglês' },
+	]}
+/>

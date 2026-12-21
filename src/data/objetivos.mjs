@@ -3381,29 +3381,36 @@ export const DOMINIOS = [
       "f": [
        {
         "t": "Treinamento",
-        "en": "Training"
+        "en": "Training",
+        "p": "operacoes/incidentes-preparacao-deteccao"
        },
        {
         "t": "Testes",
-        "en": "Testing"
+        "en": "Testing",
+        "p": "operacoes/incidentes-preparacao-deteccao"
        },
        {
         "t": "Exercícios de mesa (tabletop)",
-        "en": "Tabletop exercises"
+        "en": "Tabletop exercises",
+        "p": "operacoes/incidentes-preparacao-deteccao"
        },
        {
         "t": "Playbooks (roteiros de resposta)",
-        "en": "Playbooks"
+        "en": "Playbooks",
+        "p": "operacoes/incidentes-preparacao-deteccao"
        },
        {
         "t": "Simulação",
-        "en": "Simulation"
+        "en": "Simulation",
+        "p": "operacoes/incidentes-preparacao-deteccao"
        },
        {
         "t": "Papéis",
-        "en": "Roles"
+        "en": "Roles",
+        "p": "operacoes/incidentes-preparacao-deteccao"
        }
-      ]
+      ],
+      "p": "operacoes/incidentes-preparacao-deteccao"
      },
      {
       "t": "Identificação",
@@ -3411,21 +3418,26 @@ export const DOMINIOS = [
       "f": [
        {
         "t": "Detecção",
-        "en": "Detection"
+        "en": "Detection",
+        "p": "operacoes/incidentes-preparacao-deteccao"
        },
        {
         "t": "Aviso interno",
-        "en": "Internal advisory"
+        "en": "Internal advisory",
+        "p": "operacoes/incidentes-preparacao-deteccao"
        },
        {
         "t": "Aviso externo",
-        "en": "External advisory"
+        "en": "External advisory",
+        "p": "operacoes/incidentes-preparacao-deteccao"
        },
        {
         "t": "Caça a ameaças (threat hunting)",
-        "en": "Threat hunting"
+        "en": "Threat hunting",
+        "p": "operacoes/incidentes-preparacao-deteccao"
        }
-      ]
+      ],
+      "p": "operacoes/incidentes-preparacao-deteccao"
      },
      {
       "t": "Investigação",
@@ -3433,21 +3445,26 @@ export const DOMINIOS = [
       "f": [
        {
         "t": "Forense digital",
-        "en": "Digital forensics"
+        "en": "Digital forensics",
+        "p": "operacoes/incidentes-contencao-recuperacao-pos"
        },
        {
         "t": "Cadeia de custódia",
-        "en": "Chain of custody"
+        "en": "Chain of custody",
+        "p": "operacoes/incidentes-contencao-recuperacao-pos"
        },
        {
         "t": "E-discovery (descoberta eletrônica)",
-        "en": "E-discovery"
+        "en": "E-discovery",
+        "p": "operacoes/incidentes-contencao-recuperacao-pos"
        },
        {
         "t": "Preservação",
-        "en": "Preservation"
+        "en": "Preservation",
+        "p": "operacoes/incidentes-contencao-recuperacao-pos"
        }
-      ]
+      ],
+      "p": "operacoes/incidentes-contencao-recuperacao-pos"
      },
      {
       "t": "Contenção",
@@ -3455,17 +3472,21 @@ export const DOMINIOS = [
       "f": [
        {
         "t": "Quarentena e isolamento",
-        "en": "Quarantine/isolation"
+        "en": "Quarantine/isolation",
+        "p": "operacoes/incidentes-contencao-recuperacao-pos"
        }
-      ]
+      ],
+      "p": "operacoes/incidentes-contencao-recuperacao-pos"
      },
      {
       "t": "Negociação",
-      "en": "Negotiation"
+      "en": "Negotiation",
+      "p": "operacoes/incidentes-contencao-recuperacao-pos"
      },
      {
       "t": "Erradicação e recuperação",
-      "en": "Eradication/recovery"
+      "en": "Eradication/recovery",
+      "p": "operacoes/incidentes-contencao-recuperacao-pos"
      },
      {
       "t": "Notificação e comunicação externa",
@@ -3473,21 +3494,26 @@ export const DOMINIOS = [
       "f": [
        {
         "t": "Partes interessadas",
-        "en": "Stakeholders"
+        "en": "Stakeholders",
+        "p": "operacoes/incidentes-contencao-recuperacao-pos"
        },
        {
         "t": "Clientes",
-        "en": "Customers"
+        "en": "Customers",
+        "p": "operacoes/incidentes-contencao-recuperacao-pos"
        },
        {
         "t": "Autoridades policiais",
-        "en": "Law enforcement"
+        "en": "Law enforcement",
+        "p": "operacoes/incidentes-contencao-recuperacao-pos"
        },
        {
         "t": "Obrigatória por lei ou contrato",
-        "en": "Mandatory"
+        "en": "Mandatory",
+        "p": "operacoes/incidentes-contencao-recuperacao-pos"
        }
-      ]
+      ],
+      "p": "operacoes/incidentes-contencao-recuperacao-pos"
      },
      {
       "t": "Pós-incidente",
@@ -3495,17 +3521,21 @@ export const DOMINIOS = [
       "f": [
        {
         "t": "Lições aprendidas",
-        "en": "Lessons learned"
+        "en": "Lessons learned",
+        "p": "operacoes/incidentes-contencao-recuperacao-pos"
        },
        {
         "t": "Análise de causa raiz",
-        "en": "Root cause analysis"
+        "en": "Root cause analysis",
+        "p": "operacoes/incidentes-contencao-recuperacao-pos"
        },
        {
         "t": "Relatório pós-incidente (PIR)",
-        "en": "Post-incident reporting (PIR)"
+        "en": "Post-incident reporting (PIR)",
+        "p": "operacoes/incidentes-contencao-recuperacao-pos"
        }
-      ]
+      ],
+      "p": "operacoes/incidentes-contencao-recuperacao-pos"
      }
     ]
    },
