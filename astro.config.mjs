@@ -218,6 +218,7 @@ export default defineConfig({
 				},
 					],
 				},
+				{ label: 'Quiz por tema', slug: 'quiz' },
 				{ label: 'Como estudar e fazer a prova', slug: 'como-estudar' },
 				{ label: 'Autores e fontes de referência', slug: 'autores' },
 				{ label: 'Glossário', slug: 'glossario' },

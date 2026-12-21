@@ -1,0 +1,132 @@
+---
+import { DOMINIOS } from '../data/objetivos.mjs';
+import { QUESTOES } from '../data/questoes.mjs';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const temas = DOMINIOS.map((d) => ({
+	n: d.n,
+	nome: d.nome,
+	objetivos: d.objetivos.map((o) => ({ cod: o.cod, titulo: o.titulo, total: (QUESTOES[o.cod] ?? []).length })),
+}));
+// Só as questões vão para o navegador (sem a ordem de alternativas: o script embaralha).
+const dados = { base, temas, questoes: QUESTOES };
+---
+
+<div class="quiz" id="quiz">
+	<script type="application/json" id="quiz-dados" set:html={JSON.stringify(dados)}></script>
+	<noscript>O quiz precisa de JavaScript ativado.</noscript>
+	<div class="quiz__tela" id="quiz-tela"></div>
+</div>
+
+<script>
+	type Q = { nivel: number; enunciado: string; alternativas: string[]; explicacao: string; revisar: string };
+	type Dados = {
+		base: string;
+		temas: { n: number; nome: string; objetivos: { cod: string; titulo: string; total: number }[] }[];
+		questoes: Record<string, Q[]>;
+	};
+	const raiz = document.getElementById('quiz-tela')!;
+	const dados: Dados = JSON.parse(document.getElementById('quiz-dados')!.textContent!);
+	const NIVEIS = ['', 'Fácil', 'Médio', 'Difícil'];
+	const chave = (cod: string) => 'quiz:' + cod;
+	const melhor = (cod: string): { a: number; t: number } | null => {
+		try { return JSON.parse(localStorage.getItem(chave(cod)) ?? 'null'); } catch { return null; }
+	};
+	const salvar = (cod: string, a: number, t: number) => {
+		const m = melhor(cod);
+		if (!m || a / t >= m.a / m.t) { try { localStorage.setItem(chave(cod), JSON.stringify({ a, t })); } catch {} }
+	};
+	const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+	// Marcações simples: *itálico* e `código`
+	const fmt = (s: string) => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*([^*]+)\*/g, '<em>$1</em>');
+	const embaralhar = <T,>(v: T[]) => {
+		const r = v.slice();
+		for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; }
+		return r;
+	};
+
+	function temas() {
+		let html = '<p class="quiz__intro">Escolha um tema (os mesmos objetivos do sumário). Cada tema tem questões de <strong>4 alternativas</strong>, da mais fácil para a mais difícil. As alternativas são embaralhadas a cada tentativa.</p>';
+		for (const d of dados.temas) {
+			html += `<h2 class="quiz__dominio">Domínio ${d.n}: ${esc(d.nome)}</h2><ul class="quiz__lista">`;
+			for (const o of d.objetivos) {
+				const m = melhor(o.cod);
+				const pronto = o.total > 0;
+				const placar = m ? `<span class="quiz__placar">Melhor: ${m.a}/${m.t}</span>` : '';
+				html += `<li><button type="button" class="quiz__tema" data-cod="${o.cod}" ${pronto ? '' : 'disabled'}>
+					<span class="quiz__cod">${o.cod}</span>
+					<span class="quiz__tit">${esc(o.titulo)}</span>
+					<span class="quiz__meta">${pronto ? o.total + ' questões' : 'em breve'} ${placar}</span>
+				</button></li>`;
+			}
+			html += '</ul>';
+		}
+		raiz.innerHTML = html;
+		raiz.querySelectorAll<HTMLButtonElement>('.quiz__tema:not([disabled])').forEach((b) => b.addEventListener('click', () => iniciar(b.dataset.cod!)));
+	}
+
+	function tituloDe(cod: string) {
+		for (const d of dados.temas) for (const o of d.objetivos) if (o.cod === cod) return o.titulo;
+		return cod;
+	}
+
+	function iniciar(cod: string) {
+		const qs = dados.questoes[cod];
+		const erradas: { q: Q; marcada: string }[] = [];
+		let i = 0, acertos = 0;
+
+		function mostrar() {
+			if (i >= qs.length) return fim();
+			const q = qs[i];
+			const certa = q.alternativas[0];
+			const opcoes = embaralhar(q.alternativas);
+			raiz.innerHTML = `
+				<button type="button" class="quiz__voltar">&larr; Temas</button>
+				<p class="quiz__topo"><strong>${cod}</strong> ${esc(tituloDe(cod))}</p>
+				<div class="quiz__barra"><span style="width:${(i / qs.length) * 100}%"></span></div>
+				<p class="quiz__estado">Questão ${i + 1} de ${qs.length} <span class="quiz__nivel quiz__nivel--${q.nivel}">${NIVEIS[q.nivel]}</span></p>
+				<p class="quiz__enunciado">${fmt(q.enunciado)}</p>
+				<div class="quiz__opcoes" role="group" aria-label="Alternativas">
+					${opcoes.map((t, k) => `<button type="button" class="quiz__op" data-k="${k}"><span class="quiz__letra">${'ABCD'[k]}</span><span>${fmt(t)}</span></button>`).join('')}
+				</div>
+				<div class="quiz__retorno" aria-live="polite"></div>`;
+			raiz.querySelector('.quiz__voltar')!.addEventListener('click', temas);
+			const botoes = raiz.querySelectorAll<HTMLButtonElement>('.quiz__op');
+			botoes.forEach((b) => b.addEventListener('click', () => {
+				const marcada = opcoes[Number(b.dataset.k)];
+				const ok = marcada === certa;
+				if (ok) acertos++; else erradas.push({ q, marcada });
+				botoes.forEach((x) => {
+					x.disabled = true;
+					const t = opcoes[Number(x.dataset.k)];
+					if (t === certa) x.classList.add('quiz__op--certa');
+					else if (x === b) x.classList.add('quiz__op--errada');
+				});
+				const ultima = i === qs.length - 1;
+				raiz.querySelector('.quiz__retorno')!.innerHTML = `
+					<p class="quiz__veredito quiz__veredito--${ok ? 'ok' : 'erro'}">${ok ? 'Correto.' : 'Incorreto.'}</p>
+					<p>${fmt(q.explicacao)}</p>
+					<p class="quiz__acoes"><a href="${dados.base}/${q.revisar}/">Revisar este assunto</a>
+					<button type="button" class="quiz__prox">${ultima ? 'Ver resultado' : 'Próxima questão'} &rarr;</button></p>`;
+				raiz.querySelector('.quiz__prox')!.addEventListener('click', () => { i++; mostrar(); });
+				(raiz.querySelector('.quiz__prox') as HTMLElement).focus();
+			}));
+		}
+
+		function fim() {
+			salvar(cod, acertos, qs.length);
+			const pct = Math.round((acertos / qs.length) * 100);
+			raiz.innerHTML = `
+				<p class="quiz__topo"><strong>${cod}</strong> ${esc(tituloDe(cod))}</p>
+				<h2 class="quiz__resultado">${acertos} de ${qs.length} (${pct}%)</h2>
+				${erradas.length ? `<h3>Para revisar</h3><ul class="quiz__revisar">${erradas.map(({ q, marcada }) => `<li><strong>${fmt(q.enunciado)}</strong><br>Você marcou: ${fmt(marcada)}<br>Correta: ${fmt(q.alternativas[0])}<br><a href="${dados.base}/${q.revisar}/">Revisar este assunto</a></li>`).join('')}</ul>` : '<p>Sem erros neste tema.</p>'}
+				<p class="quiz__acoes"><button type="button" class="quiz__prox" id="q-refazer">Refazer</button> <button type="button" class="quiz__voltar" id="q-temas">Escolher outro tema</button></p>`;
+			document.getElementById('q-refazer')!.addEventListener('click', () => iniciar(cod));
+			document.getElementById('q-temas')!.addEventListener('click', temas);
+		}
+
+		mostrar();
+	}
+
+	temas();
+</script>
