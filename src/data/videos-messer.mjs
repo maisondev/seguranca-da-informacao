@@ -128,5 +128,81 @@ export const VIDEOS = {
  "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/denial-of-service-sy0-701/": {
   "id": "Z7OntvK--PQ",
   "titulo": "Denial of Service"
+ },
+ "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/cloud-infrastructures-sy0-701/": {
+  "id": "8qpQ8Q6xxiU",
+  "titulo": "Cloud Infrastructures"
+ },
+ "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/network-infrastructure-concepts-sy0-701/": {
+  "id": "jd001Hj7XWM",
+  "titulo": "Network Infrastructure Concepts"
+ },
+ "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/other-infrastructure-concepts-sy0-701/": {
+  "id": "HDiNPPrGhzE",
+  "titulo": "Other Infrastructure Concepts"
+ },
+ "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/segmentation-and-access-control-sy0-701/": {
+  "id": "yDeDGCh_PDs",
+  "titulo": "Segmentation and Access Control"
+ },
+ "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/infrastructure-considerations-sy0-701/": {
+  "id": "Ap3Z_0ZdqpQ",
+  "titulo": "Infrastructure Considerations"
+ },
+ "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/secure-infrastructures-sy0-701/": {
+  "id": "l64La1xYXL4",
+  "titulo": "Secure Infrastructures"
+ },
+ "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/secure-communication-sy0-701/": {
+  "id": "uU3e_ntg-3g",
+  "titulo": "Secure Communication"
+ },
+ "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/data-types-and-classifications-sy0-701/": {
+  "id": "R0W0_gZCVzk",
+  "titulo": "Data Types and Classifications"
+ },
+ "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/states-of-data-sy0-701/": {
+  "id": "71RQaYQ4QSw",
+  "titulo": "States of Data"
+ },
+ "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/protecting-data-sy0-701/": {
+  "id": "leX_Qa7wqB4",
+  "titulo": "Protecting Data"
+ },
+ "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/data-roles-and-responsibilities-sy0-701/": {
+  "id": "gxNi-04yP8Q",
+  "titulo": "Data Roles and Responsibilities"
+ },
+ "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/privacy-sy0-701/": {
+  "id": "WGXrbAh0LUI",
+  "titulo": "Privacy"
+ },
+ "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/backups-sy0-701/": {
+  "id": "8mGSwRScqIM",
+  "titulo": "Backups"
+ },
+ "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/power-resiliency-sy0-701/": {
+  "id": "-EY45MimSBM",
+  "titulo": "Power Resiliency"
+ },
+ "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/resiliency-sy0-701/": {
+  "id": "sb0dRaQbuBA",
+  "titulo": "Resiliency"
+ },
+ "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/recovery-testing-sy0-701/": {
+  "id": "IhT7Odu4xHc",
+  "titulo": "Recovery Testing"
+ },
+ "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/capacity-planning-sy0-701/": {
+  "id": "WGlT6-gNwqY",
+  "titulo": "Capacity Planning"
+ },
+ "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/identity-and-access-management-sy0-701/": {
+  "id": "ZoOyyqhptik",
+  "titulo": "Identity and Access Management"
+ },
+ "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/business-impact-analysis-sy0-701/": {
+  "id": "myI-v3mj7Kc",
+  "titulo": "Business Impact Analysis"
  }
 };

@@ -1,0 +1,200 @@
+---
+title: Comunicação e acesso seguros
+description: "VPN e tunelamento (IPsec, TLS, SSH), acesso remoto (RDP, VNC, SSH), mensagens com criptografia ponta a ponta, gestão fora de banda, transferência segura de arquivos e SSE (SWG, CASB, ZTNA)."
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Video from '../../../components/Video.astro';
+import Referencias from '../../../components/Referencias.astro';
+import Teste from '../../../components/Teste.astro';
+
+<Foco objetivo="3.2" item="Secure communication/access: VPN, Remote access, Tunneling, User management, User access (Least privilege), End-to-end encrypted messaging, Out-of-band management, File transfer, Security Service Edge (SSE)" concursos="Protocolo certo para o caso (IPsec, TLS, SSH); portas; split × full tunnel; RDP nunca exposto; SFTP × FTPS × SCP × MFT; SSE = SWG + CASB + ZTNA; SSE × SASE" />
+
+<Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/secure-communication-sy0-701/" nota="Vídeo do SY0-701; a teoria é equivalente." />
+
+<Caixa tipo="resumo">
+
+- **[VPN](../../glossario/#vpn)** cria uma conexão criptografada por uma rede não confiável; o **túnel** encapsula o pacote original em outro. Três protocolos: **IPsec**, **TLS** e **SSH**.
+- **Acesso remoto:** **[RDP](../../glossario/#rdp-e-vnc)** (3389), **VNC** (5900), **SSH** (22). RDP **nunca** deve ficar exposto à internet.
+- **Mensagens E2E:** só os dispositivos de ponta têm as chaves. **Fora de banda:** administração por canal **separado** da produção.
+- **Transferência:** nada de FTP puro; use **SFTP, FTPS, SCP** ou **MFT**. **[SSE](../../glossario/#sse-sase-swg-e-casb)** = **SWG + CASB + [ZTNA](../../glossario/#ztna)**, na nuvem.
+
+</Caixa>
+
+## 1. VPN e tunelamento
+
+Uma **VPN** cria uma conexão segura e **criptografada** por uma rede **não confiável**, para que dois pontos conversem como se estivessem na mesma rede privada. O **tunelamento** é o mecanismo que **encapsula** o pacote original dentro de outro; a **[criptografia](../../glossario/#criptografia)** por cima mantém o conteúdo sigiloso.
+
+| Protocolo | Camada e porta | Para que serve | Detalhes que caem |
+|---|---|---|---|
+| **IPsec** | **Rede** | VPN **site a site** permanente e muitas VPNs corporativas de cliente | **[Confidencialidade](../../glossario/#confidencialidade), [integridade](../../glossario/#integridade), autenticação e anti-replay**. **AH**: integridade e autenticação, **sem criptografia**. **ESP**: confidencialidade + integridade + autenticação (o mais usado). **Modo transporte**: criptografa só a **carga** (cliente-a-site). **Modo túnel**: criptografa o **pacote inteiro** em um novo cabeçalho IP (site-a-site) |
+| **SSL/TLS** | Camadas superiores, **TCP 443** | Força de trabalho remota de qualquer lugar; **acesso sem cliente** pelo navegador | A porta 443 está aberta quase em toda parte (hotel, cafeteria) |
+| **SSH** | Aplicação, **TCP 22** | **Administração** de servidores e encaminhamento de portas | Substituto criptografado do Telnet; autenticação por senha ou, de preferência, **[chave pública](../../glossario/#chave-pública-e-chave-privada)**; **encaminhamento de porta** por um *bastion host* (servidor de salto) |
+
+### Túnel completo × dividido
+
+| | **Túnel completo** (*full tunnel*) | **Túnel dividido** (*split tunnel*) |
+|---|---|---|
+| **O que passa pela VPN** | **Todo** o tráfego do cliente | **Só** o tráfego destinado à empresa |
+| **Vantagem** | Mais seguro em redes hostis | Mais rápido, economiza banda |
+| **[Risco](../../glossario/#risco)** | Mais carga na VPN | Amplia a superfície: o cliente fica **ligado à VPN e a uma rede não confiável ao mesmo tempo** |
+
+## 2. Acesso remoto
+
+**Acesso remoto** é qualquer forma de interagir com um sistema **fora do seu console físico**. É um dos recursos **mais visados**, pois sequestrar uma sessão remota é "entrar no datacenter".
+
+| Protocolo | Porta | O que é | Cuidados |
+|---|---|---|---|
+| **RDP** | **TCP 3389** | Protocolo gráfico [proprietário](../../glossario/#proprietário-owner) da Microsoft: área de trabalho Windows completa | **Nunca exposto à internet** (principal vetor de entrada de [ransomware](../../glossario/#ransomware)). Exigir **[MFA](../../glossario/#mfa)**, colocá-lo atrás de **VPN ou ZTNA** e usar *Remote Desktop Gateway* com TLS forte |
+| **VNC** | **TCP 5900** | Protocolo gráfico **multiplataforma** (Remote Frame Buffer) | Muitas implementações têm criptografia fraca ou nula: **tunelar dentro de SSH ou VPN** e usar autenticação forte |
+| **SSH** | **TCP 22** | Administração em **linha de comando** (Linux, Unix, macOS, equipamentos de rede) | Preferir **chave pública** (o servidor guarda a chave pública; só quem tem a privada entra, e a força bruta de senha perde sentido) |
+
+### Gestão de usuários e acesso
+
+- Conta **nomeada e única** com o **menor privilégio** na admissão;
+- atualizar o acesso **a cada mudança de função** e **desativar no dia da saída**;
+- **eliminar contas administrativas compartilhadas** (destroem a responsabilização);
+- inventariar e **rotacionar contas de serviço**;
+- guardar contas privilegiadas (domain admin, root) em um **cofre de acesso privilegiado ([PAM](../../glossario/#pam))**.
+
+Veja [gestão de identidade](../gestao-identidade/) e o [menor privilégio](../../fundamentos/menor-privilegio/).
+
+## 3. Mensagens com criptografia ponta a ponta (E2EE)
+
+Na **E2EE**, a mensagem é cifrada **no dispositivo do remetente**, trafega cifrada e é decifrada **só no do destinatário**. As chaves ficam **apenas nas pontas**; nem o provedor lê o conteúdo (diferente de SMS, e-mail tradicional ou mensageiros com cifragem só no transporte).
+
+| Produto | O que saber |
+|---|---|
+| **Signal** | Considerado referência. **Protocolo Signal** (acordo de chaves **X3DH** + algoritmo ***Double Ratchet***): **sigilo futuro** (chave roubada não decifra o passado) e **segurança pós-comprometimento** (o protocolo "se cura") |
+| **WhatsApp** | Usa o mesmo protocolo desde 2016, E2EE por padrão. Mas **coleta metadados** (com quem, quando, com que frequência), que o protocolo não cifra |
+| **iMessage** | E2EE entre dispositivos Apple; **PQ3** (fim de 2023) adiciona criptografia **pós-quântica** contra *colete agora, decifre depois*; a Proteção Avançada de Dados estende a E2EE aos [backups](../../glossario/#backup) do iCloud |
+
+**Por baixo:** pares de chaves de longo prazo, acordo de chaves (ECDH) que gera um segredo compartilhado e um algoritmo simétrico (em geral AES-256-GCM); a identidade é conferida por **números de segurança** comparados **fora de banda**, para detectar um ataque [on-path](../../ameacas/ataques-fisicos-e-rede/).
+
+<Caixa tipo="pegadinha">
+
+**A E2EE não protege um [endpoint](../../glossario/#endpoint) comprometido** (um *spyware* lê a mensagem na tela) e, por padrão, **não protege metadados nem backups em nuvem**. Cifrar o trânsito não ajuda contra spyware no aparelho.
+
+</Caixa>
+
+## 4. Gestão fora de banda (*out-of-band*)
+
+**Fora de banda (OOB)** é administrar equipamentos por uma **rede ou canal dedicado, totalmente separado da rede de produção**. A **gestão em banda** usa a própria rede de produção: é cômoda, mas **falha quando a produção cai, congestiona ou é comprometida**, justamente quando mais se precisa dela.
+
+Benefícios: **acesso confiável durante quedas** (reverter uma mudança errada), **isolamento** do atacante que entrou na produção e um **canal limpo e auditável** ([PCI DSS](../../glossario/#hipaa-gdpr-e-pci-dss), HIPAA).
+
+| Padrão | Como é |
+|---|---|
+| **Console dedicado** | Servidor de console serial (Opengear, Lantronix), muitas vezes com modem celular, independente da internet local |
+| **Interfaces de gerência dedicadas** | Portas *mgmt* dos equipamentos e controladoras de gerência de servidor (**BMC**: Dell iDRAC, HP iLO, IPMI) |
+| **OOB lógica/virtual** | [VLAN](../../glossario/#vlan) ou VRF separadas, com controles rígidos; mais barata que a separação física |
+
+A rede de gerência **acessa tudo**, então deve ser **tão protegida quanto a produção**: MFA obrigatório, [log](../../glossario/#log) em [SIEM](../../glossario/#siem), *jump servers* corrigidos e com lista de origens permitidas, e **BMC/IPMI nunca expostos à internet**. Equivalentes na nuvem: AWS Systems Manager Session Manager e Azure Bastion.
+
+## 5. Transferência segura de arquivos
+
+O **FTP puro** transmite usuário, senha e arquivo **em texto claro** (TCP 21): deve ser evitado.
+
+| Opção | Como funciona | Porta | Quando usar |
+|---|---|---|---|
+| **SFTP** | **Subsistema do SSH** (não é FTP): herda criptografia, integridade e chave pública | **TCP 22** | Padrão em Linux/Unix, uploads e *scripts* |
+| **FTPS** | FTP envolvido em TLS. **Implícito**: TLS imediato. **Explícito**: comando AUTH TLS | **990** (implícito); **21** (explícito) | Parceiros antigos que já usam; difícil com [firewalls](../../glossario/#firewall) (canais separados) |
+| **SCP** | Copia um arquivo de A para B sobre SSH, sem gestão interativa | **TCP 22** | Cópias rápidas; está sendo **descontinuado** no OpenSSH em favor do SFTP |
+| **MFT** | **Categoria de produtos** (SFTP, FTPS, HTTPS, AS2) com fluxos automáticos, cifragem ponta a ponta, [RBAC](../../glossario/#rbac), **cadeia de custódia**, integração com [DLP](../../glossario/#dlp) e relatórios de conformidade | — | Governança, automação e auditoria em escala empresarial |
+
+Princípios comuns: credenciais fortes (de preferência chaves), contas de transferência com **menor privilégio** em diretório isolado (*chroot*), registro em **SIEM** e correção rápida do servidor exposto.
+
+## 6. SSE (*Security Service Edge*)
+
+O **SSE** é uma categoria (definida pelo Gartner) de plataforma de segurança **entregue pela nuvem**, alternativa moderna à segurança de perímetro. Existe porque o modelo antigo (desviar todo o tráfego de filiais e usuários remotos por MPLS ou VPN até o datacenter central para inspeção) ficou **lento e caro** quando os usuários passaram a trabalhar de casa e as aplicações foram para a nuvem. O SSE inspeciona o tráfego **no ponto de presença mais próximo**.
+
+| Componente | O que faz |
+|---|---|
+| **SWG** (*secure web gateway*) | Versão em nuvem do proxy de filtragem web: filtro de URL, inspeção de malware, descriptografia TLS, política por identidade, onde quer que o usuário esteja |
+| **CASB** (*cloud access security broker*) | Fica entre usuários e aplicações em nuvem para dar **visibilidade e controle**. **Em linha:** inspeciona e bloqueia em tempo real. **Por API:** conecta-se à nuvem e varre dados sensíveis e compartilhamentos arriscados. Descobre o ***[shadow IT](../../glossario/#shadow-it)*** |
+| **ZTNA** | Substitui a VPN: conecta o usuário **apenas às aplicações autorizadas**, por um túnel intermediado. Veja [Zero Trust](../zero-trust-arquitetura/) |
+
+<Caixa tipo="pegadinha">
+
+**SSE ≠ SASE.** O **SSE** é a pilha de segurança (SWG + CASB + ZTNA). O **SASE** é o **SSE + SD-WAN** (rede de longa distância definida por software). E o SSE **concentra a confiança em um único provedor**: uma queda dele afeta todos os usuários.
+
+</Caixa>
+
+<Caixa tipo="exemplo">
+
+Uma consultoria com equipe remota usa o **SSE**: o **SWG** filtra a navegação, o **CASB** detecta que alguém envia planilhas a um armazenamento pessoal (*shadow IT*) e o **ZTNA** dá acesso apenas ao sistema que cada consultor usa. O servidor de contratos recebe arquivos por **SFTP** com chave pública, e os administradores gerenciam a rede por um **canal fora de banda**. O **RDP** nunca fica exposto.
+
+</Caixa>
+
+## 7. Pegadinhas
+
+<Caixa tipo="pegadinha">
+
+- **AH não criptografa; ESP sim.** **Modo transporte** = só a carga; **modo túnel** = pacote inteiro.
+- **TLS VPN = 443; SSH = 22; RDP = 3389; VNC = 5900.**
+- **SFTP (SSH, 22) ≠ FTPS (TLS, 990/21).** SFTP **não é FTP**.
+- **Túnel dividido** amplia a [superfície de ataque](../../glossario/#superfície-de-ataque).
+- **RDP exposto à internet** é falha grave: use VPN/ZTNA e MFA.
+- **E2EE não protege aparelho comprometido, metadados nem backups por padrão.**
+- **BMC/IPMI** jamais na internet.
+
+</Caixa>
+
+<Caixa tipo="prova">
+
+**VPN permanente entre filiais:** **IPsec** em modo túnel. **Funcionário remoto de qualquer rede:** **VPN TLS** (443). **Administrar servidor Linux:** **SSH**. **Provar quem enviou qual arquivo a qual parceiro, sem adulteração:** **MFT**. **Perder acesso aos equipamentos quando a produção cai:** **gestão fora de banda**. **Descobrir uso de aplicações em nuvem não autorizadas:** **CASB**. **Substituir VPN por acesso por aplicação:** **ZTNA**.
+
+</Caixa>
+
+## 8. Como isso se liga
+
+- A [criptografia em trânsito](../../fundamentos/cripto-niveis-transporte/) sustenta VPN, TLS, SSH e E2EE.
+- O [Zero Trust](../zero-trust-arquitetura/) e o SSE substituem a confiança no perímetro.
+- A [segmentação](../segmentacao/) separa a rede de gerência; as [vulnerabilidades](../../ameacas/vetores-navegador-rede-acesso-endpoint/) de RDP e VPN são vetores de entrada.
+
+## 9. Teste rápido
+
+<Teste pergunta="Qual a diferença entre AH e ESP no IPsec?">
+
+O **AH** dá integridade e autenticação, **sem criptografia**. O **ESP** acrescenta **confidencialidade** (e é o mais usado).
+
+</Teste>
+
+<Teste pergunta="Por que um túnel dividido (split tunnel) é mais arriscado?">
+
+Porque o cliente fica conectado **à VPN e a uma rede não confiável ao mesmo tempo**, ampliando a superfície de ataque. Em troca, é mais rápido.
+
+</Teste>
+
+<Teste pergunta="Certo ou errado: SFTP é o FTP com TLS.">
+
+**Errado.** **SFTP** é um subsistema do **SSH** (porta 22). O FTP com TLS é o **FTPS**.
+
+</Teste>
+
+<Teste pergunta="Quais são os três componentes do SSE?">
+
+**SWG** (navegação web), **CASB** (visibilidade e controle de aplicações em nuvem) e **ZTNA** (acesso por aplicação, no lugar da VPN).
+
+</Teste>
+
+<Teste pergunta="Por que a gestão fora de banda é importante?">
+
+Porque permite administrar os equipamentos **mesmo quando a rede de produção cai ou é comprometida**, por um canal isolado e auditável.
+
+</Teste>
+
+<Referencias
+	videos={[
+		{
+			titulo: 'Professor Messer — Secure Communication (SY0-701)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/secure-communication-sy0-701/',
+			nota: 'em inglês; vídeo do SY0-701, teoria equivalente',
+		},
+	]}
+	links={[
+		{ titulo: 'NIST SP 800-77 — Guia de VPN IPsec', url: 'https://csrc.nist.gov/pubs/sp/800/77/r1/final' },
+		{ titulo: 'RFC 4251 — Arquitetura do protocolo SSH', url: 'https://www.rfc-editor.org/rfc/rfc4251' },
+	]}
+/>

@@ -17,6 +17,10 @@ Concessão de poder elevado **somente pelo tempo necessário**, com retirada aut
 
 *Access Control List* (lista de [controle de acesso](#controle-de-acesso)). Lista de regras que define **quem** (ou qual tráfego) pode acessar um recurso. Veja [controles técnicos](../fundamentos/controles/).
 
+## Air gap
+
+Rede **fisicamente isolada** de todas as outras, inclusive da internet. Forte, mas não infalível: mídia removível a atravessa (Stuxnet). Veja [IaC, microsserviços e OT](../arquitetura/iac-microsservicos-ot/).
+
 ## Alucinação (IA)
 
 Resposta de IA **plausível, confiante e falsa**, com fatos, fontes ou códigos inventados. Não é ataque, mas é um [risco](#risco). Veja [IA: riscos de uso](../ameacas/ia-riscos-de-uso/).
@@ -35,7 +39,7 @@ Mecanismo que usa a [chave privada](#chave-pública-e-chave-privada) do autor pa
 
 ## Ataque à cadeia de suprimentos
 
-Ataque que compromete um **terceiro de confiança** (fornecedor, MSP, SaaS, atualização de software) para chegar ao alvo real. Veja [cadeia de suprimentos](../ameacas/vetores-cadeia-midia-humano/).
+Ataque que compromete um **terceiro de confiança** (fornecedor, MSP, [SaaS](#iaas-paas-e-saas), atualização de software) para chegar ao alvo real. Veja [cadeia de suprimentos](../ameacas/vetores-cadeia-midia-humano/).
 
 ## Atividades restritas
 
@@ -60,6 +64,10 @@ Entidade de confiança que **emite, assina e revoga** [certificados digitais](#c
 ## Backup
 
 Cópia dos dados guardada em outro local ou mídia para permitir a restauração após perda, falha ou ataque. Contribui principalmente para a **[disponibilidade](#disponibilidade)**. Veja [tríade CID](../fundamentos/cia/).
+
+## Backup imutável
+
+[Backup](#backup) que **não pode ser alterado nem apagado**, nem por um administrador, até o fim da retenção. Defesa contra [ransomware](#ransomware). Veja [backups](../arquitetura/resiliencia-backups/).
 
 ## BEC (business email compromise)
 
@@ -233,6 +241,14 @@ Fluxo contínuo de [indicadores de comprometimento](#ioc) (IPs, domínios, *hash
 
 Equipamento ou software que filtra o tráfego de rede conforme regras. É um controle técnico preventivo.
 
+## Geofencing
+
+Uso de fronteiras geográficas para controlar **de onde se acessa** (acesso) ou **onde o dado fica** (armazenamento). Veja [papéis e manuseio](../arquitetura/dados-papeis-manuseio/).
+
+## gMSA
+
+*Group Managed Service Account*: conta de serviço do Active Directory com **senha gerada e trocada automaticamente**, que nenhum humano conhece. Veja [gestão de identidade](../arquitetura/gestao-identidade/).
+
 ## Golden SAML
 
 Ataque em que quem obtém a **chave de assinatura SAML** forja asserções que parecem legítimas a todas as aplicações que confiam no [provedor de identidade](#provedor-de-identidade-idp). Veja [identidade](../ameacas/vulnerabilidades-cripto-credenciais-identidade/).
@@ -245,9 +261,17 @@ Credencial (senha, chave de API, [token](#token)) escrita **direto no código-fo
 
 Função que transforma qualquer conteúdo em um resumo de tamanho fixo. Mudar um único caractere altera o resumo por completo, e o caminho inverso não é viável. Serve para verificar **[integridade](#integridade)**, não para ocultar dados.
 
+## HIPAA, GDPR e PCI DSS
+
+**HIPAA**: saúde (EUA). **GDPR**: dados pessoais na UE. **PCI DSS**: cartões de pagamento (padrão contratual, não lei). Veja [conformidade de dados](../arquitetura/dados-ciclo-vida-conformidade/).
+
 ## HSM
 
 *Hardware Security Module*. Equipamento resistente a violação que gera e guarda chaves e executa operações criptográficas sem expô-las. Protege, por exemplo, a chave raiz de uma AC. Veja [gestão de chaves](../fundamentos/cripto-gestao-chaves/).
+
+## IaaS, PaaS e SaaS
+
+Modelos de serviço em nuvem: **IaaS** (infraestrutura: você gerencia do SO para cima), **PaaS** (plataforma: você gerencia o código) e **SaaS** (software pronto: você gerencia contas e dados). Veja [nuvem e modelos](../arquitetura/modelos-nuvem/).
 
 ## IDS e IPS
 
@@ -337,6 +361,10 @@ Malware que vive **só na memória** e abusa de ferramentas legítimas (PowerShe
 
 *Man-in-the-middle*, também chamado de **MITM**, **ataque no meio** ou *[on-path](#on-path) attack* (termo usado pela CompTIA na V8 em lugar de *man-in-the-middle*). Ataque em que o invasor se posiciona entre duas partes, escuta e, às vezes, altera a comunicação. Pode comprometer [confidencialidade](#confidencialidade) e [integridade](#integridade).
 
+## Mascaramento
+
+Substituir parte de um dado por caracteres genéricos (`****`). É **unidirecional** e usado na exibição. Veja [métodos de proteção](../arquitetura/dados-metodos-protecao/).
+
 ## MDM e MAM
 
 *Mobile Device Management* gerencia o aparelho; *Mobile Application Management* gerencia aplicativos e o contêiner de trabalho. No BYOD, usam-se os dois. Veja [móveis](../ameacas/vulnerabilidades-semfio-movel-llm/).
@@ -349,13 +377,25 @@ Autenticação multifator: exige **dois ou mais fatores de categorias diferentes
 
 Divisão da rede em zonas pequenas, cada uma com regras próprias, para limitar a [movimentação lateral](#movimentação-lateral). Veja [Zero Trust](../fundamentos/zero-trust/).
 
+## Microsserviços
+
+Arquitetura de **muitos serviços pequenos e independentes**, cada um com seus dados. Escala melhor que o monolito, mas amplia a [superfície de ataque](#superfície-de-ataque). Veja [IaC, microsserviços e OT](../arquitetura/iac-microsservicos-ot/).
+
 ## Movimentação lateral
 
 Deslocamento do invasor de um sistema já comprometido para outros dentro da mesma rede.
 
+## MTTR e MTBF
+
+**MTTR**: tempo médio de reparo. **MTBF**: tempo médio entre falhas. [Disponibilidade](#disponibilidade) = MTBF ÷ (MTBF + MTTR). Veja [métricas de recuperação](../arquitetura/resiliencia-metricas/).
+
 ## Mudança
 
 Qualquer alteração em um sistema, configuração, processo ou documento. Veja [gerenciamento de mudanças](../fundamentos/mudancas-visao-geral/).
+
+## Multicloud
+
+Uso deliberado de **dois ou mais provedores de nuvem**, para resiliência e para evitar [dependência](#dependência) de um fornecedor. Difere da nuvem híbrida. Veja [nuvem e modelos](../arquitetura/modelos-nuvem/).
 
 ## Necessidade de conhecer
 
@@ -376,6 +416,10 @@ Atacante posicionado **entre duas partes** que lê e às vezes altera a comunica
 ## OT, ICS e SCADA
 
 **OT** é a tecnologia operacional que controla processos físicos. **ICS** são os equipamentos de controle (CLPs, DCS, IHM) e **SCADA** é a camada de supervisão em área ampla. Veja [vetores OT](../ameacas/vetores-iot-ot-fisico-sinal/).
+
+## PAM
+
+*Privileged Access Management*: cofre, sessões auditadas e acesso temporário para **contas privilegiadas**. Veja [gestão de identidade](../arquitetura/gestao-identidade/).
 
 ## Partes interessadas
 
@@ -405,6 +449,10 @@ Procedimento documentado para **desfazer** uma mudança e voltar ao estado anter
 
 Procedimento operacional padrão (*standard operating procedure*): instruções passo a passo, documentadas, para executar uma tarefa sempre do mesmo jeito. Veja [o processo de mudança](../fundamentos/mudancas-processo/).
 
+## Privilege creep
+
+**Acúmulo silencioso de permissões** em uma conta, porque mudanças de função não removem os acessos antigos. Combate-se com revisão periódica de acessos e [RBAC](#rbac). Veja [gestão de identidade](../arquitetura/gestao-identidade/).
+
 ## Prompt injection
 
 Injeção de prompt: o atacante insere **instruções maliciosas** na entrada de um LLM para sobrepor seu comportamento. É o equivalente da [injeção de SQL](#injeção-de-sql) para modelos de linguagem. Veja [LLM](../ameacas/vulnerabilidades-semfio-movel-llm/).
@@ -416,6 +464,10 @@ Responsável por um sistema, aplicação ou dado. Em geral é quem **pede** a mu
 ## Provedor de identidade (IdP)
 
 Serviço que autentica usuários e emite [tokens](#token) ou asserções (SAML, OAuth/OpenID Connect) em que outras aplicações confiam, base do SSO. Comprometê-lo afeta tudo o que ele sustenta. Veja [identidade](../ameacas/vulnerabilidades-cripto-credenciais-identidade/).
+
+## Pseudonimização
+
+Trocar identificadores diretos por **pseudônimos consistentes**. O dado continua sendo **pessoal**, pois pode ser religado a alguém. Veja [métodos de proteção](../arquitetura/dados-metodos-protecao/).
 
 ## Raio de impacto
 
@@ -437,9 +489,21 @@ Agrupamento de discos para ganhar [redundância](#redundância), desempenho ou a
 
 Protocolos de **área de trabalho remota**: RDP (Windows) e VNC (multiplataforma). Nunca devem ser expostos à internet sem [MFA](#mfa). Veja [acesso remoto](../ameacas/vetores-navegador-rede-acesso-endpoint/).
 
+## Recuperação de desastres (DR) e continuidade de negócios (BC)
+
+**DR** recoloca a tecnologia no ar; **BC** mantém o negócio funcionando. O DR é subconjunto da BC. Veja [testes, DR e BC](../arquitetura/resiliencia-testes-dr-bc/).
+
 ## Redundância
 
 Duplicação de componentes críticos (discos, servidores, links) para que a falha de um não pare o serviço.
+
+## Regra 3-2-1
+
+Três cópias, em **dois** tipos de mídia, com **uma** fora do local. A versão 3-2-1-1-0 soma uma cópia imutável e zero erros na restauração. Veja [backups](../arquitetura/resiliencia-backups/).
+
+## Responsabilidade compartilhada
+
+Divisão de obrigações de segurança entre o **provedor** (segurança *da* nuvem) e o **cliente** (segurança *na* nuvem: dados, identidades, configuração). Veja [nuvem e modelos](../arquitetura/modelos-nuvem/).
 
 ## Risco
 
@@ -453,6 +517,10 @@ Equipamento **ligado à rede sem autorização**, burlando a integração normal
 
 Malware que obtém **privilégio máximo** e **esconde** processos, arquivos e conexões do sistema e das ferramentas de segurança. Veja [malware](../ameacas/ataques-malware/).
 
+## RTO e RPO
+
+**RTO**: tempo máximo tolerável fora do ar. **RPO**: quantidade máxima de dados que se aceita perder, em tempo. Ambos são metas do negócio. Veja [métricas de recuperação](../arquitetura/resiliencia-metricas/).
+
 ## Salt
 
 Valor **aleatório e único** por senha, misturado a ela antes do [hash](#hash). Faz senhas iguais gerarem hashes diferentes e inutiliza as *rainbow tables*. Não é segredo. Veja [hash, salting e ofuscação](../fundamentos/cripto-hash-salting-ofuscacao/).
@@ -461,9 +529,17 @@ Valor **aleatório e único** por senha, misturado a ela antes do [hash](#hash).
 
 *Software Bill of Materials*. Lista de todos os componentes de um software, usada para saber se ele contém bibliotecas vulneráveis ou comprometidas. Veja [cadeia de suprimentos](../ameacas/vetores-cadeia-midia-humano/).
 
+## Segmentação de rede
+
+Divisão da rede em partes isoladas para **conter o movimento lateral**. Pode ser lógica ([VLAN](#vlan), sub-rede, grupos de segurança) ou física. Veja [segmentação](../arquitetura/segmentacao/).
+
 ## Segregação de funções
 
 Divisão de tarefas críticas entre pessoas diferentes, para que ninguém execute sozinho todas as etapas de uma operação sensível. Veja [menor privilégio](../fundamentos/menor-privilegio/).
+
+## Serverless
+
+Modelo em que o provedor executa **funções sob demanda**, disparadas por eventos. O [risco](#risco) migra para as permissões da função. Veja [nuvem e modelos](../arquitetura/modelos-nuvem/).
 
 ## Shadow IT
 
@@ -477,6 +553,10 @@ TI paralela: tecnologia, software ou serviço de nuvem usados **sem o conhecimen
 
 Sistema antigo, muitas vezes sem suporte do fabricante e sem previsão de troca, mas que ainda sustenta processos importantes. Mudanças nele são arriscadas. Veja [implicações técnicas](../fundamentos/mudancas-implicacoes-tecnicas/).
 
+## Site quente, morno e frio
+
+Sites de recuperação: **quente** (minutos, mais caro), **morno** (horas a dias) e **frio** (semanas, mais barato). O [RTO](#rto-e-rpo) decide. Veja [sites e redundância](../arquitetura/resiliencia-sites-redundancia/).
+
 ## Smishing, vishing e quishing
 
 [Phishing](#phishing) por canal: **smishing** (SMS), **vishing** (voz) e **quishing** (QR code). Veja [engenharia social](../ameacas/ataques-engenharia-social/).
@@ -485,6 +565,10 @@ Sistema antigo, muitas vezes sem suporte do fabricante e sem previsão de troca,
 
 Captura e leitura do tráfego de rede. Em redes sem [criptografia](#criptografia), expõe o conteúdo.
 
+## Soberania de dados
+
+Princípio de que os dados ficam sujeitos às **leis do país onde estão armazenados**. Veja [considerações de negócio](../arquitetura/consideracoes-tecnicas-negocio/).
+
 ## Spear phishing e whaling
 
 **Spear [phishing](#phishing)** é o phishing personalizado para um alvo específico; **whaling** é o spear phishing dirigido a executivos. Veja [engenharia social](../ameacas/ataques-engenharia-social/).
@@ -492,6 +576,14 @@ Captura e leitura do tráfego de rede. Em redes sem [criptografia](#criptografia
 ## Spoofing
 
 **Forjar a identidade** da origem (IP, MAC, e-mail) para parecer legítimo. A defesa geral é autenticar a origem (SPF, DKIM, DMARC, filtragem). Veja [ataques de rede](../ameacas/ataques-fisicos-e-rede/).
+
+## SSE, SASE, SWG e CASB
+
+**SSE** é a pilha de segurança entregue pela nuvem: **SWG** (navegação), **CASB** (aplicações em nuvem) e **[ZTNA](#ztna)**. **SASE** é o SSE mais SD-WAN. Veja [comunicação e acesso seguros](../arquitetura/comunicacao-acesso-seguro/).
+
+## Sub-rede protegida (DMZ)
+
+Zona intermediária, entre a internet e a rede interna, que abriga os **serviços expostos** (web, e-mail, DNS público). Veja [zonas de segurança](../arquitetura/infraestrutura-zonas/).
 
 ## Superfície de ataque
 
@@ -513,6 +605,10 @@ Dispositivo ou aplicativo que gera códigos de uso único. É o fator "algo que 
 
 Credencial emitida a um usuário já autenticado (OAuth, OpenID Connect, SAML). **Roubá-lo contorna o [MFA](#mfa)**, porque a sessão já foi autenticada. Veja [vetores de navegador](../ameacas/vetores-navegador-rede-acesso-endpoint/).
 
+## Tokenização
+
+Troca de um valor sensível por um **[token](#token) sem relação matemática**, com o dado real em um cofre. Reversível pelo cofre e reduz o escopo do [PCI DSS](#hipaa-gdpr-e-pci-dss). Veja [métodos de proteção](../arquitetura/dados-metodos-protecao/).
+
 ## TPM
 
 *Trusted Platform Module*. Chip dedicado na placa-mãe que guarda chaves e apoia o BitLocker, o *secure boot* e o Windows Hello. Veja [gestão de chaves](../fundamentos/cripto-gestao-chaves/).
@@ -525,6 +621,10 @@ Registro cronológico, com data e hora, das ações atribuídas a pessoas ou sis
 
 **Trojan** é malware disfarçado de programa útil, instalado pelo próprio usuário. **RAT** é o trojan que dá controle remoto; **backdoor** é qualquer acesso oculto que burla a autenticação. Veja [malware](../ameacas/ataques-malware/).
 
+## UPS
+
+*Uninterruptible Power Supply* (nobreak): bateria que mantém a energia por **5 a 30 minutos**, até o gerador assumir. Veja [sites e redundância](../arquitetura/resiliencia-sites-redundancia/).
+
 ## Vestíbulo de acesso
 
 Espaço de duas portas que trava a primeira antes de abrir a segunda, para impedir o [tailgating](#tailgating). Antes chamado de *mantrap*. Veja [vetores físicos](../ameacas/vetores-iot-ot-fisico-sinal/).
@@ -532,6 +632,10 @@ Espaço de duas portas que trava a primeira antes de abrir a segunda, para imped
 ## Vírus
 
 Código malicioso que se **anexa a um arquivo hospedeiro** e só se ativa quando o usuário o executa. Difere do [worm](#worm), que se espalha sozinho. Veja [malware](../ameacas/ataques-malware/).
+
+## VLAN
+
+Rede local virtual: separa **domínios de difusão** em um mesmo switch usando marcas 802.1Q. Não é [firewall](#firewall). Veja [segmentação](../arquitetura/segmentacao/).
 
 ## VM escape
 
@@ -552,4 +656,12 @@ Ataque que compromete **um site que o grupo-alvo já visita** e espera as vítim
 ## Worm
 
 Malware que **se espalha sozinho pela rede**, explorando falhas, sem arquivo hospedeiro nem ação do usuário. Difere do [vírus](#vírus), que precisa de um hospedeiro e do usuário. Veja [malware](../ameacas/ataques-malware/).
+
+## Zero Trust
+
+Modelo de segurança de **nunca confiar, sempre verificar**: toda requisição é autenticada, autorizada e avaliada continuamente. Veja [Zero Trust](../fundamentos/zero-trust/) e [Zero Trust na arquitetura](../arquitetura/zero-trust-arquitetura/).
+
+## ZTNA
+
+*[Zero Trust](#zero-trust) Network Access*: conecta um usuário e um dispositivo verificados **apenas a uma aplicação específica**, substituindo a [VPN](#vpn). Veja [Zero Trust na arquitetura](../arquitetura/zero-trust-arquitetura/).
 

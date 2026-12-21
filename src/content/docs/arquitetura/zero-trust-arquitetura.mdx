@@ -1,0 +1,135 @@
+---
+title: Zero Trust na arquitetura
+description: "Os três pilares do Zero Trust na prática: autenticação do usuário, gestão de dispositivos (inventário e saúde) e controle de acesso por aplicação (ZTNA)."
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Referencias from '../../../components/Referencias.astro';
+import Teste from '../../../components/Teste.astro';
+
+<Foco objetivo="3.2" item="Zero Trust architecture: User authentication, Device management (Health, Inventory), Application access control" concursos="Nunca confie, sempre verifique; três pilares (usuário, dispositivo, aplicação); ZTNA substitui a VPN; é uma jornada, não um produto" />
+
+<Caixa tipo="resumo">
+
+- **[Zero Trust](../../glossario/#zero-trust)** (confiança zero): **nunca confie, sempre verifique**. Toda requisição é tratada como vinda de uma rede hostil e **autenticada, autorizada e avaliada continuamente**, em vez de confiar em tudo que está "dentro" do [firewall](../../glossario/#firewall).
+- Três pilares na arquitetura: **autenticação do usuário**, **gestão do dispositivo** (inventário e saúde) e **[controle de acesso](../../glossario/#controle-de-acesso) por aplicação**.
+- **[ZTNA](../../glossario/#ztna)** liga um usuário verificado, em um dispositivo verificado, **a uma aplicação específica**, nunca à rede.
+- É uma **jornada**, não um produto.
+
+</Caixa>
+
+Esta página mostra **como o Zero Trust é construído**. Os princípios e a história estão na página-mãe, [Zero Trust](../../fundamentos/zero-trust/).
+
+## 1. Os três pilares
+
+### Autenticação do usuário
+
+- Exige **[MFA](../../glossario/#mfa) forte**, em geral **resistente a [phishing](../../glossario/#phishing)** (chave de segurança física ou *passkey*).
+- A autenticação é **contínua**, não pontual: avalia **sinais de contexto** (local, horário, dispositivo, sensibilidade do recurso) e pode **elevar o desafio** ou **encerrar a sessão** se algo parecer anormal.
+
+### Gestão de dispositivos
+
+Verifica o **dispositivo**, além do usuário. Dois elementos:
+
+| Elemento | O que é |
+|---|---|
+| **Inventário** | Lista **oficial** de todos os equipamentos gerenciados (por gestão unificada de [endpoints](../../glossario/#endpoint)). **Dispositivo fora do inventário não se autentica** |
+| **Saúde** (*health*) | Verifica se o SO está atualizado, o disco **criptografado**, o agente de **[EDR](../../glossario/#edr)** ativo e se o aparelho **não sofreu [jailbreak](../../glossario/#jailbreak-e-root)/root**. Quem reprova é **bloqueado ou remediado** |
+
+### Controle de acesso por aplicação
+
+- A política é aplicada **por aplicação**, combinando **identidade, postura do dispositivo e contexto**.
+- Em vez de colocar o usuário **na rede**, conecta-o **apenas às aplicações de que precisa**.
+- O **ZTNA** (*Zero Trust Network Access*) cria **túneis intermediados** entre um usuário e um dispositivo verificados e **uma única aplicação**. É uma **[microssegmentação](../../glossario/#microssegmentação) na camada de identidade**, que reduz o raio de dano se uma conta for comprometida.
+
+## 2. Do modelo antigo ao Zero Trust
+
+| | **Perímetro (antigo)** | **Zero Trust** |
+|---|---|---|
+| **Confiança** | Quem está **dentro** da rede é confiável | **Ninguém** é confiável por localização |
+| **Acesso** | [VPN](../../glossario/#vpn) coloca o usuário **na rede** | ZTNA conecta a **uma aplicação** |
+| **Verificação** | Uma vez, no login | **Contínua**, a cada requisição |
+| **Dispositivo** | Pouco considerado | **Inventário e saúde** exigidos |
+| **Se uma conta cai** | O atacante circula pela rede | O acesso é **limitado às aplicações** da conta |
+
+## 3. Uma jornada
+
+Quase ninguém troca tudo de uma vez. O caminho típico:
+
+1. **Identidade forte e MFA**.
+2. **Verificação da postura do dispositivo**.
+3. **Substituir a VPN legada** por um *broker* de ZTNA.
+4. **Microssegmentar** e monitorar continuamente.
+
+O **Modelo de Maturidade de Zero Trust da CISA** serve de roteiro.
+
+<Caixa tipo="exemplo">
+
+Uma analista abre o sistema financeiro de casa. O *broker* ZTNA verifica a **identidade e o MFA**, confere que o **notebook está no inventário**, com disco criptografado e EDR ativo (**saúde**), e só então abre um túnel **para o sistema financeiro**, e para mais nada. Se o EDR for desligado no meio da sessão, o acesso é **revogado**.
+
+</Caixa>
+
+## 4. Pegadinhas
+
+<Caixa tipo="pegadinha">
+
+- **Zero Trust não é um produto**, é uma estratégia (uma arquitetura e uma jornada).
+- **ZTNA × VPN:** a VPN dá acesso à **rede**; o ZTNA, a **aplicações específicas**.
+- **Verificação contínua**, não só no login.
+- **O dispositivo também é verificado**, não apenas o usuário.
+- **Zero Trust não elimina o perímetro**; descarta a **confiança implícita** nele.
+
+</Caixa>
+
+<Caixa tipo="prova">
+
+**"Nunca confie, sempre verifique":** Zero Trust. **Substituir a VPN por acesso por aplicação, ciente de identidade:** **ZTNA**. **Dispositivo sem [criptografia](../../glossario/#criptografia) ou com EDR parado é bloqueado:** **saúde do dispositivo**. **Lista oficial de equipamentos:** **inventário**. **Tratar toda requisição como hostil:** Zero Trust.
+
+</Caixa>
+
+## 5. Como isso se liga
+
+- Usa [segmentação e microssegmentação](../segmentacao/) e [MFA e identidade](../gestao-identidade/).
+- O ZTNA é um dos três componentes do [SSE](../comunicacao-acesso-seguro/).
+- Aplica o [menor privilégio](../../fundamentos/menor-privilegio/) e o [AAA](../../fundamentos/aaa/) continuamente.
+
+## 6. Teste rápido
+
+<Teste pergunta="Quais são os três pilares do Zero Trust na arquitetura?">
+
+**Autenticação do usuário**, **gestão de dispositivos** (inventário e saúde) e **controle de acesso por aplicação**.
+
+</Teste>
+
+<Teste pergunta="Qual a diferença entre ZTNA e VPN tradicional?">
+
+A VPN coloca o usuário **na rede**. O **ZTNA** conecta um usuário e um dispositivo verificados **apenas a uma aplicação específica**, sem expor a rede.
+
+</Teste>
+
+<Teste pergunta="O que a saúde do dispositivo verifica?">
+
+SO **atualizado**, disco **criptografado**, **EDR** ativo e ausência de **jailbreak/root**. Quem falha é bloqueado ou remediado.
+
+</Teste>
+
+<Teste pergunta="Certo ou errado: Zero Trust consiste em comprar um produto de Zero Trust.">
+
+**Errado.** É uma **estratégia e jornada** que combina identidade, dispositivos, [segmentação](../../glossario/#segmentação-de-rede) e monitoramento.
+
+</Teste>
+
+<Referencias
+	videos={[
+		{
+			titulo: 'Professor Messer — Zero Trust (SY0-701)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/zero-trust-sy0-701/',
+			nota: 'em inglês; vídeo do SY0-701, teoria equivalente',
+		},
+	]}
+	links={[
+		{ titulo: 'NIST SP 800-207 — Arquitetura Zero Trust', url: 'https://csrc.nist.gov/pubs/sp/800/207/final' },
+		{ titulo: 'CISA — Modelo de maturidade de Zero Trust', url: 'https://www.cisa.gov/zero-trust-maturity-model' },
+	]}
+/>

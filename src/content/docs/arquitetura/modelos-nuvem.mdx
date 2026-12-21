@@ -1,0 +1,166 @@
+---
+title: Nuvem, modelos de serviço e de implantação
+description: "IaaS, PaaS, SaaS e serverless; nuvem pública, privada, híbrida e comunitária; multicloud, on-premises e o modelo de responsabilidade compartilhada."
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Video from '../../../components/Video.astro';
+import Referencias from '../../../components/Referencias.astro';
+import Teste from '../../../components/Teste.astro';
+import DiagramaResponsabilidade from '../../../components/DiagramaResponsabilidade.astro';
+
+<Foco objetivo="3.1" item="Architecture and infrastructure concepts: Cloud (Serverless, Multicloud, Deployment models: Hybrid, Private, Public, Community), On-premises infrastructure; Technical considerations: Responsibility" concursos="Quem gerencia o quê em IaaS × PaaS × SaaS; público × privado × híbrido × comunitário por palavras-chave; falha de configuração na nuvem é do cliente" />
+
+<Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/cloud-infrastructures-sy0-701/" nota="Vídeo do SY0-701; a teoria é equivalente." />
+
+<Caixa tipo="resumo">
+
+- **Nuvem** é a entrega de servidores, armazenamento, bancos de dados, redes e software **pela internet**, com cobrança por uso (AWS, Azure, Google Cloud).
+- Duas perguntas diferentes: **o que o provedor entrega** (modelos de **serviço**: [IaaS](../../glossario/#iaas-paas-e-saas), PaaS, SaaS, [serverless](../../glossario/#serverless)) e **quem é dono e compartilha a infraestrutura** (modelos de **implantação**: pública, privada, híbrida, comunitária).
+- Em qualquer modelo, **dados, identidades e configurações continuam sendo do cliente**.
+
+</Caixa>
+
+## 1. Por que a arquitetura importa
+
+A arquitetura de segurança é a forma como a organização **desenha e organiza** sistemas, redes e serviços. Quase todo controle depende dela: um [firewall](../../glossario/#firewall) bem configurado não ajuda se a rede for plana, e um [backup](../../glossario/#backup) perfeito não ajuda se estiver no mesmo local do servidor.
+
+O objetivo 3.1 é de **comparação**: a prova descreve um cenário e pergunta qual modelo se encaixa melhor. Por isso, mais importante que decorar definições é saber **o que cada modelo ganha e o que arrisca**.
+
+## 2. Modelos de serviço: o que o provedor entrega
+
+Conforme você desce na lista, **mais responsabilidade passa do cliente para o provedor**.
+
+| Modelo | O que o provedor entrega | O que você gerencia | Exemplos | [Risco](../../glossario/#risco) típico |
+|---|---|---|---|---|
+| **IaaS** (infraestrutura como serviço) | Máquinas virtuais, armazenamento e rede | **Do sistema operacional para cima**: [patches](../../glossario/#patch), aplicações, dados | Amazon EC2 | Máxima flexibilidade e **máxima responsabilidade** |
+| **PaaS** (plataforma como serviço) | Sistema operacional, *middleware* e ambiente de execução | **O código da aplicação** e os dados | AWS Elastic Beanstalk, Azure App Service | Código inseguro e configuração da plataforma |
+| **SaaS** (software como serviço) | **A aplicação inteira** | Só o uso: contas, permissões, dados | Microsoft 365, Salesforce, Google Workspace | Contas e compartilhamentos mal configurados |
+| **Serverless** (sem servidor) | Executa **funções sob demanda**, disparadas por eventos, cobrando pelos milissegundos | O código da função e suas permissões | AWS Lambda, Azure Functions, Google Cloud Functions | Funções com **permissões excessivas** e injeção de eventos |
+
+<DiagramaResponsabilidade />
+
+<Caixa tipo="pegadinha">
+
+**"Serverless" não significa sem servidor**, e sim **sem servidor para você gerenciar**. Os servidores existem, mas são do provedor. O risco migra para as **permissões da função**: funções com papéis amplos demais já foram usadas para atravessar ambientes e extrair dados.
+
+</Caixa>
+
+### Responsabilidade compartilhada
+
+O **modelo de [responsabilidade compartilhada](../../glossario/#responsabilidade-compartilhada)** divide as obrigações entre o **provedor** (a segurança **da** nuvem: instalações, hardware, virtualização) e o **cliente** (a segurança **na** nuvem: dados, identidades, configuração, acessos). Você **nunca** transfere a responsabilidade pelos seus dados.
+
+As causas mais comuns de violação na nuvem são **do lado do cliente**: *buckets* de armazenamento abertos, chaves de API vazadas e papéis de acesso permissivos demais.
+
+## 3. Modelos de implantação: quem é dono e quem compartilha
+
+Os modelos de serviço dizem **o que** você recebe. Os de implantação dizem **de quem é** a infraestrutura e com quem ela é dividida.
+
+| Modelo | Quem usa | Vantagens | Preocupações | Palavras-chave na prova |
+|---|---|---|---|---|
+| **Pública** | Muitos clientes (*tenants*) compartilham a infraestrutura de um provedor | Baixo custo, grande escalabilidade, pague pelo uso | **Multilocação**: ataques por canal lateral, "vizinho barulhento", falhas do provedor | "pague pelo uso", "clientes não relacionados" |
+| **Privada** | **Uma única organização**, hospedada internamente ou por terceiros, sem hardware compartilhado | Máximo controle e personalização (bancos, defesa, saúde) | Custo total de hardware, licenças e equipe | "uma organização", "controle total" |
+| **Híbrida** | **Privada ou local + uma ou mais nuvens públicas**, conectadas, com carga migrando entre elas | Dados sensíveis ficam no privado; cargas elásticas vão para o público | **Complexidade**: proteger dois ambientes e a conexão entre eles | "misturar local com nuvem" |
+| **Comunitária** | **Várias organizações** com requisitos parecidos (mesmo setor ou mesma norma) | Divide custos e atende à mesma conformidade | Exige **governança forte**: cada membro afeta a segurança de todos | "organizações com a mesma conformidade" |
+
+Ferramentas associadas à nuvem privada: VMware vSphere, OpenStack e Azure Stack Hub.
+
+<Caixa tipo="analogia">
+
+A **pública** é um **prédio de apartamentos**: muitos moradores, custos divididos e a estrutura é do condomínio. A **privada** é uma **casa própria**. A **híbrida** é ter a **casa e alugar um apartamento** para o excesso de coisas. A **comunitária** é um **condomínio de empresas do mesmo ramo**, com regras comuns.
+
+</Caixa>
+
+## 4. Multicloud e on-premises
+
+- **[Multicloud](../../glossario/#multicloud):** usar **dois ou mais provedores** de propósito, como produção na AWS e recuperação de desastres no Azure. Dá **resiliência** contra a falha de um provedor e evita a **[dependência](../../glossario/#dependência) de um fornecedor** (*vendor lock-in*), mas **aumenta a complexidade**: cada plataforma tem controles e sistemas de identidade próprios.
+- **On-premises (local):** você é dono e opera o hardware, em seu prédio ou *data center*. Dá **controle total** (às vezes exigido por regulação ou [soberania](../../glossario/#soberania-de-dados)), mas exige **alto investimento inicial**, escala devagar e deixa **toda a pilha** sob sua responsabilidade.
+
+<Caixa tipo="analogia">
+
+**Híbrida × multicloud:** híbrida mistura **ambiente próprio com nuvem pública**; multicloud usa **mais de uma nuvem pública**. Podem coexistir.
+
+</Caixa>
+
+## 5. A soberania de dados escolhe o modelo
+
+A **soberania de dados** (os dados obedecem às leis do país onde estão) pode ditar a implantação. Se os dados precisam ficar em um país (por exemplo, sob a [LGPD](../../glossario/#lgpd) ou a [GDPR](../../glossario/#hipaa-gdpr-e-pci-dss)), a saída pode ser uma **nuvem privada**, uma **comunitária** ou uma **região de nuvem pública** localizada nesse país. Veja [considerações técnicas e de negócio](../consideracoes-tecnicas-negocio/).
+
+<Caixa tipo="exemplo">
+
+Um banco precisa manter dados de clientes no Brasil e atender a picos de uso em datas de pagamento. Solução: **nuvem híbrida**. Os dados sensíveis ficam na **nuvem privada** (ou em *data center* próprio), e o site e o aplicativo, que sofrem picos, usam a **nuvem pública** em uma região brasileira. **Riscos a tratar:** a conexão entre os dois ambientes, a identidade comum e a configuração do lado público.
+
+</Caixa>
+
+## 6. Pegadinhas
+
+<Caixa tipo="pegadinha">
+
+- **Serviço × implantação** são perguntas diferentes: IaaS/PaaS/SaaS (o que entrega) e pública/privada/híbrida/comunitária (de quem é).
+- **Vazamento por *bucket* aberto ou chave exposta:** responsabilidade do **cliente**, não do provedor.
+- **IaaS = você aplica os patches do SO**; em PaaS e SaaS o provedor cuida disso.
+- **SaaS não zera a sua responsabilidade:** dados, contas e permissões continuam com você.
+- **Comunitária ≠ pública:** é compartilhada entre organizações **relacionadas**, com requisitos comuns.
+- **Híbrida ≠ multicloud.**
+
+</Caixa>
+
+<Caixa tipo="prova">
+
+**Quem aplica patches no sistema operacional?** IaaS: o cliente; PaaS e SaaS: o provedor. **Violação por *bucket* público:** culpa do cliente (responsabilidade compartilhada). **Uma única organização com controle total:** privada. **Vários clientes pagando pelo uso:** pública. **Misturar local com nuvem:** híbrida. **Organizações do mesmo setor dividindo infraestrutura:** comunitária. **Evitar dependência de um provedor:** multicloud. **Dados que não podem sair do país:** soberania (região local, privada ou comunitária).
+
+</Caixa>
+
+## 7. Como isso se liga
+
+- A responsabilidade compartilhada define **quem aplica cada controle**; veja os [controles](../../fundamentos/controles/).
+- A [infraestrutura como código e os microsserviços](../iac-microsservicos-ot/) são como a nuvem é construída e operada.
+- A [segmentação](../segmentacao/) é feita em nuvem com grupos de segurança.
+- O multicloud serve à [resiliência](../resiliencia-sites-redundancia/); as falhas de configuração na nuvem aparecem em [vulnerabilidades de configuração](../../ameacas/vulnerabilidades-sistemas-configuracao/).
+
+## 8. Teste rápido
+
+<Teste pergunta="Em qual modelo de serviço o cliente aplica os patches do sistema operacional?">
+
+No **IaaS**. Em PaaS e SaaS, o provedor gerencia o sistema operacional.
+
+</Teste>
+
+<Teste pergunta="Certo ou errado: se os dados estão em um SaaS, o provedor é totalmente responsável por protegê-los.">
+
+**Errado.** O cliente continua responsável pelos **dados, identidades, permissões e configurações**, em qualquer modelo.
+
+</Teste>
+
+<Teste pergunta="Uma empresa mantém dados sensíveis em infraestrutura própria e usa a nuvem pública para picos de demanda. Que modelo é esse?">
+
+**Nuvem híbrida.** O principal desafio é proteger os dois ambientes e a conexão entre eles.
+
+</Teste>
+
+<Teste pergunta="Qual a diferença entre multicloud e nuvem híbrida?">
+
+**Multicloud** usa **dois ou mais provedores** de nuvem. A **híbrida** combina **infraestrutura própria (privada ou local) com nuvem pública**.
+
+</Teste>
+
+<Teste pergunta="Qual é o principal risco do serverless?">
+
+**Permissões excessivas** nas funções e injeção por eventos. Um papel amplo demais permite que o atacante use a função para avançar no ambiente.
+
+</Teste>
+
+<Referencias
+	videos={[
+		{
+			titulo: 'Professor Messer — Cloud Infrastructures (SY0-701)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/cloud-infrastructures-sy0-701/',
+			nota: 'em inglês; vídeo do SY0-701, teoria equivalente',
+		},
+	]}
+	links={[
+		{ titulo: 'NIST SP 800-145 — Definição de computação em nuvem', url: 'https://csrc.nist.gov/pubs/sp/800/145/final' },
+		{ titulo: 'AWS — Modelo de responsabilidade compartilhada', url: 'https://aws.amazon.com/compliance/shared-responsibility-model/' },
+	]}
+/>

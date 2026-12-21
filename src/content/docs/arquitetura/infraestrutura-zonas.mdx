@@ -1,0 +1,168 @@
+---
+title: Infraestrutura, zonas de segurança e modos de falha
+description: "Posicionamento de dispositivos, zonas de segurança e DMZ, superfície de ataque, diversidade e modos de falha (fail-open e fail-closed)."
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Video from '../../../components/Video.astro';
+import Referencias from '../../../components/Referencias.astro';
+import Teste from '../../../components/Teste.astro';
+import DiagramaZonas from '../../../components/DiagramaZonas.astro';
+
+<Foco objetivo="3.2" item="Infrastructure considerations: Device placement, Security zones, Attack surface, Diversity; Failure modes" concursos="Quatro decisões de projeto (posição, zonas, superfície, diversidade); DMZ; fail-closed (seguro) × fail-open (seguro para pessoas e disponibilidade); firewall de perímetro falha fechado" />
+
+<Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/secure-infrastructures-sy0-701/" nota="Vídeo do SY0-701; a teoria é equivalente." />
+
+<Caixa tipo="resumo">
+
+- **Infraestrutura de segurança** é o conjunto de hardware, software, redes, identidades e políticas que trabalham juntos para proteger dados e serviços.
+- Quatro decisões de projeto: **posicionamento** dos dispositivos (o que você enxerga e impõe), **zonas** de segurança (quem fala com quem), **[superfície de ataque](../../glossario/#superfície-de-ataque)** (quantas portas ficam abertas) e **diversidade** (se o mau dia de um fornecedor vira o da empresa inteira).
+- **Modo de falha:** o que o dispositivo faz quando quebra: **[fail-closed](../../glossario/#fail-open-e-fail-closed)** (bloqueia) ou **fail-open** (libera).
+
+</Caixa>
+
+## 1. Posicionamento de dispositivos
+
+**Posicionar** é colocar os equipamentos de segurança, física e logicamente, onde eles **realmente enxergam o tráfego que importa**. Um dispositivo no lugar errado fica **cego** e não impõe política.
+
+| Dispositivo | Onde deve ficar |
+|---|---|
+| **WAF** ([firewall](../../glossario/#firewall) de aplicação web) | Na frente dos servidores web **públicos** |
+| **Firewall interno** | **Entre zonas sensíveis** |
+| **Sensor de [IDS](../../glossario/#ids-e-ips)** | Em **pontos de estrangulamento**, onde o tráfego cruza níveis de confiança |
+
+<Caixa tipo="pegadinha">
+
+Uma ferramenta de inspeção que vê **apenas tráfego leste-oeste já confiável** (entre servidores internos) tem um problema de **posicionamento**. Um atacante que circula livremente após uma única violação indica **falta de [segmentação](../../glossario/#segmentação-de-rede) em zonas**.
+
+</Caixa>
+
+## 2. Zonas de segurança
+
+Uma **zona de segurança** é um agrupamento lógico de sistemas com o **mesmo nível de confiança e a mesma política**, separado das outras por um **firewall** ou outro ponto de imposição. O tráfego entre zonas só passa se casar com uma **regra explícita**, o que limita até onde o atacante chega depois de violar um único equipamento. Veja a técnica de [segmentação](../segmentacao/).
+
+<DiagramaZonas />
+
+| Zona | O que abriga |
+|---|---|
+| **Internet (pública)** | Sem confiança |
+| **[Sub-rede protegida](../../glossario/#sub-rede-protegida-dmz) (*screened subnet*, antes chamada DMZ)** | Serviços **voltados à internet**: web, e-mail, DNS público |
+| **Usuários** | Estações de trabalho |
+| **Servidores** | Sistemas de retaguarda |
+| **Restrita** | Dados **sensíveis**: cartões, saúde, segredos |
+
+## 3. Superfície de ataque
+
+A **superfície de ataque** é a soma de **todos os pontos** em que um atacante pode interagir com o ambiente: cada porta aberta, API exposta, aplicação na internet, funcionário que pode sofrer [phishing](../../glossario/#phishing) e terceiro com acesso por [VPN](../../glossario/#vpn).
+
+**Objetivo: mantê-la o menor possível.**
+
+- Fechar portas e remover serviços desnecessários;
+- aposentar aplicações legadas;
+- aplicar [patches](../../glossario/#patch) rapidamente;
+- limitar interfaces administrativas a **redes internas**.
+
+## 4. Diversidade
+
+**Diversidade** é usar **fornecedores, tecnologias e produtos diferentes** em camadas distintas, para que **uma única [vulnerabilidade](../../glossario/#vulnerabilidade) não comprometa todo o ambiente**. Uma falha crítica em um fabricante de firewall não dá caminho livre se o firewall de segmentação for de outro fabricante.
+
+**Contrapartida:** mais treinamento e complexidade operacional. A diversidade equilibra **resiliência** e **simplicidade**. Veja também a [diversidade de plataforma na resiliência](../resiliencia-sites-redundancia/).
+
+## 5. Modos de falha (*failure modes*)
+
+O **modo de falha** é o comportamento predefinido de um sistema quando deixa de funcionar corretamente. Todo dispositivo de segurança (firewall, IPS, WAF, [provedor de identidade](../../glossario/#provedor-de-identidade-idp), painel de acesso físico) precisa **escolher**: bloquear tudo ou liberar tudo enquanto está quebrado.
+
+| | **Fail-closed** (*fail-secure*) | **Fail-open** (*fail-safe*) |
+|---|---|---|
+| **Comportamento** | **Bloqueia** o tráfego ou **nega** o acesso | **Libera** o tráfego e **permite** o acesso |
+| **Prioriza** | **Segurança** | **[Disponibilidade](../../glossario/#disponibilidade)** e, no físico, a **vida das pessoas** |
+| **Vantagem** | Mantém a política mesmo sem poder aplicá-la | Ninguém fica preso; o serviço continua |
+| **Desvantagem** | Derruba uma aplicação saudável quando o dispositivo falha | O controle é **contornado** durante a falha; o atacante pode provocá-la ou esperar por ela |
+
+### Qual escolher? Depende do papel do dispositivo
+
+| Dispositivo | Modo comum | Motivo |
+|---|---|---|
+| **Firewall de perímetro** | **Fail-closed** | "Um portão que abre quando quebra não é um portão" |
+| **IPS em linha** (produção) | Frequentemente **fail-open** | O tráfego continua fluindo, com uma segunda camada ([EDR](../../glossario/#edr) no host) pegando o que o IPS parado não vê |
+| **[Controle de acesso](../../glossario/#controle-de-acesso) físico** (portas) | **Fail-safe** (destrava) na falta de energia ou no alarme de incêndio | As pessoas precisam evacuar. Salas de servidores e cofres são a exceção, que ficam **fail-secure** |
+| **Nuvem e identidade** | Exigem planejamento deliberado | Use **contas de emergência** (*break-glass*) e procedimentos em vez do padrão da plataforma |
+
+**Boa prática:** documente para cada controle se ele falha aberto ou fechado e **por quê**, quais **controles compensatórios** cobrem a janela de falha, como a falha é **monitorada** e quem pode acionar um *[failover](../../glossario/#failover)* manual.
+
+<Caixa tipo="analogia">
+
+A porta de um **banco** (cofre) deve **trancar** se faltar energia: *fail-secure*. A saída de emergência de um **cinema** deve **abrir**: *fail-safe*. A escolha depende de **o que é pior**: perder o patrimônio ou prender pessoas.
+
+</Caixa>
+
+<Caixa tipo="exemplo">
+
+Uma empresa coloca o **WAF** na frente do portal público (posicionamento), separa o portal em uma **sub-rede protegida** (zona), desativa as portas e consoles que não usa (superfície) e usa **firewalls de dois fabricantes**, um no perímetro e outro entre as zonas internas (diversidade). O firewall externo é configurado **fail-closed**, e o IPS em linha, **fail-open** com EDR nos servidores.
+
+</Caixa>
+
+## 6. Pegadinhas
+
+<Caixa tipo="pegadinha">
+
+- **Fail-closed = fail-secure** (prioriza segurança); **fail-open = fail-safe** (prioriza disponibilidade e vidas).
+- **Não há resposta universal:** raciocine pelo **papel do dispositivo**.
+- **Dispositivo mal posicionado** não vê o tráfego; **falta de zonas** deixa o atacante circular.
+- **Superfície de ataque** inclui **pessoas e terceiros**, não só portas.
+- **Diversidade tem custo** operacional.
+
+</Caixa>
+
+<Caixa tipo="prova">
+
+**Atacante circulando livremente após uma violação:** falta de **segmentação em zonas**. **Sensor que só vê tráfego confiável:** **posicionamento**. **Reduzir portas, serviços e legados:** **reduzir a superfície de ataque**. **Firewalls de fabricantes distintos:** **diversidade**. **Portão que abre quando quebra:** *fail-open*. **Firewall de perímetro:** ***fail-closed***. **Saída de emergência:** ***fail-safe***.
+
+</Caixa>
+
+## 7. Como isso se liga
+
+- As zonas se constroem com [segmentação](../segmentacao/) e se levam ao extremo no [Zero Trust](../zero-trust-arquitetura/).
+- A diversidade é irmã da [defesa em profundidade](../../fundamentos/defesa-em-profundidade/).
+- A superfície de ataque é o que os [vetores de ameaça](../../ameacas/vetores-navegador-rede-acesso-endpoint/) exploram; o *fail-open* aparece nas [vulnerabilidades de sistemas](../../ameacas/vulnerabilidades-sistemas-configuracao/).
+- A [gestão fora de banda](../comunicacao-acesso-seguro/) é um exemplo de zona de gerenciamento.
+
+## 8. Teste rápido
+
+<Teste pergunta="Quais são as quatro considerações de infraestrutura do objetivo 3.2?">
+
+**Posicionamento de dispositivos**, **zonas de segurança**, **superfície de ataque** e **diversidade**.
+
+</Teste>
+
+<Teste pergunta="Por que um firewall de perímetro costuma ser configurado como fail-closed?">
+
+Porque, se falhar, deve **bloquear tudo** em vez de abrir o caminho ao atacante: um portão que abre quando quebra não protege.
+
+</Teste>
+
+<Teste pergunta="Certo ou errado: portas de saída de um prédio devem ser fail-secure para proteger o patrimônio.">
+
+**Errado.** Saídas de pessoas devem ser **fail-safe** (destravar), para a evacuação. Apenas áreas como salas de servidores e cofres são exceções (*fail-secure*).
+
+</Teste>
+
+<Teste pergunta="Qual o benefício e o custo da diversidade de fornecedores?">
+
+**Benefício:** uma falha em um produto não compromete tudo. **Custo:** mais treinamento e complexidade operacional.
+
+</Teste>
+
+<Referencias
+	videos={[
+		{
+			titulo: 'Professor Messer — Secure Infrastructures (SY0-701)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/secure-infrastructures-sy0-701/',
+			nota: 'em inglês; vídeo do SY0-701, teoria equivalente',
+		},
+	]}
+	links={[
+		{ titulo: 'NIST SP 800-41 — Guia de firewalls e políticas de firewall', url: 'https://csrc.nist.gov/pubs/sp/800/41/r1/final' },
+	]}
+/>

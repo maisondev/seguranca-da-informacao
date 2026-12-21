@@ -1,0 +1,161 @@
+---
+title: Métodos de proteção de dados
+description: "Mascaramento, hash, filtragem, tokenização, criptografia, transposição de dados, desidentificação e ofuscação: como cada um funciona e quando usar."
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Video from '../../../components/Video.astro';
+import Referencias from '../../../components/Referencias.astro';
+import Teste from '../../../components/Teste.astro';
+
+<Foco objetivo="3.3" item="Methods used to secure data: Masking, Hashing, Filtering, Tokenization, Encryption, Data transpose, Deidentification, Obfuscation" concursos="Mascaramento (unidirecional, exibição) × tokenização (reversível pelo cofre, processamento); criptografia (reversível, sigilo) × hash (unidirecional, integridade); dado pseudonimizado continua pessoal" />
+
+<Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/protecting-data-sy0-701/" nota="Vídeo do SY0-701; a teoria é equivalente." />
+
+<Caixa tipo="resumo">
+
+- **[Mascaramento](../../glossario/#mascaramento)** e **[tokenização](../../glossario/#tokenização)** reduzem a exposição mantendo o dado **útil**, mas de formas diferentes.
+- **[Criptografia](../../glossario/#criptografia)** é **reversível** e protege a **[confidencialidade](../../glossario/#confidencialidade)**; **[hash](../../glossario/#hash)** é **unidirecional** e protege a **[integridade](../../glossario/#integridade)**.
+- **Anonimização** (filtragem, desidentificação, ofuscação, transposição) remove ou embaralha identificadores para analisar, testar e pesquisar sem expor pessoas.
+- Os métodos **se combinam**, e a anonimização verdadeira é difícil.
+
+</Caixa>
+
+## 1. Mascaramento e tokenização
+
+| | **Mascaramento** (*masking*) | **Tokenização** (*tokenization*) |
+|---|---|---|
+| **O que faz** | **Substitui parte ou todo** o valor por caracteres genéricos (`****`, `XXX`) | Troca o valor inteiro por um **[token](../../glossario/#token) sem relação matemática** com o original; o dado real fica em um **cofre de tokens** separado |
+| **Reversível?** | **Não**: processo **unidirecional** | **Sim**, para quem tem acesso ao cofre |
+| **Uso principal** | **Exibição**: tela de atendimento, ambiente de treinamento, documento impresso (recibo mostrando só os 4 últimos dígitos) | **Processamento**: os sistemas funcionam sem guardar o dado real |
+| **Tipos** | **Estático:** grava a versão mascarada no lugar do dado real (cópia de produção para testes). **Dinâmico:** aplicado **na hora da consulta**; o banco guarda o valor real, mas usuários sem permissão veem o mascarado | Roubar o token não revela o dado |
+
+A tokenização **reduz o escopo do [PCI DSS](../../glossario/#hipaa-gdpr-e-pci-dss)**: se o comerciante troca o número do cartão por um token na captura, seus sistemas deixam de guardar dado de portador de cartão. Carteiras digitais (Apple Pay, Google Pay) apresentam um **token** (número de conta do dispositivo) em vez do cartão real.
+
+<Caixa tipo="pegadinha">
+
+**Mascarar destrói parte do valor** (não dá para recuperar o original a partir do mascarado). **Tokenizar troca o valor inteiro** por um substituto sem sentido, **reversível pelo cofre**. Se a questão fala de um token guardado em cofre separado e reversível, é **tokenização**, não mascaramento nem criptografia.
+
+</Caixa>
+
+## 2. Criptografia e hash
+
+| | **Criptografia** | **Hash** |
+|---|---|---|
+| **Natureza** | **Reversível**: texto claro → texto cifrado, com algoritmo e **chave** | **Unidirecional**: entrada de qualquer tamanho → resumo de tamanho fixo; **não há chave** para reverter |
+| **Protege** | **Confidencialidade** | **Integridade** |
+| **Algoritmos** | **Simétrica** (mesma chave nos dois lados; **AES**; rápida, para grandes volumes, como um disco inteiro). **Assimétrica** (duas chaves relacionadas; **RSA, ECC**; mais lenta, resolve como duas partes criam um canal seguro sem segredo prévio) | **SHA-2** (SHA-256) e **SHA-3** são seguros. **MD5 e SHA-1** são fracos: não usar para segurança |
+| **Exemplos** | BitLocker, FileVault, TLS, Signal/WhatsApp | Verificar se um arquivo foi alterado; **armazenar senhas** (hash com sal) |
+
+Alterar **um único bit** muda o hash por completo. Os sistemas guardam o **hash com sal** da senha, e no login calculam o hash do que foi digitado e comparam.
+
+**Como lembrar:** criptografia = **reversível + sigilo**; hash = **unidirecional + integridade**. Os dois se somam: cofres de tokens usam criptografia, e [assinaturas digitais](../../glossario/#assinatura-digital) combinam hash com [criptografia assimétrica](../../glossario/#criptografia-simétrica-e-assimétrica). Veja [fundamentos da criptografia](../../fundamentos/cripto-fundamentos/) e [hash, sal e ofuscação](../../fundamentos/cripto-hash-salting-ofuscacao/).
+
+## 3. Métodos de anonimização
+
+Retiram a identificação de um conjunto de dados para que ele continue **útil** em análises, aprendizado de máquina, pesquisa, testes e relatórios.
+
+| Método | O que faz | Exemplo | Limite |
+|---|---|---|---|
+| **Filtragem** | **Remove campos, colunas ou registros** antes do uso ou do compartilhamento | Retirar a coluna de CPF antes de exportar para marketing | Só funciona se você sabe **antecipadamente** quais campos são sensíveis e não precisa deles |
+| **Desidentificação** | **Remove ou transforma identificadores** para que o conjunto não seja ligado a um indivíduo, muitas vezes combinando técnicas | O método *Safe Harbor* da HIPAA lista **18 identificadores** a remover | Dado desidentificado pode ficar fora do escopo de algumas leis |
+| **Ofuscação** | Torna o dado **pouco claro ou ininteligível** (substituição de caracteres, codificação, embaralhamento, **ruído estatístico**, como a privacidade diferencial) | Embaralhar valores de uma coluna | **Não equivale à criptografia** em proteção |
+| **Transposição de dados** (*data transpose*) | **Reorganiza** os dados, mudando a relação entre campos e registros (trocar linhas e colunas, embaralhar atributos) | Preservar a distribuição estatística sem preservar registros individuais | Mais útil para análise **agregada** |
+
+Técnicas dentro da **desidentificação**:
+
+| Técnica | O que faz | Exemplo |
+|---|---|---|
+| **Mascaramento** | Substitui por versão mascarada | `xxx.xxx.xxx-12` |
+| **Generalização** | Troca o valor específico por um menos específico | Data de nascimento vira apenas o ano |
+| **[Pseudonimização](../../glossario/#pseudonimização)** | Troca identificadores diretos por **pseudônimos consistentes**: os registros se correlacionam entre si, mas não levam a uma pessoa real | `Cliente_8841` |
+
+<Caixa tipo="prova">
+
+**Dado pseudonimizado continua sendo dado pessoal** (na GDPR e na [LGPD](../../glossario/#lgpd), ainda está no escopo). **Dado realmente anonimizado** fica **fora** da lei. Mas anonimizar de verdade é difícil: **quase-identificadores** (CEP, sexo, data de nascimento) combinados com dados públicos podem **reidentificar** pessoas, mesmo sem o nome.
+
+</Caixa>
+
+<Caixa tipo="analogia">
+
+Mascarar é **tarjar o número do cartão** no recibo. Tokenizar é **trocar o cartão por uma ficha** que só funciona na casa de câmbio (o cofre). Criptografar é **trancar o documento em um cofre cuja chave você guarda**. O hash é a **impressão digital** do documento: prova que não mudou, mas não permite refazê-lo.
+
+</Caixa>
+
+<Caixa tipo="exemplo">
+
+Um hospital quer entregar dados a pesquisadores. Aplica **filtragem** (remove nome e CPF), **generalização** (idade em faixas) e **pseudonimização** (código por paciente). No sistema de atendimento, o CPF aparece **mascarado** (dinâmico). O número do cartão do paciente é guardado como **token**, e as senhas dos funcionários, como **hash com sal**. Os arquivos ficam **criptografados**.
+
+</Caixa>
+
+## 4. Pegadinhas
+
+<Caixa tipo="pegadinha">
+
+- **Mascaramento é unidirecional; tokenização é reversível pelo cofre.**
+- **Hash não é criptografia:** não tem chave e não volta; protege **integridade**.
+- **MD5 e SHA-1** não servem para segurança.
+- **Ofuscação ≠ criptografia.**
+- **Pseudonimizado ≠ anonimizado:** o primeiro ainda é dado pessoal.
+- **Quase-identificadores** reidentificam; remover só o nome não basta.
+- **Senhas:** hash com **sal**, não criptografia reversível.
+
+</Caixa>
+
+<Caixa tipo="prova">
+
+**Mostrar só os 4 últimos dígitos:** **mascaramento**. **Valor trocado por substituto guardado em cofre separado, reversível:** **tokenização** (reduz o escopo do PCI DSS). **Verificar se um arquivo foi alterado ou guardar senhas:** **hash**. **Manter ilegível sem a chave:** **criptografia**. **Remover coluna antes de compartilhar:** **filtragem**. **Data de nascimento vira ano:** **generalização**. **Códigos consistentes no lugar do nome:** **pseudonimização**.
+
+</Caixa>
+
+## 5. Como isso se liga
+
+- Aplicam-se aos [estados dos dados](../dados-tipos-estados-classificacao/): criptografia em repouso e trânsito, mascaramento na exibição.
+- Reduzem o escopo da [conformidade](../dados-ciclo-vida-conformidade/) (PCI DSS) e apoiam a privacidade.
+- O hash de senhas e a salga estão em [hash, salting e ofuscação](../../fundamentos/cripto-hash-salting-ofuscacao/); a [IA e a privacidade](../../ameacas/ia-riscos-de-uso/) também dependem desses métodos.
+
+## 6. Teste rápido
+
+<Teste pergunta="Qual a diferença entre mascaramento e tokenização?">
+
+O **mascaramento** substitui parte do valor e é **unidirecional** (exibição). A **tokenização** troca o valor inteiro por um token **reversível pelo cofre** (processamento).
+
+</Teste>
+
+<Teste pergunta="Por que se usa hash para armazenar senhas e não criptografia?">
+
+Porque o hash é **unidirecional**: ninguém precisa recuperar a senha original, só **comparar** o hash do que foi digitado. Com a criptografia, quem tivesse a chave leria todas as senhas.
+
+</Teste>
+
+<Teste pergunta="Certo ou errado: dados pseudonimizados estão fora do escopo da LGPD.">
+
+**Errado.** Dado pseudonimizado ainda pode ser ligado a uma pessoa e continua sendo dado pessoal. Só o dado **anonimizado** de fato sai do escopo.
+
+</Teste>
+
+<Teste pergunta="O que é generalização e a qual método pertence?">
+
+Trocar um valor específico por outro **menos específico** (data de nascimento por ano). É técnica de **desidentificação**.
+
+</Teste>
+
+<Referencias
+	videos={[
+		{
+			titulo: 'Professor Messer — Protecting Data (SY0-701)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/protecting-data-sy0-701/',
+			nota: 'em inglês; vídeo do SY0-701, teoria equivalente',
+		},
+		{
+			titulo: 'Professor Messer — Obfuscation (SY0-701)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/obfuscation-sy0-701/',
+			nota: 'em inglês; vídeo do SY0-701, teoria equivalente',
+		},
+	]}
+	links={[
+		{ titulo: 'NIST SP 800-188 — Desidentificação de conjuntos de dados', url: 'https://csrc.nist.gov/pubs/sp/800/188/final' },
+		{ titulo: 'PCI Security Standards Council — Documentos e orientações', url: 'https://www.pcisecuritystandards.org/document_library/' },
+	]}
+/>

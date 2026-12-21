@@ -1,0 +1,186 @@
+---
+title: IaC, microsserviços, OT e redes isoladas
+description: "Infraestrutura como código, arquitetura monolítica × microsserviços, tecnologia operacional (ICS, SCADA, PLC, DCS), rede isolada (air-gapped) e infraestrutura local."
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Video from '../../../components/Video.astro';
+import Referencias from '../../../components/Referencias.astro';
+import Teste from '../../../components/Teste.astro';
+
+<Foco objetivo="3.1" item="Infrastructure as Code (IaC), OT, On-premises infrastructure, Air-gapped network, Microservices" concursos="Três riscos de IaC (modelo, segredos, deriva); monolito × microsserviços; OT inverte a ordem da CID (segurança e disponibilidade primeiro); air gap não é infalível" />
+
+<Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/other-infrastructure-concepts-sy0-701/" nota="Vídeo do SY0-701; a teoria é equivalente." />
+
+<Caixa tipo="resumo">
+
+- **[IaC](../../glossario/#infraestrutura-como-código-iac):** a infraestrutura é criada por **arquivos de código** (Terraform, CloudFormation), não por cliques. Traz **consistência, versionamento, velocidade e repetibilidade**, e três [riscos](../../glossario/#risco): **modelo adulterado, segredos no código e deriva**.
+- **[Microsserviços](../../glossario/#microsserviços):** muitos serviços pequenos e independentes, em vez de um **monolito**. Escalam melhor, mas **ampliam a [superfície de ataque](../../glossario/#superfície-de-ataque)**.
+- **OT:** tecnologia que controla o **mundo físico** (rede elétrica, água, fábrica). Prioriza **segurança e [disponibilidade](../../glossario/#disponibilidade)**, e muitas vezes não pode receber [patches](../../glossario/#patch).
+- **[Air gap](../../glossario/#air-gap):** isolamento físico total. Forte, mas **não infalível** (Stuxnet).
+
+</Caixa>
+
+## 1. Infraestrutura como código (IaC)
+
+**IaC** é a prática de criar e gerenciar infraestrutura (máquinas virtuais, redes, balanceadores, armazenamento, regras de [firewall](../../glossario/#firewall)) por **arquivos de definição legíveis por máquina**, em vez de configurar manualmente no console. O código é **declarativo**: você descreve o **estado final desejado**, e a ferramenta faz a realidade coincidir com ele.
+
+Ferramentas comuns: **Terraform**, **AWS CloudFormation**, modelos do **Azure Resource Manager**, **Pulumi** e **Ansible**, em linguagens como HCL, YAML e JSON.
+
+### Quatro benefícios
+
+| Benefício | O que significa |
+|---|---|
+| **Consistência** | O mesmo código cria ambientes idênticos de desenvolvimento, teste e produção, eliminando os "servidores artesanais" (*snowflake*) |
+| **Versionamento** | A infraestrutura entra no Git, é revisada e deixa **[trilha de auditoria](../../glossario/#trilha-de-auditoria)** de quem mudou o quê e quando |
+| **Velocidade** | Um *pipeline* levanta um ambiente inteiro em minutos |
+| **Repetibilidade** | Uma região que falhou é recriada em outra com um comando |
+
+### Três riscos que caem em prova
+
+| Risco | O que acontece | Defesa |
+|---|---|---|
+| **Segurança do modelo** (*template*) | Se o atacante altera o modelo, pode incluir uma **porta dos fundos** (uma regra abrindo a porta 22, um papel administrativo) e o *pipeline* a implanta sozinho | **Revisão de código**, assinatura e aprovação por *pull request* |
+| **Gestão de segredos** | Credenciais e chaves **escritas dentro do modelo** e enviadas a repositórios públicos. Já foram encontrados milhares de arquivos de estado do Terraform expostos com chaves e senhas | **Cofre de segredos** (HashiCorp Vault, AWS Secrets Manager, Azure Key Vault) injetado na implantação; veja [gestão de chaves](../../fundamentos/cripto-gestao-chaves/) |
+| **Deriva** (*drift*) | O ambiente real muda, mas o código não: por exemplo, alguém abre um grupo de segurança durante uma queda. A próxima execução pode desfazer a correção ou **esconder uma mudança maliciosa** | Detecção de deriva (Terraform Cloud, AWS Config, driftctl) |
+
+Conceitos de apoio: **idempotência** (rodar o mesmo código várias vezes dá o mesmo resultado que rodar uma), **módulos reutilizáveis** e **política como código** (Open Policy Agent, HashiCorp Sentinel), que **bloqueia configurações perigosas** (como um *bucket* sem [criptografia](../../glossario/#criptografia)) antes da implantação.
+
+<Caixa tipo="pegadinha">
+
+Em uma nuvem, o **pipeline de IaC é a chave do reino**: quem controla o código controla a infraestrutura. Trate-o como um sistema de produção, com acesso mínimo, revisão e registro. E **nunca** guarde segredos no código.
+
+</Caixa>
+
+## 2. Monolito × microsserviços
+
+| | **Monolítica** | **Microsserviços** |
+|---|---|---|
+| **Estrutura** | Interface, regras de negócio e acesso a dados em **uma única unidade** implantável | **Vários serviços pequenos e independentes**, cada um com uma capacidade (autenticação, carrinho, pagamento) |
+| **Dados** | Banco único | Cada serviço **tem seus próprios dados** |
+| **Comunicação** | Chamadas internas | Pela rede, com **APIs leves** (REST, gRPC) |
+| **Mudança** | Atualizar uma função exige **reimplantar tudo**; uma falha pode derrubar tudo | Cada equipe implanta o seu serviço várias vezes ao dia |
+| **Vantagens** | Simples de começar | **Escala independente**, liberdade de tecnologia, **resiliência** (uma falha não para o resto), implantação rápida |
+
+### Cinco desafios de segurança dos microsserviços
+
+1. **Superfície de ataque maior:** centenas de APIs internas em vez de uma ou duas portas.
+2. **Autenticação e autorização entre serviços:** cada chamada entre serviços deve ser autenticada (em geral com **TLS mútuo** ou [tokens](../../glossario/#token) de curta duração) e autorizada. Sem isso, um serviço comprometido permite ao atacante **avançar lateralmente**.
+3. **Monitoramento e [logs](../../glossario/#log) mais complexos:** é preciso **rastreamento distribuído** (OpenTelemetry, Jaeger, AWS X-Ray) para seguir uma transação entre serviços.
+4. **Risco de contêineres e orquestração:** imagem vulnerável, papel mal configurado no Kubernetes ou API do Kubernetes exposta comprometem a plataforma.
+5. **Consistência de dados:** com um banco por serviço, padrões mal projetados vazam dados sensíveis entre as fronteiras.
+
+Defesas: **malha de serviços** (Istio, Linkerd) para impor TLS mútuo, **API gateway** para o tráfego de entrada e saída, princípios de [Zero Trust](../../fundamentos/zero-trust/) (toda requisição é autenticada e autorizada) e política de autorização refinada.
+
+## 3. Tecnologia operacional (OT)
+
+**OT** é o hardware e o software que **detecta ou provoca mudanças no mundo físico**: rede elétrica, tratamento de água, oleodutos, linhas de produção, semáforos. Enquanto a TI cuida de **dados**, a OT cuida de **processos físicos**, como abrir uma válvula ou girar uma turbina.
+
+<Caixa tipo="prova">
+
+**A OT inverte as prioridades da [tríade CID](../../fundamentos/cia/).** Em TI, a ordem típica é [confidencialidade](../../glossario/#confidencialidade), [integridade](../../glossario/#integridade) e disponibilidade. Em OT, **segurança (das pessoas) e disponibilidade vêm primeiro**, porque a falha de um controle pode ferir pessoas e destruir equipamentos. Se a questão enfatiza **funcionamento contínuo ou segurança física** acima do sigilo dos dados, trata-se de OT.
+
+</Caixa>
+
+### Quatro tipos de sistema OT
+
+| Sistema | O que é |
+|---|---|
+| **[ICS](../../glossario/#ot-ics-e-scada)** (*industrial control system*) | Termo **guarda-chuva** para sistemas que monitoram e controlam processos industriais |
+| **SCADA** | Um ICS usado quando os [ativos](../../glossario/#ativo) estão **espalhados por grande área geográfica**: recebe telemetria de sensores remotos e envia comandos |
+| **PLC** (controlador lógico programável) | Computador robusto que **executa a lógica de controle** no chão de fábrica |
+| **DCS** (sistema de controle distribuído) | Controla processos **dentro de uma única instalação** (refinaria, usina) |
+
+### Por que a OT é difícil de proteger
+
+- Foi projetada **antes de a segurança cibernética importar**.
+- Roda sistemas **antigos** (como o Windows XP) e *firmware* sem correção.
+- Usa protocolos industriais **sem autenticação** (Modbus, DNP3).
+- Dura **20 a 30 anos**.
+- **Não pode ser corrigida com facilidade**: reiniciar um controlador pode causar uma pane regional.
+
+### Rede isolada (*air-gapped*)
+
+A defesa tradicional é a rede **fisicamente isolada** de todas as outras, inclusive da internet e da TI corporativa, **sem cabo, rede sem fio ou mídia compartilhada** entre elas. Em tese, ela fica inalcançável para um atacante remoto.
+
+Mas **um isolamento verdadeiro é difícil de manter**:
+
+| Caso | O que mostrou |
+|---|---|
+| **Stuxnet** (2010) | Cruzou um *air gap* em instalações nucleares iranianas por **pendrives infectados** |
+| **Colonial Pipeline** (2021) | Um ataque de [ransomware](../../glossario/#ransomware) levou à **parada de um oleoduto** |
+| **Oldsmar** (2021) | Alguém alterou remotamente os níveis de produtos químicos em uma estação de tratamento de água |
+| **Volt Typhoon** | Grupo ligado à China que se **posicionou antecipadamente** em redes OT de infraestrutura crítica dos EUA |
+
+**Defesas de OT:** forte **[segmentação](../../glossario/#segmentação-de-rede) entre TI e OT** (modelo de **Purdue**), **controle rigoroso de mídia removível**, ***jump hosts*** para acesso remoto, monitoramento que **entende protocolos industriais**, correções apenas em janelas de manutenção e **controles compensatórios** (isolar o que não pode receber patch). Veja [segmentação](../segmentacao/).
+
+## 4. Infraestrutura local (*on-premises*)
+
+Você é dono e opera o hardware. É a escolha quando há exigência de **controle total** ou **[soberania](../../glossario/#soberania-de-dados)**, ao custo de **investimento inicial alto**, **escala lenta** e **responsabilidade sobre todas as camadas**, da segurança física ao aplicativo. Compare com os [modelos de nuvem](../modelos-nuvem/).
+
+<Caixa tipo="exemplo">
+
+Uma empresa de saneamento tem estações remotas (**SCADA**) e controladores (**PLC**) antigos que não aceitam patch. A equipe **isola** a rede OT da TI, só permite acesso por um ***jump host*** com [MFA](../../glossario/#mfa), **bloqueia pendrives** e monitora os protocolos industriais. **Por que:** o Stuxnet mostrou que o isolamento físico cai por mídia removível, e a disponibilidade vem antes de tudo.
+
+</Caixa>
+
+## 5. Pegadinhas
+
+<Caixa tipo="pegadinha">
+
+- **ICS × SCADA × PLC × DCS:** ICS é o guarda-chuva; **SCADA** = geograficamente disperso; **PLC** = o controlador; **DCS** = uma única instalação.
+- **OT: segurança e disponibilidade primeiro**, não confidencialidade.
+- **Air gap forte ≠ infalível:** o vetor é a mídia removível.
+- **IaC: três riscos** (modelo, segredos, deriva). Credencial no código → **cofre de segredos**.
+- **Microsserviços escalam, mas ampliam a superfície**; a defesa é **TLS mútuo** e malha de serviços.
+- **Monolito = uma unidade**; **microsserviços = muitas, independentes**.
+
+</Caixa>
+
+## 6. Como isso se liga
+
+- O [Zero Trust](../zero-trust-arquitetura/) é a resposta natural à confiança entre microsserviços.
+- A [segmentação](../segmentacao/) separa TI de OT; a [resiliência](../resiliencia-sites-redundancia/) mede a recuperação.
+- Os [vetores de IoT e OT](../../ameacas/vetores-iot-ot-fisico-sinal/) mostram como esses ambientes são atacados.
+- O [menor privilégio](../../fundamentos/menor-privilegio/) vale para os papéis de função, de serviço e de pipeline.
+
+## 7. Teste rápido
+
+<Teste pergunta="Quais são os três riscos de segurança da IaC?">
+
+**Segurança do modelo** (adulteração), **gestão de segredos** (credenciais no código) e **deriva** (ambiente diferente do código).
+
+</Teste>
+
+<Teste pergunta="Por que a OT inverte a ordem da CID?">
+
+Porque uma falha de controle pode **ferir pessoas e destruir equipamentos**. Por isso a **segurança e a disponibilidade** vêm antes da confidencialidade.
+
+</Teste>
+
+<Teste pergunta="Certo ou errado: uma rede air-gapped é imune a malware.">
+
+**Errado.** O Stuxnet atravessou um *air gap* por **pendrives infectados**. O controle de mídia removível é essencial.
+
+</Teste>
+
+<Teste pergunta="Como garantir que a comunicação entre microsserviços é autenticada?">
+
+Com **TLS mútuo** (muitas vezes por meio de uma malha de serviços como Istio ou Linkerd) ou **tokens de curta duração**, mais autorização por serviço.
+
+</Teste>
+
+<Referencias
+	videos={[
+		{
+			titulo: 'Professor Messer — Other Infrastructure Concepts (SY0-701)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/other-infrastructure-concepts-sy0-701/',
+			nota: 'em inglês; vídeo do SY0-701, teoria equivalente',
+		},
+	]}
+	links={[
+		{ titulo: 'NIST SP 800-82 — Guia de segurança para sistemas de controle industrial (OT)', url: 'https://csrc.nist.gov/pubs/sp/800/82/r3/final' },
+		{ titulo: 'CISA — Segurança de sistemas de controle industrial', url: 'https://www.cisa.gov/topics/industrial-control-systems' },
+	]}
+/>

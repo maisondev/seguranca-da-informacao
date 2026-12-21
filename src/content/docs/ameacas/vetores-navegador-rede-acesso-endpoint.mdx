@@ -21,7 +21,7 @@ import Teste from '../../../components/Teste.astro';
 
 ## 1. Navegador
 
-O navegador é o aplicativo mais usado: e-mail, banco, sistemas internos e SaaS rodam dentro dele. Por isso é uma **[superfície de ataque](../../glossario/#superfície-de-ataque) enorme**.
+O navegador é o aplicativo mais usado: e-mail, banco, sistemas internos e [SaaS](../../glossario/#iaas-paas-e-saas) rodam dentro dele. Por isso é uma **[superfície de ataque](../../glossario/#superfície-de-ataque) enorme**.
 
 | Vetor | Como é explorado | Controle |
 |---|---|---|
@@ -61,7 +61,7 @@ São tecnologias que dão a quem está fora uma **entrada na rede corporativa**.
 | **VNC** | Área de trabalho remota multiplataforma | Versões antigas com autenticação fraca ou ausente; há instâncias expostas **sem senha**, inclusive industriais | Senha forte, túnel de VPN, não expor |
 | **VPN** | Cifra o tráfego entre o equipamento remoto e a rede corporativa | Falhas nos próprios equipamentos de VPN, exploradas em escala, às vezes antes de existir correção | MFA, correção rápida, monitorar logins anormais |
 
-Defesas comuns: **MFA em todo caminho de acesso remoto**, correção agressiva da infraestrutura e monitoramento de logins por local incomum, "viagem impossível" e *credential stuffing*. A resposta moderna às VPNs tradicionais é o **acesso de rede Zero Trust** (ZTNA), que autentica o usuário para **aplicações específicas** em vez de dar acesso à rede inteira. Veja [Zero Trust](../../fundamentos/zero-trust/). O funcionamento da VPN é aprofundado no objetivo 3.2.
+Defesas comuns: **MFA em todo caminho de acesso remoto**, correção agressiva da infraestrutura e monitoramento de logins por local incomum, "viagem impossível" e *credential stuffing*. A resposta moderna às VPNs tradicionais é o **acesso de rede [Zero Trust](../../glossario/#zero-trust)** ([ZTNA](../../glossario/#ztna)), que autentica o usuário para **aplicações específicas** em vez de dar acesso à rede inteira. Veja [Zero Trust](../../fundamentos/zero-trust/). O funcionamento da VPN é aprofundado no objetivo 3.2.
 
 ## 4. Endpoint
 

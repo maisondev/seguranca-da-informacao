@@ -1,0 +1,153 @@
+---
+title: "Dados: ciclo de vida e conformidade"
+description: "As cinco fases do ciclo de vida dos dados (criação, gestão, distribuição, retenção e descarte) e as normas de conformidade: HIPAA, GDPR, PCI DSS, GLBA, COPPA e as brasileiras (LGPD, LAI e Marco Civil)."
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Video from '../../../components/Video.astro';
+import Referencias from '../../../components/Referencias.astro';
+import Teste from '../../../components/Teste.astro';
+
+<Foco objetivo="3.3" item="Data management life cycle: Creation, Management, Distribution, Retention, Disposal; Data compliance: Standards, Health data, Personal information, Financial, Child/minor data, Intellectual property, Legal data" concursos="Cinco fases em ordem; a criação é a mais importante; descarte verificável (apagamento criptográfico, NIST 800-88); cada norma e o que protege; PCI DSS é padrão contratual; LGPD, LAI e Marco Civil no Brasil" />
+
+<Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/privacy-sy0-701/" nota="Vídeo do SY0-701 (objetivo 5.4), sobre privacidade; a teoria é a mesma." />
+
+<Caixa tipo="resumo">
+
+- O **ciclo de vida** leva o dado da **criação** ao **descarte** em cinco fases: **criação, gestão, distribuição, retenção, descarte**. **A criação é a mais importante**, pois todo controle posterior depende dela.
+- **Descartar é mais que apagar**: precisa ser **verificável e auditável** (apagamento criptográfico, sobrescrita, destruição física, NIST 800-88).
+- **Conformidade:** cada norma protege um tipo de dado: **[HIPAA](../../glossario/#hipaa-gdpr-e-pci-dss)** (saúde, EUA), **GDPR** (pessoais, UE), **PCI DSS** (cartões), **GLBA** (financeiras, EUA), **COPPA** (menores de 13). No Brasil: **[LGPD](../../glossario/#lgpd)**, **LAI** e **Marco Civil**.
+
+</Caixa>
+
+## 1. O ciclo de vida dos dados
+
+| Fase | Também chamada | O que acontece | Controles |
+|---|---|---|---|
+| **1. Criação** | Coleta | O dado **entra** na organização. **A fase mais importante** | **Classificar, rotular, criptografar** se necessário, ligar a um **dono**; se vier de uma pessoa, base legal e aviso de privacidade |
+| **2. Gestão** | Uso ou manutenção | O dado é **usado ativamente** | Menor privilégio, registro de acessos, [criptografia](../../glossario/#criptografia), controles de [integridade](../../glossario/#integridade), detecção de anomalias |
+| **3. Distribuição** | Compartilhamento | O dado **sai do local principal**, cruzando fronteiras de confiança: **uma das fases mais perigosas** | Criptografia em trânsito (TLS, IPsec), transferência segura (SFTP, FTPS), regras de [DLP](../../glossario/#dlp), **contratos** (acordos de tratamento e NDAs) |
+| **4. Retenção** | Arquivamento | O dado é **mantido por um período definido** após o uso ativo e antes da destruição, por **exigência legal ou necessidade operacional** | **Política de retenção escrita**, que liga cada tipo de dado a um prazo e a um gatilho de destruição |
+| **5. Descarte** | Destruição ou exclusão | O dado é **destruído de forma permanente** quando não é mais necessário | Registro auditável: **o que**, **quando**, **por quem** e **como** foi destruído, incluindo [backups](../../glossario/#backup) e réplicas |
+
+Exemplos de prazos de retenção (do guia, para os EUA): registros fiscais por pelo menos três anos; certas documentações da HIPAA por seis anos. No Brasil, o **Marco Civil da Internet** (Lei 12.965/2014) manda guardar os **registros de conexão por 1 ano** e os **de acesso a aplicações por 6 meses**.
+
+### Descarte seguro
+
+| Método | Como funciona |
+|---|---|
+| **Apagamento criptográfico** (*cryptographic erase*) | **Destrói as chaves** de criptografia; os dados cifrados viram lixo ilegível |
+| **Sobrescrita segura** | Grava novos dados sobre os antigos, conforme a **NIST SP 800-88** |
+| **Destruição física** | Trituração, **desmagnetização** (*degaussing*), incineração |
+
+A **NIST SP 800-88** é a norma de **sanitização de mídia**. Os níveis são **limpar** (*clear*), **expurgar** (*purge*) e **destruir** (*destroy*).
+
+<Caixa tipo="pegadinha">
+
+**Descartar não é só apertar "excluir".** Um arquivo apagado normalmente continua recuperável. O descarte tem de ser **verificável e auditável**, e alcançar **backups, réplicas e cópias em nuvem**.
+
+</Caixa>
+
+## 2. Conformidade: normas e leis
+
+Cada norma é ligada a **um tipo de informação**, tem sua **autoridade fiscalizadora** e suas **penalidades**.
+
+| Norma | O que protege | Pontos que caem em prova |
+|---|---|---|
+| **HIPAA** (1996; ampliada pela HITECH, 2009) | **Informações de saúde protegidas** (EUA); aplica-se a entidades cobertas e parceiros de negócio | Fiscalizada pelo Departamento de Saúde (OCR); multas de até **US$ 1,5 milhão** por categoria de violação por ano |
+| **GDPR** (em vigor desde maio de 2018) | **Dados pessoais de pessoas na UE**, **onde quer que a organização esteja** | Define **controlador** e **operador**; exige **base legal**; direitos de acesso, correção, **exclusão** e portabilidade; **notificação de violação em 72 horas**; multas de até **€ 20 milhões ou 4% do faturamento global**, o que for maior |
+| **PCI DSS** | **Dados de cartões de pagamento** | **Padrão contratual** das bandeiras (não é lei): 12 requisitos de alto nível; a versão 4.0 plenamente exigida desde março de 2025. **[Tokenização](../../glossario/#tokenização)** e criptografia ponta a ponta reduzem o escopo |
+| **GLBA** (1999) | **Informações pessoais não públicas** de instituições financeiras (EUA) | *Financial Privacy Rule* (avisos e *opt-out*), *Safeguards Rule* (programa escrito de segurança, avaliação de [risco](../../glossario/#risco)) e proibição de **pretexting** |
+| **COPPA** (1998) | Coleta online de dados de **menores de 13 anos** (EUA) | Exige **consentimento parental verificável**, aviso claro e direito dos pais de revisar e excluir; fiscalizada pela FTC |
+
+### No Brasil
+
+| Norma | O que faz | Pontos que caem em prova |
+|---|---|---|
+| **LGPD** (Lei 13.709/2018) | Regula o **tratamento de dados pessoais**, inclusive nos meios digitais, por pessoas e organizações | Define **controlador, operador, encarregado e titular**; exige **base legal**; trata de **dados sensíveis** e de **crianças e adolescentes**; fiscalizada pela **ANPD**; as sanções incluem **multa de até 2% do faturamento, limitada a R$ 50 milhões por infração** |
+| **LAI** (Lei 12.527/2011) | **Acesso à informação pública** e classificação de sigilo | Reservada (5 anos), secreta (15), ultrassecreta (25). Veja [classificações](../dados-tipos-estados-classificacao/) |
+| **Marco Civil da Internet** (Lei 12.965/2014) | Direitos e deveres na internet | Guarda de registros (conexão: 1 ano; acesso a aplicações: 6 meses) |
+
+### Dos tipos de dado às normas
+
+| Tipo de dado | Norma associada |
+|---|---|
+| **Saúde** | HIPAA; LGPD (dado sensível) |
+| **Pessoal** | GDPR; LGPD |
+| **Financeiro** | PCI DSS; GLBA |
+| **Crianças e menores** | COPPA; LGPD (art. 14) |
+| **Propriedade intelectual** | Leis de propriedade intelectual, contratos e segredos comerciais |
+| **Jurídico** | Sigilo advogado-cliente |
+
+<Caixa tipo="exemplo">
+
+Uma loja virtual brasileira vende a clientes da União Europeia e aceita cartões. **Conformidade:** a **LGPD** (clientes no Brasil), a **GDPR** (clientes da UE, mesmo a empresa sendo brasileira) e o **PCI DSS** (cartões, reduzido pela **tokenização**). A política de **retenção** define por quanto tempo guardar pedidos e **registros**, e o **descarte** ao fim do prazo é feito com **apagamento criptográfico** e registrado.
+
+</Caixa>
+
+## 3. Pegadinhas
+
+<Caixa tipo="pegadinha">
+
+- **Ordem das fases:** criação, gestão, distribuição, retenção, descarte; **criação é a mais importante**.
+- **PCI DSS é padrão contratual**, não lei; HIPAA, GDPR, GLBA, COPPA e LGPD são **leis**.
+- **GDPR vale fora da UE** se tratar dados de pessoas na UE.
+- **Descarte verificável**; **apagamento criptográfico = destruir as chaves**.
+- **COPPA:** menores de **13**; no Brasil, a LGPD protege **crianças e adolescentes**.
+- **Retenção × descarte:** primeiro **manter pelo prazo legal**, depois **destruir**.
+
+</Caixa>
+
+<Caixa tipo="prova">
+
+**Dados de saúde (EUA):** **HIPAA**. **Dados pessoais de residentes da UE, notificação em 72 h, multa de 4% do faturamento:** **GDPR**. **Cartões de pagamento:** **PCI DSS** (contratual; tokenização reduz o escopo). **Instituições financeiras dos EUA:** **GLBA**. **Menores de 13 anos:** **COPPA**. **Lei brasileira de dados pessoais:** **LGPD** (fiscalizada pela **ANPD**). **Destruir chaves para tornar o dado ilegível:** **apagamento criptográfico**. **Sanitização de mídia:** **NIST SP 800-88**.
+
+</Caixa>
+
+## 4. Como isso se liga
+
+- Cada fase usa os [métodos de proteção](../dados-metodos-protecao/) e respeita a [classificação](../dados-tipos-estados-classificacao/).
+- Os [papéis](../dados-papeis-manuseio/) respondem por cada fase; a retenção afeta os [backups](../resiliencia-backups/).
+- A conformidade e a privacidade são aprofundadas no domínio 5 (governança, risco e conformidade); o descarte de dispositivos aparece em operações.
+
+## 5. Teste rápido
+
+<Teste pergunta="Quais são as cinco fases do ciclo de vida dos dados, em ordem?">
+
+**Criação, gestão, distribuição, retenção e descarte.** A criação é a mais importante.
+
+</Teste>
+
+<Teste pergunta="O que é apagamento criptográfico?">
+
+**Destruir as chaves** de criptografia de um dado cifrado, tornando-o ilegível. É um método de descarte.
+
+</Teste>
+
+<Teste pergunta="Certo ou errado: o PCI DSS é uma lei federal que obriga todas as empresas que aceitam cartão.">
+
+**Errado.** É um **padrão contratual** imposto pelas bandeiras de cartão, e não uma lei.
+
+</Teste>
+
+<Teste pergunta="Qual lei protege dados pessoais no Brasil e quem a fiscaliza?">
+
+A **LGPD** (Lei 13.709/2018), fiscalizada pela **ANPD**.
+
+</Teste>
+
+<Referencias
+	videos={[
+		{
+			titulo: 'Professor Messer — Privacy (SY0-701)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/privacy-sy0-701/',
+			nota: 'em inglês; vídeo do SY0-701, teoria equivalente',
+		},
+	]}
+	links={[
+		{ titulo: 'NIST SP 800-88 — Diretrizes de sanitização de mídia', url: 'https://csrc.nist.gov/pubs/sp/800/88/r1/final' },
+		{ titulo: 'Lei 12.965/2014 (Marco Civil da Internet)', url: 'https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l12965.htm' },
+		{ titulo: 'GDPR — Texto oficial (EUR-Lex)', url: 'https://eur-lex.europa.eu/eli/reg/2016/679/oj' },
+	]}
+/>

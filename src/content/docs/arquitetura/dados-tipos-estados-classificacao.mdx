@@ -1,0 +1,167 @@
+---
+title: "Dados: tipos, estados e classificação"
+description: "Dados estruturados e não estruturados, dados regulados (saúde, pessoais, financeiros, de menores, propriedade intelectual, jurídicos), estados (repouso, trânsito, uso) e as sete classificações."
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Video from '../../../components/Video.astro';
+import Referencias from '../../../components/Referencias.astro';
+import Teste from '../../../components/Teste.astro';
+import DiagramaEstadosDados from '../../../components/DiagramaEstadosDados.astro';
+
+<Foco objetivo="3.3" item="Data types: Structured, Unstructured; Data states: Data at rest, Data in use, Data in transit; Data classifications: Sensitive, Secret, Critical, Confidential, Public, Top secret, Restricted" concursos="Estruturado × não estruturado; estado do dado × controle; o dono do dado define a classificação; confidencial tem dois sentidos; classificação da LAI (reservado, secreto, ultrassecreto)" />
+
+<Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/data-types-and-classifications-sy0-701/" nota="Vídeo do SY0-701; a teoria é equivalente." />
+
+<Caixa tipo="resumo">
+
+- **Proteção de dados** é salvaguardar a informação contra corrupção, comprometimento, perda e divulgação indevida **durante toda a sua vida**.
+- **Tipos técnicos:** **estruturado** (esquema definido, como uma tabela) × **não estruturado** (documentos, e-mails, mídia).
+- **Estados:** **em repouso**, **em trânsito** e **em uso**, cada um com seus controles.
+- **Classificação:** rótulos de sensibilidade que ditam a proteção. **O dono do dado escolhe** a classificação, não a TI.
+
+</Caixa>
+
+## 1. Tipos de dados
+
+### Pela estrutura técnica
+
+| | **Estruturado** | **Não estruturado** |
+|---|---|---|
+| **O que é** | Organizado em **esquema definido**, com campos, linhas e colunas | **Sem esquema predefinido** |
+| **Exemplos** | Tabela de banco relacional | Documentos Word, PDFs, e-mails, mensagens, áudio, vídeo, imagens |
+| **Proteção** | Fácil: [criptografia](../../glossario/#criptografia) de banco, controle por coluna, **[mascaramento](../../glossario/#mascaramento) por campo**, pois o sistema sabe onde estão os campos sensíveis | Difícil: as ferramentas precisam **ler o conteúdo** para achar informação sensível. Mais de 80% dos dados de uma organização são não estruturados, por isso importam o **[DLP](../../glossario/#dlp)** e os classificadores com IA |
+
+### Pela categoria regulada
+
+Cada categoria carrega exigências legais e se liga a normas específicas. Veja a conformidade em [ciclo de vida e conformidade](../dados-ciclo-vida-conformidade/).
+
+| Categoria | O que é | Norma típica |
+|---|---|---|
+| **Dados de saúde** (PHI) | Condição médica, tratamentos, receitas, cobrança e seguro, ligados a uma pessoa | [HIPAA](../../glossario/#hipaa-gdpr-e-pci-dss) (EUA) |
+| **Informações pessoais** (PII) | Qualquer dado que **identifique uma pessoa**, isolado ou combinado (nome, documentos, [biometria](../../glossario/#biometria), endereço IP) | GDPR (UE), **[LGPD](../../glossario/#lgpd)** (Brasil) |
+| **Dados financeiros** | Cartões, contas, informações de instituições financeiras | PCI DSS, GLBA |
+| **Dados de crianças e menores** | Informações de menores | COPPA (EUA, menores de 13 anos); LGPD, art. 14 |
+| **Propriedade intelectual** | Patentes, marcas, direitos autorais, segredos comerciais, código-fonte | Leis de propriedade intelectual e contratos |
+| **Dados jurídicos** | Comunicações protegidas por sigilo advogado-cliente | Sigilo profissional |
+
+## 2. Estados dos dados
+
+<DiagramaEstadosDados />
+
+| Estado | Definição | Principal [ameaça](../../glossario/#ameaça) | Controles |
+|---|---|---|---|
+| **Em repouso** (*at rest*) | Armazenado e parado: arquivos, linhas de banco, [backups](../../glossario/#backup), objetos em nuvem. **Alvo valioso**, pois o atacante tem tempo | Roubo e exfiltração | **Criptografia** (disco completo: BitLocker, FileVault; arquivo ou pasta; banco: coluna, tabela, TDE), [controle de acesso](../../glossario/#controle-de-acesso), monitoramento de [integridade](../../glossario/#integridade), segurança física; chaves em KMS (AWS KMS, Azure Key Vault, Google Cloud KMS) |
+| **Em trânsito** (*in transit*) | Movendo-se pela rede, internet ou USB | Interceptação: *[sniffing](../../glossario/#sniffing)*, [on-path](../../ameacas/ataques-fisicos-e-rede/), sequestro de sessão | **TLS** (HTTPS), **IPsec** ([VPN](../../glossario/#vpn)), **SSH**, **SFTP/FTPS**. Veja [comunicação segura](../comunicacao-acesso-seguro/) |
+| **Em uso** (*in use*) | Sendo **processado** ou mantido na memória. **O mais difícil de proteger**, pois precisa estar legível | Leitura da memória, malware | **Ambientes de execução confiáveis** (Intel SGX, AMD SEV, ARM TrustZone), **computação confidencial** (AWS Nitro Enclaves), **criptografia homomórfica** (opera sobre o dado cifrado; ainda lenta e limitada) |
+
+Nenhum controle de um estado basta. É preciso **defesa em profundidade** nos três, pois uma credencial válida roubada transforma o dado cifrado em repouso em dado em uso, decifrado sob demanda para o atacante.
+
+## 3. Classificações
+
+Uma **classificação** é um **rótulo** que diz a todos **quanto vale o dado** e **com que rigor protegê-lo**. As sete do exame: as cinco primeiras são comerciais e as duas últimas, governamentais (com *confidential* aparecendo nos dois mundos).
+
+| Classificação | Significado | Exemplo |
+|---|---|---|
+| **Pública** (*public*) | Divulgada de propósito, sem dano se exposta; exige **integridade**, não [confidencialidade](../../glossario/#confidencialidade) | Site institucional |
+| **Sensível** (*sensitive*) | Dano **limitado**; acesso por **necessidade de saber** | Documentos internos |
+| **Confidencial** (*confidential*) | Dano **significativo** | Segredos comerciais, código-fonte |
+| **Restrita** (*restricted*) | Tem **regras legais ou regulatórias** de manuseio | Dados de cartão, saúde, GDPR |
+| **Crítica** (*critical*) | Controles **mais fortes**: [HSM](../../glossario/#hsm), backups offline | Chaves de criptografia, senhas-mestras |
+| **Secreta** (*secret*), governo | **Dano sério** à segurança nacional; exige credencial de segurança | Informação militar |
+| **Ultrassecreta** (*top secret*), governo | Dano **excepcionalmente grave**; pode incluir compartimentos (SCI) | Operações de inteligência |
+
+Em governos, *confidential* é o nível **mais baixo** dos classificados (dano à segurança nacional), e **não** o comercial de segredos de empresa.
+
+<Caixa tipo="analogia">
+
+A classificação é a **etiqueta de "frágil", "inflamável" e "perecível"** nas caixas de um depósito: a etiqueta diz **como manusear**. Etiquetar tudo como "frágil" torna a etiqueta inútil; deixar o inflamável sem rótulo é perigoso.
+
+</Caixa>
+
+### No Brasil: Lei de Acesso à Informação (LAI)
+
+A **Lei 12.527/2011** classifica a informação pública **sigilosa** em **reservada**, **secreta** e **ultrassecreta**, com prazos máximos de restrição de **5, 15 e 25 anos**, respectivamente. A **LGPD** (Lei 13.709/2018) trata dos dados pessoais, incluindo os **sensíveis** (origem racial, saúde, biometria, convicção religiosa, entre outros).
+
+### Quem classifica?
+
+O **dono do dado** (um executivo de negócio) escolhe a classificação, porque entende o **valor do dado para a organização**. A TI, como **custodiante**, só **aplica** a proteção exigida. Veja [papéis e manuseio](../dados-papeis-manuseio/).
+
+**Classificar para baixo** expõe a organização; **para cima** desperdiça recursos e faz os segredos reais se perderem no ruído.
+
+<Caixa tipo="exemplo">
+
+Uma operadora de planos de saúde tem **prontuários** (estruturados, em um banco de dados) e **laudos em PDF** (não estruturados). Os prontuários são **dados de saúde**, **restritos**, e ficam cifrados **em repouso** (TDE), **em trânsito** (TLS) e acessados por enclaves **em uso**. Os laudos precisam de **DLP** para serem encontrados e classificados. As chaves de criptografia são **críticas**, guardadas em HSM.
+
+</Caixa>
+
+## 4. Pegadinhas
+
+<Caixa tipo="pegadinha">
+
+- **Quem classifica é o dono do dado**, não a TI.
+- ***Confidential* tem dois sentidos:** comercial (dano significativo) e governamental (nível mais baixo dos classificados).
+- **Dado público ainda precisa de integridade.**
+- **Estado em uso = o mais difícil**; a resposta é **TEE, computação confidencial, homomórfica**.
+- **Estruturado é mais fácil de proteger** que o não estruturado.
+- **Cada estado exige seu controle:** disco cifrado não protege o dado em trânsito.
+
+</Caixa>
+
+<Caixa tipo="prova">
+
+**Defina onde a classificação nasce:** com o **dono do dado**. **Banco relacional com campos definidos:** **estruturado**. **E-mails, PDFs, vídeos:** **não estruturado** (precisa de DLP). **Dado armazenado:** **em repouso** (criptografia). **Dado na rede:** **em trânsito** (TLS, IPsec, SSH). **Dado na memória sendo processado:** **em uso** (TEE). **Chaves e senhas-mestras:** **crítico**. **LAI:** reservada, secreta, ultrassecreta (5, 15, 25 anos).
+
+</Caixa>
+
+## 5. Como isso se liga
+
+- Os controles dos estados se constroem com [criptografia](../../fundamentos/cripto-fundamentos/) e [comunicação segura](../comunicacao-acesso-seguro/).
+- A classificação decide a [arquitetura](../consideracoes-tecnicas-negocio/) e as [zonas](../infraestrutura-zonas/).
+- Os [métodos de proteção](../dados-metodos-protecao/), os [papéis e manuseio](../dados-papeis-manuseio/) e o [ciclo de vida](../dados-ciclo-vida-conformidade/) completam o objetivo 3.3.
+
+## 6. Teste rápido
+
+<Teste pergunta="Por que dados não estruturados são mais difíceis de proteger?">
+
+Porque não têm esquema: as ferramentas precisam **ler o conteúdo** para descobrir o que é sensível. Por isso o **DLP** e classificadores são importantes.
+
+</Teste>
+
+<Teste pergunta="Qual é o estado dos dados mais difícil de proteger e por quê?">
+
+**Em uso**, porque o dado precisa estar **legível** para ser processado. Respostas: **ambientes de execução confiáveis**, **computação confidencial** e **criptografia homomórfica**.
+
+</Teste>
+
+<Teste pergunta="Certo ou errado: o departamento de TI define a classificação dos dados da empresa.">
+
+**Errado.** Quem classifica é o **dono do dado** (executivo de negócio). A TI, como custodiante, aplica a proteção.
+
+</Teste>
+
+<Teste pergunta="Quais são as três classificações de informação sigilosa da LAI e seus prazos?">
+
+**Reservada** (5 anos), **secreta** (15 anos) e **ultrassecreta** (25 anos).
+
+</Teste>
+
+<Referencias
+	videos={[
+		{
+			titulo: 'Professor Messer — Data Types and Classifications (SY0-701)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/data-types-and-classifications-sy0-701/',
+			nota: 'em inglês; vídeo do SY0-701, teoria equivalente',
+		},
+		{
+			titulo: 'Professor Messer — States of Data (SY0-701)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/states-of-data-sy0-701/',
+			nota: 'em inglês; vídeo do SY0-701, teoria equivalente',
+		},
+	]}
+	links={[
+		{ titulo: 'Lei 12.527/2011 (Lei de Acesso à Informação)', url: 'https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm' },
+		{ titulo: 'Lei 13.709/2018 (LGPD)', url: 'https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm' },
+	]}
+/>

@@ -1,0 +1,147 @@
+---
+title: Testes de resiliência, DR, BC e planejamento de capacidade
+description: "Failover, simulação (tabletop e técnica) e processamento paralelo; plano de recuperação de desastres × continuidade de negócios; planejamento de capacidade (computação, armazenamento, rede e pessoas)."
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Video from '../../../components/Video.astro';
+import Referencias from '../../../components/Referencias.astro';
+import Teste from '../../../components/Teste.astro';
+
+<Foco objetivo="3.4" item="Testing: Failover, Simulation, Parallel processing; Disaster recovery; Business continuity; Capacity planning" concursos="Failover (real, risco maior) × simulação (sem parar a produção) × processamento paralelo (migrações); DR é um subconjunto de BC; BC é da liderança e DR é da TI; quatro dimensões da capacidade" />
+
+<Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/recovery-testing-sy0-701/" nota="Vídeo do SY0-701; a teoria é equivalente." />
+
+<Caixa tipo="resumo">
+
+- **Testar** é provar que sistemas, procedimentos e pessoas **suportam e se recuperam** de eventos disruptivos. Três métodos: **[failover](../../glossario/#failover)**, **simulação** (*tabletop* e técnica) e **processamento paralelo**.
+- **[BC](../../glossario/#recuperação-de-desastres-dr-e-continuidade-de-negócios-bc)** (continuidade de negócios) mantém **o negócio** funcionando; **DR** (recuperação de desastres) recoloca **a tecnologia** no ar. **DR é um subconjunto de BC.**
+- **Planejamento de capacidade:** dimensionar **computação, armazenamento, rede e pessoas**, sem falta nem excesso, **contando com a falha**.
+
+</Caixa>
+
+## 1. Testes de resiliência
+
+| Método | O que é | Realismo e [risco](../../glossario/#risco) | Quando |
+|---|---|---|---|
+| **Teste de failover** | **Transfere de fato** a operação do sistema principal para o de reserva, em exercício controlado | **O mais realista e o de maior risco**; costuma revelar registro DNS errado, regra de [firewall](../../glossario/#firewall) faltando ou configuração que se desviou. Faz-se em **janelas de pouco tráfego**, com plano de reversão | Pelo menos **uma vez por ano** para sistemas com plano de DR |
+| **Simulação** | Representa **um cenário de desastre sem interromper a produção** | **O de menor risco** | Veja abaixo |
+| **Processamento paralelo** | Executa **o principal e o secundário ao mesmo tempo, na mesma carga**, para confirmar que o secundário produz **os mesmos resultados**. Os usuários veem a saída do principal; a do secundário é capturada e comparada | Custo de manter **dois ambientes completos** | Em **migrações importantes** |
+
+### Dois tipos de simulação
+
+| Tipo | Como é | Para que serve |
+|---|---|---|
+| ***Tabletop*** (mesa) | Reúne os envolvidos para **discutir um cenário conduzido** | Barata e de baixo risco. Testa o **lado humano**: comunicação, **autoridade de decisão** e ordem das ações. Pelo menos **uma vez por ano** e após grandes mudanças |
+| **Técnica** | Cria uma **cópia virtualizada ou isolada** (*sandbox*) do ambiente para executar um ataque ou falha | A equipe vermelha age, e a azul pratica **detecção e resposta**, sem tocar na produção |
+
+Resiliência é **programa contínuo**, não um evento único: após cada teste, uma reunião de **lições aprendidas** atualiza o plano.
+
+## 2. Recuperação de desastres (DR) × continuidade de negócios (BC)
+
+| | **DR** (*disaster recovery*) | **BC** (*business continuity*) |
+|---|---|---|
+| **Foco** | **Restaurar sistemas e dados de TI** após uma grande interrupção | Manter **as funções críticas de toda a empresa** funcionando durante a interrupção |
+| **Escopo** | Técnico: sequência de recuperação por **criticidade**, sites de recuperação, [backups](../../glossario/#backup), responsabilidades | Vai além da TI: **espaços de trabalho, comunicações, [cadeia de suprimentos](../../glossario/#ataque-à-cadeia-de-suprimentos), finanças, atendimento e pessoas** |
+| **Pergunta que responde** | "Como voltamos os sistemas?" | "Como trabalhamos se o escritório for destruído? Como atendemos clientes com os sistemas fora?" |
+| **Dono** | **TI e segurança** (executam) | **Alta liderança** (diretoria, conselho): define **funções críticas, tempo de inatividade aceitável e tolerância a risco** |
+
+A **liderança** nomeia um **coordenador de continuidade**, que preside um comitê com TI, jurídico, segurança, comunicação, finanças e operações. A TI executa o DR **sob as prioridades do comitê**: se o aplicativo voltado ao cliente é o mais crítico, é recuperado **primeiro**.
+
+Ambos os planos devem ser **definidos, documentados, testados** (failover, simulações, *tabletops*), **revisados ao menos uma vez por ano** e atualizados após **fusões, migrações e mudanças**, cobrindo ainda **[dependências](../../glossario/#dependência) de terceiros** (provedores de nuvem, [SaaS](../../glossario/#iaas-paas-e-saas), prestadores gerenciados).
+
+<Caixa tipo="analogia">
+
+A **continuidade** é o **plano do hospital para continuar atendendo** durante um incêndio (transferir pacientes, usar outro prédio). A **recuperação** é o **plano da engenharia para religar** a energia e os equipamentos. Um é do **negócio**; o outro, da **tecnologia**.
+
+</Caixa>
+
+## 3. Planejamento de capacidade
+
+É determinar **os recursos de que a organização precisará** para atender à demanda prevista com **custo e prazo adequados**. Evita ficar **subdimensionado** (lentidão, clientes e receita perdidos) e **superdimensionado** (dinheiro e capital desperdiçados).
+
+| Dimensão | O que dimensiona | Cuidado de segurança |
+|---|---|---|
+| **Computação** | CPU, memória, número e tamanho de servidores, VMs ou contêineres | Na nuvem, o *autoscaling* sem limite gera **contas enormes**; no local, o hardware é comprado com meses de antecedência |
+| **Armazenamento** | Dados primários, secundários, arquivo e backup | **Sem espaço**, os backups falham, **[logs](../../glossario/#log) são truncados** e ferramentas de segurança param em silêncio. Já houve violações agravadas por **logs subdimensionados** que sobrescreveram evidências |
+| **Rede** | Banda, vazão e quantidade de conexões | Em março de 2020, muitas organizações descobriram que [VPN](../../glossario/#vpn), links e sistemas de identidade estavam dimensionados para cerca de **30% do pessoal remoto**, não para 100% |
+| **Pessoal** | Quantidade, habilidades, sucessão, treinamento e terceiros | Regra prática: **pelo menos duas pessoas** capazes de cumprir cada função crítica, para não haver **ponto único de falha** |
+
+**Capacidade e resiliência andam juntas:** o plano deve prever o **pico com falha**. Se o projeto assume perder uma das três regiões e ainda atender a todos, as duas restantes precisam estar dimensionadas para a **carga total**, e não para dois terços. É um processo **contínuo**.
+
+<Caixa tipo="exemplo">
+
+Uma varejista terá a Black Friday. O **processamento paralelo** valida a nova plataforma contra a antiga antes da migração. Um **tabletop** treina o comitê para um ataque durante o evento. Um **failover** planejado, de madrugada, prova que o site de recuperação assume. E o **planejamento de capacidade** dimensiona a rede e os servidores para o **pico mesmo com uma região fora do ar**.
+
+</Caixa>
+
+## 4. Pegadinhas
+
+<Caixa tipo="pegadinha">
+
+- **Failover:** troca real (maior risco). **Simulação:** sem tocar na produção (menor risco). **Paralelo:** os dois rodando, comparando saídas.
+- ***Tabletop*** testa **pessoas e decisões**; a simulação **técnica**, detecção e resposta.
+- **DR é subconjunto de BC.** O dono da BC é a **liderança**; o da DR, a **TI**.
+- **Capacidade:** subdimensionar machuca o negócio; **superdimensionar**, o orçamento.
+- **Dimensione para o pico durante uma falha**, não só para o pico normal.
+- **Pessoal** também é uma dimensão da capacidade.
+
+</Caixa>
+
+<Caixa tipo="prova">
+
+**Alternar de fato para o sistema de reserva:** **teste de failover**. **Reunião para discutir um cenário:** ***tabletop***. **Validar o secundário rodando junto, em migração:** **processamento paralelo**. **Manter a empresa funcionando:** **BC**. **Recolocar sistemas de TI no ar:** **DR**. **Quem define prioridades de recuperação:** **liderança (comitê de BC)**. **Quatro dimensões:** computação, armazenamento, rede e pessoal.
+
+</Caixa>
+
+## 5. Como isso se liga
+
+- Testam os [sites e redundâncias](../resiliencia-sites-redundancia/) e a restauração dos [backups](../resiliencia-backups/).
+- As prioridades vêm da [análise de impacto](../../glossario/#análise-de-impacto) no negócio e se expressam em [RTO e RPO](../resiliencia-metricas/).
+- O planejamento de capacidade usa as [considerações técnicas e de negócio](../consideracoes-tecnicas-negocio/); a resposta a [incidentes](../../glossario/#incidente) é do domínio 4, e a gestão do programa, do 5.
+
+## 6. Teste rápido
+
+<Teste pergunta="Qual a diferença entre failover, simulação e processamento paralelo?">
+
+**Failover** transfere de fato a operação (máximo realismo e risco). **Simulação** modela o cenário sem parar a produção. **Paralelo** roda principal e secundário juntos para comparar resultados, geralmente em migrações.
+
+</Teste>
+
+<Teste pergunta="Qual a diferença entre DR e BC e quem é dono de cada um?">
+
+**DR** recupera a **TI** e é executado por **TI e segurança**. **BC** mantém **todo o negócio** funcionando e é de responsabilidade da **alta liderança**. O DR é subconjunto da BC.
+
+</Teste>
+
+<Teste pergunta="Quais as quatro dimensões do planejamento de capacidade?">
+
+**Computação, armazenamento, rede e pessoal.**
+
+</Teste>
+
+<Teste pergunta="Certo ou errado: o planejamento de capacidade deve considerar apenas o pico normal de demanda.">
+
+**Errado.** Deve considerar o **pico durante uma falha**, para que o que sobrar consiga atender à **carga total**.
+
+</Teste>
+
+<Referencias
+	videos={[
+		{
+			titulo: 'Professor Messer — Recovery Testing (SY0-701)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/recovery-testing-sy0-701/',
+			nota: 'em inglês; vídeo do SY0-701, teoria equivalente',
+		},
+		{
+			titulo: 'Professor Messer — Capacity Planning (SY0-701)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/capacity-planning-sy0-701/',
+			nota: 'em inglês; vídeo do SY0-701, teoria equivalente',
+		},
+	]}
+	links={[
+		{ titulo: 'NIST SP 800-34 — Guia de planejamento de contingência', url: 'https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final' },
+		{ titulo: 'CISA — Stop Ransomware', url: 'https://www.cisa.gov/stopransomware' },
+	]}
+/>

@@ -116,6 +116,47 @@ export default defineConfig({
 						},
 					],
 				},
+				{
+					label: '3. Arquitetura de Segurança',
+					items: [
+						{
+							label: '3.1 Modelos de arquitetura',
+							items: [
+								{ label: '1. Nuvem, serviço e implantação', slug: 'arquitetura/modelos-nuvem' },
+								{ label: '2. IaC, microsserviços e OT', slug: 'arquitetura/iac-microsservicos-ot' },
+								{ label: '3. Segmentação de rede', slug: 'arquitetura/segmentacao' },
+								{ label: '4. Considerações técnicas e de negócio', slug: 'arquitetura/consideracoes-tecnicas-negocio' },
+							],
+						},
+						{
+							label: '3.2 Proteção da infraestrutura',
+							items: [
+								{ label: '1. Infraestrutura, zonas e modos de falha', slug: 'arquitetura/infraestrutura-zonas' },
+								{ label: '2. Zero Trust na arquitetura', slug: 'arquitetura/zero-trust-arquitetura' },
+								{ label: '3. Comunicação e acesso seguros', slug: 'arquitetura/comunicacao-acesso-seguro' },
+								{ label: '4. Gestão de identidade', slug: 'arquitetura/gestao-identidade' },
+							],
+						},
+						{
+							label: '3.3 Proteção de dados',
+							items: [
+								{ label: '1. Tipos, estados e classificação', slug: 'arquitetura/dados-tipos-estados-classificacao' },
+								{ label: '2. Métodos de proteção', slug: 'arquitetura/dados-metodos-protecao' },
+								{ label: '3. Papéis e manuseio', slug: 'arquitetura/dados-papeis-manuseio' },
+								{ label: '4. Ciclo de vida e conformidade', slug: 'arquitetura/dados-ciclo-vida-conformidade' },
+							],
+						},
+						{
+							label: '3.4 Resiliência e recuperação',
+							items: [
+								{ label: '1. Sites, redundância, RAID e energia', slug: 'arquitetura/resiliencia-sites-redundancia' },
+								{ label: '2. Backups', slug: 'arquitetura/resiliencia-backups' },
+								{ label: '3. Testes, DR, BC e capacidade', slug: 'arquitetura/resiliencia-testes-dr-bc' },
+								{ label: '4. Métricas: RTO, RPO, MTTR, MTBF', slug: 'arquitetura/resiliencia-metricas' },
+							],
+						},
+					],
+				},
 				{ label: 'Como estudar e fazer a prova', slug: 'como-estudar' },
 				{ label: 'Autores e fontes de referência', slug: 'autores' },
 				{ label: 'Glossário', slug: 'glossario' },

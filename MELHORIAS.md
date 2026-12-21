@@ -292,7 +292,8 @@ Fonte: Exam Objectives 2.0 (máx. 90 questões, múltipla escolha e **baseadas e
 - [ ] Conferir números de casos (WannaCry, NotPetya) antes de citar valores; hoje o texto evita cifras.
 - [x] 2.6 escrito (2 páginas, 13 itens). Domínio 2 completo.
 - [ ] **Áudio/legenda em português nos vídeos**: o embed do YouTube não permite forçar faixa de áudio nem tradução; hoje há dica sob cada vídeo e `hl=pt-BR`. Alternativa: buscar vídeos com legenda PT própria.
-- [ ] Próximo: domínio 3 (Arquitetura).
+- [x] Domínio 3 escrito (16 páginas, 4 objetivos).
+- [ ] Próximo: domínio 4 (Operações de segurança, 27%).
 
 ## Leitura no celular e desempenho (auditoria de 21/12/2026)
 
@@ -370,3 +371,39 @@ Toda solicitação do usuário entra aqui com prioridade, mesmo quando é feita 
 - **Node:** 22 (`.nvmrc`). Node 16 não roda o Astro.
 - **Imagens:** SVG próprios, para evitar problema de licença e manter o peso baixo.
 - **Commits:** sem `Co-Authored-By`.
+
+## Visão do Claude sobre o dia (20/12/2026): o que ficou bom e onde há mais ganho
+
+Avaliação franca do que foi construído hoje (domínio 2 completo, player de vídeo, README), com as oportunidades ordenadas por **retorno para quem estuda**.
+
+### O que está funcionando bem
+- **Cobertura fiel ao exame:** 27 objetivos mapeados, cada item oficial com página, e o sumário da home mostra o andamento.
+- **Padrão didático estável:** resumo, tabela-esquema, pegadinha, "cai em prova" e teste rápido em toda página; isso deixa a leitura previsível.
+- **Qualidade verificável:** `npm run verificar` (glossário + build + links internos) pega regressões antes do push.
+- **Honestidade das fontes:** nenhuma URL nem ID de vídeo inventados; limitações (áudio em português, casos reais sem fonte primária) estão registradas.
+
+### Oportunidades, da maior para a menor
+
+1. **Estudar de forma ativa (maior ganho).** Hoje o site é de leitura. Falta o que fixa conhecimento: **banco de questões por objetivo** (com o viés de tamanho corrigido), **flashcards com repetição espaçada** e **simulado com PBQ**. O `Teste rápido` existe, mas não registra acertos.
+2. **Progresso do leitor.** "Marcar como lida", barra de progresso por domínio e "continuar de onde parou" (tudo em `localStorage`, sem servidor). Dá sensação de avanço e ajuda quem volta no dia seguinte.
+3. **Revisão no dia anterior à prova.** Uma página de **"cai em prova" consolidado por domínio**, gerada a partir das caixas já existentes, e uma lista de **pegadinhas** por objetivo. O conteúdo já está nas páginas; falta agregá-lo.
+4. **Vídeos em português.** O embed não força áudio nem legenda; vale buscar vídeos com legenda PT própria, ou deixar o link para o vídeo e a dica de configuração mais visível.
+5. **Validação de fatos.** Casos reais citados a partir do guia (Target, SolarWinds, Colonial Pipeline, Air Canada etc.), datas e cifras ainda sem fonte primária. Antes de divulgar o site, conferir um a um e citar a fonte.
+6. **Tabelas largas no celular.** Rolam sem indício visual; uma sombra lateral ou dica "deslize" evita que o leitor perca colunas.
+7. **Consistência entre páginas.** Alguns temas se repetem (phishing, MFA, segmentação, DLP); definir a **página-mãe** de cada um e ligar as demais, como já combinado em `PLANO-PAGINAS.md`.
+8. **Figuras.** Há bons diagramas no domínio 1 e no 2.1 a 2.3; os demais ganharam mais tabelas do que figuras. Priorizar figuras onde a forma ensina: modelo de responsabilidade compartilhada, zonas de segurança, sites quente/morno/frio, ciclo de vida de dados.
+9. **Pesquisa e navegação.** Busca (Pagefind) está ativa; falta "tags" por objetivo e links "anterior/próximo" dentro do objetivo para estudar em sequência.
+10. **Operação do projeto.** Licença do README "a definir"; renomear a pasta `untitled`; checar o deploy do GitHub Actions após cada push; Lighthouse e acessibilidade (contraste, foco do player) numa rodada própria.
+
+### Riscos a vigiar
+- **Volume sem revisão humana:** o conteúdo cresce rápido; páginas escritas à noite precisam de uma leitura crítica pelo usuário (erros sutis de terminologia).
+- **Divergência de versão:** o guia da Dion segue o SY0-701 em alguns pontos; vale o PDF da V8, e cada divergência deve ir para este arquivo.
+- **Dependência do YouTube:** os embeds quebram se o vídeo sair do ar; considerar um verificador periódico dos IDs.
+
+### Itens a validar do domínio 3 (registrados em 21/12/2026)
+- [ ] **Planalto fora do ar na conferência**: os links de `planalto.gov.br` (LAI, LGPD, Marco Civil) não responderam do ambiente de desenvolvimento; reconferir no navegador.
+- [ ] **Regulamentação de prazos da LGPD** (notificação de incidente à ANPD): conferir a norma vigente antes de citar prazo; a página não cita número.
+- [ ] **Fatos do guia sem fonte primária:** multa máxima da HIPAA, versão 4.0 do PCI DSS "plenamente exigida desde março de 2025", casos Stuxnet, Colonial Pipeline, Oldsmar e Volt Typhoon (citados sem cifras).
+- [ ] **Multa da LGPD** (até 2% do faturamento, limitada a R$ 50 milhões por infração): conferir o texto do art. 52.
+- [ ] **Prazos de retenção do Marco Civil** (1 ano de conexão; 6 meses de aplicações): conferir os arts. 13 e 15.
+- [ ] Figuras novas do domínio 3 (responsabilidade compartilhada, segmentação, zonas, estados dos dados, sites, RPO/RTO) não foram revisadas visualmente em tela estreita.

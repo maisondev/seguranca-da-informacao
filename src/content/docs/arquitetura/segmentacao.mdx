@@ -1,0 +1,144 @@
+---
+title: Segmentação de rede
+description: "Segmentação lógica (VLAN, sub-rede, grupos de segurança), segmentação física, rede isolada e microssegmentação para conter o movimento lateral."
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Video from '../../../components/Video.astro';
+import Referencias from '../../../components/Referencias.astro';
+import Teste from '../../../components/Teste.astro';
+import DiagramaSegmentacao from '../../../components/DiagramaSegmentacao.astro';
+
+<Foco objetivo="3.1" item="Logical segmentation, Physical segmentation, Air-gapped network" concursos="Segmentar é a resposta para conter violação e movimento lateral; lógica (VLAN, sub-rede, grupo de segurança) × física (hardware separado); microssegmentação e Zero Trust" />
+
+<Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/network-infrastructure-concepts-sy0-701/" nota="Vídeo do SY0-701; a teoria é equivalente." />
+
+<Caixa tipo="resumo">
+
+- **Segmentar** é dividir a rede em partes menores e isoladas, para **controlar, inspecionar e limitar** o tráfego entre elas.
+- **Lógica:** software e configuração criam zonas no **mesmo hardware** (**[VLAN](../../glossario/#vlan), sub-rede, grupos de segurança**). Flexível e barata, mas **depende de configuração**.
+- **Física:** **hardware, cabos e equipamentos separados**. Muito mais forte, porém cara e rígida. A forma extrema é o ***[air gap](../../glossario/#air-gap)***.
+- **[Microssegmentação](../../glossario/#microssegmentação):** um pequeno [firewall](../../glossario/#firewall) **em volta de cada carga de trabalho**; base do [Zero Trust](../../fundamentos/zero-trust/).
+
+</Caixa>
+
+## 1. Por que segmentar
+
+Em uma **rede plana**, comprometer **um único dispositivo** permite ao atacante **circular livremente** por todos os outros sistemas. Foi assim que, na violação da Target em 2013, o ataque partiu de um fornecedor de climatização e alcançou os sistemas de ponto de venda.
+
+A [segmentação](../../glossario/#segmentação-de-rede) é um dos controles que mais reduzem o dano de uma violação, pois seu objetivo é **retardar ou impedir o movimento lateral**: o atacante que entra fica preso em uma caixa pequena.
+
+<DiagramaSegmentacao />
+
+## 2. Segmentação lógica
+
+Usa **software e configuração** para criar zonas separadas no **mesmo hardware físico**. Três tecnologias principais:
+
+| Tecnologia | Como funciona | Exemplo |
+|---|---|---|
+| **VLAN** | Usa **marcas 802.1Q** nos quadros Ethernet para criar **domínios de difusão** separados em um mesmo *switch* | Equipes diferentes compartilham o *switch*, mas vivem em redes que **só se falam se um roteador ou firewall permitir** |
+| **Sub-rede** | Divisão lógica de uma rede IP; roteadores, listas de [controle de acesso](../../glossario/#controle-de-acesso) ([ACL](../../glossario/#acl)) e firewalls decidem **quais sub-redes se comunicam** | Sub-rede de banco de dados que **só aceita conexões da sub-rede de aplicação** |
+| **Grupos de segurança** | **Firewalls virtuais com estado**, ligados a uma carga de trabalho na **nuvem**, que aplicam regras de entrada e saída | Poderosa ferramenta de microssegmentação |
+
+**Vantagens:** flexível, barata e fácil de mudar. **Desvantagem:** depende **totalmente da configuração**. Uma VLAN mal configurada, uma ACL ausente ou um grupo de segurança permissivo demais **desfazem a fronteira**. Um *switch* sem proteção também permite o ***VLAN hopping*** (salto entre VLANs).
+
+## 3. Segmentação física
+
+Usa **hardware completamente separado**: cabos, *switches* e roteadores **sem infraestrutura compartilhada**. A forma mais extrema é a [rede isolada (*air gap*)](../iac-microsservicos-ot/).
+
+- **Mais forte:** não há configuração de software para explorar.
+- Usada em redes governamentais **classificadas** (como SIPRNet e JWICS) e em redes de [OT](../iac-microsservicos-ot/).
+- **Desvantagem:** **custo alto** e pouca flexibilidade.
+
+## 4. Microssegmentação
+
+Coloca um **minúsculo firewall em volta de cada carga de trabalho**, geralmente com **redes definidas por software** e ferramentas como VMware NSX, Illumio ou os grupos de segurança da nuvem. É uma **peça central** das arquiteturas de [Zero Trust](../zero-trust-arquitetura/): nada é confiável só por estar "dentro" da rede.
+
+## 5. Comparação
+
+| | **Lógica** | **Física** | **Microssegmentação** |
+|---|---|---|---|
+| **Como** | VLAN, sub-rede, grupos de segurança | Equipamentos e cabos separados | Firewall por carga de trabalho |
+| **Hardware** | Compartilhado | **Separado** | Software |
+| **Custo e agilidade** | Barata e flexível | Cara e rígida | Média, muito granular |
+| **Ponto fraco** | **Má configuração** | Custo e inflexibilidade | Complexidade de regras |
+| **Como lembrar** | "Configuração" | "Fio separado" | "Uma caixa por carga" |
+
+Os melhores projetos **combinam as duas**, conforme a **sensibilidade dos dados**.
+
+<Caixa tipo="exemplo">
+
+Uma clínica separa em **VLANs** a recepção, o Wi-Fi de visitantes e os equipamentos médicos, e usa um **firewall** entre elas. O servidor de prontuários, mais sensível, fica em uma **sub-rede própria**, acessível só pelos aplicativos autorizados. Os equipamentos médicos antigos, que não aceitam [patch](../../glossario/#patch), ficam **isolados**. Se um visitante infectar o celular, o malware **não chega** ao prontuário.
+
+</Caixa>
+
+## 6. Pegadinhas
+
+<Caixa tipo="pegadinha">
+
+- **Conter violação e movimento lateral = segmentação.**
+- **Lógica depende de configuração;** física **não pode ser cruzada por um exploit de software**.
+- **VLAN não é firewall:** só separa difusão; é preciso um roteador ou firewall controlando a passagem.
+- **Microssegmentação ≠ VLAN:** é por **carga de trabalho**, não por grupo de máquinas.
+- **Air gap = segmentação física extrema**, mas a mídia removível a atravessa.
+
+</Caixa>
+
+<Caixa tipo="prova">
+
+**Como limitar o alcance de uma violação:** **segmentação**. **Equipes no mesmo switch, redes separadas:** **VLAN**. **Banco de dados que só aceita a camada de aplicação:** **sub-rede com regras** (ACL/firewall). **Firewall virtual na nuvem:** **grupo de segurança**. **Hardware separado:** **física**. **Firewall em cada carga:** **microssegmentação** ([Zero Trust](../../glossario/#zero-trust)).
+
+</Caixa>
+
+## 7. Como isso se liga
+
+- As [zonas de segurança e o posicionamento de dispositivos](../infraestrutura-zonas/) usam a segmentação.
+- O [Zero Trust](../zero-trust-arquitetura/) leva a ideia ao extremo (microssegmentação).
+- A [defesa em profundidade](../../fundamentos/defesa-em-profundidade/) usa a segmentação como uma de suas camadas.
+- Os ataques de [movimento lateral e on-path](../../ameacas/ataques-fisicos-e-rede/) são o que ela dificulta.
+
+## 8. Teste rápido
+
+<Teste pergunta="Qual a principal função da segmentação de rede?">
+
+**Conter violações**, retardando ou impedindo o **movimento lateral** do atacante.
+
+</Teste>
+
+<Teste pergunta="Qual a diferença entre segmentação lógica e física?">
+
+A **lógica** cria zonas por configuração no **mesmo hardware** (VLAN, sub-rede, grupos de segurança). A **física** usa **hardware separado**, e não pode ser cruzada por um ataque de software.
+
+</Teste>
+
+<Teste pergunta="Certo ou errado: uma VLAN é suficiente para impedir qualquer comunicação entre dois grupos de máquinas.">
+
+**Errado.** A VLAN separa a difusão, mas a comunicação entre VLANs depende de um roteador ou firewall, e uma configuração falha (ou o VLAN hopping) pode quebrar o isolamento.
+
+</Teste>
+
+<Teste pergunta="O que é microssegmentação e a qual arquitetura ela serve?">
+
+Um **firewall em volta de cada carga de trabalho**, bloco básico do **Zero Trust**.
+
+</Teste>
+
+<Referencias
+	videos={[
+		{
+			titulo: 'Professor Messer — Network Infrastructure Concepts (SY0-701)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/network-infrastructure-concepts-sy0-701/',
+			nota: 'em inglês; vídeo do SY0-701, teoria equivalente',
+		},
+		{
+			titulo: 'Professor Messer — Segmentation and Access Control (SY0-701)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/segmentation-and-access-control-sy0-701/',
+			nota: 'em inglês; vídeo do SY0-701, teoria equivalente',
+		},
+	]}
+	links={[
+		{ titulo: 'NIST SP 800-207 — Arquitetura Zero Trust', url: 'https://csrc.nist.gov/pubs/sp/800/207/final' },
+		{ titulo: 'NIST SP 800-82 — Segmentação em redes de controle industrial (OT)', url: 'https://csrc.nist.gov/pubs/sp/800/82/r3/final' },
+	]}
+/>

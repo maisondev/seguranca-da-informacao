@@ -1,0 +1,125 @@
+---
+title: "Gestão de identidade: gMSA, menor privilégio e privilege creep"
+description: "Contas de serviço gerenciadas por grupo (gMSA), contas de menor privilégio com PAM e acesso just-in-time, e o acúmulo de permissões (privilege creep)."
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Video from '../../../components/Video.astro';
+import Referencias from '../../../components/Referencias.astro';
+import Teste from '../../../components/Teste.astro';
+
+<Foco objetivo="3.2" item="Identity management: Group Managed Service Accounts (gMSAs), Least privilege access accounts, Privilege creep" concursos="gMSA = senha gerada e girada pelo AD que ninguém conhece; menor privilégio com RBAC, JIT e PAM; privilege creep se combate com revisão periódica de acessos" />
+
+<Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/identity-and-access-management-sy0-701/" nota="Vídeo do SY0-701 (objetivo 4.6), de IAM em geral." />
+
+<Caixa tipo="resumo">
+
+- **Gestão de identidade** decide **quem ou o quê** pode se autenticar e **o que pode fazer** depois. Identidades modernas incluem **serviços, scripts, tarefas agendadas, contêineres, robôs e APIs**, não só pessoas.
+- **[gMSA](../../glossario/#gmsa):** conta de serviço do Active Directory cuja **senha é gerada e trocada automaticamente**, sem que nenhum humano a conheça.
+- **Conta de menor privilégio:** só as permissões necessárias ([RBAC](../../glossario/#rbac), elevação *[just-in-time](../../glossario/#acesso-just-in-time-jit)*, [PAM](../../glossario/#pam)).
+- ***[Privilege creep](../../glossario/#privilege-creep)*:** acúmulo silencioso de permissões ao longo do tempo.
+
+</Caixa>
+
+## 1. gMSA (contas de serviço gerenciadas por grupo)
+
+O problema: contas de serviço com **senhas estáticas**, escondidas em *scripts* e arquivos de configuração, raramente trocadas e conhecidas por várias pessoas.
+
+A **gMSA** (*Group Managed Service Account*) é um tipo especial de conta do **Active Directory** (desde o Windows Server 2012) para executar serviços:
+
+- o AD **gera, troca e gerencia** a senha **automaticamente** (a cada **30 dias**, por padrão, com alta aleatoriedade);
+- **nenhum humano conhece** a senha;
+- só **computadores autorizados** conseguem recuperá-la;
+- ao contrário da antiga **MSA** (restrita a **uma máquina**), a gMSA funciona em um **grupo de servidores**, como uma fazenda IIS ou um *cluster* de SQL Server.
+
+## 2. Contas de menor privilégio
+
+É a aplicação prática do [princípio do menor privilégio](../../fundamentos/menor-privilegio/): **toda conta** (pessoa, serviço ou máquina) tem **só as permissões necessárias à tarefa**, e nada além. Mecanismos:
+
+| Mecanismo | Como ajuda |
+|---|---|
+| **RBAC** (controle por papéis) | Permissões ligadas ao **papel**, não ao indivíduo |
+| **Elevação *just-in-time* (JIT)** | Privilégio concedido **por tempo limitado** |
+| **PAM** (gestão de acesso privilegiado) | Cofre e sessões auditadas para contas poderosas (CyberArk, BeyondTrust, Delinea, HashiCorp Vault) |
+| **PAW** (estação de acesso privilegiado) | Máquina dedicada para administradores de domínio |
+
+## 3. *Privilege creep*
+
+É o **acúmulo lento e silencioso de permissões** em uma conta, quase sempre porque a pessoa **muda de função sem que as permissões antigas sejam removidas**. Depois de anos de mudanças, uma única conta pode acessar quase tudo, o que a torna um alvo valiosíssimo. Aparece com frequência em relatórios de auditoria e investigações: muitas vezes o atacante só precisa de **uma conta com privilégio demais**, não de uma falha de [dia zero](../../glossario/#dia-zero-zero-day).
+
+**Como combater:**
+
+1. **Revisões periódicas de acesso** (campanhas de recertificação): gestores e donos de recursos **aprovam cada permissão** em intervalos definidos.
+2. **RBAC:** permissões ligadas ao papel.
+3. **Governança de identidades automatizada** (SailPoint, Saviynt, Microsoft Entra ID Governance): detecta anomalias, impõe **separação de funções** e remove acessos desnecessários.
+
+<Caixa tipo="analogia">
+
+O *privilege creep* é o **chaveiro que só cresce**: cada nova função ganha uma chave, e ninguém devolve a antiga. Em poucos anos, a pessoa abre **todas as portas** do prédio.
+
+</Caixa>
+
+<Caixa tipo="exemplo">
+
+Marta entrou no financeiro, passou a RH, depois à auditoria. Em cada mudança ganhou acessos, e **nenhum foi retirado**. Hoje, ela lê folha de pagamento, aprova pagamentos e vê [logs](../../glossario/#log). Quando sua conta sofre [phishing](../../glossario/#phishing), o atacante herda tudo. **Controles que teriam evitado:** **recertificação** de acessos a cada troca de função, **RBAC** e **acesso JIT** para tarefas pontuais.
+
+</Caixa>
+
+## 4. Pegadinhas
+
+<Caixa tipo="pegadinha">
+
+- **gMSA:** a característica definidora é a **senha gerada e girada automaticamente, que nenhum humano conhece**; **MSA antiga** = uma máquina; **gMSA** = várias.
+- **Contas não humanas contam:** serviços, APIs e contêineres também têm identidade.
+- **Privilege creep** ocorre por **mudança de função sem revogação**, não por má-fé.
+- **Revisão de acessos** é o remédio principal; **RBAC e governança** ajudam.
+- **Conta administrativa compartilhada** destrói a responsabilização.
+
+</Caixa>
+
+<Caixa tipo="prova">
+
+**Conta de serviço com senha trocada sozinha pelo AD:** **gMSA**. **Conta que acumulou permissões em várias mudanças de função:** ***privilege creep*** (solução: revisão periódica de acessos + RBAC). **Privilégio por tempo limitado:** **JIT**. **Cofre e gravação de sessões privilegiadas:** **PAM**.
+
+</Caixa>
+
+## 5. Como isso se liga
+
+- É o [menor privilégio](../../fundamentos/menor-privilegio/) aplicado a contas; o [AAA](../../fundamentos/aaa/) é a base.
+- Alimenta o [Zero Trust](../zero-trust-arquitetura/) e o [acesso remoto seguro](../comunicacao-acesso-seguro/).
+- A escalada de privilégio em [ataques a aplicações e credenciais](../../ameacas/ataques-aplicacao-credenciais/) é o que essa gestão limita; o IAM completo é o objetivo 4.5.
+
+## 6. Teste rápido
+
+<Teste pergunta="O que torna a gMSA diferente de uma conta de serviço comum?">
+
+A **senha é gerada e trocada automaticamente pelo Active Directory**, e **nenhum humano a conhece**. Pode ser usada por **um grupo de servidores**.
+
+</Teste>
+
+<Teste pergunta="Como o privilege creep acontece e como combatê-lo?">
+
+Por **mudança de função sem remoção** das permissões antigas. Combate-se com **revisões periódicas de acesso**, **RBAC** e **governança de identidades**.
+
+</Teste>
+
+<Teste pergunta="Certo ou errado: o princípio do menor privilégio vale apenas para usuários humanos.">
+
+**Errado.** Vale para **qualquer identidade**: pessoas, serviços, scripts, contêineres e APIs.
+
+</Teste>
+
+<Referencias
+	videos={[
+		{
+			titulo: 'Professor Messer — Identity and Access Management (SY0-701)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/identity-and-access-management-sy0-701/',
+			nota: 'em inglês; vídeo do SY0-701, teoria equivalente',
+		},
+	]}
+	links={[
+		{ titulo: 'Microsoft — Visão geral das contas de serviço gerenciadas por grupo', url: 'https://learn.microsoft.com/windows-server/security/group-managed-service-accounts/group-managed-service-accounts-overview' },
+		{ titulo: 'NIST SP 800-53 — Controles de segurança e privacidade', url: 'https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final' },
+	]}
+/>

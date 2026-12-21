@@ -1,0 +1,159 @@
+---
+title: "Dados: papéis de proteção e manuseio"
+description: "Dono, custodiante, steward, operador, controlador e suboperador dos dados (com a LGPD); endpoints, marcação e rotulagem, geofencing, localização e posicionamento dos dados."
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Video from '../../../components/Video.astro';
+import Referencias from '../../../components/Referencias.astro';
+import Teste from '../../../components/Teste.astro';
+
+<Foco objetivo="3.3" item="Data protection roles: Data owner, Data custodian, Data steward, Data operator, Data controller, Data subprocessor; Data handling: Endpoints, Marking and labeling, Geofencing, Data location, Data placement" concursos="O dono é um executivo de negócio; a responsabilidade do controlador não se delega; correspondência com a LGPD (controlador, operador, encarregado); localização × posicionamento; dois tipos de geofencing" />
+
+<Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/data-roles-and-responsibilities-sy0-701/" nota="Vídeo do SY0-701 (objetivo 5.1); a teoria é a mesma." />
+
+<Caixa tipo="resumo">
+
+- **Seis papéis:** **dono** (decide), **custodiante** (opera a tecnologia), ***steward*** (qualidade e metadados), **operador** (executa sob direção do controlador), **controlador** (decide o porquê e o como do tratamento, com responsabilidade legal) e **suboperador**.
+- **Manuseio:** **[endpoints](../../glossario/#endpoint)** (onde mais há vazamento), **marcação e rotulagem**, ***[geofencing](../../glossario/#geofencing)***, **localização** (onde o dado está) e **posicionamento** (onde se decide colocá-lo).
+
+</Caixa>
+
+## 1. Papéis de proteção de dados
+
+As leis de privacidade dizem **quem é responsável** pelos dados. Alguns papéis vêm da prática interna e outros de normas como a [GDPR](../../glossario/#hipaa-gdpr-e-pci-dss).
+
+| Papel | O que faz | Observação |
+|---|---|---|
+| **Dono do dado** (*data owner*) | **Executivo sênior** do negócio com **responsabilidade final** por um conjunto de dados: decide **classificação, nível de proteção, acesso e retenção** | Ex.: o diretor financeiro é dono dos registros financeiros; o de RH, dos dados dos funcionários. **Nunca é a TI** |
+| **Custodiante** (*data custodian*) | Faz a **gestão técnica diária** dos sistemas onde os dados ficam (administradores de sistemas, bancos, nuvem). **Implementa** [criptografia](../../glossario/#criptografia), [controle de acesso](../../glossario/#controle-de-acesso), [backup](../../glossario/#backup) e monitoramento | **Não decide** classificação nem acesso |
+| ***Steward*** (zelador) | Cuida da **qualidade, exatidão e consistência** dos dados e **metadados**: rotulagem correta e documentação | Foco em qualidade e governança |
+| **Operador** (*data operator*) | Executa **operações específicas** sobre os dados, **sob a direção do controlador** | O "braço" que faz o dado fluir |
+| **Controlador** (*data controller*) | A **entidade que decide por que e como** os dados pessoais são tratados (definida pela GDPR). Obtém o **consentimento**, atende aos **pedidos dos titulares**, publica avisos de privacidade e **comunica violações** | A responsabilidade legal **não se delega** |
+| **Suboperador** (*subprocessor*) | **Quarta parte** contratada pelo operador para ajudar no tratamento (ex.: a nuvem usada por um CRM em [SaaS](../../glossario/#iaas-paas-e-saas)) | O controlador precisa ser **informado** (às vezes, aprovar) e as obrigações **descem por contrato** (acordo de tratamento de dados) |
+
+### Correspondência com a LGPD
+
+| GDPR / guia | **[LGPD](../../glossario/#lgpd)** (Lei 13.709/2018) |
+|---|---|
+| Controlador (*controller*) | **Controlador** |
+| Operador (*processor*) | **Operador** |
+| Responsável pela proteção (DPO) | **Encarregado** (canal com titulares e a **ANPD**) |
+| Titular dos dados | **Titular** |
+
+<Caixa tipo="pegadinha">
+
+**A responsabilidade do controlador não passa ao operador nem ao suboperador.** Ele pode **terceirizar o trabalho, mas não a responsabilidade**. E o **dono do dado é um executivo de negócio**, não a TI, pois a TI não entende o suficiente o significado do dado para classificá-lo.
+
+</Caixa>
+
+<Caixa tipo="analogia">
+
+Em um **banco de sangue**: o **diretor médico** é o **dono** (decide regras), o **time de logística** é o **custodiante** (guarda e refrigera), o **responsável pela qualidade** é o ***steward*** e o **hospital que decide para que usar** é o **controlador**.
+
+</Caixa>
+
+## 2. Manuseio de dados
+
+O manuseio é a **ponte entre política e prática**: onde o dado fica, como é identificado e para onde pode ir.
+
+### Endpoints
+
+**Endpoint** é qualquer dispositivo que **cria, guarda, processa ou transmite** dados: notebooks, celulares, desktops virtuais, dispositivos [IoT](../../glossario/#iot). É onde **mais ocorrem vazamentos**. Controles: **[DLP](../../glossario/#dlp)** no endpoint, criptografia de disco completo, gestão de dispositivos móveis ([MDM](../../glossario/#mdm-e-mam)), controle de mídia removível e [EDR](../../glossario/#edr).
+
+### Marcação e rotulagem
+
+Anexa ao dado um **rótulo visível ou legível por máquina** que identifica sua **classificação e as regras de manuseio**.
+
+| Tipo | Exemplo |
+|---|---|
+| **Visível** | Marcas d'água, cabeçalhos, banners |
+| **Legível por máquina** | **Metadados** aplicados por ferramentas (como o Microsoft Purview) que **acompanham o arquivo** e disparam controles automáticos: criptografia, bloqueio de impressão |
+
+### *Geofencing*
+
+Usa **fronteiras geográficas** para controlar de onde os dados podem ser acessados ou onde podem ficar.
+
+| Tipo | O que controla |
+|---|---|
+| **Baseado em acesso** | Só permite **logins e conexões de regiões aprovadas**, cortando o tráfego de ataque de outras áreas |
+| **Baseado em armazenamento** | Garante que o dado **resida fisicamente em regiões aprovadas**, para cumprir a **[soberania de dados](../../glossario/#soberania-de-dados)** (regiões de nuvem soberana) |
+
+### Localização × posicionamento
+
+| | **Localização** (*data location*) | **Posicionamento** (*data placement*) |
+|---|---|---|
+| **O que é** | **Onde o dado realmente está**, física ou logicamente | **A decisão deliberada** de onde pôr cada dado |
+| **Por que importa** | As **leis do país** onde ele reside se aplicam. Guardar dados de europeus em um *datacenter* dos EUA submete você às duas leis. É preciso saber onde estão **cópias primárias, backups e caches** | Dado muito sensível vai para locais **muito protegidos e monitorados**; o menos sensível, para armazenamento **econômico**, o que **reduz a [superfície de ataque](../../glossario/#superfície-de-ataque)** para o que mais vale |
+
+<Caixa tipo="exemplo">
+
+Uma empresa de pagamentos define que **dados de cartão** (classificação restrita) ficam apenas em **regiões brasileiras** (*geofencing* de armazenamento), com rótulos de metadados que **bloqueiam o envio por e-mail**. O acesso administrativo só é permitido de **países autorizados** (*geofencing* de acesso). O DLP dos notebooks impede cópias para pendrives. A equipe de qualidade de dados (***steward***) revisa os rótulos, e o diretor da área (**dono**) aprova as regras.
+
+</Caixa>
+
+## 3. Pegadinhas
+
+<Caixa tipo="pegadinha">
+
+- **Dono = decide; custodiante = executa.** O custodiante não classifica.
+- **Controlador decide o porquê e o como;** o operador trata **por ordem do controlador**.
+- **Suboperador** é contratado pelo **operador**, e o controlador deve ser avisado.
+- **Localização × posicionamento:** onde **está** × onde se **decide pôr**.
+- **Dois tipos de *geofencing*:** acesso (de onde conecta) e armazenamento (onde reside).
+- **Endpoints** concentram os vazamentos.
+
+</Caixa>
+
+<Caixa tipo="prova">
+
+**Executivo com responsabilidade final e que define a classificação:** **dono**. **Administrador do banco que aplica criptografia e backup:** **custodiante**. **Quem decide por que e como tratar dados pessoais:** **controlador**. **Terceiro contratado pelo operador:** **suboperador**. **Metadado que acompanha o arquivo e aciona controles:** **rotulagem legível por máquina**. **Bloquear logins de outros países:** ***geofencing* de acesso**. **Dado de europeu em datacenter americano:** problema de **localização** (leis de dois países).
+
+</Caixa>
+
+## 4. Como isso se liga
+
+- O dono define a [classificação](../dados-tipos-estados-classificacao/); a rotulagem a materializa.
+- A localização liga-se à [soberania de dados](../consideracoes-tecnicas-negocio/) e ao [modelo de nuvem](../modelos-nuvem/).
+- Os papéis aparecem na [conformidade](../dados-ciclo-vida-conformidade/) e na gestão do programa, no domínio 5; o DLP nos endpoints depende da [gestão de endpoints](../../ameacas/vetores-navegador-rede-acesso-endpoint/).
+
+## 5. Teste rápido
+
+<Teste pergunta="Qual a diferença entre dono e custodiante dos dados?">
+
+O **dono** (executivo de negócio) **decide** classificação, acesso e retenção. O **custodiante** (TI) **implementa** os controles técnicos, sem decidir.
+
+</Teste>
+
+<Teste pergunta="Certo ou errado: o controlador pode transferir ao operador a responsabilidade legal pelos dados.">
+
+**Errado.** Pode transferir o **trabalho**, mas **não a responsabilidade**.
+
+</Teste>
+
+<Teste pergunta="O que diferencia localização e posicionamento de dados?">
+
+**Localização** é **onde o dado realmente está** (e as leis que se aplicam). **Posicionamento** é a **decisão** de onde colocar cada tipo de dado.
+
+</Teste>
+
+<Teste pergunta="Quais são os dois tipos de geofencing?">
+
+**Baseado em acesso** (de onde se pode conectar) e **baseado em armazenamento** (onde o dado pode residir).
+
+</Teste>
+
+<Referencias
+	videos={[
+		{
+			titulo: 'Professor Messer — Data Roles and Responsibilities (SY0-701)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/data-roles-and-responsibilities-sy0-701/',
+			nota: 'em inglês; vídeo do SY0-701, teoria equivalente',
+		},
+	]}
+	links={[
+		{ titulo: 'Lei 13.709/2018 (LGPD)', url: 'https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm' },
+		{ titulo: 'ANPD — Autoridade Nacional de Proteção de Dados', url: 'https://www.gov.br/anpd/pt-br' },
+	]}
+/>

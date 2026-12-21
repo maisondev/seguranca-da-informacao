@@ -1,0 +1,137 @@
+---
+title: Considerações técnicas e de negócio
+description: "Como escolher uma arquitetura: disponibilidade, resiliência, proprietário × código aberto, usabilidade, responsabilidade, computação, energia, recuperação; soberania, classificação, custo, propriedade, ambiente, escala e risco."
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Video from '../../../components/Video.astro';
+import Referencias from '../../../components/Referencias.astro';
+import Teste from '../../../components/Teste.astro';
+
+<Foco objetivo="3.1" item="Technical considerations: Availability, Resilience, Proprietary vs. open source, Usability, Responsibility, Compute, Power requirements, Ease of recovery; Business considerations: Data sovereignty, Data classification, Cost, Ownership, Environmental requirements, Scalability, Risk" concursos="Ligar a palavra-chave do cenário à consideração (LGPD/GDPR = soberania; verba = custo; pico = escala); não existe arquitetura perfeita, só a adequada ao cenário" />
+
+<Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/infrastructure-considerations-sy0-701/" nota="Vídeo do SY0-701; a teoria é equivalente." />
+
+<Caixa tipo="resumo">
+
+- Escolher uma arquitetura é **ponderar** oito fatores **técnicos** e sete de **negócio**. **Não existe arquitetura perfeita**, só a melhor para a carga, o orçamento e o modelo de [ameaça](../../glossario/#ameaça).
+- **Técnicos:** [disponibilidade](../../glossario/#disponibilidade), resiliência, [proprietário](../../glossario/#proprietário-owner) × aberto, usabilidade, responsabilidade, computação, energia, facilidade de recuperação.
+- **Negócio:** [soberania de dados](../../glossario/#soberania-de-dados), classificação, custo, propriedade, ambiente, escalabilidade, [risco](../../glossario/#risco).
+
+</Caixa>
+
+## 1. Considerações técnicas
+
+| Fator | O que avaliar | Como aparece na prova |
+|---|---|---|
+| **Disponibilidade** | Percentual de tempo em que o sistema está no ar, em geral definido no **acordo de nível de serviço** (SLA) | "99,99% de uptime" |
+| **Resiliência** | Capacidade de **absorver falhas e continuar operando**, mesmo degradado: [redundância](../../glossario/#redundância), várias zonas de disponibilidade, *[failover](../../glossario/#failover)* automático, degradação controlada | "continuar funcionando após a falha de um componente" |
+| **Proprietário × código aberto** | **Proprietário:** um fornecedor controla código, correções e licença; há suporte, mas você não verifica o código. **Aberto:** você inspeciona e corrige, mas depende da comunidade, e a governança da [cadeia de suprimentos](../../ameacas/vetores-cadeia-midia-humano/) continua necessária | "auditar o código" × "suporte do fornecedor" |
+| **Usabilidade** | Um controle doloroso leva o usuário ao ***[shadow IT](../../glossario/#shadow-it)***; o projeto mais seguro que ninguém usa é pior que um projeto um pouco menos seguro usado corretamente | "usuários contornam o controle" |
+| **Responsabilidade** | Muda com a arquitetura: no local você cuida de tudo; no [SaaS](../../glossario/#iaas-paas-e-saas), quase tudo (menos dados e identidades) é do provedor. Veja [modelos de nuvem](../modelos-nuvem/) | "quem aplica o [patch](../../glossario/#patch)?" |
+| **Computação** (*compute*) | Capacidade de processamento (CPU, memória, GPU). Cargas como treino de IA pedem GPU ou clusters de alto desempenho | "carga intensiva" |
+| **Energia** | Consumo e **refrigeração**; datacenters antigos podem ser limitados em potência | "limitação de energia" |
+| **Facilidade de recuperação** | Rapidez e confiabilidade para **restaurar o serviço**. Com [IaC](../../glossario/#infraestrutura-como-código-iac), [backups](../../glossario/#backup) automáticos, infraestrutura imutável e *runbooks* testados, reconstrói-se em horas; servidores artesanais levam dias ou semanas | "reconstruir rapidamente" |
+
+### Contas de disponibilidade
+
+A [indisponibilidade](../../glossario/#downtime) anual permitida por um SLA é simples de calcular (um ano tem 525.600 minutos):
+
+| Disponibilidade | Indisponibilidade por ano |
+|---|---|
+| **99%** | cerca de **3,65 dias** |
+| **99,9%** ("três noves") | cerca de **8,76 horas** |
+| **99,99%** ("quatro noves") | cerca de **52,6 minutos** |
+| **99,999%** ("cinco noves") | cerca de **5,26 minutos** |
+
+Mesmo com um SLA excelente, **planeje a falha rara do provedor**.
+
+## 2. Considerações de negócio
+
+| Fator | O que significa | Pista de cenário |
+|---|---|---|
+| **Soberania de dados** | Os dados obedecem **às leis do país onde estão armazenados**. Atender europeus pode exigir *datacenters* na UE ([GDPR](../../glossario/#hipaa-gdpr-e-pci-dss)); leis de localização existem em países como China, Rússia e Canadá, e por isso há regiões como Frankfurt | "[LGPD](../../glossario/#lgpd)", "GDPR", "jurisdição", "dentro do país" |
+| **Classificação de dados** | O rótulo de sensibilidade define a proteção: material público pode ficar em uma CDN pública; dados ultrassecretos exigem rede **isolada e fisicamente segmentada**. Veja [classificações](../dados-tipos-estados-classificacao/) | "público", "confidencial", "ultrassecreto" |
+| **Custo** | A nuvem troca **investimento inicial (CapEx)** por **despesa contínua (OpEx)**, que pode explodir ("choque da fatura"). O local exige muito capital, mas é mais previsível. Compare o **custo total de propriedade** (TCO) durante a vida útil | "orçamento", "CapEx", "OpEx" |
+| **Propriedade** | Quem é dono **dos dados, da infraestrutura e das configurações**. No SaaS, o provedor é dono da plataforma e você, dos dados; na comunitária, é compartilhada; no privado local, tudo é seu. Define **quem faz backup, resposta a [incidentes](../../glossario/#incidente) e responde legalmente** | "quem é o dono?" |
+| **Ambiente** | O **ambiente físico** (temperatura, umidade, poeira, vibração pode exigir equipamento reforçado) e o **[impacto](../../glossario/#impacto) ambiental** (energia e emissões, hoje objeto de divulgação regulatória) | "chão de fábrica", "calor", "carbono" |
+| **Escalabilidade** | Capacidade de crescer com a demanda. **Vertical:** aumentar um sistema (mais CPU e RAM). **Horizontal:** adicionar mais sistemas atrás de um balanceador | "pico", "sazonal", "crescimento" |
+| **Risco** | Cada escolha muda o perfil de risco: a nuvem pública acrescenta **queda do provedor** e **multilocação**; o local, **dano físico** e correção mais lenta; o híbrido, **risco na fronteira**. Vale o risco residual que o negócio aceita (NIST 800-37 e ISO 31000 pedem avaliação explícita) | "apetite a risco" |
+
+<Caixa tipo="analogia">
+
+Escolher a arquitetura é como **escolher um meio de transporte**: o avião é rápido (nuvem pública escalável), mas depende de aeroporto e preço da passagem; o carro próprio dá controle (local), mas você paga manutenção e estacionamento. **Não existe o melhor, só o certo para a viagem**.
+
+</Caixa>
+
+<Caixa tipo="exemplo">
+
+Uma startup de saúde vai lançar um aplicativo no Brasil com dados de pacientes. Precisa **escalar rápido** (escalabilidade), tem **verba limitada** (custo, favorecendo OpEx), e a **LGPD** exige cuidado com dados de saúde (soberania e classificação). Escolha provável: **nuvem pública em região brasileira**, com **[criptografia](../../glossario/#criptografia)**, **IaC** (facilidade de recuperação) e contrato claro de **responsabilidade**.
+
+</Caixa>
+
+## 3. Pegadinhas
+
+<Caixa tipo="pegadinha">
+
+- **Não existe a melhor arquitetura**: a resposta depende do cenário.
+- **Disponibilidade × resiliência:** a primeira é o **percentual de tempo no ar**; a segunda é a **capacidade de absorver falhas**.
+- **Soberania × classificação:** soberania é sobre **a lei do país**; classificação é sobre a **sensibilidade do dado**.
+- **Vertical × horizontal:** vertical = **mais potência em um sistema**; horizontal = **mais sistemas**.
+- **Código aberto não é "mais seguro por padrão"**: pode ser inspecionado, mas precisa de governança.
+- **Segurança que ninguém usa** leva ao *shadow IT*.
+
+</Caixa>
+
+<Caixa tipo="prova">
+
+**GDPR, LGPD ou jurisdição:** **soberania de dados**. **"Top secret" ou "público":** **classificação**. **CapEx × OpEx:** **custo**. **Pico sazonal:** **escalabilidade** (horizontal com balanceador). **Quem é o dono do dado e responde:** **propriedade**. **"Reconstruir em horas":** **facilidade de recuperação** (IaC). **"99,99%":** **disponibilidade**.
+
+</Caixa>
+
+## 4. Como isso se liga
+
+- Essas considerações escolhem entre os [modelos de nuvem](../modelos-nuvem/) e a [infraestrutura local](../iac-microsservicos-ot/).
+- A classificação é aprofundada em [tipos, estados e classificação de dados](../dados-tipos-estados-classificacao/).
+- Recuperação, redundância e custo se encontram na [resiliência](../resiliencia-sites-redundancia/).
+- A análise de risco que fecha a decisão é do domínio 5.
+
+## 5. Teste rápido
+
+<Teste pergunta="Qual a diferença entre disponibilidade e resiliência?">
+
+**Disponibilidade** é o percentual de tempo em que o sistema está no ar. **Resiliência** é a capacidade de **absorver falhas e continuar operando**, ainda que degradado.
+
+</Teste>
+
+<Teste pergunta="Uma empresa precisa manter dados de clientes europeus na União Europeia. Que consideração de negócio é essa?">
+
+**Soberania de dados**: os dados ficam sujeitos às leis do país (ou bloco) onde estão armazenados.
+
+</Teste>
+
+<Teste pergunta="Qual a diferença entre escalar vertical e horizontalmente?">
+
+**Vertical:** aumentar um sistema (mais CPU e memória). **Horizontal:** adicionar mais sistemas atrás de um balanceador de carga.
+
+</Teste>
+
+<Teste pergunta="Certo ou errado: um SLA de 99,99% significa cerca de 52 minutos de indisponibilidade por ano.">
+
+**Certo.** É 0,01% de 525.600 minutos, cerca de 52,6 minutos.
+
+</Teste>
+
+<Referencias
+	videos={[
+		{
+			titulo: 'Professor Messer — Infrastructure Considerations (SY0-701)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/infrastructure-considerations-sy0-701/',
+			nota: 'em inglês; vídeo do SY0-701, teoria equivalente',
+		},
+	]}
+	links={[
+		{ titulo: 'NIST SP 800-37 — Estrutura de gestão de risco', url: 'https://csrc.nist.gov/pubs/sp/800/37/r2/final' },
+	]}
+/>

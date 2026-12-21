@@ -69,3 +69,26 @@ Ao escrever a página-mãe, **cubra a profundidade completa** (definição, func
 | **2.6** | 15. Ameaças e vulnerabilidades da inteligência artificial | 13 itens |
 
 Ordem de escrita (didática): 2.2 (quem ataca e por quê), 2.1 (como medir), 2.3 e 2.4 (por onde entram), 2.5 (o que se observa) e 2.6.
+
+## Domínio 3 — Arquitetura de segurança (16 páginas)
+
+| Obj. | Página (`arquitetura/`) | Cobre |
+|---|---|---|
+| 3.1 | `modelos-nuvem` | Nuvem, serverless, multicloud, modelos de implantação (privada, pública, híbrida, comunitária), responsabilidade compartilhada |
+| 3.1 | `iac-microsservicos-ot` | IaC, microsserviços, OT, on-premises, rede isolada (*air-gapped*) |
+| 3.1 | `segmentacao` | Segmentação lógica e física |
+| 3.1 | `consideracoes-tecnicas-negocio` | Disponibilidade, resiliência, proprietário × aberto, usabilidade, computação, energia, recuperação; soberania, classificação, custo, propriedade, ambiente, escala, risco |
+| 3.2 | `infraestrutura-zonas` | Posicionamento de dispositivos, zonas de segurança, superfície de ataque, diversidade, modos de falha |
+| 3.2 | `zero-trust-arquitetura` | Zero Trust na prática (liga a `fundamentos/zero-trust`, página-mãe) |
+| 3.2 | `comunicacao-acesso-seguro` | VPN, acesso remoto, túnel, mensagens E2E, gestão fora de banda, transferência de arquivos, SSE |
+| 3.2 | `gestao-identidade` | gMSA, contas de menor privilégio, *privilege creep* |
+| 3.3 | `dados-tipos-estados-classificacao` | Estruturado × não estruturado, estados, classificações |
+| 3.3 | `dados-metodos-protecao` | Mascaramento, hash, filtragem, tokenização, criptografia, transposição, desidentificação, ofuscação |
+| 3.3 | `dados-papeis-manuseio` | Papéis, marcação, geofencing, localização |
+| 3.3 | `dados-ciclo-vida-conformidade` | Ciclo de vida e tipos de dado regulados |
+| 3.4 | `resiliencia-sites-redundancia` | Sites quente/morno/frio, diversidade de plataforma, redundância, energia, armazenamento |
+| 3.4 | `resiliencia-backups` | Retenção, imutabilidade, escopo, teste de restauração |
+| 3.4 | `resiliencia-testes-dr-bc` | Failover, simulação, DR, BC, planejamento de capacidade |
+| 3.4 | `resiliencia-metricas` | RTO, RPO, MTTR, MTBF |
+
+Temas repetidos (página-mãe já existe ou fica em um só lugar): Zero Trust (`fundamentos/zero-trust`), hash e criptografia (`fundamentos/cripto-*`), menor privilégio (`fundamentos/menor-privilegio`), classificação de dados (3.3, citada em 3.1).

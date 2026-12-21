@@ -1,0 +1,136 @@
+---
+title: "Métricas de recuperação: RTO, RPO, MTTR e MTBF"
+description: "RTO e RPO (metas do negócio), MTTR e MTBF (medidas de desempenho), a fórmula da disponibilidade e como as quatro métricas se relacionam."
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Video from '../../../components/Video.astro';
+import Referencias from '../../../components/Referencias.astro';
+import Teste from '../../../components/Teste.astro';
+import DiagramaRpoRto from '../../../components/DiagramaRpoRto.astro';
+
+<Foco objetivo="3.4" item="Recovery metrics: Recovery time objective (RTO), Recovery point objective (RPO), Mean time to repair (MTTR), Mean time between failures (MTBF)" concursos="RTO = tempo fora do ar tolerável; RPO = dado que se aceita perder; metas × medidas; MTTR deve ser menor que o RTO; disponibilidade = MTBF / (MTBF + MTTR)" />
+
+<Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/business-impact-analysis-sy0-701/" nota="Vídeo do SY0-701 sobre análise de impacto no negócio, que fundamenta o RTO e o RPO." />
+
+<Caixa tipo="resumo">
+
+- **[RTO](../../glossario/#rto-e-rpo)** (*recovery time objective*): **tempo máximo** que uma função pode ficar fora do ar. **RPO** (*recovery point objective*): **quantidade máxima de dados** que se aceita perder, medida em tempo.
+- **[MTTR](../../glossario/#mttr-e-mtbf)** (tempo médio de reparo) e **MTBF** (tempo médio entre falhas) **medem** o desempenho real.
+- RTO e RPO são **metas** (definidas pelo negócio); MTTR e MTBF são **medições**.
+- **[Disponibilidade](../../glossario/#disponibilidade) = MTBF ÷ (MTBF + MTTR).**
+
+</Caixa>
+
+## 1. RTO e RPO: as metas
+
+<DiagramaRpoRto />
+
+| | **RTO** | **RPO** |
+|---|---|---|
+| **Pergunta** | **Quanto tempo posso ficar parado?** | **Quantos dados posso perder?** |
+| **Direção** | Para **frente**: do desastre até a volta do serviço | Para **trás**: do desastre até o último ponto de dados salvo |
+| **Quem define** | **O negócio**, não a TI | **O negócio**, por sistema |
+| **Efeito no custo** | Quanto **menor**, mais cara a arquitetura de recuperação ([site quente](../../glossario/#site-quente-morno-e-frio), cluster) | Quanto **menor**, mais frequente deve ser a cópia: RPO de 5 minutos exige **replicação contínua**; RPO de 24 horas se atende com **[backup](../../glossario/#backup) noturno** |
+
+Regra prática: a **frequência do backup ou da replicação** deve ser **igual ou menor que o RPO**.
+
+## 2. MTTR e MTBF: as medidas
+
+| | **MTTR** (*mean time to repair*) | **MTBF** (*mean time between failures*) |
+|---|---|---|
+| **O que mede** | Tempo **médio** para **reparar** um sistema que falhou e recolocá-lo em serviço | Tempo **médio entre falhas**: mede a **confiabilidade** |
+| **Cálculo** | Soma dos tempos de reparo ÷ número de [incidentes](../../glossario/#incidente). Ex.: 30 horas de reparo em 10 incidentes = **MTTR de 3 horas** | Quanto **maior**, mais confiável. Um MTBF de **1,5 milhão de horas** descreve a média de uma **grande frota**, **não a vida de uma unidade** |
+| **Uso** | Deve ser **menor que o RTO**, para cumpri-lo de forma consistente | Estimar falhas esperadas e planejar **peças de reposição** e configurações de [RAID](../../glossario/#raid) |
+
+### A fórmula da disponibilidade
+
+**Disponibilidade = MTBF ÷ (MTBF + MTTR)**
+
+Exemplo: MTBF de **999 horas** e MTTR de **1 hora** → 999 ÷ 1.000 = **99,9%**. Para melhorar a disponibilidade: **aumentar o MTBF** (componentes mais confiáveis) ou **reduzir o MTTR** (resposta mais rápida). Compare com os [noves da disponibilidade](../consideracoes-tecnicas-negocio/).
+
+## 3. Como as quatro se relacionam
+
+| Quando | Escolha |
+|---|---|
+| O negócio define o **RTO** | Define o tipo de [site de recuperação](../resiliencia-sites-redundancia/) e o grau de automação |
+| O negócio define o **RPO** | Define a frequência de [backup](../resiliencia-backups/) ou replicação |
+| O **MTTR** medido é **maior que o RTO** | A meta não será cumprida: é preciso automatizar, treinar ou mudar a arquitetura |
+| O **MTBF** é baixo | Mais [redundância](../../glossario/#redundância) (RAID, cluster) e estoque de peças |
+
+<Caixa tipo="analogia">
+
+Em uma **fábrica**: o **RTO** é "a linha pode parar no máximo 2 horas"; o **RPO** é "podemos perder no máximo a produção de 15 minutos"; o **MTTR** é o tempo que a manutenção **realmente leva** para consertar; o **MTBF** é **de quanto em quanto tempo** a máquina costuma quebrar.
+
+</Caixa>
+
+<Caixa tipo="exemplo">
+
+O sistema de pedidos de uma loja tem **RTO de 1 hora** e **RPO de 15 minutos**. Isso exige **replicação a cada poucos minutos** (um backup noturno não serviria) e um **site morno ou quente**. A equipe mede um **MTTR de 3 horas** nas últimas falhas: **acima do RTO**. Conclusão: automatizar o *[failover](../../glossario/#failover)* e treinar a equipe, ou migrar para um **site quente**.
+
+</Caixa>
+
+## 4. Pegadinhas
+
+<Caixa tipo="pegadinha">
+
+- **RTO = tempo parado; RPO = dado perdido.** Os dois são **do negócio**.
+- **Metas × medidas:** RTO e RPO são **objetivos**; MTTR e MTBF são **medições**.
+- **MTTR menor que o RTO;** backup ou replicação **mais frequente que o RPO**.
+- **MTBF alto = confiável**, mas é uma média de frota, não a vida útil de uma peça.
+- **Disponibilidade sobe** com **MTBF maior** ou **MTTR menor**.
+- **RPO de zero** exige replicação síncrona e custa caro.
+
+</Caixa>
+
+<Caixa tipo="prova">
+
+**"Quanto tempo o serviço pode ficar fora do ar":** **RTO**. **"Quantos dados podemos perder":** **RPO**. **Tempo médio que leva para consertar:** **MTTR**. **Confiabilidade, tempo entre quebras:** **MTBF**. **Disponibilidade:** **MTBF ÷ (MTBF + MTTR)**. **Quem define RTO e RPO:** **o negócio**. **RPO de 24 horas:** **backup noturno** basta.
+
+</Caixa>
+
+## 5. Como isso se liga
+
+- O RTO escolhe o [site de recuperação](../resiliencia-sites-redundancia/) e o RPO, a frequência do [backup](../resiliencia-backups/).
+- Os [testes](../resiliencia-testes-dr-bc/) confirmam se o MTTR real cabe no RTO.
+- Os valores vêm da **[análise de impacto](../../glossario/#análise-de-impacto) no negócio** (domínio 5) e do apetite a [risco](../../glossario/#risco).
+
+## 6. Teste rápido
+
+<Teste pergunta="Qual a diferença entre RTO e RPO?">
+
+O **RTO** é o **tempo máximo fora do ar** tolerável. O **RPO** é a **quantidade máxima de dados** que se aceita perder, medida em tempo.
+
+</Teste>
+
+<Teste pergunta="Com MTBF de 999 horas e MTTR de 1 hora, qual é a disponibilidade?">
+
+999 ÷ (999 + 1) = **99,9%**.
+
+</Teste>
+
+<Teste pergunta="Certo ou errado: MTTR e MTBF são metas definidas pelo negócio.">
+
+**Errado.** São **medições** do desempenho real. As **metas** definidas pelo negócio são o **RTO** e o **RPO**.
+
+</Teste>
+
+<Teste pergunta="Um RPO de 5 minutos é compatível com backup noturno?">
+
+**Não.** Exige **replicação contínua** ou cópias muito frequentes. O backup noturno atende a um RPO de cerca de 24 horas.
+
+</Teste>
+
+<Referencias
+	videos={[
+		{
+			titulo: 'Professor Messer — Business Impact Analysis (SY0-701)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/business-impact-analysis-sy0-701/',
+			nota: 'em inglês; vídeo do SY0-701, teoria equivalente',
+		},
+	]}
+	links={[
+		{ titulo: 'NIST SP 800-34 — Guia de planejamento de contingência', url: 'https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final' },
+	]}
+/>

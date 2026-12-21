@@ -1,0 +1,191 @@
+---
+title: "Resiliência: sites, redundância, RAID e energia"
+description: "Sites de recuperação quente, morno e frio, diversidade de plataforma, balanceamento, clusters, autoscaling, alta disponibilidade, multicloud, RAID e redundância de energia (UPS, fonte redundante, gerador)."
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Video from '../../../components/Video.astro';
+import Referencias from '../../../components/Referencias.astro';
+import Teste from '../../../components/Teste.astro';
+import DiagramaSitesRecuperacao from '../../../components/DiagramaSitesRecuperacao.astro';
+
+<Foco objetivo="3.4" item="Site considerations: Hot, Cold, Warm, Environmental; Platform diversity; Redundancy strategies and solutions: Load balancing, Clustering, Autoscaling, High availability, Multicloud systems, Power (UPS, RPS, Power generator, Surge protector); Storage" concursos="Hot × warm × cold (custo × tempo, decide o RTO); dispersão geográfica; balanceamento × cluster; os noves; RAID 0, 1, 5, 6 e 10 e que RAID não é backup; UPS × gerador × protetor de surtos" />
+
+<Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/resiliency-sy0-701/" nota="Vídeo do SY0-701; a teoria é equivalente." />
+
+<Caixa tipo="resumo">
+
+- **Resiliência** é a capacidade de **continuar operando ou se recuperar rápido** diante de falha de hardware, queda de energia, [ransomware](../../glossario/#ransomware), desastre ou queda de provedor. **Recuperação** é o que se faz **depois** para voltar ao normal. A premissa: **algo vai falhar**.
+- **Sites:** **quente** (minutos, mais caro), **morno** (horas a dias) e **frio** (semanas, mais barato).
+- **[Redundância](../../glossario/#redundância):** balanceamento, cluster, autoscaling, alta [disponibilidade](../../glossario/#disponibilidade), [multicloud](../../glossario/#multicloud), [RAID](../../glossario/#raid) e energia em camadas.
+- **Diversidade de plataforma:** fornecedor, hardware e virtualização diferentes, para não ter um ponto único de falha.
+
+</Caixa>
+
+## 1. Sites de recuperação
+
+Um **site de recuperação** é um local alternativo para onde se faz o *[failover](../../glossario/#failover)* quando o site principal cai.
+
+<DiagramaSitesRecuperacao />
+
+| | **Quente** (*hot*) | **Morno** (*warm*) | **Frio** (*cold*) |
+|---|---|---|---|
+| **O que tem** | Instalação **totalmente equipada e operante**, espelhando o principal **em tempo real**: servidores, aplicações e dados replicados | Prédio, energia, rede e **a maior parte do hardware**; dados não sempre atuais, sistemas não totalmente configurados | **Só o mínimo**: prédio, energia e controles ambientais, **sem servidores nem dados** |
+| **Tempo de recuperação** | **Minutos** | **Horas a dias** | **Semanas** |
+| **Custo** | **O mais caro** (você paga por tudo em dobro) | Intermediário | **O mais barato** |
+
+A escolha é uma troca entre **custo e tempo**, decidida pelo **[RTO](../../glossario/#rto-e-rpo)** (veja [métricas de recuperação](../resiliencia-metricas/)).
+
+### Considerações ambientais
+
+A principal é a **dispersão geográfica**: o site de recuperação deve ficar **longe o bastante** do principal para que **o mesmo desastre não atinja os dois**. Avalie também: **clima local**, **energia confiável**, acesso a **vários provedores de internet**, **atividade sísmica**, **ambiente regulatório** e **[soberania de dados](../../glossario/#soberania-de-dados)**, se houver operação internacional.
+
+### Sites na nuvem
+
+A nuvem resolve boa parte disso ao implantar em **várias regiões e zonas de disponibilidade**: o **[site quente](../../glossario/#site-quente-morno-e-frio) virtual** tem cargas replicadas e instantâneas; o **morno virtual**, dados replicados e cargas ampliadas antes do uso; o **frio virtual**, só dados e configuração, com cargas ativadas após o desastre. **A nuvem também cai:** a dispersão geográfica e de provedor continua importando.
+
+## 2. Diversidade de plataforma
+
+Usar **várias plataformas tecnológicas** para evitar que tudo dependa de um **ponto único de falha** e reduzir o [risco](../../glossario/#risco) da **[cadeia de suprimentos](../../glossario/#ataque-à-cadeia-de-suprimentos)**.
+
+| Tipo | Como é | Exemplo |
+|---|---|---|
+| **De fornecedor** | Mais de um fornecedor de software ou nuvem para serviços críticos | AWS, Azure e Google Cloud; mistura de Windows e Linux |
+| **De hardware** | Equipamentos de mais de um fabricante | Switches Cisco, Juniper, Arista; servidores Dell e HP |
+| **De virtualização** | Mais de um hipervisor ou plataforma de contêineres | VMware vSphere, Hyper-V, Kubernetes |
+
+**Contrapartida:** mais complexidade e custo (treinamento, contratos, peças de reposição, testes de [patch](../../glossario/#patch)). Usa-se **seletivamente**, onde o risco de negócio justifica (cargas críticas, ferramentas de segurança). É o mesmo raciocínio da [diversidade da infraestrutura](../infraestrutura-zonas/).
+
+## 3. Estratégias de redundância
+
+| Estratégia | O que é | Observação |
+|---|---|---|
+| **Balanceamento de carga** | Distribui as requisições entre **vários servidores** para nenhum se sobrecarregar. O balanceador (*load balancer*) escolhe o servidor por um algoritmo (**round-robin**, **menos conexões**, **ponderado**) e **retira os que falham** | Servidores **independentes** |
+| **Cluster** | Une servidores para agirem como **um sistema lógico**, que **compartilha estado** e faz *failover*. **Ativo-passivo:** um trabalha e o outro espera. **Ativo-ativo:** ambos dividem a carga e assumem o tráfego um do outro | Servidores **coordenados** |
+| **Autoscaling** | **Adiciona ou remove recursos automaticamente** conforme a demanda, por limiares (CPU acima de 70%, tempo de resposta acima de 200 ms). Típico de nuvem (AWS Auto Scaling, Azure VM Scale Sets, Kubernetes HPA) | Cuidado: escala descontrolada gera **contas altas** |
+| **Alta disponibilidade (HA)** | **Meta de projeto** para minimizar a [indisponibilidade](../../glossario/#downtime), medida em **noves**. Resulta da **combinação** das demais estratégias | Veja a tabela dos noves |
+| **Sistemas multicloud** | Distribui cargas entre **mais de um provedor**, para que a queda de um não pare o negócio; evita *lock-in* | Complexidade em identidade, rede, monitoramento e custos |
+
+| Disponibilidade | Indisponibilidade por ano |
+|---|---|
+| 99,9% (três noves) | ~ 8,7 horas |
+| 99,99% (quatro noves) | ~ 52 minutos |
+| 99,999% (cinco noves), padrão-ouro | ~ 5 minutos |
+
+<Caixa tipo="pegadinha">
+
+**Balanceamento × cluster:** o balanceador distribui tráfego entre servidores **independentes**; o cluster coordena servidores que **compartilham estado** e assumem um o lugar do outro. As arquiteturas modernas **combinam os dois**.
+
+</Caixa>
+
+## 4. Redundância de armazenamento (RAID)
+
+**RAID** (*Redundant Array of Independent Disks*) combina vários discos em **um volume lógico**, usando **espelhamento**, **distribuição** (*striping*) e **paridade**.
+
+| Nível | Técnica | Mínimo de discos | Tolera | Capacidade útil | Palavra-chave |
+|---|---|---|---|---|---|
+| **RAID 0** | Distribuição, **sem paridade** | 2 | **Nenhuma falha** (perder um disco perde tudo) | Total | *Striping*; desempenho |
+| **RAID 1** | **Espelhamento** | 2 (exatamente) | 1 disco | Metade | *Mirroring* |
+| **RAID 5** | Distribuição com **paridade** | 3 | **1 disco** (reconstrói a partir da paridade; reconstrução longa em discos grandes) | Perde 1 disco | Paridade |
+| **RAID 6** | Distribuição com **dupla paridade** | 4 | **2 discos** simultâneos | Perde 2 discos | Dupla paridade; padrão em matrizes grandes |
+| **RAID 10** (1+0) | **Conjunto distribuído de pares espelhados** | 4 (número par) | Vários discos, **desde que não se percam os dois do mesmo par** | Metade | Velocidade + tolerância |
+
+<Caixa tipo="pegadinha">
+
+**RAID não é [backup](../../glossario/#backup).** Ele protege contra **falha de disco**, não contra exclusão acidental, malware (o ransomware é cifrado e **espelhado em todos os discos**) nem desastre do local. Veja os [backups](../resiliencia-backups/).
+
+</Caixa>
+
+## 5. Redundância de energia
+
+| Componente | O que faz | Detalhes |
+|---|---|---|
+| **Protetor de surtos** (*surge protector*) | Protege contra **picos de tensão breves** (raios, falha de transformador, retorno da energia), desviando o excesso | **Sem bateria**: não mantém nada ligado em queda. Uma régua comum **não protege** |
+| **[UPS](../../glossario/#ups)** (nobreak) | **Bateria** que condiciona a energia e fornece energia **instantânea** em emergência | Dura em geral **5 a 30 minutos**: suficiente para uma oscilação, para desligar com segurança ou para **ligar a ponte até o gerador** |
+| **Fonte redundante** (RPS) | **Segunda fonte** dentro do mesmo servidor; qualquer uma sustenta a carga | Para valer, deve estar em **circuitos separados**, com **UPS** e alimentações distintas |
+| **Gerador** | Converte combustível (diesel, propano, gás) em energia, para **quedas longas** (horas a semanas) | Leva **30 a 60 segundos** para assumir após o UPS; roda enquanto houver combustível |
+
+Um bom datacenter usa as **quatro camadas**: protetor de surtos e condicionamento, fontes redundantes, UPS e gerador.
+
+<Caixa tipo="analogia">
+
+A energia é uma **corrida de revezamento**: o **UPS** corre os primeiros metros (rápido, mas cansa em minutos), e o **gerador** assume a corrida longa, depois de aquecer. O **protetor de surtos** é o **guarda-chuva** que só serve enquanto a energia está chegando.
+
+</Caixa>
+
+<Caixa tipo="exemplo">
+
+Uma operadora de pagamentos exige **RTO de 5 minutos**: usa um **site quente** em outra região, **cluster ativo-ativo** com balanceador, **RAID 10** nos servidores de banco, **fontes redundantes** em circuitos separados, **UPS** e **gerador**, e **autoscaling** para picos. O **RAID** cuida da falha de disco, e **[backups imutáveis](../../glossario/#backup-imutável)** cuidam de ransomware.
+
+</Caixa>
+
+## 6. Pegadinhas
+
+<Caixa tipo="pegadinha">
+
+- **Quente = minutos e caro; frio = semanas e barato.** O **RTO** decide.
+- **Dispersão geográfica** é a palavra-chave dos aspectos ambientais.
+- **UPS ≠ protetor de surtos ≠ régua:** só o UPS tem bateria.
+- **UPS = minutos; gerador = longo prazo** (assume em 30 a 60 s).
+- **RAID 0 não tem redundância.** RAID 5 tolera 1 disco; RAID 6, 2; RAID 1 e 10 espelham.
+- **RAID não é backup.**
+- **Diversidade de plataforma:** de fornecedor, de hardware e de virtualização.
+
+</Caixa>
+
+<Caixa tipo="prova">
+
+**Recuperar em minutos, com custo alto:** **site quente**. **Só prédio e energia:** **site frio**. **Distribuir tráfego entre servidores:** **balanceamento**. **Servidores que compartilham estado e assumem um do outro:** **cluster**. **Aumentar ou reduzir recursos por demanda:** **autoscaling**. **Quatro noves:** ~52 minutos por ano. **Espelhamento:** **RAID 1**. **Paridade dupla:** **RAID 6**. **Bateria por poucos minutos:** **UPS**; **queda longa:** **gerador**.
+
+</Caixa>
+
+## 7. Como isso se liga
+
+- A [recuperação](../resiliencia-metricas/) mede o que esses sites e redundâncias entregam; os [backups](../resiliencia-backups/) cobrem o que a redundância não cobre.
+- O [multicloud](../modelos-nuvem/) e a [diversidade](../infraestrutura-zonas/) servem à resiliência; a [capacidade](../resiliencia-testes-dr-bc/) deve prever a falha.
+- A [disponibilidade](../consideracoes-tecnicas-negocio/) (os noves) e o dimensionamento fecham o raciocínio.
+
+## 8. Teste rápido
+
+<Teste pergunta="Que fator decide entre site quente, morno ou frio?">
+
+O **RTO** (o tempo máximo tolerável fora do ar): quanto menor, mais rápido e mais caro o site.
+
+</Teste>
+
+<Teste pergunta="Qual a diferença entre balanceamento de carga e cluster?">
+
+O **balanceamento** distribui tráfego entre servidores **independentes**. O **cluster** coordena servidores que **compartilham estado** e assumem um o lugar do outro.
+
+</Teste>
+
+<Teste pergunta="Certo ou errado: RAID 5 protege contra ransomware.">
+
+**Errado.** RAID protege contra **falha de disco**, mas o ransomware é cifrado e espelhado em todos os discos. Só **backups** (imutáveis) protegem.
+
+</Teste>
+
+<Teste pergunta="Qual a função do UPS e do gerador, e como se complementam?">
+
+O **UPS** dá energia **imediata** por 5 a 30 minutos. O **gerador** assume em 30 a 60 segundos e sustenta **quedas longas**. O UPS faz a ponte até o gerador.
+
+</Teste>
+
+<Referencias
+	videos={[
+		{
+			titulo: 'Professor Messer — Resiliency (SY0-701)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/resiliency-sy0-701/',
+			nota: 'em inglês; vídeo do SY0-701, teoria equivalente',
+		},
+		{
+			titulo: 'Professor Messer — Power Resiliency (SY0-701)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/power-resiliency-sy0-701/',
+			nota: 'em inglês; vídeo do SY0-701, teoria equivalente',
+		},
+	]}
+	links={[
+		{ titulo: 'NIST SP 800-34 — Guia de planejamento de contingência', url: 'https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final' },
+	]}
+/>

@@ -1,0 +1,132 @@
+---
+title: "Backups: retenção, imutabilidade, escopo e teste de restauração"
+description: "Estratégia de backup: retenção (avô-pai-filho), imutabilidade, escopo (completo, incremental e diferencial), teste de restauração e as regras 3-2-1 e 3-2-1-1-0."
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Video from '../../../components/Video.astro';
+import Referencias from '../../../components/Referencias.astro';
+import Teste from '../../../components/Teste.astro';
+
+<Foco objetivo="3.4" item="Backups: Retention, Immutability, Scope, Restoration testing" concursos="Completo × incremental × diferencial (o que se precisa para restaurar); regra 3-2-1 e 3-2-1-1-0; imutabilidade contra ransomware; backup sem teste é só esperança" />
+
+<Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/backups-sy0-701/" nota="Vídeo do SY0-701; a teoria é equivalente." />
+
+<Caixa tipo="resumo">
+
+- **[Backup](../../glossario/#backup)** é uma **cópia** dos dados, guardada em lugar seguro, para restaurar se o original for perdido, corrompido ou sequestrado.
+- Quatro dimensões: **retenção** (por quanto tempo), **[imutabilidade](../../glossario/#backup-imutável)** (não pode ser alterado nem apagado), **escopo** (quanto se copia) e **teste de restauração**.
+- **[Regra 3-2-1](../../glossario/#regra-3-2-1):** 3 cópias, 2 tipos de mídia, 1 fora do local. **3-2-1-1-0:** + 1 imutável + 0 erros na restauração.
+
+</Caixa>
+
+## 1. Retenção
+
+**Retenção** é **por quanto tempo** o backup é mantido antes de ser apagado ou sobrescrito, definida por **leis, contratos e tolerância a [risco](../../glossario/#risco)**. Um padrão clássico é o esquema **avô-pai-filho** (*grandfather-father-son*): **diários** por pouco tempo, **semanais** por mais tempo e **mensais ou anuais** por muito tempo. Veja a [retenção no ciclo de vida dos dados](../dados-ciclo-vida-conformidade/).
+
+## 2. Imutabilidade
+
+Um **backup imutável** **não pode ser alterado nem apagado depois de gravado**, **nem por um administrador**, até o fim de um período de retenção definido.
+
+É decisivo contra **[ransomware](../../glossario/#ransomware)**, que hoje **ataca a infraestrutura de backup** primeiro. Tecnologias: **AWS S3 Object Lock**, armazenamento imutável do Azure Blob e equipamentos **[WORM](../../glossario/#worm)** (*write once, read many*).
+
+## 3. Escopo: completo, incremental e diferencial
+
+| Tipo | O que copia | Backup | Restauração | Como lembrar |
+|---|---|---|---|---|
+| **Completo** (*full*) | **Tudo** o que foi selecionado, a cada vez | **Mais lento**, usa mais espaço | **Rápida** (só ele) | "Tudo sempre" |
+| **Incremental** | Só o que **mudou desde o último backup de qualquer tipo** | **Rápido e pequeno** | **Mais lenta**: precisa do último completo **+ todos os incrementais, em ordem** | "Mudou desde o último" |
+| **Diferencial** | Tudo o que **mudou desde o último completo** | Cresce a cada dia | Precisa do último completo **+ só o último diferencial** | "Mudou desde o completo" |
+
+**Trocas:** **completo + incremental** otimiza o **tempo de backup** (e deixa a restauração mais lenta); **completo + diferencial** otimiza a **restauração**.
+
+<Caixa tipo="exemplo">
+
+Completo no domingo. Uma falha na **quinta-feira**: com **incrementais diários**, restauram-se o completo de domingo **+ segunda + terça + quarta** (e quinta, se houve); com **diferenciais**, o completo de domingo **+ só o diferencial de quarta**. Menos peças = restauração mais rápida e menos pontos de falha.
+
+</Caixa>
+
+## 4. Teste de restauração
+
+É o exercício **regular e deliberado** de retirar dados de um backup, restaurá-los em um sistema real ou de teste e **verificar que estão íntegros e utilizáveis**. Deve ocorrer **em um calendário** (mensal ou trimestral) e cobrir uma **amostra representativa**, porque fitas falham, contas de nuvem são mal configuradas e softwares geram arquivos corrompidos sem avisar.
+
+**Um backup que nunca foi testado é só uma esperança.**
+
+## 5. As regras 3-2-1 e 3-2-1-1-0
+
+| Regra | Significado |
+|---|---|
+| **3-2-1** | **3** cópias dos dados, em **2** tipos de mídia diferentes, com **1** cópia **fora do local** (*offsite*) |
+| **3-2-1-1-0** | Acrescenta **1** cópia **imutável** (ou isolada, *[air-gapped](../../glossario/#air-gap)*) e **0 erros** nos testes de restauração: responde diretamente ao **ransomware** e à falta de verificação |
+
+<Caixa tipo="analogia">
+
+Guardar documentos importantes: **o original** em casa, **uma cópia** em outro tipo de mídia (nuvem) e **outra** no cofre de um parente em outra cidade (fora do local). A cópia **imutável** é o documento **lacrado em cartório**: ninguém altera, nem você.
+
+</Caixa>
+
+## 6. Pegadinhas
+
+<Caixa tipo="pegadinha">
+
+- **[RAID](../../glossario/#raid) não substitui backup**; replicação também **espalha** a exclusão e o ransomware.
+- **Incremental × diferencial:** o incremental parte do **último backup de qualquer tipo**; o diferencial, do **último completo**.
+- **Restaurar incremental exige a cadeia inteira**, em ordem.
+- **Imutabilidade** é a palavra-chave contra ransomware que mira os backups.
+- **Backup sem teste de restauração não é confiável.**
+- **3-2-1:** 3 cópias, 2 mídias, 1 fora do local.
+
+</Caixa>
+
+<Caixa tipo="prova">
+
+**Restaurar mais rápido:** completo + **diferencial**. **Backup mais rápido e pequeno:** **incremental**. **Backup que nem o administrador apaga:** **imutável** (Object Lock, WORM). **3 cópias, 2 mídias, 1 fora:** **3-2-1**. **Validar que dá para restaurar:** **teste de restauração**. **Retenção em diário, semanal e mensal:** **avô-pai-filho**.
+
+</Caixa>
+
+## 7. Como isso se liga
+
+- O backup cobre o que o [RAID e a redundância](../resiliencia-sites-redundancia/) não cobrem: exclusão, ransomware e desastre.
+- O **[RPO](../../glossario/#rto-e-rpo)** dita a frequência do backup, e o **RTO**, a velocidade da restauração; veja as [métricas](../resiliencia-metricas/).
+- A restauração é validada nos [testes de resiliência](../resiliencia-testes-dr-bc/); o ransomware está em [ataques de malware](../../ameacas/ataques-malware/).
+
+## 8. Teste rápido
+
+<Teste pergunta="O que é preciso para restaurar com backup incremental e com diferencial?">
+
+**Incremental:** o último completo **+ todos os incrementais**, em ordem. **Diferencial:** o último completo **+ apenas o último diferencial**.
+
+</Teste>
+
+<Teste pergunta="O que significa a regra 3-2-1-1-0?">
+
+**3** cópias, **2** tipos de mídia, **1** fora do local, **1** imutável e **0** erros nos testes de restauração.
+
+</Teste>
+
+<Teste pergunta="Por que a imutabilidade é importante?">
+
+Porque o ransomware ataca os backups: uma cópia que **ninguém consegue alterar ou apagar**, nem um administrador, sobrevive ao ataque.
+
+</Teste>
+
+<Teste pergunta="Certo ou errado: um backup concluído com sucesso garante que a restauração funcionará.">
+
+**Errado.** Só um **teste de restauração** confirma que os dados estão íntegros e utilizáveis.
+
+</Teste>
+
+<Referencias
+	videos={[
+		{
+			titulo: 'Professor Messer — Backups (SY0-701)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/backups-sy0-701/',
+			nota: 'em inglês; vídeo do SY0-701, teoria equivalente',
+		},
+	]}
+	links={[
+		{ titulo: 'CISA — Stop Ransomware (inclui orientações de backup)', url: 'https://www.cisa.gov/stopransomware' },
+		{ titulo: 'NIST SP 800-34 — Guia de planejamento de contingência', url: 'https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final' },
+	]}
+/>

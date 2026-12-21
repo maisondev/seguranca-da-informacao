@@ -1546,11 +1546,13 @@ export const DOMINIOS = [
         "f": [
          {
           "t": "Sem servidor (serverless)",
-          "en": "Serverless"
+          "en": "Serverless",
+          "p": "arquitetura/modelos-nuvem"
          },
          {
           "t": "Multinuvem",
-          "en": "Multicloud"
+          "en": "Multicloud",
+          "p": "arquitetura/modelos-nuvem"
          },
          {
           "t": "Modelos de implantação",
@@ -1558,51 +1560,64 @@ export const DOMINIOS = [
           "f": [
            {
             "t": "Híbrida",
-            "en": "Hybrid"
+            "en": "Hybrid",
+            "p": "arquitetura/modelos-nuvem"
            },
            {
             "t": "Privada",
-            "en": "Private"
+            "en": "Private",
+            "p": "arquitetura/modelos-nuvem"
            },
            {
             "t": "Pública",
-            "en": "Public"
+            "en": "Public",
+            "p": "arquitetura/modelos-nuvem"
            },
            {
             "t": "Comunitária",
-            "en": "Community"
+            "en": "Community",
+            "p": "arquitetura/modelos-nuvem"
            }
-          ]
+          ],
+          "p": "arquitetura/modelos-nuvem"
          },
          {
           "t": "Infraestrutura como código (IaC)",
-          "en": "Infrastructure as Code (IaC)"
+          "en": "Infrastructure as Code (IaC)",
+          "p": "arquitetura/iac-microsservicos-ot"
          }
-        ]
+        ],
+        "p": "arquitetura/modelos-nuvem"
        },
        {
         "t": "Tecnologia operacional (OT)",
-        "en": "OT"
+        "en": "OT",
+        "p": "arquitetura/iac-microsservicos-ot"
        },
        {
         "t": "Infraestrutura local (on-premises)",
-        "en": "On-premises infrastructure"
+        "en": "On-premises infrastructure",
+        "p": "arquitetura/iac-microsservicos-ot"
        },
        {
         "t": "Rede isolada fisicamente (air gap)",
-        "en": "Air-gapped network"
+        "en": "Air-gapped network",
+        "p": "arquitetura/iac-microsservicos-ot"
        },
        {
         "t": "Microsserviços",
-        "en": "Microservices"
+        "en": "Microservices",
+        "p": "arquitetura/iac-microsservicos-ot"
        },
        {
         "t": "Segmentação lógica",
-        "en": "Logical segmentation"
+        "en": "Logical segmentation",
+        "p": "arquitetura/segmentacao"
        },
        {
         "t": "Segmentação física",
-        "en": "Physical segmentation"
+        "en": "Physical segmentation",
+        "p": "arquitetura/segmentacao"
        }
       ]
      },
@@ -1612,37 +1627,46 @@ export const DOMINIOS = [
       "f": [
        {
         "t": "Disponibilidade",
-        "en": "Availability"
+        "en": "Availability",
+        "p": "arquitetura/consideracoes-tecnicas-negocio"
        },
        {
         "t": "Resiliência",
-        "en": "Resilience"
+        "en": "Resilience",
+        "p": "arquitetura/consideracoes-tecnicas-negocio"
        },
        {
         "t": "Proprietário × código aberto",
-        "en": "Proprietary vs. open source"
+        "en": "Proprietary vs. open source",
+        "p": "arquitetura/consideracoes-tecnicas-negocio"
        },
        {
         "t": "Usabilidade",
-        "en": "Usability"
+        "en": "Usability",
+        "p": "arquitetura/consideracoes-tecnicas-negocio"
        },
        {
         "t": "Responsabilidade",
-        "en": "Responsibility"
+        "en": "Responsibility",
+        "p": "arquitetura/consideracoes-tecnicas-negocio"
        },
        {
         "t": "Capacidade de processamento",
-        "en": "Compute"
+        "en": "Compute",
+        "p": "arquitetura/consideracoes-tecnicas-negocio"
        },
        {
         "t": "Requisitos de energia",
-        "en": "Power requirements"
+        "en": "Power requirements",
+        "p": "arquitetura/consideracoes-tecnicas-negocio"
        },
        {
         "t": "Facilidade de recuperação",
-        "en": "Ease of recovery"
+        "en": "Ease of recovery",
+        "p": "arquitetura/consideracoes-tecnicas-negocio"
        }
-      ]
+      ],
+      "p": "arquitetura/consideracoes-tecnicas-negocio"
      },
      {
       "t": "Considerações de negócio",
@@ -1650,33 +1674,41 @@ export const DOMINIOS = [
       "f": [
        {
         "t": "Soberania de dados",
-        "en": "Data sovereignty"
+        "en": "Data sovereignty",
+        "p": "arquitetura/consideracoes-tecnicas-negocio"
        },
        {
         "t": "Classificação de dados",
-        "en": "Data classification"
+        "en": "Data classification",
+        "p": "arquitetura/consideracoes-tecnicas-negocio"
        },
        {
         "t": "Custo",
-        "en": "Cost"
+        "en": "Cost",
+        "p": "arquitetura/consideracoes-tecnicas-negocio"
        },
        {
         "t": "Propriedade (responsável)",
-        "en": "Ownership"
+        "en": "Ownership",
+        "p": "arquitetura/consideracoes-tecnicas-negocio"
        },
        {
         "t": "Requisitos ambientais",
-        "en": "Environmental requirements"
+        "en": "Environmental requirements",
+        "p": "arquitetura/consideracoes-tecnicas-negocio"
        },
        {
         "t": "Escalabilidade",
-        "en": "Scalability"
+        "en": "Scalability",
+        "p": "arquitetura/consideracoes-tecnicas-negocio"
        },
        {
         "t": "Risco",
-        "en": "Risk"
+        "en": "Risk",
+        "p": "arquitetura/consideracoes-tecnicas-negocio"
        }
-      ]
+      ],
+      "p": "arquitetura/consideracoes-tecnicas-negocio"
      }
     ]
    },
@@ -1691,19 +1723,23 @@ export const DOMINIOS = [
       "f": [
        {
         "t": "Posicionamento de dispositivos",
-        "en": "Device placement"
+        "en": "Device placement",
+        "p": "arquitetura/infraestrutura-zonas"
        },
        {
         "t": "Zonas de segurança",
-        "en": "Security zones"
+        "en": "Security zones",
+        "p": "arquitetura/infraestrutura-zonas"
        },
        {
         "t": "Superfície de ataque",
-        "en": "Attack surface"
+        "en": "Attack surface",
+        "p": "arquitetura/infraestrutura-zonas"
        },
        {
         "t": "Diversidade",
-        "en": "Diversity"
+        "en": "Diversity",
+        "p": "arquitetura/infraestrutura-zonas"
        }
       ]
      },
@@ -1713,7 +1749,8 @@ export const DOMINIOS = [
       "f": [
        {
         "t": "Autenticação de usuários",
-        "en": "User authentication"
+        "en": "User authentication",
+        "p": "arquitetura/zero-trust-arquitetura"
        },
        {
         "t": "Gerenciamento de dispositivos",
@@ -1721,19 +1758,24 @@ export const DOMINIOS = [
         "f": [
          {
           "t": "Integridade (saúde) do dispositivo",
-          "en": "Health"
+          "en": "Health",
+          "p": "arquitetura/zero-trust-arquitetura"
          },
          {
           "t": "Inventário",
-          "en": "Inventory"
+          "en": "Inventory",
+          "p": "arquitetura/zero-trust-arquitetura"
          }
-        ]
+        ],
+        "p": "arquitetura/zero-trust-arquitetura"
        },
        {
         "t": "Controle de acesso a aplicações",
-        "en": "Application access control"
+        "en": "Application access control",
+        "p": "arquitetura/zero-trust-arquitetura"
        }
-      ]
+      ],
+      "p": "arquitetura/zero-trust-arquitetura"
      },
      {
       "t": "Comunicação e acesso seguros",
@@ -1741,19 +1783,23 @@ export const DOMINIOS = [
       "f": [
        {
         "t": "Rede privada virtual (VPN)",
-        "en": "Virtual private network (VPN)"
+        "en": "Virtual private network (VPN)",
+        "p": "arquitetura/comunicacao-acesso-seguro"
        },
        {
         "t": "Acesso remoto",
-        "en": "Remote access"
+        "en": "Remote access",
+        "p": "arquitetura/comunicacao-acesso-seguro"
        },
        {
         "t": "Tunelamento",
-        "en": "Tunneling"
+        "en": "Tunneling",
+        "p": "arquitetura/comunicacao-acesso-seguro"
        },
        {
         "t": "Gerenciamento de usuários",
-        "en": "User management"
+        "en": "User management",
+        "p": "arquitetura/comunicacao-acesso-seguro"
        },
        {
         "t": "Acesso de usuários",
@@ -1761,27 +1807,34 @@ export const DOMINIOS = [
         "f": [
          {
           "t": "Menor privilégio",
-          "en": "Least privilege"
+          "en": "Least privilege",
+          "p": "arquitetura/comunicacao-acesso-seguro"
          }
-        ]
+        ],
+        "p": "arquitetura/comunicacao-acesso-seguro"
        },
        {
         "t": "Mensagens com criptografia de ponta a ponta",
-        "en": "End-to-end encrypted messaging"
+        "en": "End-to-end encrypted messaging",
+        "p": "arquitetura/comunicacao-acesso-seguro"
        },
        {
         "t": "Gerenciamento fora de banda",
-        "en": "Out-of-band management"
+        "en": "Out-of-band management",
+        "p": "arquitetura/comunicacao-acesso-seguro"
        },
        {
         "t": "Transferência de arquivos",
-        "en": "File transfer"
+        "en": "File transfer",
+        "p": "arquitetura/comunicacao-acesso-seguro"
        },
        {
         "t": "Borda de serviços de segurança (SSE)",
-        "en": "Security Service Edge (SSE)"
+        "en": "Security Service Edge (SSE)",
+        "p": "arquitetura/comunicacao-acesso-seguro"
        }
-      ]
+      ],
+      "p": "arquitetura/comunicacao-acesso-seguro"
      },
      {
       "t": "Gerenciamento de identidades",
@@ -1789,21 +1842,26 @@ export const DOMINIOS = [
       "f": [
        {
         "t": "Contas de serviço gerenciadas por grupo (gMSAs)",
-        "en": "Group Managed Service Accounts (gMSAs)"
+        "en": "Group Managed Service Accounts (gMSAs)",
+        "p": "arquitetura/gestao-identidade"
        },
        {
         "t": "Contas de acesso com menor privilégio",
-        "en": "Least privilege access accounts"
+        "en": "Least privilege access accounts",
+        "p": "arquitetura/gestao-identidade"
        },
        {
         "t": "Acúmulo de privilégios (privilege creep)",
-        "en": "Privilege creep"
+        "en": "Privilege creep",
+        "p": "arquitetura/gestao-identidade"
        }
-      ]
+      ],
+      "p": "arquitetura/gestao-identidade"
      },
      {
       "t": "Modos de falha",
-      "en": "Failure modes"
+      "en": "Failure modes",
+      "p": "arquitetura/infraestrutura-zonas"
      }
     ]
    },
@@ -1818,13 +1876,16 @@ export const DOMINIOS = [
       "f": [
        {
         "t": "Estruturados",
-        "en": "Structured"
+        "en": "Structured",
+        "p": "arquitetura/dados-tipos-estados-classificacao"
        },
        {
         "t": "Não estruturados",
-        "en": "Unstructured"
+        "en": "Unstructured",
+        "p": "arquitetura/dados-tipos-estados-classificacao"
        }
-      ]
+      ],
+      "p": "arquitetura/dados-tipos-estados-classificacao"
      },
      {
       "t": "Estados dos dados",
@@ -1832,17 +1893,21 @@ export const DOMINIOS = [
       "f": [
        {
         "t": "Dados em repouso",
-        "en": "Data at rest"
+        "en": "Data at rest",
+        "p": "arquitetura/dados-tipos-estados-classificacao"
        },
        {
         "t": "Dados em uso",
-        "en": "Data in use"
+        "en": "Data in use",
+        "p": "arquitetura/dados-tipos-estados-classificacao"
        },
        {
         "t": "Dados em trânsito",
-        "en": "Data in transit"
+        "en": "Data in transit",
+        "p": "arquitetura/dados-tipos-estados-classificacao"
        }
-      ]
+      ],
+      "p": "arquitetura/dados-tipos-estados-classificacao"
      },
      {
       "t": "Classificações de dados",
@@ -1850,33 +1915,41 @@ export const DOMINIOS = [
       "f": [
        {
         "t": "Sensível",
-        "en": "Sensitive"
+        "en": "Sensitive",
+        "p": "arquitetura/dados-tipos-estados-classificacao"
        },
        {
         "t": "Secreto",
-        "en": "Secret"
+        "en": "Secret",
+        "p": "arquitetura/dados-tipos-estados-classificacao"
        },
        {
         "t": "Crítico",
-        "en": "Critical"
+        "en": "Critical",
+        "p": "arquitetura/dados-tipos-estados-classificacao"
        },
        {
         "t": "Confidencial",
-        "en": "Confidential"
+        "en": "Confidential",
+        "p": "arquitetura/dados-tipos-estados-classificacao"
        },
        {
         "t": "Público",
-        "en": "Public"
+        "en": "Public",
+        "p": "arquitetura/dados-tipos-estados-classificacao"
        },
        {
         "t": "Ultrassecreto",
-        "en": "Top secret"
+        "en": "Top secret",
+        "p": "arquitetura/dados-tipos-estados-classificacao"
        },
        {
         "t": "Restrito",
-        "en": "Restricted"
+        "en": "Restricted",
+        "p": "arquitetura/dados-tipos-estados-classificacao"
        }
-      ]
+      ],
+      "p": "arquitetura/dados-tipos-estados-classificacao"
      },
      {
       "t": "Métodos para proteger dados",
@@ -1884,37 +1957,46 @@ export const DOMINIOS = [
       "f": [
        {
         "t": "Mascaramento",
-        "en": "Masking"
+        "en": "Masking",
+        "p": "arquitetura/dados-metodos-protecao"
        },
        {
         "t": "Hash",
-        "en": "Hashing"
+        "en": "Hashing",
+        "p": "arquitetura/dados-metodos-protecao"
        },
        {
         "t": "Filtragem",
-        "en": "Filtering"
+        "en": "Filtering",
+        "p": "arquitetura/dados-metodos-protecao"
        },
        {
         "t": "Tokenização",
-        "en": "Tokenization"
+        "en": "Tokenization",
+        "p": "arquitetura/dados-metodos-protecao"
        },
        {
         "t": "Criptografia",
-        "en": "Encryption"
+        "en": "Encryption",
+        "p": "arquitetura/dados-metodos-protecao"
        },
        {
         "t": "Transposição de dados",
-        "en": "Data transpose"
+        "en": "Data transpose",
+        "p": "arquitetura/dados-metodos-protecao"
        },
        {
         "t": "Desidentificação",
-        "en": "Deidentification"
+        "en": "Deidentification",
+        "p": "arquitetura/dados-metodos-protecao"
        },
        {
         "t": "Ofuscação",
-        "en": "Obfuscation"
+        "en": "Obfuscation",
+        "p": "arquitetura/dados-metodos-protecao"
        }
-      ]
+      ],
+      "p": "arquitetura/dados-metodos-protecao"
      },
      {
       "t": "Papéis na proteção de dados",
@@ -1922,29 +2004,36 @@ export const DOMINIOS = [
       "f": [
        {
         "t": "Proprietário dos dados",
-        "en": "Data owner"
+        "en": "Data owner",
+        "p": "arquitetura/dados-papeis-manuseio"
        },
        {
         "t": "Custodiante dos dados",
-        "en": "Data custodian"
+        "en": "Data custodian",
+        "p": "arquitetura/dados-papeis-manuseio"
        },
        {
         "t": "Curador dos dados (steward)",
-        "en": "Data steward"
+        "en": "Data steward",
+        "p": "arquitetura/dados-papeis-manuseio"
        },
        {
         "t": "Operador dos dados",
-        "en": "Data operator"
+        "en": "Data operator",
+        "p": "arquitetura/dados-papeis-manuseio"
        },
        {
         "t": "Controlador dos dados",
-        "en": "Data controller"
+        "en": "Data controller",
+        "p": "arquitetura/dados-papeis-manuseio"
        },
        {
         "t": "Suboperador dos dados",
-        "en": "Data subprocessor"
+        "en": "Data subprocessor",
+        "p": "arquitetura/dados-papeis-manuseio"
        }
-      ]
+      ],
+      "p": "arquitetura/dados-papeis-manuseio"
      },
      {
       "t": "Tratamento de dados",
@@ -1952,25 +2041,31 @@ export const DOMINIOS = [
       "f": [
        {
         "t": "Estações finais (endpoints)",
-        "en": "Endpoints"
+        "en": "Endpoints",
+        "p": "arquitetura/dados-papeis-manuseio"
        },
        {
         "t": "Marcação e rotulagem",
-        "en": "Marking and labeling"
+        "en": "Marking and labeling",
+        "p": "arquitetura/dados-papeis-manuseio"
        },
        {
         "t": "Cerca geográfica (geofencing)",
-        "en": "Geofencing"
+        "en": "Geofencing",
+        "p": "arquitetura/dados-papeis-manuseio"
        },
        {
         "t": "Localização dos dados",
-        "en": "Data location"
+        "en": "Data location",
+        "p": "arquitetura/dados-papeis-manuseio"
        },
        {
         "t": "Posicionamento dos dados",
-        "en": "Data placement"
+        "en": "Data placement",
+        "p": "arquitetura/dados-papeis-manuseio"
        }
-      ]
+      ],
+      "p": "arquitetura/dados-papeis-manuseio"
      },
      {
       "t": "Ciclo de vida do gerenciamento de dados",
@@ -1978,25 +2073,31 @@ export const DOMINIOS = [
       "f": [
        {
         "t": "Criação",
-        "en": "Creation"
+        "en": "Creation",
+        "p": "arquitetura/dados-ciclo-vida-conformidade"
        },
        {
         "t": "Gestão",
-        "en": "Management"
+        "en": "Management",
+        "p": "arquitetura/dados-ciclo-vida-conformidade"
        },
        {
         "t": "Distribuição",
-        "en": "Distribution"
+        "en": "Distribution",
+        "p": "arquitetura/dados-ciclo-vida-conformidade"
        },
        {
         "t": "Retenção",
-        "en": "Retention"
+        "en": "Retention",
+        "p": "arquitetura/dados-ciclo-vida-conformidade"
        },
        {
         "t": "Descarte",
-        "en": "Disposal"
+        "en": "Disposal",
+        "p": "arquitetura/dados-ciclo-vida-conformidade"
        }
-      ]
+      ],
+      "p": "arquitetura/dados-ciclo-vida-conformidade"
      },
      {
       "t": "Conformidade de dados",
@@ -2004,33 +2105,41 @@ export const DOMINIOS = [
       "f": [
        {
         "t": "Padrões",
-        "en": "Standards"
+        "en": "Standards",
+        "p": "arquitetura/dados-ciclo-vida-conformidade"
        },
        {
         "t": "Dados de saúde",
-        "en": "Health data"
+        "en": "Health data",
+        "p": "arquitetura/dados-ciclo-vida-conformidade"
        },
        {
         "t": "Informações pessoais",
-        "en": "Personal information"
+        "en": "Personal information",
+        "p": "arquitetura/dados-ciclo-vida-conformidade"
        },
        {
         "t": "Financeiros",
-        "en": "Financial"
+        "en": "Financial",
+        "p": "arquitetura/dados-ciclo-vida-conformidade"
        },
        {
         "t": "Dados de crianças e menores",
-        "en": "Child/minor data"
+        "en": "Child/minor data",
+        "p": "arquitetura/dados-ciclo-vida-conformidade"
        },
        {
         "t": "Propriedade intelectual",
-        "en": "Intellectual property"
+        "en": "Intellectual property",
+        "p": "arquitetura/dados-ciclo-vida-conformidade"
        },
        {
         "t": "Dados jurídicos",
-        "en": "Legal data"
+        "en": "Legal data",
+        "p": "arquitetura/dados-ciclo-vida-conformidade"
        }
-      ]
+      ],
+      "p": "arquitetura/dados-ciclo-vida-conformidade"
      }
     ]
    },
@@ -2045,21 +2154,26 @@ export const DOMINIOS = [
       "f": [
        {
         "t": "Quente (hot)",
-        "en": "Hot"
+        "en": "Hot",
+        "p": "arquitetura/resiliencia-sites-redundancia"
        },
        {
         "t": "Frio (cold)",
-        "en": "Cold"
+        "en": "Cold",
+        "p": "arquitetura/resiliencia-sites-redundancia"
        },
        {
         "t": "Morno (warm)",
-        "en": "Warm"
+        "en": "Warm",
+        "p": "arquitetura/resiliencia-sites-redundancia"
        },
        {
         "t": "Ambiental",
-        "en": "Environmental"
+        "en": "Environmental",
+        "p": "arquitetura/resiliencia-sites-redundancia"
        }
-      ]
+      ],
+      "p": "arquitetura/resiliencia-sites-redundancia"
      },
      {
       "t": "Diversidade de plataformas",
@@ -2067,16 +2181,20 @@ export const DOMINIOS = [
       "f": [
        {
         "t": "Plataforma de fornecedor",
-        "en": "Vendor platform"
+        "en": "Vendor platform",
+        "p": "arquitetura/resiliencia-sites-redundancia"
        },
        {
-        "t": "Hardware"
+        "t": "Hardware",
+        "p": "arquitetura/resiliencia-sites-redundancia"
        },
        {
         "t": "Virtualização",
-        "en": "Virtualization"
+        "en": "Virtualization",
+        "p": "arquitetura/resiliencia-sites-redundancia"
        }
-      ]
+      ],
+      "p": "arquitetura/resiliencia-sites-redundancia"
      },
      {
       "t": "Estratégias e soluções de redundância",
@@ -2084,23 +2202,28 @@ export const DOMINIOS = [
       "f": [
        {
         "t": "Balanceamento de carga",
-        "en": "Load balancing"
+        "en": "Load balancing",
+        "p": "arquitetura/resiliencia-sites-redundancia"
        },
        {
         "t": "Agrupamento (cluster)",
-        "en": "Clustering"
+        "en": "Clustering",
+        "p": "arquitetura/resiliencia-sites-redundancia"
        },
        {
         "t": "Escalonamento automático",
-        "en": "Autoscaling"
+        "en": "Autoscaling",
+        "p": "arquitetura/resiliencia-sites-redundancia"
        },
        {
         "t": "Alta disponibilidade",
-        "en": "High availability"
+        "en": "High availability",
+        "p": "arquitetura/resiliencia-sites-redundancia"
        },
        {
         "t": "Sistemas multinuvem",
-        "en": "Multicloud systems"
+        "en": "Multicloud systems",
+        "p": "arquitetura/resiliencia-sites-redundancia"
        },
        {
         "t": "Energia",
@@ -2108,48 +2231,60 @@ export const DOMINIOS = [
         "f": [
          {
           "t": "Fonte ininterrupta de energia (UPS/nobreak)",
-          "en": "Uninterruptible power supply (UPS)"
+          "en": "Uninterruptible power supply (UPS)",
+          "p": "arquitetura/resiliencia-sites-redundancia"
          },
          {
           "t": "Fonte de alimentação redundante (RPS)",
-          "en": "Redundant power supply (RPS)"
+          "en": "Redundant power supply (RPS)",
+          "p": "arquitetura/resiliencia-sites-redundancia"
          },
          {
           "t": "Gerador de energia",
-          "en": "Power generator"
+          "en": "Power generator",
+          "p": "arquitetura/resiliencia-sites-redundancia"
          },
          {
           "t": "Protetor contra surtos",
-          "en": "Surge protector"
+          "en": "Surge protector",
+          "p": "arquitetura/resiliencia-sites-redundancia"
          }
-        ]
+        ],
+        "p": "arquitetura/resiliencia-sites-redundancia"
        }
-      ]
+      ],
+      "p": "arquitetura/resiliencia-sites-redundancia"
      },
      {
       "t": "Armazenamento",
-      "en": "Storage"
+      "en": "Storage",
+      "p": "arquitetura/resiliencia-sites-redundancia"
      },
      {
       "t": "Backups",
       "f": [
        {
         "t": "Retenção",
-        "en": "Retention"
+        "en": "Retention",
+        "p": "arquitetura/resiliencia-backups"
        },
        {
         "t": "Imutabilidade",
-        "en": "Immutability"
+        "en": "Immutability",
+        "p": "arquitetura/resiliencia-backups"
        },
        {
         "t": "Escopo",
-        "en": "Scope"
+        "en": "Scope",
+        "p": "arquitetura/resiliencia-backups"
        },
        {
         "t": "Testes de restauração",
-        "en": "Restoration testing"
+        "en": "Restoration testing",
+        "p": "arquitetura/resiliencia-backups"
        }
-      ]
+      ],
+      "p": "arquitetura/resiliencia-backups"
      },
      {
       "t": "Testes",
@@ -2157,29 +2292,36 @@ export const DOMINIOS = [
       "f": [
        {
         "t": "Chaveamento para o reserva (failover)",
-        "en": "Failover"
+        "en": "Failover",
+        "p": "arquitetura/resiliencia-testes-dr-bc"
        },
        {
         "t": "Simulação",
-        "en": "Simulation"
+        "en": "Simulation",
+        "p": "arquitetura/resiliencia-testes-dr-bc"
        },
        {
         "t": "Processamento paralelo",
-        "en": "Parallel processing"
+        "en": "Parallel processing",
+        "p": "arquitetura/resiliencia-testes-dr-bc"
        }
-      ]
+      ],
+      "p": "arquitetura/resiliencia-testes-dr-bc"
      },
      {
       "t": "Recuperação de desastres",
-      "en": "Disaster recovery"
+      "en": "Disaster recovery",
+      "p": "arquitetura/resiliencia-testes-dr-bc"
      },
      {
       "t": "Continuidade de negócios",
-      "en": "Business continuity"
+      "en": "Business continuity",
+      "p": "arquitetura/resiliencia-testes-dr-bc"
      },
      {
       "t": "Planejamento de capacidade",
-      "en": "Capacity planning"
+      "en": "Capacity planning",
+      "p": "arquitetura/resiliencia-testes-dr-bc"
      },
      {
       "t": "Métricas de recuperação",
@@ -2187,21 +2329,26 @@ export const DOMINIOS = [
       "f": [
        {
         "t": "Objetivo de tempo de recuperação (RTO)",
-        "en": "Recovery time objective (RTO)"
+        "en": "Recovery time objective (RTO)",
+        "p": "arquitetura/resiliencia-metricas"
        },
        {
         "t": "Objetivo de ponto de recuperação (RPO)",
-        "en": "Recovery point objective (RPO)"
+        "en": "Recovery point objective (RPO)",
+        "p": "arquitetura/resiliencia-metricas"
        },
        {
         "t": "Tempo médio de reparo (MTTR)",
-        "en": "Mean time to repair (MTTR)"
+        "en": "Mean time to repair (MTTR)",
+        "p": "arquitetura/resiliencia-metricas"
        },
        {
         "t": "Tempo médio entre falhas (MTBF)",
-        "en": "Mean time between failures (MTBF)"
+        "en": "Mean time between failures (MTBF)",
+        "p": "arquitetura/resiliencia-metricas"
        }
-      ]
+      ],
+      "p": "arquitetura/resiliencia-metricas"
      }
     ]
    }

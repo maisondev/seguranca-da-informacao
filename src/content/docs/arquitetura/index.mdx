@@ -1,0 +1,63 @@
+---
+title: Arquitetura de Segurança
+description: Visão geral e trilha de estudo do Domínio 3 da Security+ SY0-801 (V8).
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import { LinkCard, CardGrid } from '@astrojs/starlight/components';
+
+<Caixa tipo="resumo">
+
+- **Domínio 3** da Security+ V8, com peso de **19%** do exame.
+- Quatro objetivos: **3.1** modelos de arquitetura, **3.2** proteção da infraestrutura, **3.3** proteção de dados, **3.4** resiliência e recuperação.
+- São **16 páginas**. O [sumário da página inicial](../) mostra o andamento de cada item.
+
+</Caixa>
+
+## A lógica do domínio
+
+O domínio responde a uma cadeia de perguntas: **onde e como construir** (modelos de arquitetura), **como proteger o que foi construído** (zonas, [Zero Trust](../glossario/#zero-trust), acesso seguro, identidade), **como proteger o que importa** (os dados) e **como continuar de pé quando algo falha** (resiliência e recuperação).
+
+| Pergunta | Conceito | Página |
+|---|---|---|
+| Nuvem, local ou híbrido? | Modelos de serviço e de implantação | [Nuvem](modelos-nuvem/) |
+| Como reduzir o dano de uma violação? | [Segmentação](../glossario/#segmentação-de-rede) e zonas | [Segmentação](segmentacao/) |
+| Como acessar sem confiar na rede? | Zero Trust, [VPN](../glossario/#vpn), [SSE](../glossario/#sse-sase-swg-e-casb) | [Zero Trust](zero-trust-arquitetura/) |
+| O que preciso proteger e como? | Classificação, métodos, ciclo de vida | [Dados](dados-tipos-estados-classificacao/) |
+| Quanto posso ficar parado ou perder? | [RTO](../glossario/#rto-e-rpo), RPO, [backups](../glossario/#backup), sites | [Métricas](resiliencia-metricas/) |
+
+## Trilha do objetivo 3.1: Modelos de arquitetura
+
+<CardGrid>
+  <LinkCard title="1. Nuvem, serviço e implantação" description="IaaS, PaaS, SaaS, serverless e os modelos público, privado, híbrido e comunitário." href="modelos-nuvem/" />
+  <LinkCard title="2. IaC, microsserviços e OT" description="Infraestrutura como código, microsserviços, tecnologia operacional e air gap." href="iac-microsservicos-ot/" />
+  <LinkCard title="3. Segmentação de rede" description="Segmentação lógica e física e microssegmentação." href="segmentacao/" />
+  <LinkCard title="4. Considerações técnicas e de negócio" description="Os oito fatores técnicos e os sete de negócio." href="consideracoes-tecnicas-negocio/" />
+</CardGrid>
+
+## Trilha do objetivo 3.2: Proteção da infraestrutura
+
+<CardGrid>
+  <LinkCard title="1. Infraestrutura, zonas e modos de falha" description="Posicionamento, zonas, superfície de ataque, diversidade e fail-open/closed." href="infraestrutura-zonas/" />
+  <LinkCard title="2. Zero Trust na arquitetura" description="Os três pilares e o ZTNA." href="zero-trust-arquitetura/" />
+  <LinkCard title="3. Comunicação e acesso seguros" description="VPN, acesso remoto, E2EE, fora de banda, transferência de arquivos e SSE." href="comunicacao-acesso-seguro/" />
+  <LinkCard title="4. Gestão de identidade" description="gMSA, menor privilégio e privilege creep." href="gestao-identidade/" />
+</CardGrid>
+
+## Trilha do objetivo 3.3: Proteção de dados
+
+<CardGrid>
+  <LinkCard title="1. Tipos, estados e classificação" description="Estruturado, não estruturado, repouso, trânsito, uso e as sete classificações." href="dados-tipos-estados-classificacao/" />
+  <LinkCard title="2. Métodos de proteção" description="Mascaramento, tokenização, criptografia, hash e anonimização." href="dados-metodos-protecao/" />
+  <LinkCard title="3. Papéis e manuseio" description="Dono, custodiante, controlador, geofencing e localização." href="dados-papeis-manuseio/" />
+  <LinkCard title="4. Ciclo de vida e conformidade" description="Cinco fases, HIPAA, GDPR, PCI DSS, LGPD e mais." href="dados-ciclo-vida-conformidade/" />
+</CardGrid>
+
+## Trilha do objetivo 3.4: Resiliência e recuperação
+
+<CardGrid>
+  <LinkCard title="1. Sites, redundância, RAID e energia" description="Sites quente, morno e frio, cluster, RAID e UPS." href="resiliencia-sites-redundancia/" />
+  <LinkCard title="2. Backups" description="Retenção, imutabilidade, escopo e a regra 3-2-1." href="resiliencia-backups/" />
+  <LinkCard title="3. Testes, DR, BC e capacidade" description="Failover, simulação, DR × BC e planejamento de capacidade." href="resiliencia-testes-dr-bc/" />
+  <LinkCard title="4. Métricas: RTO, RPO, MTTR, MTBF" description="As metas e as medidas da recuperação." href="resiliencia-metricas/" />
+</CardGrid>

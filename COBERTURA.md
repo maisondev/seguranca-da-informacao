@@ -100,11 +100,11 @@ Conferência com o **guia de estudo da Dion**: os 14 tópicos do 1.3 (soluções
 
 Tópicos da Dion sem item oficial próprio, tratados como complemento: ciclo de vida do certificado, ICP-Brasil, MD5/SHA-1 obsoletos, ameaça quântica, mascaramento e tokenização.
 
-## Domínios 2 a 5
+## Domínios 4 e 5
 
-Pendentes de cruzamento. O índice `indice-topicos-dion.tsv` (fora do repositório) lista 299 tópicos, com destaque para 2.5 (50 tópicos) e 4.1 (19 tópicos).
+Pendentes de cruzamento. O índice `indice-topicos-dion.tsv` (fora do repositório) lista 299 tópicos, com destaque para 4.1 (19 tópicos).
 
-## Domínio 2 (em andamento)
+## Domínio 2 (concluído)
 
 Conferência dupla: bullets do PDF oficial e seção do guia da Dion (atores de ameaça, ciclo de vida, CVE/NVD/CVSS).
 
@@ -132,3 +132,28 @@ Conferência dupla: bullets do PDF oficial e seção do guia da Dion (atores de 
 | 2.6 | Data loss, Privacy, Bias, Explainability, Hallucinations, Ethical considerations | `ameacas/ia-riscos-de-uso` | ✅ |
 
 Divergências a registrar: o guia numera os atores como 2.1 e o PDF os coloca no 2.2 (vale o PDF); a Cyber Kill Chain original tem 7 etapas e o guia a resume em 5.
+
+## Domínio 3 (concluído)
+
+Conferência dupla: bullets do PDF oficial e seções do guia da Dion (lidas por inteiro, não só os pontos-chave). Os temas repetidos têm página-mãe: Zero Trust (`fundamentos/zero-trust`), criptografia e hash (`fundamentos/cripto-*`), menor privilégio (`fundamentos/menor-privilegio`).
+
+| Objetivo | Item oficial | Página | Status |
+|---|---|---|---|
+| 3.1 | Cloud (Serverless, Multicloud, modelos de implantação), On-premises; Responsibility | `arquitetura/modelos-nuvem` | ✅ |
+| 3.1 | IaC, OT, Air-gapped, Microservices | `arquitetura/iac-microsservicos-ot` | ✅ |
+| 3.1 | Logical segmentation, Physical segmentation | `arquitetura/segmentacao` | ✅ |
+| 3.1 | Technical considerations (8) e Business considerations (7) | `arquitetura/consideracoes-tecnicas-negocio` | ✅ |
+| 3.2 | Device placement, Security zones, Attack surface, Diversity, Failure modes | `arquitetura/infraestrutura-zonas` | ✅ |
+| 3.2 | Zero Trust architecture (autenticação, dispositivos, acesso por aplicação) | `arquitetura/zero-trust-arquitetura` | ✅ |
+| 3.2 | VPN, Remote access, Tunneling, User management, E2EE messaging, OOB, File transfer, SSE | `arquitetura/comunicacao-acesso-seguro` | ✅ |
+| 3.2 | gMSAs, Least privilege access accounts, Privilege creep | `arquitetura/gestao-identidade` | ✅ |
+| 3.3 | Data types, Data states, Data classifications (7) | `arquitetura/dados-tipos-estados-classificacao` | ✅ |
+| 3.3 | Methods used to secure data (8) | `arquitetura/dados-metodos-protecao` | ✅ |
+| 3.3 | Data protection roles (6), Data handling (5) | `arquitetura/dados-papeis-manuseio` | ✅ |
+| 3.3 | Data management life cycle (5), Data compliance | `arquitetura/dados-ciclo-vida-conformidade` | ✅ |
+| 3.4 | Site considerations, Platform diversity, Redundancy strategies, Power, Storage | `arquitetura/resiliencia-sites-redundancia` | ✅ |
+| 3.4 | Backups (retention, immutability, scope, restoration testing) | `arquitetura/resiliencia-backups` | ✅ |
+| 3.4 | Testing, Disaster recovery, Business continuity, Capacity planning | `arquitetura/resiliencia-testes-dr-bc` | ✅ |
+| 3.4 | Recovery metrics (RTO, RPO, MTTR, MTBF) | `arquitetura/resiliencia-metricas` | ✅ |
+
+Divergências a registrar: no guia, o 3.1 enumera IaaS/PaaS/SaaS (o PDF lista só serverless, multicloud e modelos de implantação; mantidos por serem a base da responsabilidade). O guia usa exemplos dos EUA (HIPAA, GLBA, COPPA); foram acrescentados LGPD, LAI e Marco Civil para concursos brasileiros.
