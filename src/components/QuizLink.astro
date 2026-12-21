@@ -7,7 +7,7 @@ const n = objetivo ? (QUESTOES[objetivo]?.length ?? 0) : 0;
 const href = n ? `${base}/quiz/?tema=${objetivo}` : `${base}/quiz/`;
 ---
 
-<div class="quiz-link">
+<div class="quiz-link" data-objetivo={n ? objetivo : undefined}>
 	<p class="quiz-link__texto">
 		{
 			n

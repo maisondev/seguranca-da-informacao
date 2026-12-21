@@ -355,3 +355,8 @@ mark.destaque-busca { background: #ffd54a; color: #1a1a1a; border-radius: 3px; p
 .ouvindo { background: var(--sl-color-accent-low); outline: 2px solid var(--sl-color-accent); outline-offset: 3px; border-radius: 4px; scroll-margin: 6rem; }
 @media (max-width: 40rem) { .ouvir-vel { display: none; } .ouvir-rotulo { min-width: 0; } }
 @media print { .ouvir-pagina, .ouvir-barra { display: none; } }
+
+/* Aviso de marcação automática de estudo */
+.aviso-estudado { position: fixed; right: 1rem; bottom: 1rem; z-index: 50; max-width: 22rem; padding: 0.7rem 1rem; border: 1px solid #3fb950; border-radius: 8px; background: var(--sl-color-bg-nav); color: var(--sl-color-white); font-size: var(--sl-text-sm); box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25); transition: opacity 0.5s; }
+.aviso-estudado.some { opacity: 0; }
+@media print { .aviso-estudado { display: none; } }
