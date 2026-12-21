@@ -1,5 +1,5 @@
 // Estrutura oficial dos 27 objetivos da CompTIA Security+ SY0-801 (V8), conforme o documento "Exam Objectives 2.0".
-// Gerado a partir do PDF (títulos de grupos e itens em inglês, como na prova). `p` = página do site que cobre o item.
+// Gerado a partir do PDF (`t` = texto em português; `en` = termo oficial em inglês, quando difere). `p` = página do site que cobre o item.
 // Ao criar uma página nova, ligue-a aqui aos itens que ela cobre.
 export const DOMINIOS = [
  {
@@ -14,79 +14,97 @@ export const DOMINIOS = [
     "ingles": "Explain security concepts and controls.",
     "itens": [
      {
-      "t": "Defense in depth",
+      "t": "Defesa em profundidade",
+      "en": "Defense in depth",
       "p": "fundamentos/defesa-em-profundidade",
       "f": [
        {
-        "t": "Confidentiality, integrity, and availability (CIA)",
+        "t": "Confidencialidade, integridade e disponibilidade (CID)",
+        "en": "Confidentiality, integrity, and availability (CIA)",
         "p": "fundamentos/cia"
        },
        {
-        "t": "Authentication, authorization, accounting (AAA)",
+        "t": "Autenticação, autorização e contabilização (AAA)",
+        "en": "Authentication, authorization, accounting (AAA)",
         "p": "fundamentos/aaa"
        },
        {
-        "t": "Non-repudiation",
+        "t": "Não repúdio",
+        "en": "Non-repudiation",
         "p": "fundamentos/nao-repudio"
        },
        {
-        "t": "Zero Trust principles",
+        "t": "Princípios do Zero Trust",
+        "en": "Zero Trust principles",
         "p": "fundamentos/zero-trust"
        },
        {
-        "t": "Least privilege",
+        "t": "Menor privilégio",
+        "en": "Least privilege",
         "p": "fundamentos/menor-privilegio"
        }
       ]
      },
      {
-      "t": "Control categories",
+      "t": "Categorias de controles",
+      "en": "Control categories",
       "p": "fundamentos/controles",
       "f": [
        {
-        "t": "Technical/logical",
+        "t": "Técnico/lógico",
+        "en": "Technical/logical",
         "p": "fundamentos/controles"
        },
        {
-        "t": "Managerial/administrative",
+        "t": "Gerencial/administrativo",
+        "en": "Managerial/administrative",
         "p": "fundamentos/controles"
        },
        {
-        "t": "Physical/environmental",
+        "t": "Físico/ambiental",
+        "en": "Physical/environmental",
         "p": "fundamentos/controles"
        },
        {
-        "t": "Operational",
+        "t": "Operacional",
+        "en": "Operational",
         "p": "fundamentos/controles"
        }
       ]
      },
      {
-      "t": "Control types",
+      "t": "Tipos de controles",
+      "en": "Control types",
       "p": "fundamentos/controles",
       "f": [
        {
-        "t": "Preventive",
+        "t": "Preventivo",
+        "en": "Preventive",
         "p": "fundamentos/controles"
        },
        {
-        "t": "Deterring",
+        "t": "Dissuasivo",
+        "en": "Deterring",
         "p": "fundamentos/controles"
        },
        {
-        "t": "Corrective",
+        "t": "Corretivo",
+        "en": "Corrective",
         "p": "fundamentos/controles"
        },
        {
-        "t": "Detective",
+        "t": "Detectivo",
+        "en": "Detective",
         "p": "fundamentos/controles"
        },
        {
-        "t": "Compensating",
+        "t": "Compensatório",
+        "en": "Compensating",
         "p": "fundamentos/controles"
        },
        {
-        "t": "Directive",
+        "t": "Diretivo",
+        "en": "Directive",
         "p": "fundamentos/controles"
        }
       ]
@@ -99,103 +117,126 @@ export const DOMINIOS = [
     "ingles": "Given a scenario, demonstrate the impact of change management processes on security.",
     "itens": [
      {
-      "t": "Business processes impacting security operations",
+      "t": "Processos de negócio que afetam as operações de segurança",
+      "en": "Business processes impacting security operations",
       "p": "fundamentos/mudancas-visao-geral",
       "f": [
        {
-        "t": "Change advisory board (CAB)",
+        "t": "Comitê consultivo de mudanças (CAB)",
+        "en": "Change advisory board (CAB)",
         "p": "fundamentos/mudancas-visao-geral",
         "f": [
          {
-          "t": "Approval process",
+          "t": "Processo de aprovação",
+          "en": "Approval process",
           "p": "fundamentos/mudancas-visao-geral"
          }
         ]
        },
        {
-        "t": "Ownership",
+        "t": "Propriedade (responsável)",
+        "en": "Ownership",
         "p": "fundamentos/mudancas-visao-geral"
        },
        {
-        "t": "Stakeholders",
+        "t": "Partes interessadas",
+        "en": "Stakeholders",
         "p": "fundamentos/mudancas-visao-geral"
        },
        {
-        "t": "Impact analysis",
+        "t": "Análise de impacto",
+        "en": "Impact analysis",
         "p": "fundamentos/mudancas-processo"
        },
        {
-        "t": "Test results",
+        "t": "Resultados de testes",
+        "en": "Test results",
         "p": "fundamentos/mudancas-processo"
        },
        {
-        "t": "Backout planning",
+        "t": "Planejamento de retorno (backout)",
+        "en": "Backout planning",
         "p": "fundamentos/mudancas-processo"
        },
        {
-        "t": "Fail forward",
+        "t": "Corrigir adiante (fail forward)",
+        "en": "Fail forward",
         "p": "fundamentos/mudancas-processo"
        },
        {
-        "t": "Maintenance window",
+        "t": "Janela de manutenção",
+        "en": "Maintenance window",
         "p": "fundamentos/mudancas-processo"
        },
        {
-        "t": "Standard operating procedures (SOPs)",
+        "t": "Procedimentos operacionais padrão (POPs)",
+        "en": "Standard operating procedures (SOPs)",
         "p": "fundamentos/mudancas-processo"
        }
       ]
      },
      {
-      "t": "Technical implications",
+      "t": "Implicações técnicas",
+      "en": "Technical implications",
       "p": "fundamentos/mudancas-implicacoes-tecnicas",
       "f": [
        {
-        "t": "Allow lists/deny lists",
+        "t": "Listas de permissão e de negação",
+        "en": "Allow lists/deny lists",
         "p": "fundamentos/mudancas-implicacoes-tecnicas"
        },
        {
-        "t": "Restricted activities",
+        "t": "Atividades restritas",
+        "en": "Restricted activities",
         "p": "fundamentos/mudancas-implicacoes-tecnicas"
        },
        {
-        "t": "Downtime",
+        "t": "Indisponibilidade (downtime)",
+        "en": "Downtime",
         "p": "fundamentos/mudancas-implicacoes-tecnicas"
        },
        {
-        "t": "Service restart",
+        "t": "Reinício de serviço",
+        "en": "Service restart",
         "p": "fundamentos/mudancas-implicacoes-tecnicas"
        },
        {
-        "t": "Application restart",
+        "t": "Reinício de aplicação",
+        "en": "Application restart",
         "p": "fundamentos/mudancas-implicacoes-tecnicas"
        },
        {
-        "t": "Legacy applications",
+        "t": "Aplicações legadas",
+        "en": "Legacy applications",
         "p": "fundamentos/mudancas-implicacoes-tecnicas"
        },
        {
-        "t": "Dependencies",
+        "t": "Dependências",
+        "en": "Dependencies",
         "p": "fundamentos/mudancas-implicacoes-tecnicas"
        }
       ]
      },
      {
-      "t": "Documentation",
+      "t": "Documentação",
+      "en": "Documentation",
       "p": "fundamentos/mudancas-documentacao",
       "f": [
        {
-        "t": "Updating diagrams",
+        "t": "Atualização de diagramas",
+        "en": "Updating diagrams",
         "p": "fundamentos/mudancas-documentacao"
        },
        {
-        "t": "Updating policies/procedures",
+        "t": "Atualização de políticas e procedimentos",
+        "en": "Updating policies/procedures",
         "p": "fundamentos/mudancas-documentacao"
        }
       ]
      },
      {
-      "t": "Version control",
+      "t": "Controle de versão",
+      "en": "Version control",
       "p": "fundamentos/mudancas-documentacao"
      }
     ]
@@ -206,91 +247,112 @@ export const DOMINIOS = [
     "ingles": "Explain the importance of using appropriate cryptographic solutions.",
     "itens": [
      {
-      "t": "Public key infrastructure (PKI)",
+      "t": "Infraestrutura de chaves públicas (PKI)",
+      "en": "Public key infrastructure (PKI)",
       "p": "fundamentos/cripto-fundamentos",
       "f": [
        {
-        "t": "Public key",
+        "t": "Chave pública",
+        "en": "Public key",
         "p": "fundamentos/cripto-fundamentos"
        },
        {
-        "t": "Private key",
+        "t": "Chave privada",
+        "en": "Private key",
         "p": "fundamentos/cripto-fundamentos"
        },
        {
-        "t": "Key escrow",
+        "t": "Custódia de chaves (key escrow)",
+        "en": "Key escrow",
         "p": "fundamentos/cripto-gestao-chaves"
        }
       ]
      },
      {
-      "t": "Certificates",
+      "t": "Certificados",
+      "en": "Certificates",
       "p": "fundamentos/cripto-pki-certificados",
       "f": [
        {
-        "t": "Certificate authorities",
+        "t": "Autoridades certificadoras",
+        "en": "Certificate authorities",
         "p": "fundamentos/cripto-pki-certificados"
        },
        {
-        "t": "Certificate revocation lists (CRLs)",
+        "t": "Listas de revogação de certificados (CRLs)",
+        "en": "Certificate revocation lists (CRLs)",
         "p": "fundamentos/cripto-pki-certificados"
        },
        {
-        "t": "Online Certificate Status Protocol (OCSP)",
+        "t": "Protocolo de status de certificado online (OCSP)",
+        "en": "Online Certificate Status Protocol (OCSP)",
         "p": "fundamentos/cripto-pki-certificados"
        },
        {
-        "t": "Self-signed",
+        "t": "Autoassinado",
+        "en": "Self-signed",
         "p": "fundamentos/cripto-pki-certificados"
        },
        {
-        "t": "Third-party",
+        "t": "De terceiros",
+        "en": "Third-party",
         "p": "fundamentos/cripto-pki-certificados"
        },
        {
-        "t": "Root of trust",
+        "t": "Raiz de confiança",
+        "en": "Root of trust",
         "p": "fundamentos/cripto-pki-certificados"
        },
        {
-        "t": "Certificate signing request (CSR) generation",
+        "t": "Geração de pedido de assinatura de certificado (CSR)",
+        "en": "Certificate signing request (CSR) generation",
         "p": "fundamentos/cripto-pki-certificados"
        },
        {
-        "t": "Wildcard",
+        "t": "Curinga (wildcard)",
+        "en": "Wildcard",
         "p": "fundamentos/cripto-pki-certificados"
        }
       ]
      },
      {
-      "t": "Encryption",
+      "t": "Criptografia",
+      "en": "Encryption",
       "p": "fundamentos/cripto-fundamentos",
       "f": [
        {
-        "t": "Protocols",
+        "t": "Protocolos",
+        "en": "Protocols",
         "p": "fundamentos/cripto-niveis-transporte"
        },
        {
-        "t": "Symmetric",
+        "t": "Simétrica",
+        "en": "Symmetric",
         "p": "fundamentos/cripto-fundamentos"
        },
        {
-        "t": "Asymmetric",
+        "t": "Assimétrica",
+        "en": "Asymmetric",
         "p": "fundamentos/cripto-fundamentos"
        },
        {
-        "t": "Level",
+        "t": "Nível",
+        "en": "Level",
         "p": "fundamentos/cripto-niveis-transporte",
         "f": [
          {
-          "t": "Full disk",
+          "t": "Disco inteiro",
+          "en": "Full disk",
           "p": "fundamentos/cripto-niveis-transporte"
          },
          {
-          "t": "Partition",
+          "t": "Partição",
+          "en": "Partition",
           "p": "fundamentos/cripto-niveis-transporte"
          },
          {
-          "t": "File",
+          "t": "Arquivo",
+          "en": "File",
           "p": "fundamentos/cripto-niveis-transporte"
          },
          {
@@ -298,51 +360,62 @@ export const DOMINIOS = [
           "p": "fundamentos/cripto-niveis-transporte"
          },
          {
-          "t": "Database",
+          "t": "Banco de dados",
+          "en": "Database",
           "p": "fundamentos/cripto-niveis-transporte"
          },
          {
-          "t": "Record",
+          "t": "Registro",
+          "en": "Record",
           "p": "fundamentos/cripto-niveis-transporte"
          }
         ]
        },
        {
-        "t": "Transport/communication",
+        "t": "Transporte/comunicação",
+        "en": "Transport/communication",
         "p": "fundamentos/cripto-niveis-transporte"
        },
        {
-        "t": "Key exchange",
+        "t": "Troca de chaves",
+        "en": "Key exchange",
         "p": "fundamentos/cripto-algoritmos-chaves"
        },
        {
-        "t": "Algorithms",
+        "t": "Algoritmos",
+        "en": "Algorithms",
         "p": "fundamentos/cripto-algoritmos-chaves"
        },
        {
-        "t": "Key length",
+        "t": "Tamanho da chave",
+        "en": "Key length",
         "p": "fundamentos/cripto-algoritmos-chaves"
        }
       ]
      },
      {
-      "t": "Digital signatures",
+      "t": "Assinaturas digitais",
+      "en": "Digital signatures",
       "p": "fundamentos/cripto-assinatura-digital"
      },
      {
-      "t": "Salting",
+      "t": "Salting (sal)",
+      "en": "Salting",
       "p": "fundamentos/cripto-hash-salting-ofuscacao"
      },
      {
-      "t": "Tools",
+      "t": "Ferramentas",
+      "en": "Tools",
       "p": "fundamentos/cripto-gestao-chaves"
      },
      {
-      "t": "Obfuscation",
+      "t": "Ofuscação",
+      "en": "Obfuscation",
       "p": "fundamentos/cripto-hash-salting-ofuscacao"
      },
      {
-      "t": "Hashing algorithms",
+      "t": "Algoritmos de hash",
+      "en": "Hashing algorithms",
       "p": "fundamentos/cripto-hash-salting-ofuscacao"
      }
     ]
@@ -361,44 +434,56 @@ export const DOMINIOS = [
     "ingles": "Explain characteristics of threats and vulnerabilities.",
     "itens": [
      {
-      "t": "Threats",
+      "t": "Ameaças",
+      "en": "Threats",
       "f": [
        {
-        "t": "Threat feeds"
+        "t": "Feeds de ameaças (threat feeds)",
+        "en": "Threat feeds"
        },
        {
-        "t": "Likelihood"
+        "t": "Probabilidade",
+        "en": "Likelihood"
        },
        {
-        "t": "Impact"
+        "t": "Impacto",
+        "en": "Impact"
        },
        {
-        "t": "Intelligence sources"
+        "t": "Fontes de inteligência",
+        "en": "Intelligence sources"
        },
        {
-        "t": "Life cycle"
+        "t": "Ciclo de vida",
+        "en": "Life cycle"
        }
       ]
      },
      {
-      "t": "Vulnerabilities",
+      "t": "Vulnerabilidades",
+      "en": "Vulnerabilities",
       "f": [
        {
-        "t": "Scoring",
+        "t": "Pontuação",
+        "en": "Scoring",
         "f": [
          {
-          "t": "Common Vulnerability Scoring System (CVSS)"
+          "t": "Sistema comum de pontuação de vulnerabilidades (CVSS)",
+          "en": "Common Vulnerability Scoring System (CVSS)"
          }
         ]
        },
        {
-        "t": "Prioritization"
+        "t": "Priorização",
+        "en": "Prioritization"
        },
        {
-        "t": "Vulnerability types"
+        "t": "Tipos de vulnerabilidades",
+        "en": "Vulnerability types"
        },
        {
-        "t": "Common Vulnerabilities and Exposures (CVE)"
+        "t": "Vulnerabilidades e exposições comuns (CVE)",
+        "en": "Common Vulnerabilities and Exposures (CVE)"
        }
       ]
      }
@@ -410,86 +495,112 @@ export const DOMINIOS = [
     "ingles": "Describe common threat actors and motivations.",
     "itens": [
      {
-      "t": "Threat actors",
+      "t": "Atores de ameaça",
+      "en": "Threat actors",
       "f": [
        {
-        "t": "Crime syndicate/organized crime"
+        "t": "Sindicato do crime / crime organizado",
+        "en": "Crime syndicate/organized crime"
        },
        {
-        "t": "Terrorist"
+        "t": "Terrorista",
+        "en": "Terrorist"
        },
        {
-        "t": "Unskilled attacker"
+        "t": "Atacante sem habilidade (script kiddie)",
+        "en": "Unskilled attacker"
        },
        {
-        "t": "Hacktivist"
+        "t": "Hacktivista",
+        "en": "Hacktivist"
        },
        {
-        "t": "Insider"
+        "t": "Agente interno (insider)",
+        "en": "Insider"
        },
        {
-        "t": "Accidental/unintentional"
+        "t": "Acidental/não intencional",
+        "en": "Accidental/unintentional"
        },
        {
-        "t": "Competitor"
+        "t": "Concorrente",
+        "en": "Competitor"
        },
        {
-        "t": "State-sponsored"
+        "t": "Patrocinado por Estado",
+        "en": "State-sponsored"
        }
       ]
      },
      {
-      "t": "Motivations",
+      "t": "Motivações",
+      "en": "Motivations",
       "f": [
        {
-        "t": "Financial"
+        "t": "Financeira",
+        "en": "Financial"
        },
        {
-        "t": "Influence"
+        "t": "Influência",
+        "en": "Influence"
        },
        {
-        "t": "Intellectual property"
+        "t": "Propriedade intelectual",
+        "en": "Intellectual property"
        },
        {
-        "t": "Notoriety"
+        "t": "Notoriedade",
+        "en": "Notoriety"
        },
        {
-        "t": "Espionage"
+        "t": "Espionagem",
+        "en": "Espionage"
        },
        {
-        "t": "Fear/chaos"
+        "t": "Medo/caos",
+        "en": "Fear/chaos"
        },
        {
-        "t": "Extortion"
+        "t": "Extorsão",
+        "en": "Extortion"
        },
        {
-        "t": "General curiosity"
+        "t": "Curiosidade geral",
+        "en": "General curiosity"
        },
        {
-        "t": "Revenge"
+        "t": "Vingança",
+        "en": "Revenge"
        },
        {
-        "t": "Ideological"
+        "t": "Ideológica",
+        "en": "Ideological"
        },
        {
-        "t": "Political"
+        "t": "Política",
+        "en": "Political"
        },
        {
-        "t": "Ethical"
+        "t": "Ética",
+        "en": "Ethical"
        }
       ]
      },
      {
-      "t": "Attributes of actors",
+      "t": "Atributos dos atores",
+      "en": "Attributes of actors",
       "f": [
        {
-        "t": "Internal/external"
+        "t": "Interno/externo",
+        "en": "Internal/external"
        },
        {
-        "t": "Resources/funding"
+        "t": "Recursos/financiamento",
+        "en": "Resources/funding"
        },
        {
-        "t": "Level of sophistication/capability"
+        "t": "Nível de sofisticação e capacidade",
+        "en": "Level of sophistication/capability"
        }
       ]
      }
@@ -501,217 +612,276 @@ export const DOMINIOS = [
     "ingles": "Describe threat vectors and sources.",
     "itens": [
      {
-      "t": "Advanced persistent threat (APT)"
+      "t": "Ameaça persistente avançada (APT)",
+      "en": "Advanced persistent threat (APT)"
      },
      {
-      "t": "Message-based",
+      "t": "Baseados em mensagens",
+      "en": "Message-based",
       "f": [
        {
-        "t": "Email"
+        "t": "E-mail",
+        "en": "Email"
        },
        {
-        "t": "Short Message Service (SMS)"
+        "t": "Serviço de mensagens curtas (SMS)",
+        "en": "Short Message Service (SMS)"
        },
        {
-        "t": "Rich Communication Services (RCS)"
+        "t": "Serviços de comunicação avançada (RCS)",
+        "en": "Rich Communication Services (RCS)"
        },
        {
-        "t": "Instant messaging"
+        "t": "Mensagens instantâneas",
+        "en": "Instant messaging"
        },
        {
-        "t": "Collaboration tools"
+        "t": "Ferramentas de colaboração",
+        "en": "Collaboration tools"
        }
       ]
      },
      {
-      "t": "Image-based",
+      "t": "Baseados em imagens",
+      "en": "Image-based",
       "f": [
        {
-        "t": "Quick response (QR) codes"
+        "t": "Códigos QR (resposta rápida)",
+        "en": "Quick response (QR) codes"
        },
        {
-        "t": "Embedded content"
+        "t": "Conteúdo incorporado",
+        "en": "Embedded content"
        },
        {
-        "t": "Completely Automated Public Turing test to tell Computers and Humans Apart(CAPTCHA)"
+        "t": "Teste de Turing público totalmente automatizado para diferenciar computadores de humanos (CAPTCHA)",
+        "en": "Completely Automated Public Turing test to tell Computers and Humans Apart(CAPTCHA)"
        }
       ]
      },
      {
-      "t": "Attachment-based",
+      "t": "Baseados em anexos",
+      "en": "Attachment-based",
       "f": [
        {
-        "t": "Embedded macros"
+        "t": "Macros incorporadas",
+        "en": "Embedded macros"
        },
        {
-        "t": "Rich Text Format (RTF) documents"
+        "t": "Documentos em formato de texto rico (RTF)",
+        "en": "Rich Text Format (RTF) documents"
        },
        {
-        "t": "Portable Document Formats (PDFs)"
+        "t": "Formatos de documento portátil (PDF)",
+        "en": "Portable Document Formats (PDFs)"
        }
       ]
      },
      {
-      "t": "Browser-based",
+      "t": "Baseados em navegador",
+      "en": "Browser-based",
       "f": [
        {
-        "t": "Extensions"
+        "t": "Extensões",
+        "en": "Extensions"
        },
        {
         "t": "JavaScript"
        },
        {
-        "t": "Password managers"
+        "t": "Gerenciadores de senhas",
+        "en": "Password managers"
        },
        {
         "t": "Cookies"
        },
        {
-        "t": "Session tokens"
+        "t": "Tokens de sessão",
+        "en": "Session tokens"
        }
       ]
      },
      {
-      "t": "Network-based",
+      "t": "Baseados em rede",
+      "en": "Network-based",
       "f": [
        {
-        "t": "Infrastructure devices"
+        "t": "Dispositivos de infraestrutura",
+        "en": "Infrastructure devices"
        },
        {
-        "t": "Virtualized devices"
+        "t": "Dispositivos virtualizados",
+        "en": "Virtualized devices"
        },
        {
-        "t": "Session keys"
+        "t": "Chaves de sessão",
+        "en": "Session keys"
        }
       ]
      },
      {
-      "t": "Remote access",
+      "t": "Acesso remoto",
+      "en": "Remote access",
       "f": [
        {
-        "t": "Remote desktop"
+        "t": "Área de trabalho remota",
+        "en": "Remote desktop"
        },
        {
-        "t": "Virtual Network Computing (VNC)"
+        "t": "Computação em rede virtual (VNC)",
+        "en": "Virtual Network Computing (VNC)"
        },
        {
-        "t": "Virtual private network (VPN)"
+        "t": "Rede privada virtual (VPN)",
+        "en": "Virtual private network (VPN)"
        }
       ]
      },
      {
-      "t": "Endpoint-based",
+      "t": "Baseados em estações finais (endpoints)",
+      "en": "Endpoint-based",
       "f": [
        {
-        "t": "Mobile devices"
+        "t": "Dispositivos móveis",
+        "en": "Mobile devices"
        },
        {
-        "t": "Workstations"
+        "t": "Estações de trabalho",
+        "en": "Workstations"
        },
        {
-        "t": "Servers"
+        "t": "Servidores",
+        "en": "Servers"
        },
        {
         "t": "Tablets"
        },
        {
-        "t": "Trusted devices"
+        "t": "Dispositivos confiáveis",
+        "en": "Trusted devices"
        },
        {
-        "t": "Built-in tools"
+        "t": "Ferramentas nativas",
+        "en": "Built-in tools"
        },
        {
-        "t": "Living-off-the-land tools"
+        "t": "Ferramentas já presentes no sistema (living off the land)",
+        "en": "Living-off-the-land tools"
        }
       ]
      },
      {
-      "t": "Supply chain-based",
+      "t": "Baseados na cadeia de suprimentos",
+      "en": "Supply chain-based",
       "f": [
        {
-        "t": "Third-party providers"
+        "t": "Provedores terceiros",
+        "en": "Third-party providers"
        },
        {
-        "t": "Managed service providers"
+        "t": "Provedores de serviços gerenciados (MSP)",
+        "en": "Managed service providers"
        },
        {
-        "t": "Logistic providers"
+        "t": "Provedores de logística",
+        "en": "Logistic providers"
        },
        {
-        "t": "Software as a service (SaaS) providers"
+        "t": "Provedores de software como serviço (SaaS)",
+        "en": "Software as a service (SaaS) providers"
        }
       ]
      },
      {
-      "t": "External media-based",
+      "t": "Baseados em mídia externa",
+      "en": "External media-based",
       "f": [
        {
-        "t": "Malicious Universal Serial Bus (USB)"
+        "t": "USB (Universal Serial Bus) malicioso",
+        "en": "Malicious Universal Serial Bus (USB)"
        }
       ]
      },
      {
-      "t": "Human-based",
+      "t": "Baseados em pessoas",
+      "en": "Human-based",
       "f": [
        {
-        "t": "Impersonation"
+        "t": "Falsa identidade (impersonation)",
+        "en": "Impersonation"
        },
        {
-        "t": "Contractor"
+        "t": "Prestador de serviço",
+        "en": "Contractor"
        },
        {
-        "t": "Visitor"
+        "t": "Visitante",
+        "en": "Visitor"
        },
        {
-        "t": "Biometric"
+        "t": "Biometria",
+        "en": "Biometric"
        },
        {
-        "t": "Watering hole"
+        "t": "Ataque de poço d'água (watering hole)",
+        "en": "Watering hole"
        }
       ]
      },
      {
-      "t": "Internet of Things (IoT)-based",
+      "t": "Baseados em Internet das Coisas (IoT)",
+      "en": "Internet of Things (IoT)-based",
       "f": [
        {
-        "t": "Cameras"
+        "t": "Câmeras",
+        "en": "Cameras"
        },
        {
-        "t": "Sensors"
+        "t": "Sensores",
+        "en": "Sensors"
        },
        {
-        "t": "Printers"
+        "t": "Impressoras",
+        "en": "Printers"
        }
       ]
      },
      {
-      "t": "Operational technology (OT)-based"
+      "t": "Baseados em tecnologia operacional (OT)",
+      "en": "Operational technology (OT)-based"
      },
      {
-      "t": "Physical-based",
+      "t": "Baseados em meios físicos",
+      "en": "Physical-based",
       "f": [
        {
-        "t": "Lock and key"
+        "t": "Fechadura e chave",
+        "en": "Lock and key"
        },
        {
-        "t": "Access vestibule"
+        "t": "Vestíbulo de acesso (eclusa)",
+        "en": "Access vestibule"
        },
        {
-        "t": "Access passes"
+        "t": "Cartões de acesso",
+        "en": "Access passes"
        }
       ]
      },
      {
-      "t": "Signal-based",
+      "t": "Baseados em sinais",
+      "en": "Signal-based",
       "f": [
        {
         "t": "Bluetooth"
        },
        {
-        "t": "Radio frequency (RF)"
+        "t": "Radiofrequência (RF)",
+        "en": "Radio frequency (RF)"
        },
        {
-        "t": "Near-field communications (NFC)"
+        "t": "Comunicação por campo de proximidade (NFC)",
+        "en": "Near-field communications (NFC)"
        }
       ]
      }
@@ -723,91 +893,118 @@ export const DOMINIOS = [
     "ingles": "Explain types of vulnerabilities and attack surfaces.",
     "itens": [
      {
-      "t": "Unsupported products"
+      "t": "Produtos sem suporte",
+      "en": "Unsupported products"
      },
      {
-      "t": "Unpatched systems"
+      "t": "Sistemas sem correções (patches)",
+      "en": "Unpatched systems"
      },
      {
-      "t": "Obsolete systems"
+      "t": "Sistemas obsoletos",
+      "en": "Obsolete systems"
      },
      {
-      "t": "Unmanaged systems"
+      "t": "Sistemas não gerenciados",
+      "en": "Unmanaged systems"
      },
      {
-      "t": "Ports and services"
+      "t": "Portas e serviços",
+      "en": "Ports and services"
      },
      {
-      "t": "Applications",
+      "t": "Aplicações",
+      "en": "Applications",
       "f": [
        {
-        "t": "Race conditions",
+        "t": "Condições de corrida",
+        "en": "Race conditions",
         "f": [
          {
-          "t": "Time-of-check (TOC)"
+          "t": "Momento da verificação (TOC)",
+          "en": "Time-of-check (TOC)"
          },
          {
-          "t": "Time-of-use (TOU)"
+          "t": "Momento do uso (TOU)",
+          "en": "Time-of-use (TOU)"
          }
         ]
        },
        {
-        "t": "Malicious update"
+        "t": "Atualização maliciosa",
+        "en": "Malicious update"
        }
       ]
      },
      {
-      "t": "Code",
+      "t": "Código",
+      "en": "Code",
       "f": [
        {
-        "t": "Hardcoded secrets"
+        "t": "Segredos fixos no código (hardcoded)",
+        "en": "Hardcoded secrets"
        },
        {
-        "t": "Unsafe exception handling"
+        "t": "Tratamento inseguro de exceções",
+        "en": "Unsafe exception handling"
        }
       ]
      },
      {
-      "t": "Operating system (OS)-based"
+      "t": "Baseadas no sistema operacional (SO)",
+      "en": "Operating system (OS)-based"
      },
      {
-      "t": "Virtualization"
+      "t": "Virtualização",
+      "en": "Virtualization"
      },
      {
-      "t": "Zero-day"
+      "t": "Dia zero (zero-day)",
+      "en": "Zero-day"
      },
      {
-      "t": "Cryptographic vulnerabilities"
+      "t": "Vulnerabilidades criptográficas",
+      "en": "Cryptographic vulnerabilities"
      },
      {
-      "t": "Unmanaged/stale credentials"
+      "t": "Credenciais não gerenciadas ou obsoletas",
+      "en": "Unmanaged/stale credentials"
      },
      {
-      "t": "Rogue devices"
+      "t": "Dispositivos não autorizados (rogue)",
+      "en": "Rogue devices"
      },
      {
-      "t": "Shadow IT"
+      "t": "TI paralela (shadow IT)",
+      "en": "Shadow IT"
      },
      {
-      "t": "Wireless and low-powered communications"
+      "t": "Comunicações sem fio e de baixa potência",
+      "en": "Wireless and low-powered communications"
      },
      {
-      "t": "Large language models (LLMs)"
+      "t": "Grandes modelos de linguagem (LLMs)",
+      "en": "Large language models (LLMs)"
      },
      {
-      "t": "Identity providers"
+      "t": "Provedores de identidade",
+      "en": "Identity providers"
      },
      {
-      "t": "Mobile devices"
+      "t": "Dispositivos móveis",
+      "en": "Mobile devices"
      },
      {
-      "t": "Misconfiguration"
+      "t": "Configuração incorreta",
+      "en": "Misconfiguration"
      },
      {
-      "t": "Public repositories"
+      "t": "Repositórios públicos",
+      "en": "Public repositories"
      },
      {
-      "t": "Public object storage"
+      "t": "Armazenamento de objetos público",
+      "en": "Public object storage"
      }
     ]
    },
@@ -817,16 +1014,20 @@ export const DOMINIOS = [
     "ingles": "Given a scenario, analyze indicators of malicious activity.",
     "itens": [
      {
-      "t": "Malware attacks",
+      "t": "Ataques de malware",
+      "en": "Malware attacks",
       "f": [
        {
-        "t": "Ransomware"
+        "t": "Ransomware (sequestro de dados)",
+        "en": "Ransomware"
        },
        {
-        "t": "Trojan"
+        "t": "Cavalo de Troia (trojan)",
+        "en": "Trojan"
        },
        {
-        "t": "Worm"
+        "t": "Verme (worm)",
+        "en": "Worm"
        },
        {
         "t": "Spyware"
@@ -835,91 +1036,116 @@ export const DOMINIOS = [
         "t": "Adware"
        },
        {
-        "t": "Virus"
+        "t": "Vírus",
+        "en": "Virus"
        },
        {
         "t": "Rootkit"
        },
        {
-        "t": "Keylogger"
+        "t": "Keylogger (registrador de teclas)",
+        "en": "Keylogger"
        },
        {
-        "t": "Logic bomb"
+        "t": "Bomba lógica",
+        "en": "Logic bomb"
        },
        {
-        "t": "Fileless malware"
+        "t": "Malware sem arquivo (fileless)",
+        "en": "Fileless malware"
        }
       ]
      },
      {
-      "t": "Physical attacks",
+      "t": "Ataques físicos",
+      "en": "Physical attacks",
       "f": [
        {
-        "t": "Tailgating"
+        "t": "Carona na entrada (tailgating)",
+        "en": "Tailgating"
        },
        {
-        "t": "Shoulder surfing"
+        "t": "Espiar por cima do ombro (shoulder surfing)",
+        "en": "Shoulder surfing"
        },
        {
-        "t": "Skimming"
+        "t": "Clonagem de cartão (skimming)",
+        "en": "Skimming"
        },
        {
-        "t": "Forced entry"
+        "t": "Arrombamento",
+        "en": "Forced entry"
        }
       ]
      },
      {
-      "t": "Network attacks",
+      "t": "Ataques de rede",
+      "en": "Network attacks",
       "f": [
        {
-        "t": "Distributed denial of service (DDoS)"
+        "t": "Negação de serviço distribuída (DDoS)",
+        "en": "Distributed denial of service (DDoS)"
        },
        {
-        "t": "Protocol downgrade"
+        "t": "Rebaixamento de protocolo (downgrade)",
+        "en": "Protocol downgrade"
        },
        {
-        "t": "Rogue"
+        "t": "Não autorizado (rogue)",
+        "en": "Rogue"
        },
        {
-        "t": "Sniffing"
+        "t": "Interceptação de tráfego (sniffing)",
+        "en": "Sniffing"
        },
        {
-        "t": "Spoofing"
+        "t": "Falsificação (spoofing)",
+        "en": "Spoofing"
        },
        {
-        "t": "On-path"
+        "t": "No caminho (on-path)",
+        "en": "On-path"
        },
        {
-        "t": "Domain Name System (DNS) attacks"
+        "t": "Ataques ao DNS (sistema de nomes de domínio)",
+        "en": "Domain Name System (DNS) attacks"
        },
        {
-        "t": "Cache poisoning"
+        "t": "Envenenamento de cache",
+        "en": "Cache poisoning"
        }
       ]
      },
      {
-      "t": "Social engineering attacks",
+      "t": "Ataques de engenharia social",
+      "en": "Social engineering attacks",
       "f": [
        {
-        "t": "Smishing"
+        "t": "Smishing (phishing por SMS)",
+        "en": "Smishing"
        },
        {
-        "t": "Vishing"
+        "t": "Vishing (phishing por voz)",
+        "en": "Vishing"
        },
        {
         "t": "Phishing"
        },
        {
-        "t": "Whaling"
+        "t": "Whaling (alvo: executivos)",
+        "en": "Whaling"
        },
        {
-        "t": "Spear phishing"
+        "t": "Spear phishing (phishing direcionado)",
+        "en": "Spear phishing"
        },
        {
-        "t": "Quishing"
+        "t": "Quishing (phishing por QR code)",
+        "en": "Quishing"
        },
        {
-        "t": "Impersonation"
+        "t": "Falsa identidade (impersonation)",
+        "en": "Impersonation"
        },
        {
         "t": "Deepfake"
@@ -927,86 +1153,111 @@ export const DOMINIOS = [
       ]
      },
      {
-      "t": "Indicators of compromise",
+      "t": "Indicadores de comprometimento",
+      "en": "Indicators of compromise",
       "f": [
        {
         "t": "Hash"
        },
        {
-        "t": "Internet Protocol (IP) address"
+        "t": "Endereço IP (Internet Protocol)",
+        "en": "Internet Protocol (IP) address"
        },
        {
-        "t": "Domain"
+        "t": "Domínio",
+        "en": "Domain"
        },
        {
-        "t": "Malicious processes"
+        "t": "Processos maliciosos",
+        "en": "Malicious processes"
        },
        {
-        "t": "File system artifacts"
+        "t": "Artefatos do sistema de arquivos",
+        "en": "File system artifacts"
        },
        {
-        "t": "Timestamp"
+        "t": "Carimbo de data e hora (timestamp)",
+        "en": "Timestamp"
        },
        {
-        "t": "Log manipulation"
+        "t": "Manipulação de logs",
+        "en": "Log manipulation"
        },
        {
-        "t": "Excessive resource consumption"
+        "t": "Consumo excessivo de recursos",
+        "en": "Excessive resource consumption"
        },
        {
-        "t": "Plaintext strings"
+        "t": "Textos em claro (plaintext)",
+        "en": "Plaintext strings"
        },
        {
-        "t": "Account lockout"
+        "t": "Bloqueio de conta",
+        "en": "Account lockout"
        },
        {
-        "t": "Impossible travel"
+        "t": "Viagem impossível",
+        "en": "Impossible travel"
        },
        {
-        "t": "Concurrent sessions"
+        "t": "Sessões simultâneas",
+        "en": "Concurrent sessions"
        }
       ]
      },
      {
-      "t": "Application attacks",
+      "t": "Ataques a aplicações",
+      "en": "Application attacks",
       "f": [
        {
-        "t": "Injection"
+        "t": "Injeção",
+        "en": "Injection"
        },
        {
-        "t": "Buffer overflow"
+        "t": "Estouro de buffer",
+        "en": "Buffer overflow"
        },
        {
-        "t": "Replay"
+        "t": "Repetição (replay)",
+        "en": "Replay"
        },
        {
-        "t": "Privilege escalation"
+        "t": "Escalada de privilégios",
+        "en": "Privilege escalation"
        },
        {
-        "t": "Forgery"
+        "t": "Falsificação de requisição (forgery)",
+        "en": "Forgery"
        },
        {
-        "t": "Directory traversal"
+        "t": "Travessia de diretórios",
+        "en": "Directory traversal"
        }
       ]
      },
      {
-      "t": "Credential attacks",
+      "t": "Ataques a credenciais",
+      "en": "Credential attacks",
       "f": [
        {
-        "t": "Password spraying"
+        "t": "Pulverização de senhas (password spraying)",
+        "en": "Password spraying"
        },
        {
-        "t": "Brute force"
+        "t": "Força bruta",
+        "en": "Brute force"
        },
        {
-        "t": "User enumeration"
+        "t": "Enumeração de usuários",
+        "en": "User enumeration"
        },
        {
-        "t": "Replay"
+        "t": "Repetição (replay)",
+        "en": "Replay"
        },
        {
-        "t": "Multifactor authentication (MFA) bypass"
+        "t": "Contorno da autenticação multifator (MFA)",
+        "en": "Multifactor authentication (MFA) bypass"
        }
       ]
      }
@@ -1018,43 +1269,56 @@ export const DOMINIOS = [
     "ingles": "Summarize threats and vulnerabilities associated with artificial intelligence (AI) usage.",
     "itens": [
      {
-      "t": "Model manipulation"
+      "t": "Manipulação do modelo",
+      "en": "Model manipulation"
      },
      {
-      "t": "Poisoning"
+      "t": "Envenenamento (poisoning)",
+      "en": "Poisoning"
      },
      {
-      "t": "Prompt injection"
+      "t": "Injeção de prompt",
+      "en": "Prompt injection"
      },
      {
-      "t": "Data loss"
+      "t": "Perda de dados",
+      "en": "Data loss"
      },
      {
-      "t": "Bias"
+      "t": "Viés",
+      "en": "Bias"
      },
      {
-      "t": "Explainability"
+      "t": "Explicabilidade",
+      "en": "Explainability"
      },
      {
-      "t": "Hallucinations"
+      "t": "Alucinações",
+      "en": "Hallucinations"
      },
      {
-      "t": "Jailbreaking"
+      "t": "Jailbreak (burlar restrições do modelo)",
+      "en": "Jailbreaking"
      },
      {
-      "t": "Evasion"
+      "t": "Evasão",
+      "en": "Evasion"
      },
      {
-      "t": "Privacy"
+      "t": "Privacidade",
+      "en": "Privacy"
      },
      {
-      "t": "Ethical considerations"
+      "t": "Considerações éticas",
+      "en": "Ethical considerations"
      },
      {
-      "t": "Session hijacking"
+      "t": "Sequestro de sessão",
+      "en": "Session hijacking"
      },
      {
-      "t": "Code execution"
+      "t": "Execução de código",
+      "en": "Code execution"
      }
     ]
    }
@@ -1072,111 +1336,144 @@ export const DOMINIOS = [
     "ingles": "Compare and contrast security implications of different architecture models.",
     "itens": [
      {
-      "t": "Architecture and infrastructure concepts",
+      "t": "Conceitos de arquitetura e infraestrutura",
+      "en": "Architecture and infrastructure concepts",
       "f": [
        {
-        "t": "Cloud",
+        "t": "Nuvem",
+        "en": "Cloud",
         "f": [
          {
-          "t": "Serverless"
+          "t": "Sem servidor (serverless)",
+          "en": "Serverless"
          },
          {
-          "t": "Multicloud"
+          "t": "Multinuvem",
+          "en": "Multicloud"
          },
          {
-          "t": "Deployment models",
+          "t": "Modelos de implantação",
+          "en": "Deployment models",
           "f": [
            {
-            "t": "Hybrid"
+            "t": "Híbrida",
+            "en": "Hybrid"
            },
            {
-            "t": "Private"
+            "t": "Privada",
+            "en": "Private"
            },
            {
-            "t": "Public"
+            "t": "Pública",
+            "en": "Public"
            },
            {
-            "t": "Community"
+            "t": "Comunitária",
+            "en": "Community"
            }
           ]
          },
          {
-          "t": "Infrastructure as Code (IaC)"
+          "t": "Infraestrutura como código (IaC)",
+          "en": "Infrastructure as Code (IaC)"
          }
         ]
        },
        {
-        "t": "OT"
+        "t": "Tecnologia operacional (OT)",
+        "en": "OT"
        },
        {
-        "t": "On-premises infrastructure"
+        "t": "Infraestrutura local (on-premises)",
+        "en": "On-premises infrastructure"
        },
        {
-        "t": "Air-gapped network"
+        "t": "Rede isolada fisicamente (air gap)",
+        "en": "Air-gapped network"
        },
        {
-        "t": "Microservices"
+        "t": "Microsserviços",
+        "en": "Microservices"
        },
        {
-        "t": "Logical segmentation"
+        "t": "Segmentação lógica",
+        "en": "Logical segmentation"
        },
        {
-        "t": "Physical segmentation"
+        "t": "Segmentação física",
+        "en": "Physical segmentation"
        }
       ]
      },
      {
-      "t": "Technical considerations",
+      "t": "Considerações técnicas",
+      "en": "Technical considerations",
       "f": [
        {
-        "t": "Availability"
+        "t": "Disponibilidade",
+        "en": "Availability"
        },
        {
-        "t": "Resilience"
+        "t": "Resiliência",
+        "en": "Resilience"
        },
        {
-        "t": "Proprietary vs. open source"
+        "t": "Proprietário × código aberto",
+        "en": "Proprietary vs. open source"
        },
        {
-        "t": "Usability"
+        "t": "Usabilidade",
+        "en": "Usability"
        },
        {
-        "t": "Responsibility"
+        "t": "Responsabilidade",
+        "en": "Responsibility"
        },
        {
-        "t": "Compute"
+        "t": "Capacidade de processamento",
+        "en": "Compute"
        },
        {
-        "t": "Power requirements"
+        "t": "Requisitos de energia",
+        "en": "Power requirements"
        },
        {
-        "t": "Ease of recovery"
+        "t": "Facilidade de recuperação",
+        "en": "Ease of recovery"
        }
       ]
      },
      {
-      "t": "Business considerations",
+      "t": "Considerações de negócio",
+      "en": "Business considerations",
       "f": [
        {
-        "t": "Data sovereignty"
+        "t": "Soberania de dados",
+        "en": "Data sovereignty"
        },
        {
-        "t": "Data classification"
+        "t": "Classificação de dados",
+        "en": "Data classification"
        },
        {
-        "t": "Cost"
+        "t": "Custo",
+        "en": "Cost"
        },
        {
-        "t": "Ownership"
+        "t": "Propriedade (responsável)",
+        "en": "Ownership"
        },
        {
-        "t": "Environmental requirements"
+        "t": "Requisitos ambientais",
+        "en": "Environmental requirements"
        },
        {
-        "t": "Scalability"
+        "t": "Escalabilidade",
+        "en": "Scalability"
        },
        {
-        "t": "Risk"
+        "t": "Risco",
+        "en": "Risk"
        }
       ]
      }
@@ -1188,97 +1485,124 @@ export const DOMINIOS = [
     "ingles": "Given a scenario, manage the security architecture to best protect the infrastructure.",
     "itens": [
      {
-      "t": "Infrastructure considerations",
+      "t": "Considerações de infraestrutura",
+      "en": "Infrastructure considerations",
       "f": [
        {
-        "t": "Device placement"
+        "t": "Posicionamento de dispositivos",
+        "en": "Device placement"
        },
        {
-        "t": "Security zones"
+        "t": "Zonas de segurança",
+        "en": "Security zones"
        },
        {
-        "t": "Attack surface"
+        "t": "Superfície de ataque",
+        "en": "Attack surface"
        },
        {
-        "t": "Diversity"
+        "t": "Diversidade",
+        "en": "Diversity"
        }
       ]
      },
      {
-      "t": "Zero Trust architecture",
+      "t": "Arquitetura Zero Trust",
+      "en": "Zero Trust architecture",
       "f": [
        {
-        "t": "User authentication"
+        "t": "Autenticação de usuários",
+        "en": "User authentication"
        },
        {
-        "t": "Device management",
+        "t": "Gerenciamento de dispositivos",
+        "en": "Device management",
         "f": [
          {
-          "t": "Health"
+          "t": "Integridade (saúde) do dispositivo",
+          "en": "Health"
          },
          {
-          "t": "Inventory"
+          "t": "Inventário",
+          "en": "Inventory"
          }
         ]
        },
        {
-        "t": "Application access control"
+        "t": "Controle de acesso a aplicações",
+        "en": "Application access control"
        }
       ]
      },
      {
-      "t": "Secure communication/access",
+      "t": "Comunicação e acesso seguros",
+      "en": "Secure communication/access",
       "f": [
        {
-        "t": "Virtual private network (VPN)"
+        "t": "Rede privada virtual (VPN)",
+        "en": "Virtual private network (VPN)"
        },
        {
-        "t": "Remote access"
+        "t": "Acesso remoto",
+        "en": "Remote access"
        },
        {
-        "t": "Tunneling"
+        "t": "Tunelamento",
+        "en": "Tunneling"
        },
        {
-        "t": "User management"
+        "t": "Gerenciamento de usuários",
+        "en": "User management"
        },
        {
-        "t": "User access",
+        "t": "Acesso de usuários",
+        "en": "User access",
         "f": [
          {
-          "t": "Least privilege"
+          "t": "Menor privilégio",
+          "en": "Least privilege"
          }
         ]
        },
        {
-        "t": "End-to-end encrypted messaging"
+        "t": "Mensagens com criptografia de ponta a ponta",
+        "en": "End-to-end encrypted messaging"
        },
        {
-        "t": "Out-of-band management"
+        "t": "Gerenciamento fora de banda",
+        "en": "Out-of-band management"
        },
        {
-        "t": "File transfer"
+        "t": "Transferência de arquivos",
+        "en": "File transfer"
        },
        {
-        "t": "Security Service Edge (SSE)"
+        "t": "Borda de serviços de segurança (SSE)",
+        "en": "Security Service Edge (SSE)"
        }
       ]
      },
      {
-      "t": "Identity management",
+      "t": "Gerenciamento de identidades",
+      "en": "Identity management",
       "f": [
        {
-        "t": "Group Managed Service Accounts (gMSAs)"
+        "t": "Contas de serviço gerenciadas por grupo (gMSAs)",
+        "en": "Group Managed Service Accounts (gMSAs)"
        },
        {
-        "t": "Least privilege access accounts"
+        "t": "Contas de acesso com menor privilégio",
+        "en": "Least privilege access accounts"
        },
        {
-        "t": "Privilege creep"
+        "t": "Acúmulo de privilégios (privilege creep)",
+        "en": "Privilege creep"
        }
       ]
      },
      {
-      "t": "Failure modes"
+      "t": "Modos de falha",
+      "en": "Failure modes"
      }
     ]
    },
@@ -1288,171 +1612,222 @@ export const DOMINIOS = [
     "ingles": "Summarize concepts and strategies used to protect data.",
     "itens": [
      {
-      "t": "Data types",
+      "t": "Tipos de dados",
+      "en": "Data types",
       "f": [
        {
-        "t": "Structured"
+        "t": "Estruturados",
+        "en": "Structured"
        },
        {
-        "t": "Unstructured"
+        "t": "Não estruturados",
+        "en": "Unstructured"
        }
       ]
      },
      {
-      "t": "Data states",
+      "t": "Estados dos dados",
+      "en": "Data states",
       "f": [
        {
-        "t": "Data at rest"
+        "t": "Dados em repouso",
+        "en": "Data at rest"
        },
        {
-        "t": "Data in use"
+        "t": "Dados em uso",
+        "en": "Data in use"
        },
        {
-        "t": "Data in transit"
+        "t": "Dados em trânsito",
+        "en": "Data in transit"
        }
       ]
      },
      {
-      "t": "Data classifications",
+      "t": "Classificações de dados",
+      "en": "Data classifications",
       "f": [
        {
-        "t": "Sensitive"
+        "t": "Sensível",
+        "en": "Sensitive"
        },
        {
-        "t": "Secret"
+        "t": "Secreto",
+        "en": "Secret"
        },
        {
-        "t": "Critical"
+        "t": "Crítico",
+        "en": "Critical"
        },
        {
-        "t": "Confidential"
+        "t": "Confidencial",
+        "en": "Confidential"
        },
        {
-        "t": "Public"
+        "t": "Público",
+        "en": "Public"
        },
        {
-        "t": "Top secret"
+        "t": "Ultrassecreto",
+        "en": "Top secret"
        },
        {
-        "t": "Restricted"
+        "t": "Restrito",
+        "en": "Restricted"
        }
       ]
      },
      {
-      "t": "Methods used to secure data",
+      "t": "Métodos para proteger dados",
+      "en": "Methods used to secure data",
       "f": [
        {
-        "t": "Masking"
+        "t": "Mascaramento",
+        "en": "Masking"
        },
        {
-        "t": "Hashing"
+        "t": "Hash",
+        "en": "Hashing"
        },
        {
-        "t": "Filtering"
+        "t": "Filtragem",
+        "en": "Filtering"
        },
        {
-        "t": "Tokenization"
+        "t": "Tokenização",
+        "en": "Tokenization"
        },
        {
-        "t": "Encryption"
+        "t": "Criptografia",
+        "en": "Encryption"
        },
        {
-        "t": "Data transpose"
+        "t": "Transposição de dados",
+        "en": "Data transpose"
        },
        {
-        "t": "Deidentification"
+        "t": "Desidentificação",
+        "en": "Deidentification"
        },
        {
-        "t": "Obfuscation"
+        "t": "Ofuscação",
+        "en": "Obfuscation"
        }
       ]
      },
      {
-      "t": "Data protection roles",
+      "t": "Papéis na proteção de dados",
+      "en": "Data protection roles",
       "f": [
        {
-        "t": "Data owner"
+        "t": "Proprietário dos dados",
+        "en": "Data owner"
        },
        {
-        "t": "Data custodian"
+        "t": "Custodiante dos dados",
+        "en": "Data custodian"
        },
        {
-        "t": "Data steward"
+        "t": "Curador dos dados (steward)",
+        "en": "Data steward"
        },
        {
-        "t": "Data operator"
+        "t": "Operador dos dados",
+        "en": "Data operator"
        },
        {
-        "t": "Data controller"
+        "t": "Controlador dos dados",
+        "en": "Data controller"
        },
        {
-        "t": "Data subprocessor"
+        "t": "Suboperador dos dados",
+        "en": "Data subprocessor"
        }
       ]
      },
      {
-      "t": "Data handling",
+      "t": "Tratamento de dados",
+      "en": "Data handling",
       "f": [
        {
-        "t": "Endpoints"
+        "t": "Estações finais (endpoints)",
+        "en": "Endpoints"
        },
        {
-        "t": "Marking and labeling"
+        "t": "Marcação e rotulagem",
+        "en": "Marking and labeling"
        },
        {
-        "t": "Geofencing"
+        "t": "Cerca geográfica (geofencing)",
+        "en": "Geofencing"
        },
        {
-        "t": "Data location"
+        "t": "Localização dos dados",
+        "en": "Data location"
        },
        {
-        "t": "Data placement"
+        "t": "Posicionamento dos dados",
+        "en": "Data placement"
        }
       ]
      },
      {
-      "t": "Data management life cycle",
+      "t": "Ciclo de vida do gerenciamento de dados",
+      "en": "Data management life cycle",
       "f": [
        {
-        "t": "Creation"
+        "t": "Criação",
+        "en": "Creation"
        },
        {
-        "t": "Management"
+        "t": "Gestão",
+        "en": "Management"
        },
        {
-        "t": "Distribution"
+        "t": "Distribuição",
+        "en": "Distribution"
        },
        {
-        "t": "Retention"
+        "t": "Retenção",
+        "en": "Retention"
        },
        {
-        "t": "Disposal"
+        "t": "Descarte",
+        "en": "Disposal"
        }
       ]
      },
      {
-      "t": "Data compliance",
+      "t": "Conformidade de dados",
+      "en": "Data compliance",
       "f": [
        {
-        "t": "Standards"
+        "t": "Padrões",
+        "en": "Standards"
        },
        {
-        "t": "Health data"
+        "t": "Dados de saúde",
+        "en": "Health data"
        },
        {
-        "t": "Personal information"
+        "t": "Informações pessoais",
+        "en": "Personal information"
        },
        {
-        "t": "Financial"
+        "t": "Financeiros",
+        "en": "Financial"
        },
        {
-        "t": "Child/minor data"
+        "t": "Dados de crianças e menores",
+        "en": "Child/minor data"
        },
        {
-        "t": "Intellectual property"
+        "t": "Propriedade intelectual",
+        "en": "Intellectual property"
        },
        {
-        "t": "Legal data"
+        "t": "Dados jurídicos",
+        "en": "Legal data"
        }
       ]
      }
@@ -1464,130 +1839,166 @@ export const DOMINIOS = [
     "ingles": "Explain the importance of resilience and recovery in security architecture.",
     "itens": [
      {
-      "t": "Site considerations",
+      "t": "Considerações sobre sites (locais)",
+      "en": "Site considerations",
       "f": [
        {
-        "t": "Hot"
+        "t": "Quente (hot)",
+        "en": "Hot"
        },
        {
-        "t": "Cold"
+        "t": "Frio (cold)",
+        "en": "Cold"
        },
        {
-        "t": "Warm"
+        "t": "Morno (warm)",
+        "en": "Warm"
        },
        {
-        "t": "Environmental"
+        "t": "Ambiental",
+        "en": "Environmental"
        }
       ]
      },
      {
-      "t": "Platform diversity",
+      "t": "Diversidade de plataformas",
+      "en": "Platform diversity",
       "f": [
        {
-        "t": "Vendor platform"
+        "t": "Plataforma de fornecedor",
+        "en": "Vendor platform"
        },
        {
         "t": "Hardware"
        },
        {
-        "t": "Virtualization"
+        "t": "Virtualização",
+        "en": "Virtualization"
        }
       ]
      },
      {
-      "t": "Redundancy strategies and solutions",
+      "t": "Estratégias e soluções de redundância",
+      "en": "Redundancy strategies and solutions",
       "f": [
        {
-        "t": "Load balancing"
+        "t": "Balanceamento de carga",
+        "en": "Load balancing"
        },
        {
-        "t": "Clustering"
+        "t": "Agrupamento (cluster)",
+        "en": "Clustering"
        },
        {
-        "t": "Autoscaling"
+        "t": "Escalonamento automático",
+        "en": "Autoscaling"
        },
        {
-        "t": "High availability"
+        "t": "Alta disponibilidade",
+        "en": "High availability"
        },
        {
-        "t": "Multicloud systems"
+        "t": "Sistemas multinuvem",
+        "en": "Multicloud systems"
        },
        {
-        "t": "Power",
+        "t": "Energia",
+        "en": "Power",
         "f": [
          {
-          "t": "Uninterruptible power supply (UPS)"
+          "t": "Fonte ininterrupta de energia (UPS/nobreak)",
+          "en": "Uninterruptible power supply (UPS)"
          },
          {
-          "t": "Redundant power supply (RPS)"
+          "t": "Fonte de alimentação redundante (RPS)",
+          "en": "Redundant power supply (RPS)"
          },
          {
-          "t": "Power generator"
+          "t": "Gerador de energia",
+          "en": "Power generator"
          },
          {
-          "t": "Surge protector"
+          "t": "Protetor contra surtos",
+          "en": "Surge protector"
          }
         ]
        }
       ]
      },
      {
-      "t": "Storage"
+      "t": "Armazenamento",
+      "en": "Storage"
      },
      {
       "t": "Backups",
       "f": [
        {
-        "t": "Retention"
+        "t": "Retenção",
+        "en": "Retention"
        },
        {
-        "t": "Immutability"
+        "t": "Imutabilidade",
+        "en": "Immutability"
        },
        {
-        "t": "Scope"
+        "t": "Escopo",
+        "en": "Scope"
        },
        {
-        "t": "Restoration testing"
+        "t": "Testes de restauração",
+        "en": "Restoration testing"
        }
       ]
      },
      {
-      "t": "Testing",
+      "t": "Testes",
+      "en": "Testing",
       "f": [
        {
-        "t": "Failover"
+        "t": "Chaveamento para o reserva (failover)",
+        "en": "Failover"
        },
        {
-        "t": "Simulation"
+        "t": "Simulação",
+        "en": "Simulation"
        },
        {
-        "t": "Parallel processing"
+        "t": "Processamento paralelo",
+        "en": "Parallel processing"
        }
       ]
      },
      {
-      "t": "Disaster recovery"
+      "t": "Recuperação de desastres",
+      "en": "Disaster recovery"
      },
      {
-      "t": "Business continuity"
+      "t": "Continuidade de negócios",
+      "en": "Business continuity"
      },
      {
-      "t": "Capacity planning"
+      "t": "Planejamento de capacidade",
+      "en": "Capacity planning"
      },
      {
-      "t": "Recovery metrics",
+      "t": "Métricas de recuperação",
+      "en": "Recovery metrics",
       "f": [
        {
-        "t": "Recovery time objective (RTO)"
+        "t": "Objetivo de tempo de recuperação (RTO)",
+        "en": "Recovery time objective (RTO)"
        },
        {
-        "t": "Recovery point objective (RPO)"
+        "t": "Objetivo de ponto de recuperação (RPO)",
+        "en": "Recovery point objective (RPO)"
        },
        {
-        "t": "Mean time to repair (MTTR)"
+        "t": "Tempo médio de reparo (MTTR)",
+        "en": "Mean time to repair (MTTR)"
        },
        {
-        "t": "Mean time between failures (MTBF)"
+        "t": "Tempo médio entre falhas (MTBF)",
+        "en": "Mean time between failures (MTBF)"
        }
       ]
      }
@@ -1607,19 +2018,24 @@ export const DOMINIOS = [
     "ingles": "Given a scenario, apply mitigating controls, techniques, and solutions to secure the environment.",
     "itens": [
      {
-      "t": "Segmentation"
+      "t": "Segmentação",
+      "en": "Segmentation"
      },
      {
-      "t": "Access controls"
+      "t": "Controles de acesso",
+      "en": "Access controls"
      },
      {
-      "t": "Hardening"
+      "t": "Hardening (endurecimento)",
+      "en": "Hardening"
      },
      {
-      "t": "Sandboxing"
+      "t": "Sandbox (ambiente isolado)",
+      "en": "Sandboxing"
      },
      {
-      "t": "Deception and disruption technology",
+      "t": "Tecnologias de engano e interrupção",
+      "en": "Deception and disruption technology",
       "f": [
        {
         "t": "Honeypot"
@@ -1634,38 +2050,48 @@ export const DOMINIOS = [
         "t": "Honeytoken"
        },
        {
-        "t": "Canary account"
+        "t": "Conta isca (canary)",
+        "en": "Canary account"
        }
       ]
      },
      {
-      "t": "Monitoring/alerting"
+      "t": "Monitoramento e alertas",
+      "en": "Monitoring/alerting"
      },
      {
-      "t": "Mobile device management (MDM)"
+      "t": "Gerenciamento de dispositivos móveis (MDM)",
+      "en": "Mobile device management (MDM)"
      },
      {
-      "t": "Application control",
+      "t": "Controle de aplicações",
+      "en": "Application control",
       "f": [
        {
-        "t": "Allow lists"
+        "t": "Listas de permissão",
+        "en": "Allow lists"
        },
        {
-        "t": "Block lists"
+        "t": "Listas de bloqueio",
+        "en": "Block lists"
        }
       ]
      },
      {
-      "t": "Intrusion detection/prevention systems",
+      "t": "Sistemas de detecção e prevenção de intrusão",
+      "en": "Intrusion detection/prevention systems",
       "f": [
        {
-        "t": "Network-based intrusion detection system (NIDS)/Network-based intrusion prevention system (NIPS)"
+        "t": "IDS/IPS de rede (NIDS/NIPS)",
+        "en": "Network-based intrusion detection system (NIDS)/Network-based intrusion prevention system (NIPS)"
        },
        {
-        "t": "Host-based intrusion detection system (HIDS)/Host-based Intrusion prevention system (HIPS)"
+        "t": "IDS/IPS de host (HIDS/HIPS)",
+        "en": "Host-based intrusion detection system (HIDS)/Host-based Intrusion prevention system (HIPS)"
        },
        {
-        "t": "Wireless intrusion prevention system (WIPS)"
+        "t": "Prevenção de intrusão em redes sem fio (WIPS)",
+        "en": "Wireless intrusion prevention system (WIPS)"
        }
       ]
      },
@@ -1673,114 +2099,145 @@ export const DOMINIOS = [
       "t": "Firewalls",
       "f": [
        {
-        "t": "Rate-limiting requests"
+        "t": "Limitação de taxa de requisições (rate limiting)",
+        "en": "Rate-limiting requests"
        },
        {
-        "t": "Web application firewall (WAF)"
+        "t": "Firewall de aplicações web (WAF)",
+        "en": "Web application firewall (WAF)"
        },
        {
-        "t": "Rule-based"
+        "t": "Baseado em regras",
+        "en": "Rule-based"
        },
        {
-        "t": "Unified threat management (UTM)"
+        "t": "Gerenciamento unificado de ameaças (UTM)",
+        "en": "Unified threat management (UTM)"
        },
        {
-        "t": "Layer 4/Layer 7"
+        "t": "Camada 4 / camada 7",
+        "en": "Layer 4/Layer 7"
        }
       ]
      },
      {
-      "t": "Content filter",
+      "t": "Filtro de conteúdo",
+      "en": "Content filter",
       "f": [
        {
-        "t": "Data loss prevention (DLP)"
+        "t": "Prevenção contra perda de dados (DLP)",
+        "en": "Data loss prevention (DLP)"
        },
        {
-        "t": "Agent-based"
+        "t": "Baseado em agente",
+        "en": "Agent-based"
        },
        {
-        "t": "Centralized proxy"
+        "t": "Proxy centralizado",
+        "en": "Centralized proxy"
        }
       ]
      },
      {
-      "t": "Endpoint security",
+      "t": "Segurança de endpoints",
+      "en": "Endpoint security",
       "f": [
        {
-        "t": "Endpoint detection and response (EDR)"
+        "t": "Detecção e resposta em endpoints (EDR)",
+        "en": "Endpoint detection and response (EDR)"
        },
        {
-        "t": "Extended detection and response (XDR)"
+        "t": "Detecção e resposta estendidas (XDR)",
+        "en": "Extended detection and response (XDR)"
        },
        {
-        "t": "Antivirus"
+        "t": "Antivírus",
+        "en": "Antivirus"
        }
       ]
      },
      {
-      "t": "Network access control",
+      "t": "Controle de acesso à rede (NAC)",
+      "en": "Network access control",
       "f": [
        {
-        "t": "Captive portals"
+        "t": "Portais cativos",
+        "en": "Captive portals"
        },
        {
         "t": "802.1X"
        },
        {
-        "t": "Endpoint posture/compliance"
+        "t": "Postura e conformidade do endpoint",
+        "en": "Endpoint posture/compliance"
        }
       ]
      },
      {
-      "t": "Repositories",
+      "t": "Repositórios",
+      "en": "Repositories",
       "f": [
        {
-        "t": "Secrets scanning"
+        "t": "Varredura de segredos",
+        "en": "Secrets scanning"
        }
       ]
      },
      {
-      "t": "Application security",
+      "t": "Segurança de aplicações",
+      "en": "Application security",
       "f": [
        {
-        "t": "Input validation"
+        "t": "Validação de entrada",
+        "en": "Input validation"
        },
        {
-        "t": "Secure cookies"
+        "t": "Cookies seguros",
+        "en": "Secure cookies"
        },
        {
-        "t": "Static code analysis"
+        "t": "Análise estática de código",
+        "en": "Static code analysis"
        },
        {
-        "t": "Code signing"
+        "t": "Assinatura de código",
+        "en": "Code signing"
        }
       ]
      },
      {
-      "t": "Email security",
+      "t": "Segurança de e-mail",
+      "en": "Email security",
       "f": [
        {
-        "t": "Domain-based Message Authentication, Reporting, and Conformance (DMARC)"
+        "t": "DMARC (autenticação, relatórios e conformidade de mensagens baseada em domínio)",
+        "en": "Domain-based Message Authentication, Reporting, and Conformance (DMARC)"
        },
        {
-        "t": "Sender Policy Framework (SPF)"
+        "t": "SPF (política de remetentes)",
+        "en": "Sender Policy Framework (SPF)"
        },
        {
-        "t": "DomainKeys Identified Mail (DKIM)"
+        "t": "DKIM (e-mail identificado por chaves de domínio)",
+        "en": "DomainKeys Identified Mail (DKIM)"
        },
        {
-        "t": "Brand Indicators for Message Identification (BIMI)"
+        "t": "BIMI (indicadores de marca para identificação de mensagens)",
+        "en": "Brand Indicators for Message Identification (BIMI)"
        }
       ]
      },
      {
-      "t": "Operating systems security",
+      "t": "Segurança de sistemas operacionais",
+      "en": "Operating systems security",
       "f": [
        {
-        "t": "Group Policy"
+        "t": "Política de grupo (Group Policy)",
+        "en": "Group Policy"
        },
        {
-        "t": "Security-enhanced Linux (SELinux)"
+        "t": "Linux com segurança aprimorada (SELinux)",
+        "en": "Security-enhanced Linux (SELinux)"
        }
       ]
      }
@@ -1792,22 +2249,28 @@ export const DOMINIOS = [
     "ingles": "Explain the security implications of proper hardware, software, and data asset management.",
     "itens": [
      {
-      "t": "Asset management life cycle"
+      "t": "Ciclo de vida da gestão de ativos",
+      "en": "Asset management life cycle"
      },
      {
-      "t": "Planning/scoping"
+      "t": "Planejamento e definição de escopo",
+      "en": "Planning/scoping"
      },
      {
-      "t": "Acquisition/procurement process"
+      "t": "Processo de aquisição e compra",
+      "en": "Acquisition/procurement process"
      },
      {
-      "t": "Assignment/accounting"
+      "t": "Atribuição e contabilização",
+      "en": "Assignment/accounting"
      },
      {
-      "t": "Monitoring/asset tracking"
+      "t": "Monitoramento e rastreamento de ativos",
+      "en": "Monitoring/asset tracking"
      },
      {
-      "t": "Disposal/decommissioning"
+      "t": "Descarte e desativação",
+      "en": "Disposal/decommissioning"
      }
     ]
    },
@@ -1817,53 +2280,68 @@ export const DOMINIOS = [
     "ingles": "Given a scenario, perform tasks associated with vulnerability management.",
     "itens": [
      {
-      "t": "Identification methods",
+      "t": "Métodos de identificação",
+      "en": "Identification methods",
       "f": [
        {
-        "t": "Scanning"
+        "t": "Varredura (scanning)",
+        "en": "Scanning"
        },
        {
-        "t": "Internet Protocol Address Management (IPAM)"
+        "t": "Gerenciamento de endereços IP (IPAM)",
+        "en": "Internet Protocol Address Management (IPAM)"
        },
        {
-        "t": "Cloud security posture management (CSPM)"
+        "t": "Gerenciamento da postura de segurança em nuvem (CSPM)",
+        "en": "Cloud security posture management (CSPM)"
        },
        {
-        "t": "Source code review"
+        "t": "Revisão de código-fonte",
+        "en": "Source code review"
        }
       ]
      },
      {
-      "t": "Prioritization",
+      "t": "Priorização",
+      "en": "Prioritization",
       "f": [
        {
-        "t": "Severity assessment"
+        "t": "Avaliação de severidade",
+        "en": "Severity assessment"
        },
        {
-        "t": "Penetration test report review"
+        "t": "Revisão de relatório de teste de intrusão",
+        "en": "Penetration test report review"
        }
       ]
      },
      {
-      "t": "Remediation"
+      "t": "Remediação",
+      "en": "Remediation"
      },
      {
-      "t": "Verification"
+      "t": "Verificação",
+      "en": "Verification"
      },
      {
-      "t": "Reporting",
+      "t": "Relatórios",
+      "en": "Reporting",
       "f": [
        {
-        "t": "Internal"
+        "t": "Interno",
+        "en": "Internal"
        },
        {
-        "t": "External",
+        "t": "Externo",
+        "en": "External",
         "f": [
          {
-          "t": "Bounty program"
+          "t": "Programa de recompensas (bug bounty)",
+          "en": "Bounty program"
          },
          {
-          "t": "Responsible disclosure policies"
+          "t": "Políticas de divulgação responsável",
+          "en": "Responsible disclosure policies"
          }
         ]
        }
@@ -1877,99 +2355,125 @@ export const DOMINIOS = [
     "ingles": "Explain security alerting and monitoring concepts and tools.",
     "itens": [
      {
-      "t": "Monitoring computing resources",
+      "t": "Monitoramento de recursos computacionais",
+      "en": "Monitoring computing resources",
       "f": [
        {
-        "t": "Systems"
+        "t": "Sistemas",
+        "en": "Systems"
        },
        {
-        "t": "Application"
+        "t": "Aplicação",
+        "en": "Application"
        },
        {
-        "t": "Infrastructure"
+        "t": "Infraestrutura",
+        "en": "Infrastructure"
        }
       ]
      },
      {
-      "t": "Activities",
+      "t": "Atividades",
+      "en": "Activities",
       "f": [
        {
-        "t": "Log aggregation"
+        "t": "Agregação de logs",
+        "en": "Log aggregation"
        },
        {
-        "t": "Alerting"
+        "t": "Alertas",
+        "en": "Alerting"
        },
        {
-        "t": "Scanning"
+        "t": "Varredura (scanning)",
+        "en": "Scanning"
        },
        {
-        "t": "Archiving"
+        "t": "Arquivamento",
+        "en": "Archiving"
        },
        {
-        "t": "Reporting"
+        "t": "Relatórios",
+        "en": "Reporting"
        },
        {
-        "t": "Alert tuning"
+        "t": "Ajuste de alertas",
+        "en": "Alert tuning"
        }
       ]
      },
      {
-      "t": "Tools",
+      "t": "Ferramentas",
+      "en": "Tools",
       "f": [
        {
-        "t": "Benchmarks"
+        "t": "Benchmarks (referenciais de comparação)",
+        "en": "Benchmarks"
        },
        {
-        "t": "Agents/agentless"
+        "t": "Com agente / sem agente",
+        "en": "Agents/agentless"
        },
        {
-        "t": "Security information and event management (SIEM)"
+        "t": "Gerenciamento de eventos e informações de segurança (SIEM)",
+        "en": "Security information and event management (SIEM)"
        },
        {
-        "t": "Antivirus"
+        "t": "Antivírus",
+        "en": "Antivirus"
        },
        {
         "t": "DLP"
        },
        {
-        "t": "Vulnerability scanners"
+        "t": "Scanners de vulnerabilidades",
+        "en": "Vulnerability scanners"
        },
        {
-        "t": "Orchestration"
+        "t": "Orquestração",
+        "en": "Orchestration"
        },
        {
-        "t": "Packet analyzer"
+        "t": "Analisador de pacotes",
+        "en": "Packet analyzer"
        }
       ]
      },
      {
-      "t": "Protocols",
+      "t": "Protocolos",
+      "en": "Protocols",
       "f": [
        {
         "t": "NetFlow"
        },
        {
-        "t": "Simple Network Management Protocol (SNMP)"
+        "t": "Protocolo simples de gerenciamento de rede (SNMP)",
+        "en": "Simple Network Management Protocol (SNMP)"
        },
        {
         "t": "syslog"
        },
        {
-        "t": "Security Content Automation Protocol (SCAP)"
+        "t": "Protocolo de automação de conteúdo de segurança (SCAP)",
+        "en": "Security Content Automation Protocol (SCAP)"
        }
       ]
      },
      {
-      "t": "Automated alerts"
+      "t": "Alertas automatizados",
+      "en": "Automated alerts"
      },
      {
-      "t": "Port mirroring"
+      "t": "Espelhamento de portas",
+      "en": "Port mirroring"
      },
      {
-      "t": "Dashboards"
+      "t": "Painéis (dashboards)",
+      "en": "Dashboards"
      },
      {
-      "t": "Network management systems"
+      "t": "Sistemas de gerenciamento de rede",
+      "en": "Network management systems"
      }
     ]
    },
@@ -1979,39 +2483,50 @@ export const DOMINIOS = [
     "ingles": "Given a scenario, apply concepts related to identity and access management.",
     "itens": [
      {
-      "t": "Provisioning/deprovisioning user accounts"
+      "t": "Provisionamento e desprovisionamento de contas de usuário",
+      "en": "Provisioning/deprovisioning user accounts"
      },
      {
-      "t": "Permissions assignments and implications"
+      "t": "Atribuição de permissões e suas implicações",
+      "en": "Permissions assignments and implications"
      },
      {
-      "t": "Identity proofing"
+      "t": "Comprovação de identidade",
+      "en": "Identity proofing"
      },
      {
-      "t": "Federation"
+      "t": "Federação",
+      "en": "Federation"
      },
      {
-      "t": "Single sign-on (SSO)",
+      "t": "Login único (SSO)",
+      "en": "Single sign-on (SSO)",
       "f": [
        {
-        "t": "Security Assertions Markup Language (SAML)"
+        "t": "SAML (linguagem de marcação de asserções de segurança)",
+        "en": "Security Assertions Markup Language (SAML)"
        },
        {
-        "t": "Lightweight Directory Access Protocol (LDAP)"
+        "t": "Protocolo leve de acesso a diretórios (LDAP)",
+        "en": "Lightweight Directory Access Protocol (LDAP)"
        },
        {
-        "t": "Open authorization (OAuth)"
+        "t": "Autorização aberta (OAuth)",
+        "en": "Open authorization (OAuth)"
        }
       ]
      },
      {
-      "t": "Account types",
+      "t": "Tipos de conta",
+      "en": "Account types",
       "f": [
        {
-        "t": "User"
+        "t": "Usuário",
+        "en": "User"
        },
        {
-        "t": "Privileged",
+        "t": "Privilegiada",
+        "en": "Privileged",
         "f": [
          {
           "t": "Global"
@@ -2022,119 +2537,154 @@ export const DOMINIOS = [
         ]
        },
        {
-        "t": "Service"
+        "t": "De serviço",
+        "en": "Service"
        },
        {
-        "t": "Third-party"
+        "t": "De terceiros",
+        "en": "Third-party"
        },
        {
-        "t": "Emergency access"
+        "t": "Acesso de emergência",
+        "en": "Emergency access"
        }
       ]
      },
      {
-      "t": "MFA",
+      "t": "Autenticação multifator (MFA)",
+      "en": "MFA",
       "f": [
        {
-        "t": "Hard token"
+        "t": "Token físico (hard token)",
+        "en": "Hard token"
        },
        {
-        "t": "Soft token"
+        "t": "Token por software (soft token)",
+        "en": "Soft token"
        },
        {
-        "t": "Biometrics"
+        "t": "Biometria",
+        "en": "Biometrics"
        },
        {
-        "t": "One-time password (OTP)"
+        "t": "Senha de uso único (OTP)",
+        "en": "One-time password (OTP)"
        },
        {
-        "t": "Backup code"
+        "t": "Código de backup",
+        "en": "Backup code"
        }
       ]
      },
      {
-      "t": "Access control models",
+      "t": "Modelos de controle de acesso",
+      "en": "Access control models",
       "f": [
        {
-        "t": "Rule-based"
+        "t": "Baseado em regras",
+        "en": "Rule-based"
        },
        {
-        "t": "Role-based"
+        "t": "Baseado em papéis",
+        "en": "Role-based"
        },
        {
-        "t": "Time-based"
+        "t": "Baseado em tempo",
+        "en": "Time-based"
        },
        {
-        "t": "Mandatory"
+        "t": "Mandatório",
+        "en": "Mandatory"
        },
        {
-        "t": "Discretionary"
+        "t": "Discricionário",
+        "en": "Discretionary"
        },
        {
-        "t": "Just-in-time"
+        "t": "Just-in-time (acesso sob demanda)",
+        "en": "Just-in-time"
        }
       ]
      },
      {
-      "t": "Access management",
+      "t": "Gerenciamento de acesso",
+      "en": "Access management",
       "f": [
        {
-        "t": "Authentication"
+        "t": "Autenticação",
+        "en": "Authentication"
        },
        {
-        "t": "Policies",
+        "t": "Políticas",
+        "en": "Policies",
         "f": [
          {
-          "t": "Logical/technical"
+          "t": "Lógicas/técnicas",
+          "en": "Logical/technical"
          },
          {
-          "t": "Administrative/business"
+          "t": "Administrativas/de negócio",
+          "en": "Administrative/business"
          }
         ]
        }
       ]
      },
      {
-      "t": "Access review"
+      "t": "Revisão de acessos",
+      "en": "Access review"
      },
      {
-      "t": "Password concepts",
+      "t": "Conceitos de senha",
+      "en": "Password concepts",
       "f": [
        {
-        "t": "Passkey"
+        "t": "Passkey (chave de acesso)",
+        "en": "Passkey"
        },
        {
-        "t": "Password managers"
+        "t": "Gerenciadores de senhas",
+        "en": "Password managers"
        },
        {
-        "t": "Passwordless"
+        "t": "Sem senha (passwordless)",
+        "en": "Passwordless"
        },
        {
-        "t": "Password best practices",
+        "t": "Boas práticas de senha",
+        "en": "Password best practices",
         "f": [
          {
-          "t": "Length"
+          "t": "Tamanho",
+          "en": "Length"
          },
          {
-          "t": "Complexity"
+          "t": "Complexidade",
+          "en": "Complexity"
          },
          {
-          "t": "Reuse"
+          "t": "Reutilização",
+          "en": "Reuse"
          },
          {
-          "t": "Expiration"
+          "t": "Expiração",
+          "en": "Expiration"
          },
          {
-          "t": "Age"
+          "t": "Idade da senha",
+          "en": "Age"
          },
          {
-          "t": "Compromised credential monitoring"
+          "t": "Monitoramento de credenciais comprometidas",
+          "en": "Compromised credential monitoring"
          },
          {
-          "t": "Account auditing"
+          "t": "Auditoria de contas",
+          "en": "Account auditing"
          },
          {
-          "t": "Policy report"
+          "t": "Relatório de política",
+          "en": "Policy report"
          }
         ]
        }
@@ -2148,112 +2698,143 @@ export const DOMINIOS = [
     "ingles": "Given a scenario, apply automation and orchestration solutions to secure operations.",
     "itens": [
      {
-      "t": "Use cases of automation and scripting",
+      "t": "Casos de uso de automação e scripts",
+      "en": "Use cases of automation and scripting",
       "f": [
        {
-        "t": "User provisioning"
+        "t": "Provisionamento de usuários",
+        "en": "User provisioning"
        },
        {
-        "t": "Resource provisioning"
+        "t": "Provisionamento de recursos",
+        "en": "Resource provisioning"
        },
        {
-        "t": "Desired state management"
+        "t": "Gerenciamento do estado desejado",
+        "en": "Desired state management"
        },
        {
-        "t": "Anomaly detection"
+        "t": "Detecção de anomalias",
+        "en": "Anomaly detection"
        },
        {
-        "t": "Ticket management"
+        "t": "Gerenciamento de chamados (tickets)",
+        "en": "Ticket management"
        }
       ]
      },
      {
-      "t": "Considerations",
+      "t": "Considerações",
+      "en": "Considerations",
       "f": [
        {
-        "t": "Guardrails"
+        "t": "Barreiras de proteção (guardrails)",
+        "en": "Guardrails"
        },
        {
-        "t": "Automation logic"
+        "t": "Lógica de automação",
+        "en": "Automation logic"
        },
        {
-        "t": "Process engineering"
+        "t": "Engenharia de processos",
+        "en": "Process engineering"
        },
        {
-        "t": "Complexity"
+        "t": "Complexidade",
+        "en": "Complexity"
        },
        {
-        "t": "Financial"
+        "t": "Financeiro",
+        "en": "Financial"
        },
        {
-        "t": "Process risks"
+        "t": "Riscos do processo",
+        "en": "Process risks"
        },
        {
-        "t": "Deployment"
+        "t": "Implantação",
+        "en": "Deployment"
        }
       ]
      },
      {
-      "t": "AI",
+      "t": "Inteligência artificial (IA)",
+      "en": "AI",
       "f": [
        {
-        "t": "Capabilities",
+        "t": "Capacidades",
+        "en": "Capabilities",
         "f": [
          {
-          "t": "Agentic"
+          "t": "Agêntica (agentes autônomos)",
+          "en": "Agentic"
          },
          {
           "t": "Chatbot"
          },
          {
-          "t": "Predictive analysis"
+          "t": "Análise preditiva",
+          "en": "Predictive analysis"
          },
          {
-          "t": "AI-augmented baselines"
+          "t": "Linhas de base ampliadas por IA",
+          "en": "AI-augmented baselines"
          }
         ]
        }
       ]
      },
      {
-      "t": "Intended outcomes",
+      "t": "Resultados esperados",
+      "en": "Intended outcomes",
       "f": [
        {
-        "t": "Efficiency/time saving"
+        "t": "Eficiência e economia de tempo",
+        "en": "Efficiency/time saving"
        },
        {
-        "t": "Enforcing baselines"
+        "t": "Aplicação de linhas de base",
+        "en": "Enforcing baselines"
        },
        {
-        "t": "Continuous improvements"
+        "t": "Melhorias contínuas",
+        "en": "Continuous improvements"
        },
        {
-        "t": "Productivity improvements"
+        "t": "Ganhos de produtividade",
+        "en": "Productivity improvements"
        },
        {
-        "t": "Reduced downtime"
+        "t": "Menos indisponibilidade",
+        "en": "Reduced downtime"
        },
        {
-        "t": "Increased proactivity"
+        "t": "Mais proatividade",
+        "en": "Increased proactivity"
        }
       ]
      },
      {
-      "t": "SecOps",
+      "t": "SecOps (operações de segurança)",
+      "en": "SecOps",
       "f": [
        {
-        "t": "Continuous integration and continuous deployment (CI/CD)"
+        "t": "Integração e entrega contínuas (CI/CD)",
+        "en": "Continuous integration and continuous deployment (CI/CD)"
        }
       ]
      },
      {
-      "t": "Workflows",
+      "t": "Fluxos de trabalho",
+      "en": "Workflows",
       "f": [
        {
-        "t": "Automation"
+        "t": "Automação",
+        "en": "Automation"
        },
        {
-        "t": "Integrations"
+        "t": "Integrações",
+        "en": "Integrations"
        }
       ]
      }
@@ -2265,104 +2846,134 @@ export const DOMINIOS = [
     "ingles": "Summarize concepts associated with incident response activities.",
     "itens": [
      {
-      "t": "Preparation",
+      "t": "Preparação",
+      "en": "Preparation",
       "f": [
        {
-        "t": "Training"
+        "t": "Treinamento",
+        "en": "Training"
        },
        {
-        "t": "Testing"
+        "t": "Testes",
+        "en": "Testing"
        },
        {
-        "t": "Tabletop exercises"
+        "t": "Exercícios de mesa (tabletop)",
+        "en": "Tabletop exercises"
        },
        {
-        "t": "Playbooks"
+        "t": "Playbooks (roteiros de resposta)",
+        "en": "Playbooks"
        },
        {
-        "t": "Simulation"
+        "t": "Simulação",
+        "en": "Simulation"
        },
        {
-        "t": "Roles"
+        "t": "Papéis",
+        "en": "Roles"
        }
       ]
      },
      {
-      "t": "Identification",
+      "t": "Identificação",
+      "en": "Identification",
       "f": [
        {
-        "t": "Detection"
+        "t": "Detecção",
+        "en": "Detection"
        },
        {
-        "t": "Internal advisory"
+        "t": "Aviso interno",
+        "en": "Internal advisory"
        },
        {
-        "t": "External advisory"
+        "t": "Aviso externo",
+        "en": "External advisory"
        },
        {
-        "t": "Threat hunting"
+        "t": "Caça a ameaças (threat hunting)",
+        "en": "Threat hunting"
        }
       ]
      },
      {
-      "t": "Investigation",
+      "t": "Investigação",
+      "en": "Investigation",
       "f": [
        {
-        "t": "Digital forensics"
+        "t": "Forense digital",
+        "en": "Digital forensics"
        },
        {
-        "t": "Chain of custody"
+        "t": "Cadeia de custódia",
+        "en": "Chain of custody"
        },
        {
-        "t": "E-discovery"
+        "t": "E-discovery (descoberta eletrônica)",
+        "en": "E-discovery"
        },
        {
-        "t": "Preservation"
+        "t": "Preservação",
+        "en": "Preservation"
        }
       ]
      },
      {
-      "t": "Containment",
+      "t": "Contenção",
+      "en": "Containment",
       "f": [
        {
-        "t": "Quarantine/isolation"
+        "t": "Quarentena e isolamento",
+        "en": "Quarantine/isolation"
        }
       ]
      },
      {
-      "t": "Negotiation"
+      "t": "Negociação",
+      "en": "Negotiation"
      },
      {
-      "t": "Eradication/recovery"
+      "t": "Erradicação e recuperação",
+      "en": "Eradication/recovery"
      },
      {
-      "t": "Notification/external reporting",
+      "t": "Notificação e comunicação externa",
+      "en": "Notification/external reporting",
       "f": [
        {
-        "t": "Stakeholders"
+        "t": "Partes interessadas",
+        "en": "Stakeholders"
        },
        {
-        "t": "Customers"
+        "t": "Clientes",
+        "en": "Customers"
        },
        {
-        "t": "Law enforcement"
+        "t": "Autoridades policiais",
+        "en": "Law enforcement"
        },
        {
-        "t": "Mandatory"
+        "t": "Obrigatória por lei ou contrato",
+        "en": "Mandatory"
        }
       ]
      },
      {
-      "t": "Post-incident",
+      "t": "Pós-incidente",
+      "en": "Post-incident",
       "f": [
        {
-        "t": "Lessons learned"
+        "t": "Lições aprendidas",
+        "en": "Lessons learned"
        },
        {
-        "t": "Root cause analysis"
+        "t": "Análise de causa raiz",
+        "en": "Root cause analysis"
        },
        {
-        "t": "Post-incident reporting (PIR)"
+        "t": "Relatório pós-incidente (PIR)",
+        "en": "Post-incident reporting (PIR)"
        }
       ]
      }
@@ -2374,107 +2985,138 @@ export const DOMINIOS = [
     "ingles": "Given a scenario, use data, artifacts and sources to support a security investigation.",
     "itens": [
      {
-      "t": "Log and trace data types",
+      "t": "Tipos de dados de log e rastreamento",
+      "en": "Log and trace data types",
       "f": [
        {
-        "t": "Access and accounting",
+        "t": "Acesso e contabilização",
+        "en": "Access and accounting",
         "f": [
          {
-          "t": "Logical"
+          "t": "Lógico",
+          "en": "Logical"
          },
          {
-          "t": "Physical"
+          "t": "Físico",
+          "en": "Physical"
          }
         ]
        },
        {
-        "t": "Device"
+        "t": "Dispositivo",
+        "en": "Device"
        },
        {
-        "t": "Server"
+        "t": "Servidor",
+        "en": "Server"
        },
        {
-        "t": "Application"
+        "t": "Aplicação",
+        "en": "Application"
        },
        {
-        "t": "Authentication"
+        "t": "Autenticação",
+        "en": "Authentication"
        },
        {
-        "t": "Communication"
+        "t": "Comunicação",
+        "en": "Communication"
        },
        {
-        "t": "Audit"
+        "t": "Auditoria",
+        "en": "Audit"
        },
        {
-        "t": "Endpoint"
+        "t": "Endpoint (estação final)",
+        "en": "Endpoint"
        },
        {
-        "t": "Network"
+        "t": "Rede",
+        "en": "Network"
        },
        {
-        "t": "Metadata"
+        "t": "Metadados",
+        "en": "Metadata"
        }
       ]
      },
      {
-      "t": "Data sources",
+      "t": "Fontes de dados",
+      "en": "Data sources",
       "f": [
        {
-        "t": "Vulnerability scans"
+        "t": "Varreduras de vulnerabilidades",
+        "en": "Vulnerability scans"
        },
        {
-        "t": "Automated reports"
+        "t": "Relatórios automatizados",
+        "en": "Automated reports"
        },
        {
-        "t": "NetFlow/Internet Protocol Flow Information Export (IPFIX)"
+        "t": "NetFlow / IPFIX (exportação de informações de fluxo IP)",
+        "en": "NetFlow/Internet Protocol Flow Information Export (IPFIX)"
        },
        {
-        "t": "Surveillance footage"
+        "t": "Imagens de vigilância",
+        "en": "Surveillance footage"
        },
        {
-        "t": "Security tools"
+        "t": "Ferramentas de segurança",
+        "en": "Security tools"
        },
        {
-        "t": "Dashboards"
+        "t": "Painéis (dashboards)",
+        "en": "Dashboards"
        },
        {
-        "t": "Packet captures"
+        "t": "Capturas de pacotes",
+        "en": "Packet captures"
        }
       ]
      },
      {
-      "t": "File/log integrity"
+      "t": "Integridade de arquivos e logs",
+      "en": "File/log integrity"
      },
      {
-      "t": "System image",
+      "t": "Imagem do sistema",
+      "en": "System image",
       "f": [
        {
-        "t": "Memory dump"
+        "t": "Despejo de memória (memory dump)",
+        "en": "Memory dump"
        },
        {
-        "t": "Bit-level copy"
+        "t": "Cópia bit a bit",
+        "en": "Bit-level copy"
        },
        {
-        "t": "Snapshot"
+        "t": "Snapshot (instantâneo)",
+        "en": "Snapshot"
        }
       ]
      },
      {
-      "t": "Stakeholders",
+      "t": "Partes interessadas",
+      "en": "Stakeholders",
       "f": [
        {
-        "t": "Human Resources (HR)"
+        "t": "Recursos Humanos (RH)",
+        "en": "Human Resources (HR)"
        },
        {
-        "t": "Accounts"
+        "t": "Contabilidade",
+        "en": "Accounts"
        },
        {
-        "t": "Legal"
+        "t": "Jurídico",
+        "en": "Legal"
        }
       ]
      },
      {
-      "t": "Log-parsing techniques"
+      "t": "Técnicas de análise de logs (parsing)",
+      "en": "Log-parsing techniques"
      }
     ]
    }
@@ -2492,96 +3134,124 @@ export const DOMINIOS = [
     "ingles": "Explain the importance of governance, risk, and compliance artifacts.",
     "itens": [
      {
-      "t": "Guidelines",
+      "t": "Diretrizes",
+      "en": "Guidelines",
       "f": [
        {
-        "t": "Benchmarks"
+        "t": "Benchmarks (referenciais de comparação)",
+        "en": "Benchmarks"
        },
        {
-        "t": "Advisories"
+        "t": "Avisos",
+        "en": "Advisories"
        },
        {
-        "t": "Implementation guides"
+        "t": "Guias de implementação",
+        "en": "Implementation guides"
        },
        {
-        "t": "Reference architecture"
+        "t": "Arquitetura de referência",
+        "en": "Reference architecture"
        }
       ]
      },
      {
-      "t": "Standards",
+      "t": "Padrões",
+      "en": "Standards",
       "f": [
        {
-        "t": "Baselines"
+        "t": "Linhas de base (baselines)",
+        "en": "Baselines"
        },
        {
-        "t": "Passwords"
+        "t": "Senhas",
+        "en": "Passwords"
        },
        {
-        "t": "Physical security"
+        "t": "Segurança física",
+        "en": "Physical security"
        },
        {
-        "t": "Request for comments (RFC)"
+        "t": "Pedido de comentários (RFC)",
+        "en": "Request for comments (RFC)"
        },
        {
-        "t": "Encryption"
+        "t": "Criptografia",
+        "en": "Encryption"
        }
       ]
      },
      {
-      "t": "Procedures",
+      "t": "Procedimentos",
+      "en": "Procedures",
       "f": [
        {
-        "t": "Standard operating procedure (SOP)"
+        "t": "Procedimento operacional padrão (POP)",
+        "en": "Standard operating procedure (SOP)"
        },
        {
-        "t": "Runbooks"
+        "t": "Runbooks (manuais operacionais)",
+        "en": "Runbooks"
        }
       ]
      },
      {
-      "t": "Plans",
+      "t": "Planos",
+      "en": "Plans",
       "f": [
        {
-        "t": "Business continuity"
+        "t": "Continuidade de negócios",
+        "en": "Business continuity"
        },
        {
-        "t": "Disaster recovery"
+        "t": "Recuperação de desastres",
+        "en": "Disaster recovery"
        }
       ]
      },
      {
-      "t": "Policies",
+      "t": "Políticas",
+      "en": "Policies",
       "f": [
        {
-        "t": "Bring your own device (BYOD)"
+        "t": "Traga seu próprio dispositivo (BYOD)",
+        "en": "Bring your own device (BYOD)"
        },
        {
-        "t": "Acceptable use policy (AUP)"
+        "t": "Política de uso aceitável (AUP)",
+        "en": "Acceptable use policy (AUP)"
        },
        {
-        "t": "Clean desk"
+        "t": "Mesa limpa (clean desk)",
+        "en": "Clean desk"
        },
        {
-        "t": "Information security"
+        "t": "Segurança da informação",
+        "en": "Information security"
        },
        {
-        "t": "Incident response"
+        "t": "Resposta a incidentes",
+        "en": "Incident response"
        },
        {
-        "t": "Data classification and retention"
+        "t": "Classificação e retenção de dados",
+        "en": "Data classification and retention"
        },
        {
-        "t": "Access control"
+        "t": "Controle de acesso",
+        "en": "Access control"
        },
        {
-        "t": "Data disposal"
+        "t": "Descarte de dados",
+        "en": "Data disposal"
        },
        {
-        "t": "Vulnerability disclosure"
+        "t": "Divulgação de vulnerabilidades",
+        "en": "Vulnerability disclosure"
        },
        {
-        "t": "Privacy"
+        "t": "Privacidade",
+        "en": "Privacy"
        }
       ]
      }
@@ -2593,107 +3263,138 @@ export const DOMINIOS = [
     "ingles": "Explain the impact of risk management processes on the security of the organization.",
     "itens": [
      {
-      "t": "Risk identification",
+      "t": "Identificação de riscos",
+      "en": "Risk identification",
       "f": [
        {
-        "t": "Asset identification"
+        "t": "Identificação de ativos",
+        "en": "Asset identification"
        },
        {
-        "t": "Stakeholder ownership"
+        "t": "Responsabilidade das partes interessadas",
+        "en": "Stakeholder ownership"
        }
       ]
      },
      {
-      "t": "Risk assessment",
+      "t": "Avaliação de riscos",
+      "en": "Risk assessment",
       "f": [
        {
-        "t": "Scoring"
+        "t": "Pontuação",
+        "en": "Scoring"
        },
        {
-        "t": "Categorization"
+        "t": "Categorização",
+        "en": "Categorization"
        }
       ]
      },
      {
-      "t": "Risk analysis",
+      "t": "Análise de riscos",
+      "en": "Risk analysis",
       "f": [
        {
-        "t": "Impact"
+        "t": "Impacto",
+        "en": "Impact"
        },
        {
-        "t": "Likelihood/probability"
+        "t": "Probabilidade",
+        "en": "Likelihood/probability"
        },
        {
-        "t": "Owner"
+        "t": "Responsável (owner)",
+        "en": "Owner"
        },
        {
-        "t": "Current mitigations"
+        "t": "Mitigações atuais",
+        "en": "Current mitigations"
        },
        {
-        "t": "Qualitative vs. quantitative"
+        "t": "Qualitativa × quantitativa",
+        "en": "Qualitative vs. quantitative"
        }
       ]
      },
      {
-      "t": "Risk register",
+      "t": "Registro de riscos",
+      "en": "Risk register",
       "f": [
        {
-        "t": "Communication"
+        "t": "Comunicação",
+        "en": "Communication"
        },
        {
-        "t": "Reviews"
+        "t": "Revisões",
+        "en": "Reviews"
        }
       ]
      },
      {
-      "t": "Risk treatment",
+      "t": "Tratamento de riscos",
+      "en": "Risk treatment",
       "f": [
        {
-        "t": "Transferring"
+        "t": "Transferir",
+        "en": "Transferring"
        },
        {
-        "t": "Accepting"
+        "t": "Aceitar",
+        "en": "Accepting"
        },
        {
-        "t": "Avoiding"
+        "t": "Evitar",
+        "en": "Avoiding"
        },
        {
-        "t": "Mitigating"
+        "t": "Mitigar",
+        "en": "Mitigating"
        }
       ]
      },
      {
-      "t": "Business-level considerations",
+      "t": "Considerações em nível de negócio",
+      "en": "Business-level considerations",
       "f": [
        {
-        "t": "Business impact analysis"
+        "t": "Análise de impacto nos negócios (BIA)",
+        "en": "Business impact analysis"
        },
        {
-        "t": "Risk appetite"
+        "t": "Apetite a risco",
+        "en": "Risk appetite"
        },
        {
-        "t": "Residual risk"
+        "t": "Risco residual",
+        "en": "Residual risk"
        },
        {
-        "t": "Stakeholder involvement"
+        "t": "Envolvimento das partes interessadas",
+        "en": "Stakeholder involvement"
        },
        {
-        "t": "Management oversight"
+        "t": "Supervisão da gestão",
+        "en": "Management oversight"
        },
        {
-        "t": "Regulatory"
+        "t": "Regulatório",
+        "en": "Regulatory"
        },
        {
-        "t": "Legal"
+        "t": "Jurídico",
+        "en": "Legal"
        },
        {
-        "t": "Single loss expectancy (SLE)"
+        "t": "Expectativa de perda singular (SLE)",
+        "en": "Single loss expectancy (SLE)"
        },
        {
-        "t": "Annualized loss expectancy (ALE)"
+        "t": "Expectativa de perda anualizada (ALE)",
+        "en": "Annualized loss expectancy (ALE)"
        },
        {
-        "t": "Annualized rate of occurrence (ARO)"
+        "t": "Taxa anualizada de ocorrência (ARO)",
+        "en": "Annualized rate of occurrence (ARO)"
        }
       ]
      }
@@ -2705,108 +3406,140 @@ export const DOMINIOS = [
     "ingles": "Explain the assessment and management processes associated with third- party risk.",
     "itens": [
      {
-      "t": "Vendor selection",
+      "t": "Seleção de fornecedores",
+      "en": "Vendor selection",
       "f": [
        {
-        "t": "Request for proposal (RFP)"
+        "t": "Solicitação de proposta (RFP)",
+        "en": "Request for proposal (RFP)"
        },
        {
-        "t": "Request for information (RFI)"
+        "t": "Solicitação de informações (RFI)",
+        "en": "Request for information (RFI)"
        },
        {
-        "t": "Request for quote (RFQ)"
+        "t": "Solicitação de cotação (RFQ)",
+        "en": "Request for quote (RFQ)"
        },
        {
-        "t": "Expression of interest (EOI)"
+        "t": "Manifestação de interesse (EOI)",
+        "en": "Expression of interest (EOI)"
        },
        {
-        "t": "Due diligence"
+        "t": "Due diligence (diligência prévia)",
+        "en": "Due diligence"
        },
        {
-        "t": "Conflict of interest"
+        "t": "Conflito de interesses",
+        "en": "Conflict of interest"
        }
       ]
      },
      {
-      "t": "Agreement types",
+      "t": "Tipos de acordo",
+      "en": "Agreement types",
       "f": [
        {
-        "t": "Service-level agreement (SLA)"
+        "t": "Acordo de nível de serviço (SLA)",
+        "en": "Service-level agreement (SLA)"
        },
        {
-        "t": "Service-level objective (SLO)"
+        "t": "Objetivo de nível de serviço (SLO)",
+        "en": "Service-level objective (SLO)"
        },
        {
-        "t": "Memorandum of understanding (MOU)"
+        "t": "Memorando de entendimento (MOU)",
+        "en": "Memorandum of understanding (MOU)"
        },
        {
-        "t": "Memorandum of agreement (MOA)"
+        "t": "Memorando de acordo (MOA)",
+        "en": "Memorandum of agreement (MOA)"
        },
        {
-        "t": "Non-disclosure agreement (NDA)"
+        "t": "Acordo de confidencialidade (NDA)",
+        "en": "Non-disclosure agreement (NDA)"
        },
        {
-        "t": "Master services agreement (MSA)"
+        "t": "Contrato-mestre de serviços (MSA)",
+        "en": "Master services agreement (MSA)"
        },
        {
-        "t": "Statement of work (SOW)"
+        "t": "Declaração de trabalho (SOW)",
+        "en": "Statement of work (SOW)"
        }
       ]
      },
      {
-      "t": "Vendor monitoring",
+      "t": "Monitoramento de fornecedores",
+      "en": "Vendor monitoring",
       "f": [
        {
-        "t": "Right to audit"
+        "t": "Direito de auditar",
+        "en": "Right to audit"
        },
        {
-        "t": "Service-level monitoring"
+        "t": "Monitoramento de nível de serviço",
+        "en": "Service-level monitoring"
        },
        {
-        "t": "Vendor registry"
+        "t": "Cadastro de fornecedores",
+        "en": "Vendor registry"
        },
        {
-        "t": "Vendor assessment"
+        "t": "Avaliação de fornecedores",
+        "en": "Vendor assessment"
        },
        {
-        "t": "Compliance attestation"
+        "t": "Atestado de conformidade",
+        "en": "Compliance attestation"
        },
        {
-        "t": "Penetration testing"
+        "t": "Teste de intrusão (pentest)",
+        "en": "Penetration testing"
        }
       ]
      },
      {
-      "t": "Limitations/constraints",
+      "t": "Limitações e restrições",
+      "en": "Limitations/constraints",
       "f": [
        {
-        "t": "Staffing limitations"
+        "t": "Limitações de pessoal",
+        "en": "Staffing limitations"
        },
        {
-        "t": "Resource availability"
+        "t": "Disponibilidade de recursos",
+        "en": "Resource availability"
        },
        {
-        "t": "Environment"
+        "t": "Ambiente",
+        "en": "Environment"
        },
        {
-        "t": "Legal and regulatory factors"
+        "t": "Fatores legais e regulatórios",
+        "en": "Legal and regulatory factors"
        },
        {
-        "t": "Geography/jurisdiction"
+        "t": "Geografia e jurisdição",
+        "en": "Geography/jurisdiction"
        },
        {
-        "t": "Financial/return on investment (ROI)"
+        "t": "Aspectos financeiros e retorno sobre o investimento (ROI)",
+        "en": "Financial/return on investment (ROI)"
        },
        {
-        "t": "Vendor lock-in"
+        "t": "Dependência de fornecedor (vendor lock-in)",
+        "en": "Vendor lock-in"
        },
        {
-        "t": "Assurance mechanisms"
+        "t": "Mecanismos de garantia",
+        "en": "Assurance mechanisms"
        }
       ]
      },
      {
-      "t": "Rules of engagement"
+      "t": "Regras de engajamento",
+      "en": "Rules of engagement"
      }
     ]
    },
@@ -2816,90 +3549,116 @@ export const DOMINIOS = [
     "ingles": "Summarize elements of effective security compliance.",
     "itens": [
      {
-      "t": "Compliance training",
+      "t": "Treinamento de conformidade",
+      "en": "Compliance training",
       "f": [
        {
-        "t": "Data handling"
+        "t": "Tratamento de dados",
+        "en": "Data handling"
        },
        {
-        "t": "Anti-money laundering/counter- terrorism financing (AML/CTF)"
+        "t": "Combate à lavagem de dinheiro e ao financiamento do terrorismo (AML/CTF)",
+        "en": "Anti-money laundering/counter- terrorism financing (AML/CTF)"
        },
        {
-        "t": "Anti-bribery"
+        "t": "Anticorrupção (antissuborno)",
+        "en": "Anti-bribery"
        }
       ]
      },
      {
-      "t": "Compliance monitoring",
+      "t": "Monitoramento de conformidade",
+      "en": "Compliance monitoring",
       "f": [
        {
-        "t": "Attestations"
+        "t": "Atestados",
+        "en": "Attestations"
        },
        {
-        "t": "Acknowledgements"
+        "t": "Ciências formais (acknowledgements)",
+        "en": "Acknowledgements"
        }
       ]
      },
      {
-      "t": "Consequences of non-compliance",
+      "t": "Consequências da não conformidade",
+      "en": "Consequences of non-compliance",
       "f": [
        {
-        "t": "Reputational damage"
+        "t": "Dano à reputação",
+        "en": "Reputational damage"
        },
        {
-        "t": "Financial"
+        "t": "Financeiras",
+        "en": "Financial"
        },
        {
-        "t": "Legal"
+        "t": "Legais",
+        "en": "Legal"
        },
        {
-        "t": "Contractual"
+        "t": "Contratuais",
+        "en": "Contractual"
        },
        {
-        "t": "Sanctions"
+        "t": "Sanções",
+        "en": "Sanctions"
        },
        {
-        "t": "Loss of license"
+        "t": "Perda de licença",
+        "en": "Loss of license"
        }
       ]
      },
      {
-      "t": "Privacy",
+      "t": "Privacidade",
+      "en": "Privacy",
       "f": [
        {
-        "t": "Right to be forgotten"
+        "t": "Direito de ser esquecido",
+        "en": "Right to be forgotten"
        },
        {
-        "t": "Opt-in or opt-out"
+        "t": "Adesão (opt-in) ou recusa (opt-out)",
+        "en": "Opt-in or opt-out"
        },
        {
-        "t": "Data correction"
+        "t": "Correção de dados",
+        "en": "Data correction"
        },
        {
-        "t": "Processing restrictions"
+        "t": "Restrições de tratamento",
+        "en": "Processing restrictions"
        },
        {
-        "t": "Processing prevention"
+        "t": "Impedimento de tratamento",
+        "en": "Processing prevention"
        },
        {
-        "t": "Controller vs. processor"
+        "t": "Controlador × operador",
+        "en": "Controller vs. processor"
        },
        {
-        "t": "Ownership"
+        "t": "Propriedade (responsável)",
+        "en": "Ownership"
        }
       ]
      },
      {
-      "t": "Legal compliance",
+      "t": "Conformidade legal",
+      "en": "Legal compliance",
       "f": [
        {
-        "t": "Legal hold"
+        "t": "Retenção legal (legal hold)",
+        "en": "Legal hold"
        },
        {
-        "t": "Legal orders"
+        "t": "Ordens judiciais",
+        "en": "Legal orders"
        },
        {
-        "t": "Data retention requirements"
+        "t": "Requisitos de retenção de dados",
+        "en": "Data retention requirements"
        }
       ]
      }
@@ -2911,22 +3670,28 @@ export const DOMINIOS = [
     "ingles": "Explain concepts associated with audit and assessment activities.",
     "itens": [
      {
-      "t": "Data gathering",
+      "t": "Coleta de dados",
+      "en": "Data gathering",
       "f": [
        {
-        "t": "Sampling"
+        "t": "Amostragem",
+        "en": "Sampling"
        },
        {
-        "t": "Questionnaires/surveys"
+        "t": "Questionários e pesquisas",
+        "en": "Questionnaires/surveys"
        },
        {
-        "t": "Interviews"
+        "t": "Entrevistas",
+        "en": "Interviews"
        },
        {
-        "t": "Assertion"
+        "t": "Asserção",
+        "en": "Assertion"
        },
        {
-        "t": "Reference sources",
+        "t": "Fontes de referência",
+        "en": "Reference sources",
         "f": [
          {
           "t": "MITRE ATT&CK"
@@ -2935,121 +3700,154 @@ export const DOMINIOS = [
           "t": "Cyber Kill Chain"
          },
          {
-          "t": "Diamond Model of Intrusion Analysis"
+          "t": "Modelo Diamante de análise de intrusões",
+          "en": "Diamond Model of Intrusion Analysis"
          }
         ]
        }
       ]
      },
      {
-      "t": "Scoping",
+      "t": "Definição de escopo",
+      "en": "Scoping",
       "f": [
        {
-        "t": "Audit charter"
+        "t": "Estatuto de auditoria",
+        "en": "Audit charter"
        },
        {
-        "t": "Frequency"
+        "t": "Frequência",
+        "en": "Frequency"
        }
       ]
      },
      {
-      "t": "Engagement types",
+      "t": "Tipos de trabalho",
+      "en": "Engagement types",
       "f": [
        {
-        "t": "Gap analysis"
+        "t": "Análise de lacunas (gap analysis)",
+        "en": "Gap analysis"
        },
        {
-        "t": "Internal",
+        "t": "Interno",
+        "en": "Internal",
         "f": [
          {
-          "t": "Compliance"
+          "t": "Conformidade",
+          "en": "Compliance"
          },
          {
-          "t": "Audit committee"
+          "t": "Comitê de auditoria",
+          "en": "Audit committee"
          },
          {
-          "t": "Self-assessments"
+          "t": "Autoavaliações",
+          "en": "Self-assessments"
          }
         ]
        },
        {
-        "t": "External",
+        "t": "Externo",
+        "en": "External",
         "f": [
          {
-          "t": "Examinations"
+          "t": "Exames",
+          "en": "Examinations"
          },
          {
-          "t": "Assessments"
+          "t": "Avaliações",
+          "en": "Assessments"
          },
          {
-          "t": "Regulatory"
+          "t": "Regulatório",
+          "en": "Regulatory"
          },
          {
-          "t": "Independent third-party audits"
+          "t": "Auditorias independentes de terceiros",
+          "en": "Independent third-party audits"
          }
         ]
        },
        {
-        "t": "Benchmarking"
+        "t": "Comparação com referenciais (benchmarking)",
+        "en": "Benchmarking"
        }
       ]
      },
      {
-      "t": "Penetration testing",
+      "t": "Teste de intrusão (pentest)",
+      "en": "Penetration testing",
       "f": [
        {
-        "t": "Known environment"
+        "t": "Ambiente conhecido",
+        "en": "Known environment"
        },
        {
-        "t": "Unknown environment"
+        "t": "Ambiente desconhecido",
+        "en": "Unknown environment"
        },
        {
-        "t": "Partially known environment"
+        "t": "Ambiente parcialmente conhecido",
+        "en": "Partially known environment"
        },
        {
-        "t": "Physical"
+        "t": "Físico",
+        "en": "Physical"
        },
        {
-        "t": "Offensive"
+        "t": "Ofensivo",
+        "en": "Offensive"
        },
        {
-        "t": "Defensive"
+        "t": "Defensivo",
+        "en": "Defensive"
        },
        {
-        "t": "Integrated"
+        "t": "Integrado",
+        "en": "Integrated"
        },
        {
-        "t": "Reconnaissance",
+        "t": "Reconhecimento",
+        "en": "Reconnaissance",
         "f": [
          {
-          "t": "Passive"
+          "t": "Passivo",
+          "en": "Passive"
          },
          {
-          "t": "Active"
+          "t": "Ativo",
+          "en": "Active"
          }
         ]
        }
       ]
      },
      {
-      "t": "Frameworks and standards",
+      "t": "Frameworks e normas",
+      "en": "Frameworks and standards",
       "f": [
        {
-        "t": "Industry-based standards"
+        "t": "Normas setoriais",
+        "en": "Industry-based standards"
        },
        {
-        "t": "International standards"
+        "t": "Normas internacionais",
+        "en": "International standards"
        },
        {
-        "t": "Region-specific standards"
+        "t": "Normas regionais",
+        "en": "Region-specific standards"
        }
       ]
      },
      {
-      "t": "Functional testing"
+      "t": "Testes funcionais",
+      "en": "Functional testing"
      },
      {
-      "t": "Behavioral testing"
+      "t": "Testes comportamentais",
+      "en": "Behavioral testing"
      }
     ]
    },
@@ -3059,82 +3857,106 @@ export const DOMINIOS = [
     "ingles": "Given a scenario, apply security awareness concepts to improve organizational security.",
     "itens": [
      {
-      "t": "Types of training",
+      "t": "Tipos de treinamento",
+      "en": "Types of training",
       "f": [
        {
-        "t": "Initial/onboarding"
+        "t": "Inicial/integração",
+        "en": "Initial/onboarding"
        },
        {
-        "t": "Ongoing"
+        "t": "Contínuo",
+        "en": "Ongoing"
        },
        {
-        "t": "Targeted"
+        "t": "Direcionado",
+        "en": "Targeted"
        },
        {
-        "t": "Corrective"
+        "t": "Corretivo",
+        "en": "Corrective"
        }
       ]
      },
      {
-      "t": "Delivery mechanisms",
+      "t": "Formas de entrega",
+      "en": "Delivery mechanisms",
       "f": [
        {
-        "t": "Learning management system (LMS)"
+        "t": "Sistema de gestão de aprendizagem (LMS)",
+        "en": "Learning management system (LMS)"
        },
        {
-        "t": "Self-service portals"
+        "t": "Portais de autoatendimento",
+        "en": "Self-service portals"
        },
        {
-        "t": "One-to-one"
+        "t": "Individual (um para um)",
+        "en": "One-to-one"
        },
        {
-        "t": "One-to-many"
+        "t": "Coletivo (um para muitos)",
+        "en": "One-to-many"
        }
       ]
      },
      {
-      "t": "Reporting and monitoring of effectiveness",
+      "t": "Relato e monitoramento da eficácia",
+      "en": "Reporting and monitoring of effectiveness",
       "f": [
        {
-        "t": "Metrics"
+        "t": "Métricas",
+        "en": "Metrics"
        },
        {
-        "t": "Managerial reports"
+        "t": "Relatórios gerenciais",
+        "en": "Managerial reports"
        },
        {
-        "t": "Personnel behavior risk scoring"
+        "t": "Pontuação de risco do comportamento das pessoas",
+        "en": "Personnel behavior risk scoring"
        }
       ]
      },
      {
-      "t": "Common training topics",
+      "t": "Temas comuns de treinamento",
+      "en": "Common training topics",
       "f": [
        {
-        "t": "Social engineering"
+        "t": "Engenharia social",
+        "en": "Social engineering"
        },
        {
-        "t": "Emerging security topics"
+        "t": "Temas emergentes de segurança",
+        "en": "Emerging security topics"
        },
        {
-        "t": "Password and credential management"
+        "t": "Gestão de senhas e credenciais",
+        "en": "Password and credential management"
        },
        {
-        "t": "Remote work/teleworking/hybrid"
+        "t": "Trabalho remoto, teletrabalho e híbrido",
+        "en": "Remote work/teleworking/hybrid"
        },
        {
-        "t": "BYOD"
+        "t": "BYOD (dispositivos pessoais)",
+        "en": "BYOD"
        },
        {
-        "t": "Business email compromise (BEC)"
+        "t": "Comprometimento de e-mail corporativo (BEC)",
+        "en": "Business email compromise (BEC)"
        },
        {
-        "t": "Removable media and cables"
+        "t": "Mídias removíveis e cabos",
+        "en": "Removable media and cables"
        },
        {
-        "t": "Situational awareness"
+        "t": "Consciência situacional",
+        "en": "Situational awareness"
        },
        {
-        "t": "Operational security"
+        "t": "Segurança operacional (OPSEC)",
+        "en": "Operational security"
        }
       ]
      }
