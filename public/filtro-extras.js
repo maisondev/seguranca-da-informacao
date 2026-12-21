@@ -6,7 +6,6 @@
 	var CH_ESTUDADOS = 'ocultar-estudados';
 	function ler(chave, padrao) { try { var v = localStorage.getItem(chave); return v === null ? padrao : v === '1'; } catch (_) { return padrao; } }
 	function gravar(chave, v) { try { localStorage.setItem(chave, v ? '1' : '0'); } catch (_) {} }
-	function emExtras() { return /\/extras(\/|$)/.test(location.pathname); }
 	function norm(p) { return p.replace(/\/+$/, ''); }
 
 	function aplicar() {
@@ -19,19 +18,17 @@
 				var s = d.querySelector(':scope > summary');
 				if (!s || !/^\s*Extras:/.test(s.textContent)) return;
 				var li = d.closest('li') || d;
-				li.classList.toggle('filtro-oculto', !mostrarExtras && !emExtras());
+				li.classList.toggle('filtro-oculto', !mostrarExtras);
 			});
 			// 1b) páginas extras soltas dentro dos domínios (fora dos objetivos da CompTIA), marcadas com data-extra
 			sc.querySelectorAll('a[data-extra]').forEach(function (a) {
-				var atual = a.getAttribute('aria-current') === 'page';
-				a.parentElement.classList.toggle('filtro-oculto', !mostrarExtras && !atual);
+				a.parentElement.classList.toggle('filtro-oculto', !mostrarExtras);
 			});
 			// 2) estudados: esconde os itens-folha marcados, menos a página aberta
 			var folhas = sc.querySelectorAll('li > a[href]');
 			folhas.forEach(function (a) {
 				var li = a.parentElement;
-				var atual = a.getAttribute('aria-current') === 'page';
-				li.classList.toggle('estudado-oculto', ocultarEstudados && a.classList.contains('estudado') && !atual);
+				li.classList.toggle('estudado-oculto', ocultarEstudados && a.classList.contains('estudado'));
 			});
 			// 3) grupos sem nenhum item visível também somem (do mais interno para o mais externo)
 			var grupos = Array.prototype.slice.call(sc.querySelectorAll('li > details')).reverse();
