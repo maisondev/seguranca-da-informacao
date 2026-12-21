@@ -1,0 +1,135 @@
+---
+title: Zero Trust
+description: Nunca confiar, sempre verificar. Origem, princípios, componentes da arquitetura e diferença para o modelo de perímetro.
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Referencias from '../../../components/Referencias.astro';
+import Teste from '../../../components/Teste.astro';
+import DiagramaZeroTrust from '../../../components/DiagramaZeroTrust.astro';
+
+<Foco objetivo="1.1" item="Zero Trust principles" concursos="“Nunca confie, sempre verifique”; PE, PA e PEP; NIST SP 800-207" />
+
+<Caixa tipo="resumo">
+
+- **Zero Trust** (confiança zero): *nunca confie, sempre verifique*.
+- Nenhum usuário, dispositivo ou rede é confiável **só por estar dentro** da rede da empresa.
+- Cada acesso é avaliado, **o tempo todo**, com base em identidade, estado do dispositivo e contexto.
+- Junta [menor privilégio](../menor-privilegio/), [AAA](../aaa/) e [defesa em profundidade](../defesa-em-profundidade/).
+
+</Caixa>
+
+## 1. O problema do modelo de perímetro
+
+Durante décadas, a segurança foi pensada como um **castelo com fosso**: forte na borda e confiante no interior. Quem entrava na rede era tratado como confiável.
+
+Esse modelo quebrou por três motivos:
+
+- **Trabalho remoto e nuvem:** os dados e as pessoas estão fora do "castelo".
+- **Invasores que já estão dentro:** ao tomar uma conta ou uma máquina, o atacante passa a ser tratado como confiável e faz [movimentação lateral](../../glossario/#movimentação-lateral).
+- **Ameaças internas:** quem já está dentro pode abusar do acesso.
+
+## 2. De onde vem o termo
+
+As fontes **divergem** sobre quem cunhou o termo:
+
+- **Stephen Paul Marsh (1994):** a tese de doutorado dele, na Universidade de Stirling, que trata a confiança de forma matemática, é apontada em fontes secundárias como o **uso documentado mais antigo** da expressão.
+- **John Kindervag (2010):** analista da Forrester, popularizou o sentido atual, de arquitetura de segurança, no relatório *No More Chewy Centers* (novembro de 2010). A própria NIST e o ISC2 tratam 2010 como a origem do termo.
+- **NIST SP 800-207 (*Zero Trust Architecture*):** consolidou o modelo como referência para o governo dos EUA e para a indústria.
+
+Em prova, o que costuma aparecer é a ideia (*nunca confie, sempre verifique*) e a referência à NIST SP 800-207, e não a disputa sobre a autoria do termo.
+
+<Caixa tipo="analogia">
+
+Uma **festa em um prédio**. No modelo de perímetro, o porteiro confere o convite na entrada e, depois, o convidado circula livremente. No Zero Trust, **cada sala** confere o convite de novo, verifica se a pessoa está bem e só abre a porta da sala em que ela tem motivo para estar.
+
+</Caixa>
+
+## 3. Princípios
+
+- **Assumir violação** (*assume breach*): projete como se o invasor já estivesse dentro.
+- **Verificação contínua:** autenticar e autorizar **a cada acesso**, não só no login.
+- **Menor privilégio:** acesso mínimo, pelo menor tempo.
+- **Microssegmentação:** dividir a rede em zonas pequenas para conter a [movimentação lateral](../../glossario/#movimentação-lateral).
+- **Contexto:** a decisão considera quem é o usuário, a saúde do dispositivo, o local e o comportamento.
+
+| | Perímetro tradicional | Zero Trust |
+|---|---|---|
+| **Confiança** | Dentro da rede é confiável | Ninguém é confiável por padrão |
+| **Foco** | Proteger a borda | Proteger cada recurso e dado |
+| **Verificação** | Na entrada | Contínua, a cada acesso |
+| **Movimentação lateral** | Fácil depois de entrar | Limitada por segmentação e privilégio mínimo |
+
+## 4. Como a arquitetura funciona
+
+A arquitetura divide-se em dois planos:
+
+- **Plano de controle:** decide. Contém o **Policy Engine** (PE), que concede ou nega, e o **Policy Administrator** (PA), que executa a decisão.
+- **Plano de dados:** aplica. Contém o **Policy Enforcement Point** (PEP), a "porta" por onde passa todo o tráfego entre o sujeito e o recurso.
+
+<DiagramaZeroTrust />
+
+Fluxo resumido: o sujeito pede acesso ao recurso, o PEP **intercepta** o pedido, o PA consulta o PE, o PE avalia a política e o contexto, e o PA manda o PEP **abrir ou manter fechado**.
+
+<Caixa tipo="exemplo">
+
+Uma funcionária acessa o sistema de RH.
+
+1. O pedido chega ao PEP, que o segura.
+2. O Policy Engine verifica: identidade confirmada com [MFA](../../glossario/#mfa)? Notebook atualizado e cifrado? Horário e local normais?
+3. Tudo certo: acesso liberado **somente ao RH**, e por aquela sessão.
+4. Se, no meio da sessão, o antivírus do notebook for desativado, o acesso é **cortado**.
+
+</Caixa>
+
+## 5. Pegadinhas
+
+<Caixa tipo="pegadinha">
+
+- **Zero Trust não é um produto.** É uma **estratégia e arquitetura**. Comprar uma VPN ou um firewall não "instala" Zero Trust.
+- **Não significa desconfiar de todos os funcionários.** Significa não conceder confiança implícita pela localização na rede.
+- **Plano de controle decide; plano de dados aplica.** Não troque os papéis.
+
+</Caixa>
+
+<Caixa tipo="prova">
+
+Guarde a frase **"nunca confie, sempre verifique"**, a distinção entre **plano de controle e plano de dados**, os papéis de **Policy Engine**, **Policy Administrator** e **PEP**, e a referência à **NIST SP 800-207**.
+
+</Caixa>
+
+## 6. Teste rápido
+
+<Teste pergunta="Certo ou errado: no Zero Trust, um usuário já autenticado na rede interna recebe confiança automática para acessar todos os recursos.">
+
+**Errado.** Estar dentro da rede não concede confiança. Cada acesso é verificado.
+
+</Teste>
+
+<Teste pergunta="Qual componente aplica a decisão de acesso no caminho do tráfego?">
+
+O **PEP** (*Policy Enforcement Point*), que fica no plano de dados.
+
+</Teste>
+
+<Teste pergunta="Qual componente decide se o acesso será concedido?">
+
+O **Policy Engine**, no plano de controle. O Policy Administrator executa a decisão.
+
+</Teste>
+
+<Referencias
+	videos={[
+		{
+			titulo: 'Professor Messer — Zero Trust (SY0-701, objetivo 1.2)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/zero-trust-sy0-701/',
+			nota: 'em inglês; vídeo do SY0-701, teoria equivalente à da V8',
+		},
+	]}
+	links={[
+		{ titulo: 'NIST SP 800-207 — Zero Trust Architecture', url: 'https://csrc.nist.gov/pubs/sp/800/207/final' },
+		{ titulo: 'CISA — Zero Trust Maturity Model', url: 'https://www.cisa.gov/zero-trust-maturity-model' },
+		{ titulo: 'NIST — glossário: zero trust', url: 'https://csrc.nist.gov/glossary/term/zero_trust' },
+	]}
+/>

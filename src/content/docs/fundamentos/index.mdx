@@ -1,0 +1,53 @@
+---
+title: Conceitos Gerais de Segurança
+description: Visão geral e trilha de estudo do Domínio 1 da Security+ SY0-801 (V8).
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import { LinkCard, CardGrid } from '@astrojs/starlight/components';
+
+<Caixa tipo="resumo">
+
+- **Domínio 1** da Security+ V8, com peso de **16%** do exame.
+- Tem três objetivos: **1.1** conceitos e controles, **1.2** gerenciamento de mudanças, **1.3** criptografia.
+- Hoje estão disponíveis os **9 temas do 1.1**, em uma ordem pensada para você nunca encontrar um conceito antes de ter visto o seu pré-requisito.
+
+</Caixa>
+
+## Como estudar
+
+Siga a trilha na ordem. Cada tema começa pelo **resumo**, explica a **origem** e a **definição**, traz **analogia** e **exemplo**, e termina com **pegadinhas**, **o que cai em prova**, **teste rápido** e **referências**. Os termos importantes são links: clique para voltar ao conceito ou ao [glossário](../glossario/).
+
+## Trilha do objetivo 1.1: Conceitos e controles
+
+<CardGrid>
+  <LinkCard title="1. O que é segurança da informação" description="Dado, informação, ativo, ameaça, vulnerabilidade, risco e controle." href="o-que-e-seguranca-da-informacao/" />
+  <LinkCard title="2. Tríade CID" description="Confidencialidade, integridade e disponibilidade, com a história do modelo." href="cia/" />
+  <LinkCard title="3. Hexagrama Parkeriano" description="Complemento: os seis elementos de Donn Parker." href="hexagrama-parkeriano/" />
+  <LinkCard title="4. AAA" description="Autenticação, autorização e contabilização; RADIUS e TACACS+." href="aaa/" />
+  <LinkCard title="5. Não repúdio" description="Como impedir que alguém negue uma ação." href="nao-repudio/" />
+  <LinkCard title="6. Menor privilégio" description="Só o acesso necessário, só pelo tempo necessário." href="menor-privilegio/" />
+  <LinkCard title="7. Defesa em profundidade" description="Várias camadas independentes de proteção." href="defesa-em-profundidade/" />
+  <LinkCard title="8. Zero Trust" description="Nunca confie, sempre verifique." href="zero-trust/" />
+  <LinkCard title="9. Categorias e tipos de controles" description="Como classificar qualquer controle em duas perguntas." href="controles/" />
+</CardGrid>
+
+## Pré-requisitos entre os temas
+
+| Tema | Precisa ter visto antes |
+|---|---|
+| Tríade CID | O que é segurança da informação |
+| Hexagrama Parkeriano | Tríade CID |
+| AAA | Tríade CID |
+| Não repúdio | Tríade CID e AAA |
+| Menor privilégio | AAA |
+| Defesa em profundidade | Menor privilégio |
+| Zero Trust | AAA, menor privilégio e defesa em profundidade |
+| Categorias e tipos de controles | Defesa em profundidade |
+
+## O que vem a seguir
+
+- **1.2 Gerenciamento de mudanças:** CAB, análise de impacto, plano de retorno, janela de manutenção.
+- **1.3 Soluções criptográficas:** PKI, certificados, simétrica e assimétrica, assinatura digital, hash.
+
+O andamento completo está no `MELHORIAS.md` do repositório.

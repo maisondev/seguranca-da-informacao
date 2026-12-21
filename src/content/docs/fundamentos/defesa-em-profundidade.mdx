@@ -1,0 +1,104 @@
+---
+title: Defesa em profundidade
+description: Proteger a informação em camadas independentes, para que a falha de uma não comprometa tudo.
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Referencias from '../../../components/Referencias.astro';
+import Teste from '../../../components/Teste.astro';
+import DiagramaDefesa from '../../../components/DiagramaDefesa.astro';
+
+<Foco objetivo="1.1" item="Defense in depth" concursos="Camadas independentes × controle único no perímetro" />
+
+<Caixa tipo="resumo">
+
+- **Defesa em profundidade** (*defense in depth*): usar **várias camadas** de proteção, de modo que, se uma falhar, as outras continuem protegendo.
+- Não existe controle perfeito. A segurança vem da **combinação** de controles de tipos e categorias diferentes.
+- Convive com o [menor privilégio](../menor-privilegio/) e com o [Zero Trust](../zero-trust/).
+
+</Caixa>
+
+<DiagramaDefesa />
+
+## 1. De onde vem a ideia
+
+O conceito vem da **estratégia militar**: em vez de uma única muralha, o defensor monta **várias linhas de defesa**, de modo que o atacante precise vencer uma depois da outra, perdendo tempo e força a cada uma. Na segurança da informação, a lógica é a mesma.
+
+<Caixa tipo="analogia">
+
+Um **castelo medieval**: fosso, muralha externa, muralha interna, torre de vigia e, no centro, o cofre do tesouro. Quem passa pelo fosso ainda enfrenta a muralha. E uma **cebola**: para chegar ao centro, é preciso descascar camada por camada.
+
+</Caixa>
+
+## 2. As camadas e seus controles
+
+| Camada | Protege | Exemplos de controles |
+|---|---|---|
+| **Física e pessoas** | Instalações e comportamento | Catracas, câmeras, [treinamento de conscientização](../controles/) |
+| **Rede e perímetro** | O tráfego entre ambientes | [Firewall](../../glossario/#firewall), [IDS e IPS](../../glossario/#ids-e-ips), [microssegmentação](../../glossario/#microssegmentação) |
+| **Host** | Cada equipamento | Antivírus, [patches](../../glossario/#patch), configuração segura |
+| **Aplicação** | O software | Validação de entradas, autenticação, testes de segurança |
+| **Dados** | A informação em si | [Criptografia](../../glossario/#criptografia), [classificação](../../glossario/#classificação-da-informação), [backup](../../glossario/#backup) |
+
+## 3. Diversidade de controles
+
+Camadas só ajudam se **falharem de formas diferentes**. Colocar dois controles iguais, ou dependentes da mesma falha, não é profundidade de verdade. A combinação ideal mistura [categorias e tipos](../controles/) diferentes: um controle técnico que **previne**, outro que **detecta** e um procedimento que **corrige**.
+
+<Caixa tipo="exemplo">
+
+Um e-mail de *phishing* tenta roubar credenciais:
+
+1. O **filtro de e-mail** barra a maioria (rede).
+2. Um funcionário **treinado** desconfia e denuncia (pessoas).
+3. Se alguém digitar a senha, o [MFA](../../glossario/#mfa) impede o login (identidade).
+4. Se o invasor entrar, o [menor privilégio](../menor-privilegio/) limita o que ele alcança (acesso).
+5. Se algo for cifrado, o [backup](../../glossario/#backup) restaura (dados).
+
+Cinco camadas: cada uma cobre a falha da anterior.
+
+</Caixa>
+
+## 4. Pegadinhas
+
+<Caixa tipo="pegadinha">
+
+- **Mais camadas do mesmo controle não é profundidade.** Dois firewalls idênticos falham pelo mesmo motivo.
+- **Defesa em profundidade não elimina o risco.** Ela o reduz e ganha tempo para detectar e responder.
+- **Não é sinônimo de menor privilégio.** O primeiro trata de **camadas**; o segundo, do **nível de acesso**.
+
+</Caixa>
+
+<Caixa tipo="prova">
+
+Procure a ideia de **múltiplas camadas independentes** e de **falha de uma camada não comprometer o todo**. Questões costumam contrastar com a abordagem de "um único controle forte no perímetro".
+
+</Caixa>
+
+## 5. Teste rápido
+
+<Teste pergunta="Certo ou errado: instalar um firewall muito robusto no perímetro dispensa outros controles internos, segundo a defesa em profundidade.">
+
+**Errado.** A defesa em profundidade parte do princípio de que qualquer controle pode falhar, e por isso exige outras camadas.
+
+</Teste>
+
+<Teste pergunta="Por que dois firewalls idênticos em sequência oferecem pouca profundidade?">
+
+Porque tendem a falhar **pelo mesmo motivo**. A diversidade de controles é que dá a profundidade real.
+
+</Teste>
+
+<Referencias
+	videos={[
+		{
+			titulo: 'Professor Messer — curso Security+ SY0-801 (V8)',
+			url: 'https://www.professormesser.com/sy0-801-certification-course/',
+			nota: 'em inglês; página do curso completo, ainda sem vídeo verificado só sobre este tema',
+		},
+	]}
+	links={[
+		{ titulo: 'NIST — glossário: defense in depth', url: 'https://csrc.nist.gov/glossary/term/defense_in_depth' },
+		{ titulo: 'CompTIA — Security+ V8 e objetivos do exame', url: 'https://www.comptia.org/en-us/certifications/security/v8/' },
+	]}
+/>

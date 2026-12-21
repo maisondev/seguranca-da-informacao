@@ -1,0 +1,137 @@
+---
+title: O que é segurança da informação
+description: Dado, informação e ativo; ameaça, vulnerabilidade, risco, impacto e controle, e como esses termos se encadeiam.
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Referencias from '../../../components/Referencias.astro';
+import Teste from '../../../components/Teste.astro';
+
+<Foco item="Base do 1.1: ameaça, vulnerabilidade, risco e impacto" concursos="Conceitos-base que as questões trocam entre si em cenários" />
+
+<Caixa tipo="resumo">
+
+- **Informação** é um [ativo](../../glossario/#ativo): tem valor e, por isso, precisa de proteção.
+- **Segurança da informação** é preservar a **confidencialidade**, a **integridade** e a **disponibilidade** dela (a [tríade CID](../cia/)).
+- Os termos-base se encadeiam: uma [ameaça](../../glossario/#ameaça) explora uma [vulnerabilidade](../../glossario/#vulnerabilidade), gera [risco](../../glossario/#risco) e, se acontece, causa [impacto](../../glossario/#impacto). O [controle](../../glossario/#controle) reduz esse risco.
+
+</Caixa>
+
+## 1. Do dado ao conhecimento
+
+Antes de proteger a informação, é preciso saber o que ela é. Três palavras costumam ser confundidas:
+
+| Nível | O que é | Exemplo |
+|---|---|---|
+| **Dado** | Registro bruto, sem contexto | `38,5` |
+| **Informação** | Dado com contexto e significado | "A temperatura do paciente João é 38,5 °C" |
+| **Conhecimento** | Informação interpretada, que apoia uma decisão | "João está com febre; vale investigar infecção" |
+
+Quanto mais acima nessa escada, mais valor o conteúdo tem para quem o possui e para quem o quer roubar.
+
+## 2. Por que a informação precisa ser protegida
+
+Uma empresa pode substituir um computador com facilidade. Já os cadastros de clientes, o código-fonte ou os prontuários médicos não voltam a ser os mesmos se forem perdidos, alterados ou vazados.
+
+Por isso a informação é tratada como **ativo**: algo que tem valor para a organização e que, se for comprometido, gera prejuízo. Ativo não é só informação: sistemas, equipamentos, pessoas e reputação também são.
+
+<Caixa tipo="analogia">
+
+Pense em um **cofre de banco**. O dinheiro é o ativo. O cofre, a vigilância e as regras de acesso são a proteção. Segurança da informação faz o mesmo papel, só que para dados e sistemas.
+
+</Caixa>
+
+## 3. Definição
+
+A ISO/IEC 27000 define segurança da informação como a **preservação da confidencialidade, da integridade e da disponibilidade** da informação. Esses três objetivos formam a [tríade CID](../cia/), que é o próximo tema da trilha.
+
+## 4. Vocabulário-base e como ele se encadeia
+
+Cinco termos aparecem em quase todas as questões de segurança. A melhor forma de fixá-los é vê-los **em sequência**:
+
+1. Existe um **ativo** que tem valor.
+2. Ele possui uma **vulnerabilidade** (fraqueza).
+3. Uma **ameaça** (algo ou alguém com potencial de causar dano) pode **explorar** essa fraqueza.
+4. A combinação cria um **risco**: a chance de dano e a gravidade dele.
+5. Se o risco se concretiza, ocorre um **incidente**, e a consequência é o **impacto**.
+6. Para reduzir tudo isso, aplicam-se **controles**.
+
+| Termo | Pergunta que responde | Exemplo |
+|---|---|---|
+| **Ativo** | O que tem valor? | Banco de dados de clientes |
+| **Vulnerabilidade** | Onde está a fraqueza? | Servidor sem [patch](../../glossario/#patch) |
+| **Ameaça** | Quem ou o que pode explorar? | Grupo de [ransomware](../../glossario/#ransomware) |
+| **Risco** | Qual a chance e a gravidade? | Alta chance de perder o banco de dados |
+| **Incidente** | O que de fato aconteceu? | Dados cifrados e sistema fora do ar |
+| **Impacto** | Qual foi a consequência? | Três dias parado e multa por vazamento |
+| **Controle** | O que reduz o risco? | Aplicar o patch, manter [backup](../../glossario/#backup) |
+
+<Caixa tipo="analogia">
+
+Uma **casa com a janela aberta**. A casa é o ativo. A janela aberta é a vulnerabilidade. O ladrão é a ameaça. A chance de ser roubado é o risco. Fechar e trancar a janela é o controle. Se o ladrão entra, houve um incidente, e o prejuízo é o impacto.
+
+</Caixa>
+
+<Caixa tipo="exemplo">
+
+Uma clínica guarda prontuários em um servidor.
+
+- **Ativo:** os prontuários.
+- **Vulnerabilidade:** o servidor roda um sistema antigo, sem atualização.
+- **Ameaça:** criminosos que usam [ransomware](../../glossario/#ransomware).
+- **Risco:** alto, porque a falha é conhecida e o dado é valioso.
+- **Controles:** atualizar o sistema, segmentar a rede e manter [backup](../../glossario/#backup) testado.
+
+</Caixa>
+
+## 5. Pegadinhas
+
+<Caixa tipo="pegadinha">
+
+- **Ameaça não é vulnerabilidade.** A ameaça vem de fora (ou de dentro) e *explora*. A vulnerabilidade é a fraqueza que *permite* a exploração.
+- **Sem vulnerabilidade ou sem ameaça, o risco cai.** Uma falha que ninguém pode explorar oferece risco muito menor.
+- **Controle reduz o risco, não o elimina.** O que sobra é o *risco residual*.
+- **Risco existe antes do incidente.** Risco é possibilidade. Incidente é fato.
+
+</Caixa>
+
+<Caixa tipo="prova">
+
+Os conceitos de **ameaça**, **vulnerabilidade**, **risco** e **impacto** são a base de muitas questões, que costumam trocar um termo pelo outro dentro de um cenário. Antes de olhar as alternativas, nomeie cada elemento do enunciado.
+
+</Caixa>
+
+## 6. Teste rápido
+
+<Teste pergunta="Certo ou errado: uma vulnerabilidade, por si só, já é um incidente de segurança.">
+
+**Errado.** Vulnerabilidade é uma fraqueza. O incidente só ocorre quando uma ameaça a explora e compromete a confidencialidade, a integridade ou a disponibilidade.
+
+</Teste>
+
+<Teste pergunta="Em 'um funcionário descontente (A) copia a base de clientes por causa de uma permissão excessiva (B)', o que é A e o que é B?">
+
+**A é a ameaça** (quem pode causar dano). **B é a vulnerabilidade** (a permissão excessiva que torna o dano possível).
+
+</Teste>
+
+<Teste pergunta="Instalar um patch elimina o risco por completo?">
+
+Não. Reduz o risco, mas sempre sobra algum **risco residual**.
+
+</Teste>
+
+<Referencias
+	videos={[
+		{
+			titulo: 'Professor Messer — curso Security+ SY0-801 (V8)',
+			url: 'https://www.professormesser.com/sy0-801-certification-course/',
+			nota: 'em inglês; página do curso completo',
+		},
+	]}
+	links={[
+		{ titulo: 'NIST — glossário: risk', url: 'https://csrc.nist.gov/glossary/term/risk' },
+		{ titulo: 'CompTIA — Security+ V8 e objetivos do exame', url: 'https://www.comptia.org/en-us/certifications/security/v8/' },
+	]}
+/>

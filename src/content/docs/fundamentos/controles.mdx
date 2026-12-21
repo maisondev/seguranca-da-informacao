@@ -1,0 +1,139 @@
+---
+title: Categorias e tipos de controles
+description: Quem implementa o controle (categoria) e o que ele faz diante do incidente (tipo), com exemplos e exercícios de classificação.
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Referencias from '../../../components/Referencias.astro';
+import Teste from '../../../components/Teste.astro';
+import Sim from '../../../components/Sim.astro';
+import Nao from '../../../components/Nao.astro';
+
+<Foco objetivo="1.1" item="Control categories e Control types" concursos="Classificar um controle por categoria e tipo; IDS × IPS; compensatório" />
+
+<Caixa tipo="resumo">
+
+- Todo [controle](../../glossario/#controle) tem uma **categoria** (como é implementado) e um **tipo** (o que faz no tempo do incidente).
+- **4 categorias:** técnico/lógico, gerencial/administrativo, físico/ambiental e operacional.
+- **6 tipos:** preventivo, dissuasivo, detectivo, corretivo, compensatório e diretivo.
+- Um mesmo controle pode ter **mais de um tipo**.
+
+</Caixa>
+
+## 1. Por que classificar
+
+Classificar controles ajuda a enxergar **lacunas**. Uma organização com muitos controles preventivos e nenhum detectivo só descobre o ataque quando já é tarde. É o que a [defesa em profundidade](../defesa-em-profundidade/) pede: variedade.
+
+<Caixa tipo="analogia">
+
+Uma **casa**:
+
+- A **cerca e a fechadura** impedem a entrada (preventivos).
+- A **placa "cuidado com o cão"** desencoraja (dissuasivo).
+- O **alarme** avisa que alguém entrou (detectivo).
+- O **seguro e o conserto** reparam o estrago (corretivos).
+- Um **vigia temporário** enquanto a porta quebrada não é consertada (compensatório).
+- As **regras da casa** dizem como todos devem agir (diretivo).
+
+</Caixa>
+
+## 2. Categorias: como o controle é implementado
+
+| Categoria | Ideia | Exemplos |
+|---|---|---|
+| **Técnico (lógico)** | Executado por tecnologia | [Firewall](../../glossario/#firewall), [IDS e IPS](../../glossario/#ids-e-ips), [criptografia](../../glossario/#criptografia), [ACL](../../glossario/#acl), antivírus |
+| **Gerencial (administrativo)** | Decisão e governança | Política de segurança, análise de riscos, avaliação de vulnerabilidades |
+| **Físico (ambiental)** | Mundo tangível | Cercas, travas, catracas, câmeras, controle de temperatura |
+| **Operacional** | Executado por pessoas no dia a dia | Treinamento de conscientização, procedimentos, vigilantes |
+
+## 3. Tipos: o que o controle faz
+
+| Tipo | Função | Exemplo |
+|---|---|---|
+| **Preventivo** | Evita que o incidente aconteça | Firewall, trava, [MFA](../../glossario/#mfa) |
+| **Dissuasivo** (*deterring*) | Desencoraja o atacante | Placa de aviso, câmera visível |
+| **Detectivo** | Identifica durante ou depois | IDS, alarme, revisão de [logs](../../glossario/#log) |
+| **Corretivo** | Reduz o impacto e restaura | [Backup](../../glossario/#backup), plano de resposta a incidentes, aplicar [patch](../../glossario/#patch) |
+| **Compensatório** | Substitui um controle que não pôde ser aplicado | Isolar na rede um sistema legado que não recebe patch |
+| **Diretivo** | Orienta o comportamento | Políticas e procedimentos |
+
+## 4. Categoria × tipo
+
+A categoria e o tipo se **cruzam**. Alguns exemplos:
+
+| Controle | Categoria | Preventivo | Dissuasivo | Detectivo | Corretivo | Compensatório | Diretivo |
+|---|---|:-:|:-:|:-:|:-:|:-:|:-:|
+| Firewall | Técnico | <Sim /> | <Nao /> | <Nao /> | <Nao /> | <Nao /> | <Nao /> |
+| IDS | Técnico | <Nao /> | <Nao /> | <Sim /> | <Nao /> | <Nao /> | <Nao /> |
+| Backup | Técnico | <Nao /> | <Nao /> | <Nao /> | <Sim /> | <Nao /> | <Nao /> |
+| Câmera de segurança | Físico | <Nao /> | <Sim /> | <Sim /> | <Nao /> | <Nao /> | <Nao /> |
+| Trava na porta | Físico | <Sim /> | <Nao /> | <Nao /> | <Nao /> | <Nao /> | <Nao /> |
+| Política de uso aceitável | Gerencial | <Nao /> | <Nao /> | <Nao /> | <Nao /> | <Nao /> | <Sim /> |
+| Treinamento de conscientização | Operacional | <Sim /> | <Nao /> | <Nao /> | <Nao /> | <Nao /> | <Nao /> |
+| Segmentar um sistema legado sem patch | Técnico | <Nao /> | <Nao /> | <Nao /> | <Nao /> | <Sim /> | <Nao /> |
+
+## 5. Como classificar um controle
+
+<Caixa tipo="exemplo">
+
+Faça duas perguntas, nesta ordem:
+
+1. **Quem ou o que implementa?** Tecnologia, pessoas, estrutura física ou gestão? (categoria)
+2. **Quando atua e para quê?** Antes (preventivo), para desencorajar (dissuasivo), durante ou depois para identificar (detectivo), para reparar (corretivo), no lugar de outro (compensatório) ou para orientar (diretivo)? (tipo)
+
+Exemplo: "uma câmera de segurança visível". Quem implementa? Estrutura física. Para quê? Desencoraja e registra. Resposta: **físico, dissuasivo e detectivo**.
+
+</Caixa>
+
+## 6. Pegadinhas
+
+<Caixa tipo="pegadinha">
+
+- **IDS detecta; IPS previne.** O IPS fica no caminho e bloqueia.
+- **Corretivo × compensatório:** o corretivo age **depois** do problema; o compensatório **substitui** um controle que não pôde ser aplicado.
+- **Política é gerencial e diretiva**, e não técnica.
+- **O mesmo controle pode ter dois tipos**, como a câmera (dissuasivo e detectivo). Leia o enunciado para ver qual função ele destaca.
+- **Treinamento de conscientização é operacional**, e não gerencial.
+
+</Caixa>
+
+<Caixa tipo="prova">
+
+Quadros que cruzam **categoria** e **tipo** são muito comuns ("o *backup* é um controle..."). Responda sempre às duas perguntas da seção 5 antes de olhar as alternativas.
+
+</Caixa>
+
+## 7. Teste rápido
+
+<Teste pergunta="Um sistema legado não pode receber o patch do fabricante, então a equipe o isola em uma rede restrita. Que tipo de controle é esse isolamento?">
+
+**Compensatório**, pois substitui o controle que não pôde ser aplicado (o patch).
+
+</Teste>
+
+<Teste pergunta="Qual a diferença de função entre um IDS e um IPS?">
+
+O IDS **detecta e alerta** (detectivo). O IPS fica no caminho do tráfego e **bloqueia** (preventivo).
+
+</Teste>
+
+<Teste pergunta="Certo ou errado: uma política de segurança é um controle técnico preventivo.">
+
+**Errado.** É um controle **gerencial** de tipo **diretivo**.
+
+</Teste>
+
+<Referencias
+	videos={[
+		{
+			titulo: 'Professor Messer — Security Controls (SY0-701, objetivo 1.1)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/security-controls-sy0-701/',
+			nota: 'em inglês; vídeo do SY0-701, teoria equivalente à da V8',
+		},
+	]}
+	links={[
+		{ titulo: 'NIST SP 800-53 Rev. 5 — Security and Privacy Controls', url: 'https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final' },
+		{ titulo: 'CompTIA — Security+ V8 e objetivos do exame', url: 'https://www.comptia.org/en-us/certifications/security/v8/' },
+	]}
+/>

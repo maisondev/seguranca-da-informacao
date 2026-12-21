@@ -1,0 +1,12 @@
+---
+// Pergunta com resposta recolhível (HTML nativo, sem JavaScript).
+interface Props {
+	pergunta: string;
+}
+const { pergunta } = Astro.props;
+---
+
+<details class="teste">
+	<summary>{pergunta}</summary>
+	<div class="teste-resposta"><slot /></div>
+</details>

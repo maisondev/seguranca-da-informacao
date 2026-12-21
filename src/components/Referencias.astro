@@ -1,0 +1,56 @@
+---
+// Referências: vídeo da teoria + leitura importante na internet.
+interface Link {
+	titulo: string;
+	url: string;
+	nota?: string;
+}
+interface Props {
+	videos?: Link[];
+	links?: Link[];
+}
+
+const { videos = [], links = [] } = Astro.props;
+---
+
+<aside class="caixa caixa-referencias">
+	<p class="caixa-titulo">
+		<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+			<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+			<path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+		</svg>
+		<span>Referências</span>
+	</p>
+	<div class="caixa-corpo">
+		{
+			videos.length > 0 && (
+				<>
+					<p class="ref-grupo">Vídeo da teoria</p>
+					<ul>
+						{videos.map((v) => (
+							<li>
+								<a href={v.url} target="_blank" rel="noopener noreferrer">{v.titulo}</a>
+								{v.nota && <span class="ref-nota"> — {v.nota}</span>}
+							</li>
+						))}
+					</ul>
+				</>
+			)
+		}
+		{
+			links.length > 0 && (
+				<>
+					<p class="ref-grupo">Leitura importante</p>
+					<ul>
+						{links.map((l) => (
+							<li>
+								<a href={l.url} target="_blank" rel="noopener noreferrer">{l.titulo}</a>
+								{l.nota && <span class="ref-nota"> — {l.nota}</span>}
+							</li>
+						))}
+					</ul>
+				</>
+			)
+		}
+	</div>
+</aside>

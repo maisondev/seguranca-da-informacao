@@ -1,0 +1,86 @@
+---
+// Título da página + tempo de leitura estimado (calculado no build, sem JS no cliente).
+const { entry } = Astro.locals.starlightRoute;
+const ehSplash = entry.data.template === 'splash';
+
+const PALAVRAS_POR_MINUTO = 200;
+const texto = (entry.body ?? '')
+	.replace(/^import .*$/gm, '')
+	.replace(/<[^>]+>/g, ' ')
+	.replace(/[#*_`>|:\-]/g, ' ');
+const palavras = texto.split(/\s+/).filter(Boolean).length;
+const minutos = Math.max(1, Math.ceil(palavras / PALAVRAS_POR_MINUTO));
+
+// Migalhas (breadcrumb): domínio → objetivo oficial da V8.
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const SECOES: Record<string, { nome: string; grupo: string }> = {
+	fundamentos: { nome: '1. Conceitos Gerais de Segurança', grupo: '1.1 Conceitos e controles' },
+};
+const pasta = entry.id.split('/')[0];
+const secao = SECOES[pasta] ? { slug: pasta, ...SECOES[pasta] } : null;
+const ehIndice = entry.id === `${pasta}/index` || entry.id === `${pasta}/index.mdx`;
+---
+
+{
+	secao && (
+		<nav class="migalhas" aria-label="Você está em">
+			<a href={`${base}/`}>Início</a>
+			<span aria-hidden="true">›</span>
+			<a href={`${base}/${secao.slug}/`}>{secao.nome}</a>
+			{!ehIndice && (
+				<>
+					<span aria-hidden="true">›</span>
+					<span>{secao.grupo}</span>
+				</>
+			)}
+		</nav>
+	)
+}
+<h1 id="_top">{entry.data.title}</h1>
+{
+	!ehSplash && (
+		<p class="tempo-leitura">
+			<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+				<circle cx="12" cy="12" r="10" />
+				<polyline points="12 6 12 12 16 14" />
+			</svg>
+			<span>{minutos} min de leitura</span>
+		</p>
+	)
+}
+
+<style>
+	@layer starlight.core {
+		h1 {
+			margin-top: 1rem;
+			font-size: var(--sl-text-h1);
+			line-height: var(--sl-line-height-headings);
+			font-weight: 600;
+			color: var(--sl-color-white);
+		}
+		.migalhas {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: 0.4rem;
+			font-size: var(--sl-text-sm);
+			color: var(--sl-color-gray-2);
+		}
+		.migalhas a {
+			color: var(--sl-color-gray-2);
+			text-decoration: none;
+		}
+		.migalhas a:hover {
+			color: var(--sl-color-text-accent);
+			text-decoration: underline;
+		}
+		.tempo-leitura {
+			display: inline-flex;
+			align-items: center;
+			gap: 0.4rem;
+			margin: 0.5rem 0 0;
+			font-size: var(--sl-text-sm);
+			color: var(--sl-color-gray-2);
+		}
+	}
+</style>

@@ -11,17 +11,37 @@ export default defineConfig({
 		starlight({
 			title: 'Segurança da Informação',
 			description:
-				'Curadoria de teoria de segurança da informação organizada pela CompTIA Security+ (SY0-701), com foco no que mais cai em concursos.',
+				'Curadoria de teoria de segurança da informação organizada pela CompTIA Security+ SY0-801 (V8), com foco no que mais cai em concursos.',
 			defaultLocale: 'root',
 			locales: { root: { label: 'Português', lang: 'pt-BR' } },
+			customCss: ['./src/styles/custom.css'],
+			components: { PageTitle: './src/components/PageTitle.astro' },
 			social: [
 				{ icon: 'github', label: 'GitHub', href: 'https://github.com/maisondev/seguranca-da-informacao' },
 			],
 			sidebar: [
 				{
-					label: '1. Fundamentos',
-					items: [{ autogenerate: { directory: 'fundamentos' } }],
+					label: '1. Conceitos Gerais de Segurança',
+					items: [
+						{ label: 'Visão geral e trilha de estudo', slug: 'fundamentos' },
+						{
+							label: '1.1 Conceitos e controles',
+							items: [
+								{ label: '1. O que é segurança da informação', slug: 'fundamentos/o-que-e-seguranca-da-informacao' },
+								{ label: '2. Tríade CID', slug: 'fundamentos/cia' },
+								{ label: '3. Hexagrama Parkeriano', slug: 'fundamentos/hexagrama-parkeriano' },
+								{ label: '4. AAA', slug: 'fundamentos/aaa' },
+								{ label: '5. Não repúdio', slug: 'fundamentos/nao-repudio' },
+								{ label: '6. Menor privilégio', slug: 'fundamentos/menor-privilegio' },
+								{ label: '7. Defesa em profundidade', slug: 'fundamentos/defesa-em-profundidade' },
+								{ label: '8. Zero Trust', slug: 'fundamentos/zero-trust' },
+								{ label: '9. Categorias e tipos de controles', slug: 'fundamentos/controles' },
+							],
+						},
+					],
 				},
+				{ label: 'Autores e fontes de referência', slug: 'autores' },
+				{ label: 'Glossário', slug: 'glossario' },
 			],
 		}),
 	],

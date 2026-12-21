@@ -1,0 +1,56 @@
+---
+// Caixa didática com cor FIXA por tipo (padrão visual do site).
+interface Props {
+	tipo: 'resumo' | 'analogia' | 'exemplo' | 'pegadinha' | 'prova';
+	titulo?: string;
+}
+
+const { tipo, titulo } = Astro.props;
+
+// Ícones flat (traço único, herdam a cor do tipo).
+const META = {
+	resumo: {
+		titulo: 'Resumo rápido',
+		icone: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
+	},
+	analogia: {
+		titulo: 'Analogia',
+		icone:
+			'<path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V17h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/>',
+	},
+	exemplo: {
+		titulo: 'Exemplo prático',
+		icone: '<polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>',
+	},
+	pegadinha: {
+		titulo: 'Pegadinha',
+		icone:
+			'<path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>',
+	},
+	prova: {
+		titulo: 'Cai em prova',
+		icone: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+	},
+} as const;
+
+const meta = META[tipo];
+---
+
+<aside class={`caixa caixa-${tipo}`}>
+	<p class="caixa-titulo">
+		<svg
+			viewBox="0 0 24 24"
+			width="20"
+			height="20"
+			fill="none"
+			stroke="currentColor"
+			stroke-width="2"
+			stroke-linecap="round"
+			stroke-linejoin="round"
+			aria-hidden="true"
+			set:html={meta.icone}
+		/>
+		<span>{titulo ?? meta.titulo}</span>
+	</p>
+	<div class="caixa-corpo"><slot /></div>
+</aside>

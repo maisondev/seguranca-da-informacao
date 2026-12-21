@@ -1,0 +1,140 @@
+---
+title: AAA — autenticação, autorização e contabilização
+description: As três etapas do controle de acesso, os fatores de autenticação e a comparação entre RADIUS e TACACS+.
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Referencias from '../../../components/Referencias.astro';
+import Teste from '../../../components/Teste.astro';
+import DiagramaAAA from '../../../components/DiagramaAAA.astro';
+
+<Foco objetivo="1.1" item="Authentication, authorization, accounting (AAA)" concursos="Autenticação × autorização; fatores e MFA; RADIUS × TACACS+" />
+
+<Caixa tipo="resumo">
+
+- **Autenticação:** quem é você?
+- **Autorização:** o que você pode fazer?
+- **Contabilização** (*accounting*): o que você fez?
+
+A ordem é sempre essa, e cada etapa depende da anterior.
+
+</Caixa>
+
+<DiagramaAAA />
+
+## 1. Por que o AAA existe
+
+A [tríade CID](../cia/) diz **o que** proteger. O AAA diz **como decidir quem entra** e **como registrar o que acontece**. Sem ele, não dá para garantir confidencialidade (quem pode ver) nem investigar um incidente (quem fez).
+
+## 2. As três etapas
+
+<Caixa tipo="analogia">
+
+No **aeroporto**:
+
+- No check-in, o documento prova **quem você é** (autenticação).
+- O cartão de embarque define **por qual portão e para qual voo** você pode passar (autorização).
+- As câmeras e o registro de passagem guardam **por onde você andou** (contabilização).
+
+</Caixa>
+
+| Etapa | O que faz | Exemplo |
+|---|---|---|
+| **Autenticação** | Comprova a identidade | Login com senha e [token](../../glossario/#token) |
+| **Autorização** | Define as permissões após a identidade confirmada | Perfil de "somente leitura" em uma pasta |
+| **Contabilização** | Registra o uso | [Logs](../../glossario/#log) de acesso, horário da sessão, comandos executados |
+
+A autorização deve seguir o [menor privilégio](../menor-privilegio/): conceder só o necessário.
+
+## 3. Fatores de autenticação
+
+A autenticação prova a identidade por **categorias** de evidência:
+
+| Fator | Categoria | Exemplos |
+|---|---|---|
+| **Algo que você sabe** | Conhecimento | Senha, PIN, pergunta secreta |
+| **Algo que você tem** | Posse | [Token](../../glossario/#token), cartão inteligente, celular com aplicativo autenticador |
+| **Algo que você é** | Característica | [Biometria](../../glossario/#biometria): digital, íris, face |
+| **Onde você está** | Localização | Geolocalização, endereço IP |
+| **Algo que você faz** | Comportamento | Padrão de digitação |
+
+<Caixa tipo="pegadinha">
+
+**[MFA](../../glossario/#mfa) exige categorias diferentes.** Senha mais PIN são dois itens da **mesma** categoria (conhecimento), então **não** configuram multifator. Senha mais token, ou senha mais biometria, configuram.
+
+</Caixa>
+
+<Caixa tipo="exemplo">
+
+Um funcionário acessa a VPN da empresa:
+
+1. Informa usuário e senha, e confirma o código do aplicativo no celular. **(autenticação: conhecimento + posse)**
+2. O servidor consulta o perfil dele e libera apenas os sistemas do seu setor. **(autorização)**
+3. O servidor grava hora de entrada, hora de saída e recursos acessados. **(contabilização)**
+
+</Caixa>
+
+## 4. Protocolos de AAA: RADIUS × TACACS+
+
+Quando há muitos equipamentos (VPN, Wi-Fi, roteadores), o AAA é centralizado em um servidor. Dois protocolos aparecem muito:
+
+| | RADIUS | TACACS+ |
+|---|---|---|
+| **Transporte** | UDP (portas 1812 e 1813) | TCP (porta 49) |
+| **Autenticação e autorização** | Combinadas | **Separadas** |
+| **Criptografia** | Apenas a senha | **Todo o conteúdo** do pacote |
+| **Uso típico** | Acesso de usuários (Wi-Fi 802.1X, VPN) | Administração de equipamentos de rede |
+| **Origem** | Padrão aberto (IETF) | Desenvolvido originalmente pela Cisco |
+| **Como lembrar** | R de **R**ede de usuários | T de **T**ODO o pacote cifrado |
+
+## 5. Pegadinhas
+
+<Caixa tipo="pegadinha">
+
+- **Autenticar não é autorizar.** Saber quem você é não diz o que pode fazer.
+- **Biometria é "o que você é"**, e não "o que você sabe".
+- **Dois fatores iguais não são MFA.**
+- **Contabilização não impede o acesso**; ela registra. Sua função é auditar e sustentar o [não repúdio](../nao-repudio/).
+
+</Caixa>
+
+<Caixa tipo="prova">
+
+A troca entre **autenticação** e **autorização** é a pegadinha mais comum nos enunciados. Também é frequente pedir a identificação de qual **fator** um mecanismo representa, ou a diferença entre **RADIUS e TACACS+**.
+
+</Caixa>
+
+## 6. Teste rápido
+
+<Teste pergunta="Certo ou errado: usar senha e PIN configura autenticação multifator.">
+
+**Errado.** Ambos são "algo que você sabe". Multifator exige categorias diferentes.
+
+</Teste>
+
+<Teste pergunta="Após o login, o sistema libera ao usuário apenas a pasta do seu departamento. Que etapa do AAA é essa?">
+
+**Autorização.** O login foi a autenticação.
+
+</Teste>
+
+<Teste pergunta="Qual protocolo cifra todo o conteúdo do pacote e separa autenticação, autorização e contabilização?">
+
+**TACACS+.** O RADIUS cifra apenas a senha e combina autenticação com autorização.
+
+</Teste>
+
+<Referencias
+	videos={[
+		{
+			titulo: 'Professor Messer — Authentication, Authorization, and Accounting (SY0-701, objetivo 1.2)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/authentication-authorization-and-accounting-sy0-701/',
+			nota: 'em inglês; vídeo do SY0-701, teoria equivalente à da V8',
+		},
+	]}
+	links={[
+		{ titulo: 'RFC 2865 — RADIUS', url: 'https://www.rfc-editor.org/rfc/rfc2865' },
+		{ titulo: 'RFC 8907 — TACACS+', url: 'https://www.rfc-editor.org/rfc/rfc8907' },
+	]}
+/>

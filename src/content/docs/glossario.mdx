@@ -1,0 +1,142 @@
+---
+title: Glossário
+description: Definições curtas dos termos usados no site, com links para os temas que os aprofundam.
+---
+
+Definições rápidas, em ordem alfabética. Quando o conceito tem página própria, o link leva até ela.
+
+## ACL
+
+*Access Control List* (lista de controle de acesso). Lista de regras que define **quem** (ou qual tráfego) pode acessar um recurso. Veja [controles técnicos](../fundamentos/controles/).
+
+## Ameaça
+
+Causa potencial de um incidente indesejado, que pode resultar em dano a um sistema ou à organização. Exemplo: um grupo criminoso interessado em dados. Veja [o que é segurança da informação](../fundamentos/o-que-e-seguranca-da-informacao/).
+
+## Assinatura digital
+
+Mecanismo que usa a [chave privada](#chave-pública-e-chave-privada) do autor para assinar um conteúdo. Qualquer pessoa confere com a chave pública. Garante **integridade**, **autenticidade** e **não repúdio**, mas não esconde o conteúdo. Veja [não repúdio](../fundamentos/nao-repudio/).
+
+## Ativo
+
+Tudo que tem valor para a organização: informação, sistemas, equipamentos, pessoas, instalações e reputação. Veja [o que é segurança da informação](../fundamentos/o-que-e-seguranca-da-informacao/).
+
+## Backup
+
+Cópia dos dados guardada em outro local ou mídia para permitir a restauração após perda, falha ou ataque. Contribui principalmente para a **disponibilidade**. Veja [tríade CID](../fundamentos/cia/).
+
+## Biometria
+
+Autenticação por característica física ou comportamental (impressão digital, íris, face). É o fator "algo que você é". Veja [AAA](../fundamentos/aaa/).
+
+## Chave pública e chave privada
+
+Par de chaves da criptografia assimétrica. O que uma chave cifra, só a outra decifra. A **privada** é secreta e fica com o dono. A **pública** pode ser distribuída.
+
+## Classificação da informação
+
+Atribuição de um nível de sensibilidade (por exemplo, pública, interna, confidencial, restrita) para definir como cada informação deve ser protegida. Apoia a **confidencialidade**.
+
+## Controle
+
+Medida que reduz risco: pode ser uma tecnologia, um procedimento, uma regra ou uma barreira física. Veja [categorias e tipos de controles](../fundamentos/controles/).
+
+## Controle de acesso
+
+Conjunto de mecanismos que permitem ou negam o acesso a um recurso, combinando [autenticação e autorização](../fundamentos/aaa/).
+
+## Criptografia
+
+Transformação de um dado legível em ilegível, por meio de algoritmo e chave. Só quem tem a chave correta consegue desfazer. Protege a **confidencialidade**.
+
+## DDoS
+
+Ataque de negação de serviço **distribuído**: muitos dispositivos enviam requisições ao mesmo tempo e esgotam o serviço. No DoS comum, a origem é uma só. Compromete a **disponibilidade**.
+
+## Engenharia social
+
+Manipulação de pessoas para obter informação ou acesso, em vez de atacar a tecnologia. Exemplo: ligar para o suporte fingindo ser um diretor.
+
+## Failover
+
+Troca automática para um componente ou sistema reserva quando o principal falha. Apoia a **disponibilidade**.
+
+## Firewall
+
+Equipamento ou software que filtra o tráfego de rede conforme regras. É um controle técnico preventivo.
+
+## Hash
+
+Função que transforma qualquer conteúdo em um resumo de tamanho fixo. Mudar um único caractere altera o resumo por completo, e o caminho inverso não é viável. Serve para verificar **integridade**, não para ocultar dados.
+
+## IDS e IPS
+
+*Intrusion Detection System* **detecta** e alerta. *Intrusion Prevention System* detecta e **bloqueia**, pois fica no caminho do tráfego.
+
+## Impacto
+
+Consequência (financeira, legal, operacional ou de reputação) quando um risco se concretiza.
+
+## Incidente
+
+Evento que compromete, ou ameaça comprometer, a confidencialidade, a integridade ou a disponibilidade de um ativo.
+
+## Log
+
+Registro cronológico de eventos (quem fez o quê e quando). Sustenta a contabilização do [AAA](../fundamentos/aaa/) e o [não repúdio](../fundamentos/nao-repudio/).
+
+## Man-in-the-middle
+
+Ataque em que o invasor se posiciona entre duas partes, escuta e, às vezes, altera a comunicação. Pode comprometer confidencialidade e integridade.
+
+## MFA
+
+Autenticação multifator: exige **dois ou mais fatores de categorias diferentes** (conhecimento, posse, característica). Veja [AAA](../fundamentos/aaa/).
+
+## Microssegmentação
+
+Divisão da rede em zonas pequenas, cada uma com regras próprias, para limitar a [movimentação lateral](#movimentação-lateral). Veja [Zero Trust](../fundamentos/zero-trust/).
+
+## Movimentação lateral
+
+Deslocamento do invasor de um sistema já comprometido para outros dentro da mesma rede.
+
+## Necessidade de conhecer
+
+*Need to know*. Acesso apenas à informação indispensável para a tarefa, mesmo que o nível de autorização permitisse mais. Veja [menor privilégio](../fundamentos/menor-privilegio/).
+
+## Patch
+
+Correção publicada pelo fabricante para uma falha ou vulnerabilidade.
+
+## RAID
+
+Agrupamento de discos para ganhar redundância, desempenho ou ambos. **Não substitui o backup**: se um arquivo é apagado ou cifrado, todos os discos refletem isso.
+
+## Ransomware
+
+*Malware* que cifra os dados da vítima e exige pagamento para liberá-los. Ataca principalmente a **disponibilidade**.
+
+## Redundância
+
+Duplicação de componentes críticos (discos, servidores, links) para que a falha de um não pare o serviço.
+
+## Risco
+
+Possibilidade de uma [ameaça](#ameaça) explorar uma [vulnerabilidade](#vulnerabilidade) e causar [impacto](#impacto). Depende da probabilidade e da gravidade. Veja [o que é segurança da informação](../fundamentos/o-que-e-seguranca-da-informacao/).
+
+## Segregação de funções
+
+Divisão de tarefas críticas entre pessoas diferentes, para que ninguém execute sozinho todas as etapas de uma operação sensível. Veja [menor privilégio](../fundamentos/menor-privilegio/).
+
+## Sniffing
+
+Captura e leitura do tráfego de rede. Em redes sem criptografia, expõe o conteúdo.
+
+## Token
+
+Dispositivo ou aplicativo que gera códigos de uso único. É o fator "algo que você tem". Veja [AAA](../fundamentos/aaa/).
+
+## Vulnerabilidade
+
+Fraqueza em um ativo ou em um controle que pode ser explorada por uma ameaça. Exemplo: sistema sem [patch](#patch). Veja [o que é segurança da informação](../fundamentos/o-que-e-seguranca-da-informacao/).

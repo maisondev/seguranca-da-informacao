@@ -1,0 +1,141 @@
+---
+title: Autores e fontes de referência
+description: Quem são os autores, órgãos e normas de referência da segurança da informação, e como diferentes fontes definem o mesmo conceito.
+---
+
+import Caixa from '../../components/Caixa.astro';
+import Referencias from '../../components/Referencias.astro';
+import Teste from '../../components/Teste.astro';
+
+<Caixa tipo="resumo">
+
+- Aqui está o **mapa de quem é quem** na segurança da informação: pioneiros, autores de modelos, criptografia, livros-texto (inclusive brasileiros) e órgãos de normas.
+- Na seção 3, o conceito de **CID** é comparado em **seis fontes**, para você ver o que é consenso e o que varia.
+- Só entra aqui o que foi **conferido em fonte**. Quando a única fonte é secundária, isso vem indicado.
+
+</Caixa>
+
+## 1. Por que conhecer os autores
+
+Bancas e a certificação cobram **conceitos**, mas muitos conceitos têm dono: um modelo, uma lei, uma norma. Saber quem propôs o quê ajuda a:
+
+- **Não confundir modelos parecidos** (por exemplo, Bell–LaPadula cuida de confidencialidade; Biba e Clark–Wilson, de integridade).
+- **Reconhecer a autoria numa questão** que diga "segundo fulano".
+- **Ler o texto-base** quando quiser se aprofundar.
+
+## 2. Mapa de autores por área
+
+### 2.1 Os pioneiros da segurança de computadores
+
+| Autor | Contribuição | Marco | Ligação com o site |
+|---|---|---|---|
+| **Willis Ware** | Pioneiro da segurança computacional e da privacidade. O relatório que leva seu nome, publicado em 1970, é apontado como o ponto de partida da segurança computacional no Departamento de Defesa dos EUA | Relatório Ware (1970) | [O que é segurança da informação](../fundamentos/o-que-e-seguranca-da-informacao/) |
+| **James P. Anderson** | Coordenou o estudo da Força Aérea dos EUA que descreve três formas de interferência na informação, antecessoras do CID | *Computer Security Technology Planning Study* (1972) | [Tríade CID](../fundamentos/cia/) |
+| **Jerome Saltzer e Michael Schroeder** | Organizaram as violações em três categorias (liberação, modificação e negação de uso) | *The Protection of Information in Computer Systems* (1975) | [Tríade CID](../fundamentos/cia/) |
+| **David Bell e Leonard LaPadula** | Modelo formal de **confidencialidade** para política multinível militar | Relatório de 1976 | [Tríade CID](../fundamentos/cia/) |
+| **Kenneth Biba** | Modelo de **integridade**, com regras opostas às de Bell–LaPadula | 1977 | [Tríade CID](../fundamentos/cia/) |
+| **David Clark e David Wilson** | Defendem que os modelos militares atendem pior à **integridade** de dados comerciais; propõem política própria | *A Comparison of Commercial and Military Computer Security Policies* (1987) | [Tríade CID](../fundamentos/cia/) |
+| **Steve Lipner** | Segundo a Wikipédia, cunhou a sigla CIA por volta de 1986 | c. 1986 | [Tríade CID](../fundamentos/cia/) |
+
+### 2.2 Criptografia
+
+| Autor | Contribuição | Marco | Ligação com o site |
+|---|---|---|---|
+| **Auguste Kerckhoffs** | Princípio de que um sistema criptográfico deve ser seguro **mesmo que tudo, exceto a chave, seja público** | Século XIX | [Glossário: criptografia](../glossario/#criptografia) |
+| **Claude Shannon** | Tratou a criptografia pela teoria da informação, marcando o início da criptografia moderna | *Communication Theory of Secrecy Systems* (1949) | [Glossário: criptografia](../glossario/#criptografia) |
+| **Whitfield Diffie e Martin Hellman** | Troca de chaves por canal público | 1976 | [Glossário: chaves pública e privada](../glossario/#chave-pública-e-chave-privada) |
+| **Rivest, Shamir e Adleman** | Algoritmo de chave pública RSA, descrito publicamente | 1977 | [Não repúdio](../fundamentos/nao-repudio/) |
+
+### 2.3 Modelos e conceitos de arquitetura
+
+| Autor | Contribuição | Marco | Ligação com o site |
+|---|---|---|---|
+| **Donn B. Parker** | Hexagrama parkeriano, com seis elementos | *Fighting Computer Crime* (1998) | [Hexagrama Parkeriano](../fundamentos/hexagrama-parkeriano/) |
+| **Stephen Paul Marsh** | Uso documentado mais antigo da expressão *zero trust*, em tese sobre confiança | 1994 | [Zero Trust](../fundamentos/zero-trust/) |
+| **John Kindervag** | Popularizou o *zero trust* como arquitetura de segurança | Forrester, 2010 | [Zero Trust](../fundamentos/zero-trust/) |
+
+### 2.4 Autores de livros-texto
+
+| Autor | Obra | Observação |
+|---|---|---|
+| **Emilio Tissato Nakamura e Paulo Lício de Geus** | *Segurança de Redes em Ambientes Cooperativos* (Novatec, 2007) | Referência brasileira, muito usada em disciplinas de redes e segurança |
+| **Marcos Sêmola** | *Gestão de Segurança da Informação: uma visão executiva* | Referência brasileira em gestão de segurança; a edição varia conforme a fonte |
+| **William Stallings** | Livros-texto de criptografia, redes e segurança computacional | Autor americano de manuais universitários |
+| **Michael Whitman e Herbert Mattord** | *Principles of Information Security* | Livro-texto amplamente adotado |
+| **Bruce Schneier** | *Applied Cryptography* e outros | Criptógrafo e divulgador de segurança |
+| **Ross Anderson** | *Security Engineering* | Professor de engenharia de segurança em Cambridge; há versão online |
+
+### 2.5 Normas e órgãos de referência
+
+| Fonte | O que oferece |
+|---|---|
+| **CompTIA** | Os objetivos oficiais da Security+ SY0-801 (V8), base deste site |
+| **NIST** (EUA) | Publicações como a SP 800-53 (controles), a SP 800-207 (Zero Trust) e o glossário de termos |
+| **ISO/IEC 27000 e família** | Normas de gestão da segurança da informação, adotadas no Brasil pela ABNT |
+| **CISA** (EUA) | Guias e modelos de maturidade, como o de Zero Trust |
+| **CERT.br** | Centro brasileiro de resposta e tratamento de incidentes, com materiais em português |
+| **ANPD e LGPD** | Autoridade e lei brasileiras de proteção de dados pessoais |
+
+## 3. Um conceito, vários autores: o CID
+
+Como cada fonte define os pilares? Compare:
+
+| Fonte | Ano | O que diz | Onde conferir |
+|---|---|---|---|
+| **Relatório Anderson** | 1972 | Três formas de interferência: **obtenção** de informação por quem não é autorizado, **negação** a quem é autorizado e **falsificação** de informação | [Relatório](https://csrc.nist.gov/publications/history/ande72.pdf) |
+| **Saltzer e Schroeder** | 1975 | Três categorias: liberação **não autorizada** de informação, modificação **não autorizada** e negação de uso | [IEEE](https://ieeexplore.ieee.org/document/1451869) |
+| **Lei federal dos EUA (44 U.S.C. § 3552)** | texto vigente | **Confidencialidade:** preservar restrições autorizadas de acesso e divulgação. **Integridade:** proteger contra modificação ou destruição indevida, **incluindo garantir não repúdio e autenticidade**. **Disponibilidade:** acesso e uso oportunos e confiáveis | [Texto da lei](https://www.law.cornell.edu/uscode/text/44/3552) |
+| **ISO/IEC 27000** | — | Segurança da informação é a **preservação** da confidencialidade, integridade e disponibilidade | [Wikipédia](https://en.wikipedia.org/wiki/CIA_triad) |
+| **Sêmola** | edição varia | Gestão de segurança da informação como área voltada à proteção de ativos contra acesso não autorizado e alteração indevida (conforme citação em artigo da UFMG; confira na obra) | [Artigo da UFMG](https://periodicos.ufmg.br/index.php/moci/article/download/37079/28973/114044) |
+| **Donn Parker** | 1998 | Propõe seis elementos: CID mais posse ou controle, autenticidade e utilidade | [Wikipédia](https://en.wikipedia.org/wiki/Parkerian_Hexad) |
+
+### O que dá para concluir
+
+- **Consenso:** todas giram em torno de **acesso indevido**, **alteração indevida** e **indisponibilidade**.
+- **Divergência importante:** na lei dos EUA, **autenticidade e não repúdio** ficam **dentro da integridade**. Em muitos textos brasileiros, aparecem como propriedades **separadas**, junto ao CID. Veja o [não repúdio](../fundamentos/nao-repudio/).
+- **Parker vai além:** acrescenta elementos que o CID não cobre bem, como a perda de **posse**. Veja o [hexagrama parkeriano](../fundamentos/hexagrama-parkeriano/).
+
+<Caixa tipo="pegadinha">
+
+**Não há uma única definição "oficial" de quantos pilares existem.** Três (CID), cinco (CID mais autenticidade e não repúdio) e seis (Parker) são respostas corretas dependendo da fonte que a questão adota. Leia o enunciado e veja **qual autor ou norma** ele segue.
+
+</Caixa>
+
+<Caixa tipo="prova">
+
+Quando a questão disser "segundo a norma" ou "segundo o autor", responda com a **definição daquela fonte**, e não com a que você acha mais completa. Nos editais, confira quais autores e normas fazem parte da bibliografia.
+
+</Caixa>
+
+## 4. Teste rápido
+
+<Teste pergunta="Qual modelo clássico trata de confidencialidade e qual trata de integridade?">
+
+**Bell–LaPadula** trata de **confidencialidade**. **Biba** (1977) e **Clark–Wilson** (1987) tratam de **integridade**.
+
+</Teste>
+
+<Teste pergunta="Certo ou errado: toda fonte de referência considera autenticidade e não repúdio como pilares independentes do CID.">
+
+**Errado.** Na lei federal dos EUA (44 U.S.C. § 3552), por exemplo, ambos estão incluídos na definição de **integridade**.
+
+</Teste>
+
+<Teste pergunta="Quem propôs o modelo de seis elementos que amplia o CID?">
+
+**Donn B. Parker**, em 1998. Veja o [hexagrama parkeriano](../fundamentos/hexagrama-parkeriano/).
+
+</Teste>
+
+<Referencias
+	links={[
+		{ titulo: 'Wikipédia — CIA triad (história e modelos alternativos)', url: 'https://en.wikipedia.org/wiki/CIA_triad' },
+		{ titulo: '44 U.S.C. § 3552 — definições de confidencialidade, integridade e disponibilidade', url: 'https://www.law.cornell.edu/uscode/text/44/3552' },
+		{ titulo: 'NIST — glossário: information security', url: 'https://csrc.nist.gov/glossary/term/information_security' },
+		{ titulo: 'Ross Anderson — Security Engineering (livro)', url: 'https://www.cl.cam.ac.uk/~rja14/book.html' },
+		{ titulo: 'Bruce Schneier — Applied Cryptography', url: 'https://www.schneier.com/books/applied-cryptography/' },
+		{ titulo: 'CERT.br — Centro de Estudos, Resposta e Tratamento de Incidentes de Segurança no Brasil', url: 'https://www.cert.br/' },
+		{ titulo: 'ANPD — Autoridade Nacional de Proteção de Dados', url: 'https://www.gov.br/anpd/pt-br' },
+		{ titulo: 'Lei Geral de Proteção de Dados (Lei 13.709/2018)', url: 'https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm' },
+	]}
+/>

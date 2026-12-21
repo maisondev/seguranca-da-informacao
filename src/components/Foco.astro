@@ -1,0 +1,33 @@
+---
+// Faixa de foco do tema: item oficial da Security+ V8 e o que costuma ser cobrado em concursos.
+interface Props {
+	/** Objetivo oficial, ex.: "1.1". Omita para temas fora dos objetivos. */
+	objetivo?: string;
+	/** Item exatamente como aparece no PDF oficial de objetivos. */
+	item?: string;
+	/** Texto curto sobre o foco em concursos. */
+	concursos: string;
+}
+const { objetivo, item, concursos } = Astro.props;
+---
+
+<div class="foco">
+	<div class="foco-item">
+		<span class="foco-rotulo">CompTIA Security+ V8</span>
+		{
+			objetivo ? (
+				<span>
+					Objetivo <strong>{objetivo}</strong> · <em>{item}</em>
+				</span>
+			) : (
+				<span>
+					<strong>Complemento</strong>: fora dos objetivos oficiais{item ? ` (${item})` : ''}
+				</span>
+			)
+		}
+	</div>
+	<div class="foco-item">
+		<span class="foco-rotulo">Concursos</span>
+		<span>{concursos}</span>
+	</div>
+</div>

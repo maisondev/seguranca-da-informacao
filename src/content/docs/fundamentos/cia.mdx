@@ -1,0 +1,217 @@
+---
+title: Tríade CID (CIA)
+description: Origem, definição e aplicação de confidencialidade, integridade e disponibilidade, com autenticidade e não repúdio como complementos.
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Referencias from '../../../components/Referencias.astro';
+import Teste from '../../../components/Teste.astro';
+import Sim from '../../../components/Sim.astro';
+import Nao from '../../../components/Nao.astro';
+import DiagramaCID from '../../../components/DiagramaCID.astro';
+
+<Foco objetivo="1.1" item="Confidentiality, integrity, and availability (CIA)" concursos="Pilar violado em um cenário; mecanismo × garantia; autenticidade e irretratabilidade" />
+
+<Caixa tipo="resumo">
+
+- **Confidencialidade:** só quem tem permissão enxerga a informação.
+- **Integridade:** ninguém altera a informação sem autorização.
+- **Disponibilidade:** a informação está acessível quando é preciso.
+
+Em concursos, costumam vir junto **autenticidade** e **não repúdio** (irretratabilidade). Veja [AAA](../aaa/) e [não repúdio](../nao-repudio/).
+
+</Caixa>
+
+<DiagramaCID />
+
+## 1. De onde veio o CID
+
+Para entender por que são exatamente três pilares, vale ver o problema que eles resolveram.
+
+Nas décadas de 1960 e 1970, os computadores passaram a ser **compartilhados por vários usuários** ao mesmo tempo. Proteger a sala do computador já não bastava: era preciso proteger a informação **dentro** da máquina, separando o que cada pessoa podia ver e alterar. As Forças Armadas dos EUA, grandes usuárias desses sistemas, foram das primeiras a formalizar esse problema.
+
+| Quando | Marco | O que ele trouxe |
+|---|---|---|
+| **1972** | [Relatório Anderson](https://csrc.nist.gov/publications/history/ande72.pdf), estudo da Força Aérea dos EUA | Descreve três formas de "interferência" com a informação: obtenção por quem não é autorizado, **negação** a quem é autorizado e **falsificação** de informação |
+| **1975** | Saltzer e Schroeder, *The Protection of Information in Computer Systems* | Organiza as violações em três categorias: liberação **não autorizada**, modificação **não autorizada** e **negação de uso** |
+| **c. 1986** | Sigla **CIA** | Segundo a Wikipédia, a abreviação foi cunhada por Steve Lipner, um dos signatários do Relatório Anderson |
+| **1987** | Modelo Clark–Wilson | Aprofunda a **integridade** no mundo comercial (por exemplo, dados contábeis) |
+| **1998** | Donn Parker | Propõe um modelo de seis elementos, o [hexagrama parkeriano](../hexagrama-parkeriano/) |
+| **Hoje** | ISO/IEC 27000 e NIST CSF | Definem segurança da informação como a preservação de confidencialidade, integridade e disponibilidade |
+
+Compare as três ideias de 1972 com os pilares atuais:
+
+| Em 1972 | Hoje |
+|---|---|
+| Obtenção por não autorizado | **C**onfidencialidade |
+| Falsificação de informação | **I**ntegridade |
+| Negação a autorizado | **D**isponibilidade |
+
+<Caixa tipo="pegadinha">
+
+**O CID não tem um único autor nem um documento de origem.** As fontes divergem sobre datas e créditos, e o modelo foi sendo consolidado ao longo de décadas. Desconfie de qualquer texto que apresente "o inventor do CID" como fato fechado.
+
+</Caixa>
+
+## 2. Os três pilares, um a um
+
+### Confidencialidade
+
+**Pergunta:** quem pode ver?
+
+Garante que a informação só chegue a quem tem autorização. Não adianta o dado estar íntegro e disponível se qualquer pessoa pode lê-lo.
+
+<Caixa tipo="analogia">
+
+Uma **carta lacrada**: o conteúdo só é conhecido por quem a abrir, e o destinatário é o único autorizado.
+
+</Caixa>
+
+- **Como proteger:** [criptografia](../../glossario/#criptografia), [controle de acesso](../../glossario/#controle-de-acesso), [MFA](../../glossario/#mfa), [classificação da informação](../../glossario/#classificação-da-informação).
+- **Como é violada:** vazamento, [sniffing](../../glossario/#sniffing), [engenharia social](../../glossario/#engenharia-social), notebook roubado sem criptografia.
+
+### Integridade
+
+**Pergunta:** isto mudou sem autorização?
+
+Garante que a informação é exata e completa, e que só muda por quem pode e pelos caminhos previstos. Note que o invasor pode alterar um dado **sem nunca vê-lo**.
+
+<Caixa tipo="analogia">
+
+Um **contrato com páginas numeradas e rubricadas**. Se alguém trocar uma folha, a falta da rubrica denuncia a alteração.
+
+</Caixa>
+
+- **Como proteger:** [hash](../../glossario/#hash), [assinatura digital](../../glossario/#assinatura-digital), controle de versão, permissões de escrita restritas.
+- **Como é violada:** adulteração de registros, injeção de dados, [man-in-the-middle](../../glossario/#man-in-the-middle) alterando o conteúdo, falha de disco que corrompe arquivos.
+
+### Disponibilidade
+
+**Pergunta:** consigo acessar quando preciso?
+
+Garante que a informação e os sistemas funcionem no momento em que são necessários. Um dado perfeito e secreto, mas inacessível, não serve ao negócio.
+
+<Caixa tipo="analogia">
+
+Um **caixa eletrônico 24 horas**. De nada adianta ser seguro se estiver fora do ar quando você precisa sacar.
+
+</Caixa>
+
+- **Como proteger:** [redundância](../../glossario/#redundância), [RAID](../../glossario/#raid), [failover](../../glossario/#failover), [backup](../../glossario/#backup), balanceamento de carga, plano de recuperação de desastres.
+- **Como é violada:** [DDoS](../../glossario/#ddos), [ransomware](../../glossario/#ransomware), falha de energia, erro humano.
+
+## 3. Os pilares puxam em direções diferentes
+
+Reforçar um pilar costuma custar algo em outro. Esse equilíbrio é decisão de risco, não de tecnologia.
+
+| Se você… | Ganha | Pode perder |
+|---|---|---|
+| Cifra tudo com chaves difíceis de recuperar | Confidencialidade | Disponibilidade (chave perdida, dado inacessível) |
+| Exige várias aprovações para cada acesso | Integridade e confidencialidade | Disponibilidade (lentidão, bloqueios) |
+| Replica os dados em muitos locais | Disponibilidade | Confidencialidade (mais pontos para proteger) |
+
+## 4. Qual mecanismo garante o quê?
+
+Esta tabela evita a pegadinha mais comum: atribuir a um mecanismo uma garantia que ele não oferece.
+
+| Mecanismo | Confidencialidade | Integridade | Autenticidade | Não repúdio | Disponibilidade |
+|---|:-:|:-:|:-:|:-:|:-:|
+| [Criptografia](../../glossario/#criptografia) | <Sim /> | <Nao /> | <Nao /> | <Nao /> | <Nao /> |
+| [Hash](../../glossario/#hash) | <Nao /> | <Sim /> | <Nao /> | <Nao /> | <Nao /> |
+| [Assinatura digital](../../glossario/#assinatura-digital) | <Nao /> | <Sim /> | <Sim /> | <Sim /> | <Nao /> |
+| [Controle de acesso](../../glossario/#controle-de-acesso) e [MFA](../../glossario/#mfa) | <Sim /> | <Nao /> | <Sim /> | <Nao /> | <Nao /> |
+| [Backup](../../glossario/#backup) | <Nao /> | <Nao /> | <Nao /> | <Nao /> | <Sim /> |
+| [Redundância](../../glossario/#redundância), [RAID](../../glossario/#raid) e [failover](../../glossario/#failover) | <Nao /> | <Nao /> | <Nao /> | <Nao /> | <Sim /> |
+| [Logs](../../glossario/#log) de auditoria | <Nao /> | <Nao /> | <Nao /> | <Sim /> | <Nao /> |
+
+Duas observações para ler a tabela com precisão:
+
+- O **backup** também ajuda a recuperar a integridade (restaurar a versão correta), mas seu objetivo principal é a **disponibilidade**.
+- Os **logs** *apoiam* o não repúdio: sozinhos não bastam, e precisam estar protegidos contra alteração.
+
+## 5. Complementos: autenticidade e não repúdio
+
+- **Autenticidade:** a informação (ou quem a enviou) é genuína. Responde "é mesmo de quem diz ser?". Está ligada à autenticação do [AAA](../aaa/).
+- **Não repúdio (irretratabilidade):** o autor não consegue **negar** depois uma ação que realizou. Tem página própria: [não repúdio](../nao-repudio/).
+
+Parker foi além e propôs seis elementos. Veja o [hexagrama parkeriano](../hexagrama-parkeriano/).
+
+## 6. Cenários: qual pilar foi violado?
+
+<Caixa tipo="exemplo">
+
+Treine identificar **o que foi comprometido** antes de pensar em solução.
+
+</Caixa>
+
+| Cenário | Pilar violado |
+|---|---|
+| Um funcionário curioso lê o prontuário de um vizinho | Confidencialidade |
+| Alguém altera a dose de um medicamento no sistema | Integridade |
+| Um arquivo é corrompido por falha de disco sem ninguém perceber | Integridade |
+| [Ransomware](../../glossario/#ransomware) cifra os servidores | Disponibilidade (e, se houver vazamento, também confidencialidade) |
+| [DDoS](../../glossario/#ddos) derruba o portal do hospital | Disponibilidade |
+| Notebook sem criptografia é roubado com dados de pacientes | Confidencialidade |
+| E-mail forjado em nome do diretor pede uma transferência | Autenticidade |
+| Um médico nega ter feito uma prescrição registrada | Não repúdio |
+
+## 7. Pegadinhas
+
+<Caixa tipo="pegadinha">
+
+- **Hash não garante confidencialidade.** Ele só permite detectar alteração.
+- **Criptografar não garante integridade.** Um dado cifrado também pode ser corrompido ou trocado.
+- **Assinatura digital não esconde o conteúdo.** Ela prova autoria e integridade.
+- **Ransomware é, antes de tudo, problema de disponibilidade.**
+- **RAID não é backup.** Ele protege contra falha de disco, não contra exclusão ou cifragem.
+
+</Caixa>
+
+<Caixa tipo="prova">
+
+O CID é tema-base e aparece como pano de fundo de muitas questões. O padrão mais comum é descrever um incidente e pedir **qual pilar foi comprometido**, ou atribuir a um mecanismo (hash, criptografia, backup) uma garantia que ele não dá. Em provas brasileiras, é frequente ver o conjunto "confidencialidade, integridade, disponibilidade, autenticidade e irretratabilidade".
+
+</Caixa>
+
+## 8. Teste rápido
+
+<Teste pergunta="Certo ou errado: calcular o hash de um arquivo impede que outras pessoas leiam o seu conteúdo.">
+
+**Errado.** O hash serve para verificar **integridade**. Para impedir a leitura, usa-se criptografia.
+
+</Teste>
+
+<Teste pergunta="Um ransomware cifra todos os servidores e exige resgate. Qual pilar é o principal afetado?">
+
+**Disponibilidade**, pois os dados deixam de ser acessíveis. Se os criminosos também vazarem os dados, a **confidencialidade** é comprometida junto.
+
+</Teste>
+
+<Teste pergunta="Certo ou errado: o CID foi criado por um único autor em um único documento.">
+
+**Errado.** O modelo foi sendo consolidado ao longo de décadas. O Relatório Anderson (1972) e o trabalho de Saltzer e Schroeder (1975) estão entre os marcos citados, mas não há autor único.
+
+</Teste>
+
+<Teste pergunta="Qual mecanismo da tabela garante a disponibilidade?">
+
+[Backup](../../glossario/#backup), [redundância](../../glossario/#redundância), [RAID](../../glossario/#raid) e [failover](../../glossario/#failover). Nenhum deles garante confidencialidade.
+
+</Teste>
+
+<Referencias
+	videos={[
+		{
+			titulo: 'Professor Messer — The CIA Triad (SY0-701, objetivo 1.2)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/the-cia-triad-sy0-701/',
+			nota: 'em inglês; vídeo do SY0-701, teoria equivalente à da V8',
+		},
+	]}
+	links={[
+		{ titulo: 'Wikipédia — CIA triad (história e referências)', url: 'https://en.wikipedia.org/wiki/CIA_triad' },
+		{ titulo: 'Relatório Anderson (1972) — Computer Security Technology Planning Study', url: 'https://csrc.nist.gov/publications/history/ande72.pdf' },
+		{ titulo: 'NIST — glossário: confidentiality', url: 'https://csrc.nist.gov/glossary/term/confidentiality' },
+		{ titulo: 'CompTIA — Security+ V8 e objetivos do exame', url: 'https://www.comptia.org/en-us/certifications/security/v8/' },
+	]}
+/>

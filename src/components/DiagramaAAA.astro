@@ -1,0 +1,27 @@
+<figure class="figura">
+	<svg class="dg" viewBox="0 0 740 200" role="img" aria-label="Fluxo AAA: autenticação, depois autorização, depois contabilização">
+		<defs>
+			<marker id="seta-aaa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+				<path d="M0 0 10 5 0 10z" class="seta"></path>
+			</marker>
+		</defs>
+		<rect x="10" y="40" width="200" height="120" rx="12" class="azul"></rect>
+		<text x="110" y="76" text-anchor="middle" class="t">1. Autenticação</text>
+		<text x="110" y="102" text-anchor="middle" class="s">Quem é você?</text>
+		<text x="110" y="128" text-anchor="middle" class="s">ex.: senha + token</text>
+
+		<rect x="270" y="40" width="200" height="120" rx="12" class="verde"></rect>
+		<text x="370" y="76" text-anchor="middle" class="t">2. Autorização</text>
+		<text x="370" y="102" text-anchor="middle" class="s">O que você pode fazer?</text>
+		<text x="370" y="128" text-anchor="middle" class="s">ex.: perfil só de leitura</text>
+
+		<rect x="530" y="40" width="200" height="120" rx="12" class="roxo"></rect>
+		<text x="630" y="76" text-anchor="middle" class="t">3. Contabilização</text>
+		<text x="630" y="102" text-anchor="middle" class="s">O que você fez?</text>
+		<text x="630" y="128" text-anchor="middle" class="s">ex.: registro de acesso (log)</text>
+
+		<line x1="212" y1="100" x2="266" y2="100" class="linha" marker-end="url(#seta-aaa)"></line>
+		<line x1="472" y1="100" x2="526" y2="100" class="linha" marker-end="url(#seta-aaa)"></line>
+	</svg>
+	<figcaption>O AAA acontece sempre nesta ordem.</figcaption>
+</figure>

@@ -1,35 +1,72 @@
 ---
 title: Segurança da Informação
-description: Curadoria de teoria organizada pela CompTIA Security+ (SY0-701), com foco no que mais cai em concursos.
+description: Curadoria de teoria de segurança da informação organizada pela CompTIA Security+ SY0-801 (V8), com foco no que mais cai em concursos.
 template: splash
 hero:
-  tagline: Teoria organizada pela CompTIA Security+ e focada no que mais cai em concursos.
+  tagline: Teoria organizada pela CompTIA Security+ V8 e focada no que mais cai em concursos. Didática, com exemplos, analogias, pegadinhas e testes.
   actions:
-    - text: Começar pelos Fundamentos
-      link: fundamentos/cia/
+    - text: Começar pela trilha
+      link: fundamentos/
       icon: right-arrow
+    - text: Ver o glossário
+      link: glossario/
+      variant: minimal
 ---
 
 import { Card, CardGrid } from '@astrojs/starlight/components';
+import Caixa from '../../components/Caixa.astro';
+
+## Sumário
+
+<nav class="sumario" aria-label="Sumário do site">
+
+1. **[Conceitos Gerais de Segurança](fundamentos/)** · 16% do exame
+   - **1.1 Conceitos e controles**
+     1. [O que é segurança da informação](fundamentos/o-que-e-seguranca-da-informacao/)
+     2. [Tríade CID](fundamentos/cia/)
+     3. [Hexagrama Parkeriano](fundamentos/hexagrama-parkeriano/)
+     4. [AAA: autenticação, autorização e contabilização](fundamentos/aaa/)
+     5. [Não repúdio](fundamentos/nao-repudio/)
+     6. [Menor privilégio](fundamentos/menor-privilegio/)
+     7. [Defesa em profundidade](fundamentos/defesa-em-profundidade/)
+     8. [Zero Trust](fundamentos/zero-trust/)
+     9. [Categorias e tipos de controles](fundamentos/controles/)
+   - **1.2 Gerenciamento de mudanças** · <span class="em-breve">em breve</span>
+   - **1.3 Soluções criptográficas** · <span class="em-breve">em breve</span>
+2. **Ameaças, Vulnerabilidades e Ataques** · 24% do exame · <span class="em-breve">em breve</span>
+3. **Arquitetura de Segurança** · 19% do exame · <span class="em-breve">em breve</span>
+4. **Operações de Segurança** · 27% do exame · <span class="em-breve">em breve</span>
+5. **Gestão e Supervisão do Programa de Segurança** · 14% do exame · <span class="em-breve">em breve</span>
+6. **Material de apoio**
+   - [Autores e fontes de referência](autores/)
+   - [Glossário](glossario/)
+
+</nav>
 
 ## Como o conteúdo é organizado
 
-Cada tema traz **resumo rápido**, **tabelas comparativas**, **exemplos práticos**, **pegadinhas** e o selo **Cai em prova**.
+O site segue os **5 domínios do exame Security+ SY0-801 (V8)**, lançado em novembro de 2026. Cada tema vem em uma sequência lógica: **origem, definição, funcionamento, analogia, exemplo, comparações, pegadinhas e teste rápido**.
 
 <CardGrid>
-  <Card title="1. Fundamentos" icon="open-book">
-    Tríade CID, AAA, controles e Zero Trust. **Disponível.**
+  <Card title="1. Conceitos Gerais · 16%" icon="open-book">
+    CID, AAA, Zero Trust, controles, mudanças e criptografia. **1.1 disponível.**
   </Card>
-  <Card title="2. Ameaças e vulnerabilidades" icon="warning">
+  <Card title="2. Ameaças e Ataques · 24%" icon="warning">
     Em breve.
   </Card>
-  <Card title="3. Arquitetura de segurança" icon="setting">
+  <Card title="3. Arquitetura · 19%" icon="setting">
     Em breve.
   </Card>
-  <Card title="4. Operações de segurança" icon="seti:shell">
+  <Card title="4. Operações · 27%" icon="seti:shell">
     Em breve.
   </Card>
-  <Card title="5. Governança, riscos e conformidade" icon="document">
+  <Card title="5. Gestão do Programa · 14%" icon="document">
     Em breve.
   </Card>
 </CardGrid>
+
+<Caixa tipo="prova" titulo="Foco em concursos e na certificação">
+
+Todo tema mostra, no topo, o **item oficial da Security+ V8** e o **foco em concursos**. Depois destaca o que costuma ser cobrado: definições, comparações e as pegadinhas mais comuns, inclusive no formato **Certo ou Errado**.
+
+</Caixa>

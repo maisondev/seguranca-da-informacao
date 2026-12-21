@@ -1,0 +1,128 @@
+---
+title: Hexagrama Parkeriano
+description: O modelo de seis elementos de Donn Parker, que amplia a tríade CID com posse ou controle, autenticidade e utilidade.
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Referencias from '../../../components/Referencias.astro';
+import Teste from '../../../components/Teste.astro';
+import DiagramaHexagrama from '../../../components/DiagramaHexagrama.astro';
+
+<Foco item="tema de aprofundamento do CID" concursos="Modelo alternativo que pode ser citado em provas que ampliem o CID" />
+
+<Caixa tipo="resumo">
+
+- Em **1998**, Donn B. Parker propôs um modelo com **seis** elementos, que amplia a [tríade CID](../cia/).
+- Além de confidencialidade, integridade e disponibilidade, entram **posse ou controle**, **autenticidade** e **utilidade**.
+- É um **complemento**: os objetivos oficiais da Security+ V8 usam o CID. O hexagrama serve para aprofundar o estudo e para questões que citem o modelo.
+
+</Caixa>
+
+<DiagramaHexagrama />
+
+## 1. Por que Parker quis ampliar o CID
+
+Parker, pesquisador de crimes por computador, notou que alguns incidentes reais **não cabem bem** em nenhum dos três pilares. O caso clássico: um pendrive com dados cifrados é roubado. A confidencialidade continua protegida pela criptografia, mas a organização **perdeu o controle** sobre o dispositivo. Esse tipo de situação motivou novos elementos.
+
+Segundo Parker, os seis elementos são **atômicos** (não se decompõem em outros) e **não se sobrepõem**. Ele também deixou claro que as definições de confidencialidade, integridade e disponibilidade que usa **diferem** das do CID tradicional.
+
+## 2. Os seis elementos
+
+| Elemento | Pergunta que responde | Está no CID? |
+|---|---|---|
+| **Confidencialidade** | Só quem deve vê? | Sim |
+| **Integridade** | A informação está inteira, sem alteração? | Sim |
+| **Disponibilidade** | Consigo usar quando preciso? | Sim |
+| **Posse ou controle** | A organização ainda tem o controle físico do dado ou do suporte? | Não |
+| **Autenticidade** | A informação é genuína e vem de quem diz vir? | Não |
+| **Utilidade** | O dado ainda serve para o fim que se quer? | Não |
+
+## 3. Os três acréscimos, com exemplos
+
+### Posse ou controle
+
+Perder o controle sobre o suporte da informação, mesmo sem ter perdido a confidencialidade.
+
+<Caixa tipo="exemplo">
+
+Um pendrive com arquivos **cifrados** é roubado. O ladrão não consegue ler (confidencialidade preservada), mas a empresa **perdeu a posse** do dado e pode ficar sem a única cópia.
+
+</Caixa>
+
+### Autenticidade
+
+A informação é genuína e a origem é a declarada. Está ligada à autenticação do [AAA](../aaa/) e, junto com a [assinatura digital](../../glossario/#assinatura-digital), sustenta o [não repúdio](../nao-repudio/).
+
+<Caixa tipo="exemplo">
+
+Um e-mail **forjado** em nome do diretor financeiro chega ao setor de pagamentos. O conteúdo não foi alterado em trânsito e ninguém o leu sem permissão, mas **não é autêntico**.
+
+</Caixa>
+
+### Utilidade
+
+O dado pode estar íntegro, disponível e só nas mãos certas, e mesmo assim ser **inútil** se não puder ser usado para o fim pretendido.
+
+<Caixa tipo="exemplo">
+
+Um arquivo está guardado e íntegro, mas foi **cifrado e a chave foi perdida**. Ele existe e está disponível no disco, porém não serve para nada. Perdeu-se a **utilidade**.
+
+</Caixa>
+
+## 4. CID × Hexagrama
+
+| | Tríade CID | Hexagrama Parkeriano |
+|---|---|---|
+| Elementos | 3 | 6 |
+| Origem | Consolidada ao longo de décadas, sem autor único | Donn Parker, 1998 (*Fighting Computer Crime*) |
+| Uso | Base de normas como a ISO/IEC 27000 e do exame Security+ | Modelo complementar de estudo |
+| Cobre perda de controle de mídia? | Só indiretamente | Sim, por **posse ou controle** |
+
+<Caixa tipo="pegadinha">
+
+- **Não é "CID mais três pilares oficiais".** O hexagrama é uma proposta de um autor, não o padrão das normas.
+- **Integridade em Parker** significa que a informação está **inteira e sem dano**, e não necessariamente que está **correta**.
+- **Confidencialidade preservada não significa segurança total.** No pendrive cifrado, falhou a posse.
+
+</Caixa>
+
+<Caixa tipo="prova">
+
+Quando uma questão citar seis elementos, ou os termos **posse/controle** e **utilidade**, ela está se referindo a Parker. Se o enunciado falar apenas em "pilares da segurança" sem citar o modelo, o padrão é o [CID](../cia/).
+
+</Caixa>
+
+## 5. Teste rápido
+
+<Teste pergunta="Um notebook cifrado é roubado. Qual elemento do hexagrama foi perdido, mesmo com a confidencialidade preservada?">
+
+**Posse ou controle.** A criptografia protege a leitura, mas a organização perdeu o equipamento.
+
+</Teste>
+
+<Teste pergunta="Quais são os três elementos que Parker acrescentou ao CID?">
+
+**Posse ou controle**, **autenticidade** e **utilidade**.
+
+</Teste>
+
+<Teste pergunta="Certo ou errado: o hexagrama parkeriano faz parte dos objetivos do exame Security+ SY0-801.">
+
+**Errado.** Nos objetivos oficiais da V8, o domínio de conceitos gerais trata do CID. O hexagrama é um complemento de estudo.
+
+</Teste>
+
+<Referencias
+	videos={[
+		{
+			titulo: 'Professor Messer — The CIA Triad (SY0-701, objetivo 1.2)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/the-cia-triad-sy0-701/',
+			nota: 'em inglês; cobre o CID, base para entender o hexagrama. Ainda não há vídeo verificado só sobre o hexagrama',
+		},
+	]}
+	links={[
+		{ titulo: 'Wikipédia — Parkerian Hexad', url: 'https://en.wikipedia.org/wiki/Parkerian_Hexad' },
+		{ titulo: 'Wikipédia — CIA triad (modelos alternativos)', url: 'https://en.wikipedia.org/wiki/CIA_triad' },
+	]}
+/>
