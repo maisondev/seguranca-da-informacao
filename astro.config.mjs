@@ -216,6 +216,13 @@ export default defineConfig({
 						{ label: '2. Investigação, contenção e pós-incidente', slug: 'operacoes/incidentes-contencao-recuperacao-pos' },
 					],
 				},
+				{
+					label: '4.8 Investigação de segurança',
+					items: [
+						{ label: '1. Logs, fontes de dados e análise', slug: 'operacoes/investigacao-logs-fontes' },
+						{ label: '2. Integridade, imagens e partes interessadas', slug: 'operacoes/investigacao-forense-evidencias' },
+					],
+				},
 					],
 				},
 				{ label: 'Quiz por tema', slug: 'quiz' },

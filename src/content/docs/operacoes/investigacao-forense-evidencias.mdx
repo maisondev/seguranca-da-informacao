@@ -1,0 +1,168 @@
+---
+title: "Investigação: integridade, imagens de sistema e partes interessadas"
+description: "Integridade de arquivos e logs (hash, assinatura digital, monitoramento de integridade), imagens de sistema (despejo de memória, cópia bit a bit, snapshot) e partes interessadas da investigação (RH, contabilidade e jurídico)."
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Video from '../../../components/Video.astro';
+import Referencias from '../../../components/Referencias.astro';
+import Teste from '../../../components/Teste.astro';
+import DiagramaImagemForense from '../../../components/DiagramaImagemForense.astro';
+
+<Foco objetivo="4.8" item="File/log integrity; System image: Memory dump, Bit-level copy, Snapshot; Stakeholders: Human Resources (HR), Accounts, Legal" concursos="Hash prova integridade; assinatura prova integridade, autenticidade e não repúdio; MD5 (128 bits, quebrado) × SHA-256 (256 bits); RAM antes do disco; bloqueador de escrita; analisar só a cópia; RH × contabilidade × jurídico." />
+
+<Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/digital-forensics-sy0-701/" nota="Vídeo do SY0-701 (o V8 não tem vídeo deste tema), o mesmo da página de investigação do 4.7." />
+
+<Caixa tipo="resumo">
+
+- **[Integridade](../../glossario/#integridade)** é provar que um arquivo ou [log](../../glossario/#log) **não foi alterado** desde que foi criado ou coletado. Três técnicas: **hash**, **[assinatura digital](../../glossario/#assinatura-digital)** e **monitoramento de integridade** (FIM).
+- **Imagem de sistema** é uma cópia forense do estado de um sistema: **despejo de memória** (RAM), **cópia bit a bit** (disco) e **snapshot** (máquina virtual ou volume em nuvem).
+- A investigação atende **[partes interessadas](../../glossario/#partes-interessadas)** com necessidades diferentes: **RH**, **contabilidade** e **jurídico**. Construa tudo para o padrão mais exigente, o do jurídico.
+
+</Caixa>
+
+## Antes de começar: termos usados nesta página
+
+| Termo | Em uma frase | Onde estudar |
+|---|---|---|
+| **[Hash](../../glossario/#hash)** | Resumo de tamanho fixo de um dado; muda por completo se um único bit mudar | [Hash, *salting* e ofuscação](../../fundamentos/cripto-hash-salting-ofuscacao/) |
+| **Assinatura digital** | Hash cifrado com a [chave privada](../../glossario/#chave-pública-e-chave-privada) de quem assina | [Assinatura digital](../../fundamentos/cripto-assinatura-digital/) |
+| **Chave pública e privada** | O par de chaves da [criptografia assimétrica](../../glossario/#criptografia-simétrica-e-assimétrica) | [Algoritmos e tamanho de chave](../../fundamentos/cripto-algoritmos-chaves/) |
+| **Não repúdio** | Impedir que o autor negue o ato | [Não repúdio](../../fundamentos/nao-repudio/) |
+| **Cadeia de custódia, preservação e ordem de volatilidade** | Quem guardou a evidência, como ela foi mantida e o que coletar primeiro | [Investigação e contenção](../incidentes-contencao-recuperacao-pos/) |
+| **Máquina virtual e nuvem** | Computador simulado por software e infraestrutura alugada | [Modelos de nuvem](../../arquitetura/modelos-nuvem/) |
+| **Logs e fontes de dados** | O material que a investigação analisa | [Logs, fontes de dados e análise](../investigacao-logs-fontes/) |
+
+## 1. Integridade de arquivos e logs
+
+**Para que serve:** se a evidência pode ter sido alterada, tudo o que se concluir dela perde valor, na empresa e em juízo. Provar integridade é provar que **o que se analisa é o que existia**.
+
+| Técnica | O que faz | O que prova |
+|---|---|---|
+| ***Hash* criptográfico** | Gera um resumo de tamanho fixo; **um único bit alterado muda o resultado inteiro** | **Integridade** (e só ela) |
+| **Assinatura digital** | O signatário calcula o hash e o cifra com sua **chave privada**; qualquer um verifica com a pública | **Integridade, [autenticidade](../../glossario/#autenticidade) e não repúdio** |
+| **Monitoramento de integridade** (FIM) | Calcula o hash de arquivos, registros e configurações **em intervalos** e compara com uma linha de base | **Detecta alteração não autorizada**, inclusive um invasor apagando um log |
+
+Dois algoritmos de *hash* aparecem sempre em forense:
+
+| Algoritmo | Tamanho | Situação |
+|---|---|---|
+| **MD5** | 128 bits (32 caracteres hexadecimais) | Rápido e muito aceito, mas **quebrado** desde meados dos anos 2000 (é possível fabricar colisões) |
+| **SHA-256** (família SHA-2) | 256 bits (64 caracteres hexadecimais) | **Forte**; é o padrão para trabalho novo |
+
+Assinaturas digitais aparecem em certificados de assinatura de código (provam que o executável é do fornecedor), em S/MIME e nos cabeçalhos [DKIM](../../glossario/#spf-dkim-dmarc-e-bimi) (provam que o e-mail veio do domínio). A assinatura vale **tanto quanto a chave privada** que a gerou. Já o monitoramento de integridade (Tripwire, OSSEC, Wazuh e recursos de [EDR](../../glossario/#edr-xdr-e-antivírus)) é exigido por normas como o [PCI DSS](../../glossario/#hipaa-gdpr-e-pci-dss).
+
+<Caixa tipo="prova">
+
+**Hash = só integridade. Assinatura digital = integridade + autenticidade + não repúdio.** MD5 tem 128 bits e é quebrado; SHA-256 tem 256 bits e é o recomendado. O **FIM detecta adulteração**, mesmo de um log apagado.
+
+</Caixa>
+
+## 2. Imagens de sistema
+
+Ao mexer em um sistema ligado, você já o altera. Por isso o analista **congela o estado** em uma imagem e trabalha nela. Três tipos:
+
+| Tipo | O que contém | Ferramentas comuns |
+|---|---|---|
+| **Despejo de memória** (*memory dump*) | A **RAM**: processos, conexões, *malware* só em memória, chaves de cifragem, *[tokens](../../glossario/#token)* de sessão, até senhas digitadas | Captura: FTK Imager, Magnet RAM Capture, WinPmem, LiME (Linux). Análise: **Volatility** |
+| **Cópia bit a bit** (imagem forense) | **Cada bit** do disco, inclusive arquivos apagados e espaço não alocado, que uma cópia comum ignora | FTK Imager, `dd`, dcfldd, EnCase. Análise: **Autopsy**, FTK, EnCase |
+| ***Snapshot*** | Cópia de um ponto no tempo de uma **máquina virtual** ou volume em nuvem (disco e, às vezes, memória em execução) | VMware, Hyper-V; instantâneos de volume da AWS, Azure e Google Cloud |
+
+<DiagramaImagemForense />
+
+**Regras de ouro:**
+
+1. **Memória primeiro, disco depois**: segue a ordem de volatilidade (a RAM some ao desligar).
+2. Copiar o disco **por um bloqueador de escrita**, para não alterar o original.
+3. Calcular o *hash* do original **e** da cópia (SHA-256 e, por compatibilidade, MD5) e registrar na **cadeia de custódia**.
+4. **Analisar apenas a cópia.**
+
+Em nuvem, é comum tirar um *snapshot* da instância comprometida **antes de isolá-la** e montá-lo em uma estação forense limpa, em outra conta ou rede.
+
+<Caixa tipo="pegadinha">
+
+A análise de memória e a de disco usam ferramentas **diferentes**: memória com **Volatility**; disco com **Autopsy/FTK/EnCase**. E "cópia bit a bit" não é "copiar e colar": inclui o que o sistema de arquivos esconde.
+
+</Caixa>
+
+## 3. Partes interessadas na investigação
+
+Uma mesma evidência costuma atender a mais de um público, cada um com objetivo e prazo próprios. Isso decide **o que coletar, como documentar e como comunicar**.
+
+| Parte interessada | Quando entra | O que precisa |
+|---|---|---|
+| **Recursos Humanos (RH)** | Questões de pessoal: roubo de propriedade intelectual por funcionário, conteúdo impróprio, assédio | Resumo **defensável e em linguagem simples**, respeito à privacidade e às regras da empresa e da lei trabalhista; poucos artefatos, e não imagens de disco |
+| **Contabilidade / financeiro** (*Accounts*) | Fraude financeira, desvio, fraude de fatura de fornecedor, comprometimento de e-mail empresarial ([BEC](../../glossario/#bec-business-email-compromise)), roubo de dados de pagamento | **Valores exatos**, detalhe por transação, horários precisos e custódia dos registros financeiros, para seguro e obrigações de divulgação |
+| **Jurídico** (*Legal*) | Litígio previsível, órgão regulador, polícia, possível ação judicial | **Admissibilidade**: custódia rigorosa, imagem com hash, bloqueador de escrita, retenção legal e e-discovery defensáveis; também **sigilo** (trabalho sob direção de advogado) |
+
+**Regra prática:** colete e documente no padrão do **mais exigente** dos envolvidos. Sempre se pode "rebaixar" um caso para o RH ou a contabilidade, mas **nunca elevá-lo depois** ao padrão de tribunal. Na dúvida, trate como se o jurídico estivesse envolvido.
+
+<Caixa tipo="prova">
+
+**RH** = resumo em linguagem simples para ação de pessoal. **Contabilidade** = valores exatos e detalhe de transações (seguro e divulgação). **Jurídico** = admissibilidade e tratamento de nível judicial. Padronize pelo **mais alto**.
+
+</Caixa>
+
+## 4. Conceitos relacionados: onde estudar cada um
+
+| Conceito | Onde estudar |
+|---|---|
+| Hash, assinatura e certificados | [Hash, *salting* e ofuscação](../../fundamentos/cripto-hash-salting-ofuscacao/), [assinatura digital](../../fundamentos/cripto-assinatura-digital/), [PKI](../../fundamentos/cripto-pki-certificados/) |
+| Cadeia de custódia, preservação, ordem de volatilidade, e-discovery | [Investigação e contenção](../incidentes-contencao-recuperacao-pos/) |
+| Logs e fontes de dados | [Logs, fontes de dados e análise](../investigacao-logs-fontes/) |
+| Snapshots e nuvem | [Modelos de nuvem](../../arquitetura/modelos-nuvem/), [backups](../../arquitetura/resiliencia-backups/) |
+| Retenção legal e privacidade | [Ciclo de vida e conformidade de dados](../../arquitetura/dados-ciclo-vida-conformidade/); a retenção legal é tratada também no domínio 5 (ainda sem página) |
+
+## 5. Teste rápido
+
+<Teste pergunta="Um hash prova que tipo de propriedade? E uma assinatura digital?">
+
+O hash prova **integridade**. A assinatura digital prova **integridade, autenticidade e não repúdio**.
+
+</Teste>
+
+<Teste pergunta="Por que o MD5 não é mais recomendado para forense, e qual o padrão atual?">
+
+Porque o MD5 (128 bits) é **quebrado**: é possível produzir colisões propositais. O padrão atual é o **SHA-256** (256 bits).
+
+</Teste>
+
+<Teste pergunta="Em que ordem se coletam a memória e o disco de um equipamento comprometido, e por quê?">
+
+**Memória primeiro**, pois é a mais volátil e some ao desligar; depois a cópia bit a bit do disco, por um bloqueador de escrita.
+
+</Teste>
+
+<Teste pergunta="O que um monitoramento de integridade (FIM) detecta?">
+
+**Alterações não autorizadas** em arquivos, logs, registros e configurações, comparando o hash atual com uma linha de base. Detecta, por exemplo, um invasor apagando um log.
+
+</Teste>
+
+<Teste pergunta="Um caso começou como fraude interna (RH) e agora pode virar processo judicial. A que padrão de evidência você deve trabalhar?">
+
+Ao do **jurídico** (admissibilidade): sempre se pode rebaixar o rigor para RH ou contabilidade, mas não elevá-lo depois.
+
+</Teste>
+
+<Referencias
+	videos={[
+		{
+			titulo: 'Professor Messer — Digital Forensics (SY0-701)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/digital-forensics-sy0-701/',
+			nota: 'em inglês; o V8 não tem vídeo deste tema',
+		},
+		{
+			titulo: 'Professor Eduardo Arcos — Prova digital: cadeia de custódia, hash e erros que invalidam a prova',
+			url: 'https://www.youtube.com/watch?v=U1WXnhMBLp4',
+			nota: 'em português; hash e custódia na prática jurídica',
+		},
+	]}
+	links={[
+		{ titulo: 'NIST SP 800-86 — Guide to Integrating Forensic Techniques into Incident Response', url: 'https://csrc.nist.gov/pubs/sp/800/86/final', nota: 'em inglês; coleta, exame, análise e relato' },
+		{ titulo: 'IETF RFC 3227 — Guidelines for Evidence Collection and Archiving', url: 'https://www.rfc-editor.org/rfc/rfc3227', nota: 'em inglês' },
+		{ titulo: 'ANPD — Comunicação de incidente de segurança', url: 'https://www.gov.br/anpd/pt-br/assuntos/incidente-de-seguranca', nota: 'em português' },
+		{ titulo: 'CompTIA — Security+ V8 e objetivos do exame', url: 'https://www.comptia.org/en-us/certifications/security/v8/', nota: 'em inglês' },
+	]}
+/>

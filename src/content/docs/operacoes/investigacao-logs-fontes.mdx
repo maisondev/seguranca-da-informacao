@@ -1,0 +1,194 @@
+---
+title: "Investigação: logs, fontes de dados e análise"
+description: "Tipos de log e rastros (acesso, autenticação, auditoria, dispositivo, servidor, aplicação, comunicação, endpoint, rede, metadados), outras fontes de dados (NetFlow/IPFIX, captura de pacotes, varreduras, vigilância) e técnicas de análise de logs."
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Video from '../../../components/Video.astro';
+import Referencias from '../../../components/Referencias.astro';
+import Teste from '../../../components/Teste.astro';
+import DiagramaCorrelacaoLogs from '../../../components/DiagramaCorrelacaoLogs.astro';
+
+<Foco objetivo="4.8" item="Log and trace data types: Access and accounting (Logical, Physical), Device, Server, Application, Authentication, Communication, Audit, Endpoint, Network, Metadata; Data sources: Vulnerability scans, Automated reports, NetFlow/IPFIX, Surveillance footage, Security tools, Dashboards, Packet captures; Log-parsing techniques" concursos="Qual log responde a qual pergunta; NetFlow (metadados, barato) × captura de pacotes (conteúdo completo, caro); grep × awk × sed; SPL × KQL; correlação por horário." />
+
+<Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/log-data-sy0-701/" nota="Vídeo do SY0-701 (o V8 não tem vídeo deste tema); a teoria de logs é a mesma." />
+
+<Caixa tipo="resumo">
+
+- Uma investigação de segurança é, no fundo, **reconstruir o que aconteceu a partir de rastros**: logs, dados de rede, imagens de câmera, relatórios e ferramentas de segurança.
+- Cada tipo de log responde a uma pergunta diferente: **quem** entrou (autenticação), **o que** tocou (acesso), **o que fez** (contabilização), **o que mudou** (auditoria), **o que rodou** (servidor, aplicação, [endpoint](../../glossario/#endpoint)) e **com quem falou** (rede, comunicação).
+- Com muito volume, a análise depende de **técnicas de leitura** (`grep`, expressões regulares, consultas de SIEM) e da **correlação pelo horário**.
+
+</Caixa>
+
+## Antes de começar: termos usados nesta página
+
+| Termo | Em uma frase | Onde estudar |
+|---|---|---|
+| **[Log](../../glossario/#log)** | Registro cronológico do que aconteceu em um sistema | [Recursos, logs e alertas](../monitoramento-atividades/) |
+| **[SIEM](../../glossario/#siem)** | Reúne logs de várias fontes e correlaciona os eventos | [SIEM, protocolos e ferramentas](../monitoramento-ferramentas-protocolos/) |
+| **[EDR](../../glossario/#edr-xdr-e-antivírus)** | Ferramenta que registra o que ocorre em cada equipamento | [Endpoints, MDM e NAC](../controles-endpoint-nac-mdm/) |
+| **AAA** (autenticação, autorização e contabilização) | Quem é, o que pode e o que fez | [AAA](../../fundamentos/aaa/) |
+| **[NetFlow, SNMP e syslog](../../glossario/#netflow-snmp-e-syslog)** | Protocolos que levam dados de rede e logs até a central | [SIEM, protocolos e ferramentas](../monitoramento-ferramentas-protocolos/) |
+| **[Incidente](../../glossario/#incidente) e investigação** | O evento a tratar e a fase que descobre o que houve | [Preparação e identificação](../incidentes-preparacao-deteccao/), [investigação e contenção](../incidentes-contencao-recuperacao-pos/) |
+| **[Vulnerabilidade](../../glossario/#vulnerabilidade)** | Fraqueza que pode ser explorada | [Identificação e priorização](../vulnerabilidades-identificacao-priorizacao/) |
+| **Evidência, [hash](../../glossario/#hash) e cadeia de custódia** | Dados que provam o ocorrido, sua "impressão digital" e o registro de quem os guardou | [Evidências e forense](../investigacao-forense-evidencias/) |
+
+## 1. O que é e para que serve
+
+Quem investiga não vê o ataque acontecer: vê o que ele **deixou**. Sem registros, não há como saber como o invasor entrou, o que levou, quantos sistemas atingiu e se ainda está lá. Por isso o objetivo 4.8 trata de **que dados existem, onde estão e como lê-los**.
+
+| Para que serve | Exemplo |
+|---|---|
+| **Reconstruir a linha do tempo** | Do primeiro login suspeito ao envio dos dados |
+| **Responder às perguntas da investigação** | Quem? O quê? Onde? Quando? Por quanto tempo? |
+| **Delimitar o escopo** | Quais contas, servidores e dados foram afetados |
+| **Provar o ocorrido** | Para a diretoria, o jurídico, um regulador ou um tribunal |
+| **Melhorar a defesa** | Descobrir lacunas de registro e criar novas detecções |
+
+<DiagramaCorrelacaoLogs />
+
+## 2. Tipos de log e de rastro
+
+### Logs de atividade do usuário
+
+| Tipo | O que registra | Exemplo |
+|---|---|---|
+| **Acesso** | Quem tentou acessar um recurso e se foi **permitido ou negado** | Abrir uma pasta de rede, consultar um banco de dados |
+| **Contabilização** (*accounting*) | O que o usuário **fez** depois do acesso, por quanto tempo e quais recursos usou | Duração da sessão, volume transferido |
+| **Autenticação** | **Cada tentativa de provar a identidade**: logins certos e errados, trocas de senha, pedidos de [MFA](../../glossario/#mfa), elevação de privilégio | Eventos 4624 (logon com sucesso), 4625 (falha) e 4672 (privilégios especiais) no Windows; `/var/log/auth.log` ou `/var/log/secure` no Linux; registros de entrada do [provedor de identidade](../../glossario/#provedor-de-identidade-idp) em nuvem |
+| **Auditoria** | **Ações sensíveis ou privilegiadas** que afetam segurança ou conformidade: criar conta, exportar dados em massa, alterar regra de [firewall](../../glossario/#firewall) | Trilha exigida por normas como SOX, [HIPAA](../../glossario/#hipaa-gdpr-e-pci-dss) e PCI DSS; é propositalmente "barulhenta" |
+
+Os registros de **acesso e contabilização** têm duas faces: **lógica** (sistemas digitais) e **física** (crachá no data center, leitor biométrico). Cruzar os dois revela contas comprometidas: um login lógico a partir de outro país enquanto o crachá do dono entrou no escritório é **viagem impossível**.
+
+Numa investigação de roubo de credenciais, comece pela **autenticação** (quem entrou, quando, de onde), depois o **acesso** (o que tocou), a **contabilização** (quanto tempo e quais recursos) e a **auditoria** (ações privilegiadas).
+
+### Logs de sistema
+
+| Tipo | Origem | Exemplo |
+|---|---|---|
+| **Dispositivo** | Equipamentos de rede e infraestrutura: *switches*, roteadores, *firewalls*, pontos de acesso, balanceadores | Queda de *link*, mudança de configuração, atualização de *firmware* (em geral enviados por *syslog*) |
+| **Servidor** | O sistema operacional do servidor | Eventos System, Application e Security do Windows (Visualizador de Eventos); `/var/log` no Linux (`syslog`, `messages`, `kern.log`) |
+| **Aplicação** | Cada aplicação | Logs de acesso e de erro do servidor web, do banco de dados, do servidor de e-mail |
+| **Endpoint** | Notebooks, desktops e celulares, em especial os dados de **[EDR](../../glossario/#edr)** | Cada processo iniciado, arquivo gravado, conexão aberta e comando de PowerShell |
+
+Os dados de **EDR** são hoje a fonte mais valiosa: trazem a **linha de comando** de cada processo e a relação **pai-filho** entre eles (por exemplo, o Word abrindo o PowerShell), que logs tradicionais não mostram.
+
+### Logs de rede, comunicação e metadados
+
+| Tipo | O que registra |
+|---|---|
+| **Firewall** | Conexões permitidas e negadas: IP e porta de origem e de destino, protocolo e ação; os de nova geração também registram aplicação, usuário e veredito de [ameaça](../../glossario/#ameaça) |
+| **[IDS](../../glossario/#ids-e-ips)/IPS** | Alertas quando o tráfego casa com uma assinatura ou anomalia: tentativas de exploração, varreduras de porta, comunicação de comando e controle |
+| **Roteador** | Mudanças de rota, estado de interfaces e acertos em listas de [controle de acesso](../../glossario/#controle-de-acesso); ajuda a traçar o caminho do tráfego |
+| **Comunicação** | **E-mail** (remetente, destinatário, assunto, anexos, caminho), **mensageria** (Teams, Slack) e **VoIP** (quem ligou para quem, quando e por quanto tempo) |
+| **Metadados** | **Dados sobre dados**, sem o conteúdo: datas de criação e alteração de arquivos, cabeçalhos de e-mail, dados EXIF de fotos (GPS, câmera, horário), autoria e histórico de revisão de documentos |
+
+Os **metadados** são poderosos porque **sobrevivem** mesmo quando o conteúdo é alterado ou parcialmente apagado.
+
+<Caixa tipo="prova">
+
+**Autenticação** = quem tentou entrar (e o ponto de partida em roubo de credenciais). **Auditoria** = ações sensíveis. **Dispositivo** = equipamento de rede; **servidor** = sistema operacional; **aplicação** = programa; **endpoint** = estação (EDR). **Metadados** = dados sobre os dados.
+
+</Caixa>
+
+## 3. Outras fontes de dados
+
+| Fonte | O que traz | Observação para a prova |
+|---|---|---|
+| **Varreduras de vulnerabilidade** | Fraquezas conhecidas ([patches](../../glossario/#patch) ausentes, senhas padrão, serviços expostos) | Uma varredura **anterior** ao incidente pode mostrar **exatamente a brecha** usada |
+| **Relatórios automatizados** | Resumos agendados (endpoint, conformidade, SIEM) | Fotografias de um momento; comparadas, revelam **[deriva](../../glossario/#deriva-de-configuração-drift)** e mudanças suspeitas |
+| **NetFlow / IPFIX** | **Metadados** das conversas de rede (origem, destino, portas, protocolo, bytes e horários) | **Barato** de guardar por dias; **IPFIX** é a versão padronizada do NetFlow (da Cisco) |
+| **Imagens de vigilância** | Vídeo das câmeras | Retenção curta (30 a 90 dias): **peça retenção** das câmeras ao declarar o incidente |
+| **Ferramentas de segurança** | Alertas de EDR, antivírus, *proxy*, gateway de e-mail, [DLP](../../glossario/#dlp), [CASB](../../glossario/#sse-sase-swg-e-casb) | Nem tudo chega ao SIEM; às vezes é preciso abrir cada console |
+| **Painéis** (*dashboards*) | A visão agregada que a equipe tinha no momento | Úteis para mostrar o que era visível durante o incidente |
+| **Captura de pacotes** (*pcap*) | **Todos os quadros**, com o conteúdo (Wireshark, tcpdump) | A fonte mais **detalhada** e a mais **cara** de guardar; use em segmentos críticos ou sob demanda |
+
+<Caixa tipo="analogia">
+
+O **NetFlow** é o **extrato da conta telefônica** (quem ligou para quem, quando e quanto tempo). A **captura de pacotes** é a **gravação das ligações**: tem tudo, mas ocupa muito mais espaço.
+
+</Caixa>
+
+## 4. Técnicas de análise de logs
+
+Ambientes médios geram terabytes por dia; ninguém lê isso à mão. Quatro famílias de técnicas ajudam.
+
+| Técnica | O que faz | Exemplo |
+|---|---|---|
+| **`grep`** | Procura linhas que casam com um padrão (`-i` ignora maiúsculas, `-v` inverte, `-c` conta, `-E` regex estendida) | Achar todas as linhas com um IP |
+| **`awk`** | Processa texto em colunas: somar, contar, agrupar | Contar falhas de login por usuário |
+| **`sed`** | Editor de fluxo: substitui e transforma texto | Ocultar campos sensíveis, padronizar datas |
+| **Expressões regulares** (*regex*) | Linguagem de padrões que alimenta `grep`, `awk`, `sed` e quase todo SIEM | Extrair todos os IPv4 e e-mails de um arquivo |
+| **Linguagens de consulta de SIEM** | Consultar o volume com filtros e agregações | **SPL** (Splunk) e **KQL** (Microsoft) |
+| **Plataformas de análise de logs** | Indexam, analisam e alertam em escala, com conectores e painéis | Splunk, Elastic Stack (ELK), Microsoft Sentinel, IBM QRadar, Graylog |
+
+Duas boas práticas: **sincronize os relógios** (NTP) de todas as fontes, ou a linha do tempo não fecha, e **preserve os logs originais** (com *hash*) antes de qualquer análise, trabalhando numa cópia.
+
+## 5. Conceitos relacionados: onde estudar cada um
+
+| Conceito | Onde estudar |
+|---|---|
+| SIEM, syslog, NetFlow, SNMP, [espelhamento de porta](../../glossario/#espelhamento-de-porta-span) | [SIEM, protocolos e ferramentas](../monitoramento-ferramentas-protocolos/) |
+| O que registrar, arquivamento e alertas | [Recursos, logs e alertas](../monitoramento-atividades/) |
+| Autenticação e MFA | [Autenticação, MFA e senhas](../iam-autenticacao-mfa-senhas/) |
+| Varredura de vulnerabilidades | [Identificação e priorização](../vulnerabilidades-identificacao-priorizacao/) |
+| [Indicadores de comprometimento](../../glossario/#indicador-de-comprometimento-ioc) | [Indicadores de comprometimento](../../ameacas/ataques-indicadores-comprometimento/) |
+| [Integridade](../../glossario/#integridade), imagens de sistema e [partes interessadas](../../glossario/#partes-interessadas) | [Investigação: evidências, integridade e forense](../investigacao-forense-evidencias/) |
+| Fases de resposta, forense e cadeia de custódia | [Investigação e contenção](../incidentes-contencao-recuperacao-pos/) |
+| Retenção e conformidade de logs | [Ciclo de vida e conformidade de dados](../../arquitetura/dados-ciclo-vida-conformidade/) |
+
+## 6. Teste rápido
+
+<Teste pergunta="Em uma investigação de roubo de credenciais, qual log você consulta primeiro?">
+
+O de **autenticação**: mostra quais contas entraram, quando e de onde (IPs e navegadores incomuns).
+
+</Teste>
+
+<Teste pergunta="Qual a diferença entre NetFlow e captura de pacotes?">
+
+O NetFlow guarda **metadados** das conversas (origem, destino, portas, bytes, horários) e é barato; a captura de pacotes guarda o **conteúdo completo**, é a mais detalhada e a mais cara de armazenar.
+
+</Teste>
+
+<Teste pergunta="Por que as imagens das câmeras devem ser preservadas assim que o incidente é declarado?">
+
+Porque a retenção costuma ser de **30 a 90 dias** e as gravações são sobrescritas; é preciso pedir retenção antes que se percam.
+
+</Teste>
+
+<Teste pergunta="Qual ferramenta de linha de comando serve para procurar linhas com um padrão, e qual para somar e agrupar colunas?">
+
+**`grep`** procura padrões; **`awk`** processa colunas (somar, contar, agrupar). O **`sed`** faz substituições.
+
+</Teste>
+
+<Teste pergunta="Por que os metadados são valiosos numa investigação?">
+
+Porque descrevem o contexto (quem, quando, onde, qual arquivo) e **sobrevivem** mesmo que o conteúdo seja alterado ou apagado em parte.
+
+</Teste>
+
+<Referencias
+	videos={[
+		{
+			titulo: 'Professor Messer — Log Data (SY0-701)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/log-data-sy0-701/',
+			nota: 'em inglês; o V8 não tem vídeo deste tema',
+		},
+		{
+			titulo: 'Marcelo Daibert — Captura de pacotes em ambientes de redes: introdução ao Wireshark',
+			url: 'https://www.youtube.com/watch?v=FaOePLw_-BE',
+			nota: 'em português; captura de pacotes na prática',
+		},
+	]}
+	links={[
+		{ titulo: 'NIST SP 800-92 — Guide to Computer Security Log Management', url: 'https://csrc.nist.gov/pubs/sp/800/92/final', nota: 'em inglês; referência de gestão de logs' },
+		{ titulo: 'NIST SP 800-86 — Guide to Integrating Forensic Techniques into Incident Response', url: 'https://csrc.nist.gov/pubs/sp/800/86/final', nota: 'em inglês' },
+		{ titulo: 'IETF RFC 7011 — IPFIX: especificação do protocolo', url: 'https://www.rfc-editor.org/rfc/rfc7011', nota: 'em inglês' },
+		{ titulo: 'Wireshark — documentação', url: 'https://www.wireshark.org/docs/', nota: 'em inglês' },
+		{ titulo: 'CompTIA — Security+ V8 e objetivos do exame', url: 'https://www.comptia.org/en-us/certifications/security/v8/', nota: 'em inglês' },
+	]}
+/>

@@ -128,5 +128,7 @@ const dados = { base, temas, questoes: QUESTOES };
 		mostrar();
 	}
 
-	temas();
+	const pedido = new URLSearchParams(location.search).get('tema');
+	if (pedido && dados.questoes[pedido]) iniciar(pedido);
+	else temas();
 </script>

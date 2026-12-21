@@ -1,4 +1,5 @@
 ---
+import { QUESTOES } from '../data/questoes.mjs';
 // Faixa de foco do tema: item oficial da Security+ V8 e o que costuma ser cobrado em concursos.
 interface Props {
 	/** Objetivo oficial, ex.: "1.1". Omita para temas fora dos objetivos. */
@@ -11,6 +12,7 @@ interface Props {
 	encaixe?: string;
 }
 const { objetivo, item, concursos, encaixe } = Astro.props;
+const linkQuiz = objetivo && QUESTOES[objetivo] ? `${import.meta.env.BASE_URL.replace(/\/$/, '')}/quiz/?tema=${objetivo}` : null;
 ---
 
 <div class="foco">
@@ -32,4 +34,12 @@ const { objetivo, item, concursos, encaixe } = Astro.props;
 		<span class="foco-rotulo">Concursos</span>
 		<span>{concursos}</span>
 	</div>
+	{
+		linkQuiz && (
+			<div class="foco-item">
+				<span class="foco-rotulo">Quiz</span>
+				<span><a class="foco-quiz" href={linkQuiz}>Fazer o quiz do objetivo {objetivo}</a> ({QUESTOES[objetivo!].length} questões, da mais fácil para a mais difícil)</span>
+			</div>
+		)
+	}
 </div>

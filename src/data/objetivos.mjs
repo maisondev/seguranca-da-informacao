@@ -3554,51 +3554,64 @@ export const DOMINIOS = [
         "f": [
          {
           "t": "Lógico",
-          "en": "Logical"
+          "en": "Logical",
+          "p": "operacoes/investigacao-logs-fontes"
          },
          {
           "t": "Físico",
-          "en": "Physical"
+          "en": "Physical",
+          "p": "operacoes/investigacao-logs-fontes"
          }
-        ]
+        ],
+        "p": "operacoes/investigacao-logs-fontes"
        },
        {
         "t": "Dispositivo",
-        "en": "Device"
+        "en": "Device",
+        "p": "operacoes/investigacao-logs-fontes"
        },
        {
         "t": "Servidor",
-        "en": "Server"
+        "en": "Server",
+        "p": "operacoes/investigacao-logs-fontes"
        },
        {
         "t": "Aplicação",
-        "en": "Application"
+        "en": "Application",
+        "p": "operacoes/investigacao-logs-fontes"
        },
        {
         "t": "Autenticação",
-        "en": "Authentication"
+        "en": "Authentication",
+        "p": "operacoes/investigacao-logs-fontes"
        },
        {
         "t": "Comunicação",
-        "en": "Communication"
+        "en": "Communication",
+        "p": "operacoes/investigacao-logs-fontes"
        },
        {
         "t": "Auditoria",
-        "en": "Audit"
+        "en": "Audit",
+        "p": "operacoes/investigacao-logs-fontes"
        },
        {
         "t": "Endpoint (estação final)",
-        "en": "Endpoint"
+        "en": "Endpoint",
+        "p": "operacoes/investigacao-logs-fontes"
        },
        {
         "t": "Rede",
-        "en": "Network"
+        "en": "Network",
+        "p": "operacoes/investigacao-logs-fontes"
        },
        {
         "t": "Metadados",
-        "en": "Metadata"
+        "en": "Metadata",
+        "p": "operacoes/investigacao-logs-fontes"
        }
-      ]
+      ],
+      "p": "operacoes/investigacao-logs-fontes"
      },
      {
       "t": "Fontes de dados",
@@ -3606,37 +3619,46 @@ export const DOMINIOS = [
       "f": [
        {
         "t": "Varreduras de vulnerabilidades",
-        "en": "Vulnerability scans"
+        "en": "Vulnerability scans",
+        "p": "operacoes/investigacao-logs-fontes"
        },
        {
         "t": "Relatórios automatizados",
-        "en": "Automated reports"
+        "en": "Automated reports",
+        "p": "operacoes/investigacao-logs-fontes"
        },
        {
         "t": "NetFlow / IPFIX (exportação de informações de fluxo IP)",
-        "en": "NetFlow/Internet Protocol Flow Information Export (IPFIX)"
+        "en": "NetFlow/Internet Protocol Flow Information Export (IPFIX)",
+        "p": "operacoes/investigacao-logs-fontes"
        },
        {
         "t": "Imagens de vigilância",
-        "en": "Surveillance footage"
+        "en": "Surveillance footage",
+        "p": "operacoes/investigacao-logs-fontes"
        },
        {
         "t": "Ferramentas de segurança",
-        "en": "Security tools"
+        "en": "Security tools",
+        "p": "operacoes/investigacao-logs-fontes"
        },
        {
         "t": "Painéis (dashboards)",
-        "en": "Dashboards"
+        "en": "Dashboards",
+        "p": "operacoes/investigacao-logs-fontes"
        },
        {
         "t": "Capturas de pacotes",
-        "en": "Packet captures"
+        "en": "Packet captures",
+        "p": "operacoes/investigacao-logs-fontes"
        }
-      ]
+      ],
+      "p": "operacoes/investigacao-logs-fontes"
      },
      {
       "t": "Integridade de arquivos e logs",
-      "en": "File/log integrity"
+      "en": "File/log integrity",
+      "p": "operacoes/investigacao-forense-evidencias"
      },
      {
       "t": "Imagem do sistema",
@@ -3644,17 +3666,21 @@ export const DOMINIOS = [
       "f": [
        {
         "t": "Despejo de memória (memory dump)",
-        "en": "Memory dump"
+        "en": "Memory dump",
+        "p": "operacoes/investigacao-forense-evidencias"
        },
        {
         "t": "Cópia bit a bit",
-        "en": "Bit-level copy"
+        "en": "Bit-level copy",
+        "p": "operacoes/investigacao-forense-evidencias"
        },
        {
         "t": "Snapshot (instantâneo)",
-        "en": "Snapshot"
+        "en": "Snapshot",
+        "p": "operacoes/investigacao-forense-evidencias"
        }
-      ]
+      ],
+      "p": "operacoes/investigacao-forense-evidencias"
      },
      {
       "t": "Partes interessadas",
@@ -3662,21 +3688,26 @@ export const DOMINIOS = [
       "f": [
        {
         "t": "Recursos Humanos (RH)",
-        "en": "Human Resources (HR)"
+        "en": "Human Resources (HR)",
+        "p": "operacoes/investigacao-forense-evidencias"
        },
        {
         "t": "Contabilidade",
-        "en": "Accounts"
+        "en": "Accounts",
+        "p": "operacoes/investigacao-forense-evidencias"
        },
        {
         "t": "Jurídico",
-        "en": "Legal"
+        "en": "Legal",
+        "p": "operacoes/investigacao-forense-evidencias"
        }
-      ]
+      ],
+      "p": "operacoes/investigacao-forense-evidencias"
      },
      {
       "t": "Técnicas de análise de logs (parsing)",
-      "en": "Log-parsing techniques"
+      "en": "Log-parsing techniques",
+      "p": "operacoes/investigacao-logs-fontes"
      }
     ]
    }

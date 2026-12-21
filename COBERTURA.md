@@ -180,5 +180,6 @@ Divergências a registrar: no guia, o 3.1 enumera IaaS/PaaS/SaaS (o PDF lista s�
 | 4.5 | Access control models, Access management, Access review | `operacoes/iam-modelos-acesso-revisao` | ✅ |
 | 4.6 | Use cases (user/resource provisioning, desired state, anomaly detection, tickets), Considerations (7), Intended outcomes (6), SecOps/CI/CD, AI capabilities (4), Workflows (automation, integrations) | `operacoes/automacao-orquestracao` | ✅ |
 | 4.7 | Preparação (6), Identificação (4), Investigação (4), Contenção, Negociação, Erradicação/recuperação, Notificação (4), Pós-incidente (3) | `operacoes/incidentes-preparacao-deteccao`, `operacoes/incidentes-contencao-recuperacao-pos` | ✅ |
+| 4.8 | Tipos de log (11), Fontes de dados (7), Integridade, Imagem do sistema (3), Partes interessadas (3), Análise de logs | `operacoes/investigacao-logs-fontes`, `operacoes/investigacao-forense-evidencias` | ✅ |
 
-Guia da Dion: seções de hardening a deception, ativos (4.2), gestão de vulnerabilidades (4.3), monitoramento (4.4), IAM (4.5) e automação (4.6) lidas por inteiro. Pendentes: 4.8.
+Guia da Dion: seções de hardening a deception, ativos (4.2), gestão de vulnerabilidades (4.3), monitoramento (4.4), IAM (4.5) e automação (4.6) lidas por inteiro. Pendentes: nenhum no domínio 4.

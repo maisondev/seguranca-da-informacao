@@ -418,5 +418,15 @@ export const VIDEOS = {
   "id": "fE6id1RAeu8",
   "titulo": "Cadeia de custódia da prova digital",
   "canal": "Alexandre Atheniense Advogados"
+ },
+ "https://www.youtube.com/watch?v=FaOePLw_-BE": {
+  "id": "FaOePLw_-BE",
+  "titulo": "Captura de pacotes em ambientes de redes: introdução ao Wireshark",
+  "canal": "Marcelo Daibert"
+ },
+ "https://www.youtube.com/watch?v=U1WXnhMBLp4": {
+  "id": "U1WXnhMBLp4",
+  "titulo": "Prova digital na investigação criminal: cadeia de custódia, hash e erros que invalidam a prova",
+  "canal": "Professor Eduardo Arcos"
  }
 };
