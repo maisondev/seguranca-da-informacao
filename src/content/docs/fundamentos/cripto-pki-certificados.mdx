@@ -1,0 +1,210 @@
+---
+title: PKI e certificados digitais
+description: Como a infraestrutura de chaves públicas cria confiança, o que há em um certificado, os tipos de certificado, o ciclo de vida e a revogação com CRL e OCSP.
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Referencias from '../../../components/Referencias.astro';
+import Teste from '../../../components/Teste.astro';
+import DiagramaCadeiaCertificados from '../../../components/DiagramaCadeiaCertificados.astro';
+
+<Foco objetivo="1.3" item="PKI; Certificates (CA, CRL, OCSP, self-signed, third-party, root of trust, CSR, wildcard)" concursos="AC, AR e ICP-Brasil; certificado liga chave pública a identidade; CRL × OCSP; cadeia de confiança" />
+
+<Caixa tipo="resumo">
+
+- **PKI** é o conjunto de **pessoas, políticas, hardware e software** que emite, distribui, usa e revoga certificados.
+- O **certificado digital** liga uma **[chave pública](../../glossario/#chave-pública-e-chave-privada)** a uma **identidade** e é **assinado por uma AC** (autoridade certificadora).
+- A confiança vem da **cadeia**: raiz → intermediárias → certificado final.
+- **CSR** é o pedido de certificado. A chave privada **nunca** vai para a AC.
+- **Revogação:** **CRL** (lista) ou **OCSP** (consulta em tempo real).
+
+</Caixa>
+
+## 1. O problema que a PKI resolve
+
+A [criptografia assimétrica](../cripto-fundamentos/) funciona com chaves públicas. Mas, ao receber uma chave pública, como saber **de quem ela é**? Sem resposta, um atacante poderia se passar pelo seu banco.
+
+<Caixa tipo="analogia">
+
+Pense no **RG**. Você não confia na foto e no nome só porque a pessoa os apresenta: confia porque um **órgão emissor** de confiança atestou que aquele documento pertence àquela pessoa. O certificado digital é o RG de uma chave pública, e a autoridade certificadora é o órgão emissor.
+
+</Caixa>
+
+**PKI** (*Public Key Infrastructure*) é todo o ecossistema que torna isso possível. Não confunda:
+
+| | [Criptografia](../../glossario/#criptografia) de chave pública | PKI |
+|---|---|---|
+| **O que é** | A matemática e os algoritmos (RSA, ECC) | A infraestrutura: AC, certificados, políticas, pessoas, revogação |
+| **Responde** | Como cifrar e assinar | **De quem é** esta chave e **se ainda é confiável** |
+
+## 2. Os participantes
+
+| Papel | Função |
+|---|---|
+| **AC** (Autoridade Certificadora) | **Emite**, assina e revoga certificados |
+| **AR** (Autoridade de Registro) | **Valida a identidade** do solicitante e encaminha o pedido à AC |
+| **Titular** | Dono do certificado e da chave privada |
+| **Parte confiante** | Quem recebe o certificado e decide confiar (o navegador, por exemplo) |
+
+A **AC pública** (como DigiCert, Sectigo e Let's Encrypt) tem a raiz **pré-instalada** em sistemas e navegadores. A **AC privada** é interna de uma organização, e sua raiz precisa ser distribuída aos dispositivos, em geral por GPO ou MDM.
+
+## 3. A cadeia de confiança
+
+<DiagramaCadeiaCertificados />
+
+- A **AC raiz** é a **raiz de confiança** (*root of trust*). Seu certificado é **autoassinado**, e a chave privada fica **offline**, muitas vezes em um [HSM](../../glossario/#hsm).
+- As **ACs intermediárias** fazem a emissão do dia a dia. Se uma for comprometida, revoga-se **só ela**.
+- O certificado do **servidor** é a ponta da cadeia.
+
+Se a chave de uma AC for roubada, o atacante emite certificados "válidos" para qualquer site. Foi o que ocorreu com a **DigiNotar**, em 2011: a AC emitiu certificados fraudulentos, perdeu a confiança dos navegadores e encerrou as atividades.
+
+Para detectar emissões indevidas, as ACs públicas registram o que emitem em [logs](../../glossario/#log) públicos (*Certificate Transparency*).
+
+## 4. O que há em um certificado
+
+Os certificados seguem o padrão **X.509**. Campos principais:
+
+| Campo | Para que serve |
+|---|---|
+| **Titular** (*subject*) | A quem o certificado pertence |
+| **Chave pública** | A chave do titular |
+| **Emissor** (*issuer*) | A AC que assinou |
+| **Validade** | Datas de início e fim |
+| **Número de série** | Identifica o certificado (usado na revogação) |
+| **SAN** (*Subject Alternative Name*) | Lista os nomes de host cobertos |
+| **Uso da chave** | Para que a chave pode ser usada |
+| **Locais de CRL e OCSP** | Onde consultar a revogação |
+| **Assinatura da AC** | Prova de origem e [integridade](../../glossario/#integridade) |
+
+## 5. Tipos de certificado
+
+| Tipo | Característica | Cuidado |
+|---|---|---|
+| **Autoassinado** (*self-signed*) | Emissor = titular. Gratuito | Navegadores **não confiam**. Serve para testes e para a raiz de uma AC privada |
+| **De terceiros** (AC pública) | Confiança automática | Tem custo, ou usa AC gratuita como a Let's Encrypt |
+| **Curinga** (*wildcard*) | `*.exemplo.com.br` cobre **todos os subdomínios** | Uma chave comprometida expõe **todos** os subdomínios |
+| **SAN** | Vários nomes em um só certificado | Gestão mais complexa |
+| **Assinatura de código** | Assina software para provar origem e integridade | Chave deve ser muito protegida |
+| **De cliente / de servidor** | Autentica usuário / autentica servidor no TLS | — |
+
+Níveis de validação dos certificados de AC pública:
+
+| Nível | O que a AC verifica |
+|---|---|
+| **DV** (*Domain Validated*) | Apenas o **controle do domínio**; é o mais simples e rápido |
+| **OV** (*Organization Validated*) | Domínio **e** a existência da organização |
+| **EV** (*Extended Validation*) | Verificação **rigorosa** da organização |
+
+Formatos de arquivo mais comuns:
+
+| Extensão | Conteúdo |
+|---|---|
+| **.cer / .crt / .pem** | Certificado (a chave pública), normalmente em texto base64 |
+| **.pfx / .p12** | Certificado **mais a chave privada**, em geral protegido por senha, e por isso é **sensível** |
+
+## 6. Ciclo de vida
+
+| Etapa | O que acontece |
+|---|---|
+| **1. Pedido (CSR)** | O titular gera o par de chaves e envia à AC o **CSR** (*Certificate Signing Request*): chave **pública** + identificação |
+| **2. Validação** | A AC (com a AR) confere a identidade conforme o tipo (DV, OV, EV) |
+| **3. Emissão** | A AC assina e devolve o certificado |
+| **4. Uso** | O certificado é instalado, e a chave privada é protegida |
+| **5. Validação pelo cliente** | Confere assinatura, cadeia, validade, nome do site e revogação |
+| **6. Fim** | **Expira** ou é **revogado** antes (chave comprometida, dados mudaram, emissão indevida) |
+
+<Caixa tipo="pegadinha">
+
+**A chave privada não vai no CSR.** Só a pública e a identificação. Quem enviar a chave privada a uma AC cometeu um erro grave.
+
+</Caixa>
+
+A validade dos certificados públicos tem **encurtado**: o teto era de 398 dias e, segundo o cronograma do CA/Browser Forum, desce para 200 dias a partir de março de 2026, com previsão de 100 e 47 dias nos anos seguintes. Isso força a **automação** da renovação e limita o dano de um vazamento. Confirme as datas no texto da regra, pois elas podem mudar.
+
+### Revogação: CRL × OCSP
+
+| | **CRL** | **OCSP** |
+|---|---|---|
+| **O que é** | **Lista** assinada com os números de série revogados | **Consulta** em tempo real ao servidor da AC |
+| **Como o cliente usa** | Baixa a lista periodicamente | Pergunta sobre **um** certificado |
+| **Resposta** | Está ou não está na lista | *good*, *revoked* ou *unknown* |
+| **Ponto fraco** | Lista grande e **atraso** na atualização | Latência e **privacidade** (a AC vê o que você acessa) |
+
+O **OCSP stapling** resolve os dois pontos fracos do OCSP: o **servidor** anexa à conexão uma resposta recente, assinada pela AC, e o cliente não precisa consultar a AC.
+
+## 7. ICP-Brasil
+
+No Brasil, a **ICP-Brasil** é a infraestrutura oficial de chaves públicas, instituída pela Medida Provisória 2.200-2/2001. O **ITI** (Instituto Nacional de Tecnologia da Informação) é a **AC raiz** e atua como autoridade gestora de política. Abaixo dela há ACs credenciadas e ARs. Certificados ICP-Brasil dão validade jurídica a [assinaturas digitais](../../glossario/#assinatura-digital) e são cobrados com frequência em concursos.
+
+## 8. Pegadinhas
+
+<Caixa tipo="pegadinha">
+
+- **PKI ≠ criptografia de chave pública.** Uma é a infraestrutura, a outra, a matemática.
+- **Autoassinado não é "mais seguro" nem "inseguro por natureza".** Só não tem terceiro confiável, então o navegador alerta.
+- **Wildcard concentra [risco](../../glossario/#risco):** uma chave vazada compromete todos os subdomínios.
+- **A raiz fica offline** justamente para não ser comprometida; quem emite no dia a dia são as intermediárias.
+- **CRL é lista; OCSP é consulta.**
+- **.pfx contém chave privada.** Trate-o como segredo.
+- **EV não torna o site "seguro"**, apenas verifica melhor quem é a organização.
+
+</Caixa>
+
+<Caixa tipo="prova">
+
+Se o enunciado fala em **vincular chave pública à identidade**: **certificado digital / AC**. **Verificar identidade do solicitante**: **AR**. **Cadeia e raiz**: **raiz de confiança**. **Pedido de certificado**: **CSR**. **Lista de revogados**: **CRL**. **Consulta em tempo real**: **OCSP**. **Todos os subdomínios**: **wildcard**.
+
+</Caixa>
+
+## 9. Como isso se liga
+
+- Viabiliza a [assinatura digital](../cripto-assinatura-digital/) e o [TLS](../cripto-niveis-transporte/).
+- As chaves das ACs devem estar em [HSM e ser bem gerenciadas](../cripto-gestao-chaves/).
+- Usa os [algoritmos e tamanhos de chave](../cripto-algoritmos-chaves/) do certificado e o [hash](../cripto-hash-salting-ofuscacao/) para assinar.
+
+## 10. Teste rápido
+
+<Teste pergunta="O que o certificado digital liga a quê?">
+
+Liga uma **chave pública** a uma **identidade**, com a assinatura de uma autoridade certificadora confiável.
+
+</Teste>
+
+<Teste pergunta="O que é enviado à AC em um CSR?">
+
+A **chave pública** e os dados de identificação. A **chave privada permanece** com o solicitante.
+
+</Teste>
+
+<Teste pergunta="Por que a chave da AC raiz fica offline?">
+
+Porque o comprometimento da raiz derrubaria toda a cadeia. Mantendo-a offline, a emissão rotineira fica com intermediárias, que podem ser revogadas isoladamente.
+
+</Teste>
+
+<Teste pergunta="Qual a vantagem do OCSP stapling?">
+
+O servidor anexa uma resposta de status recente assinada pela AC, evitando atraso na consulta e preservando a privacidade do cliente.
+
+</Teste>
+
+<Referencias
+	videos={[
+		{
+			titulo: 'Professor Messer — Public Key Infrastructure (SY0-701, objetivo 1.4)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/public-key-infrastructure-sy0-701/',
+			nota: 'em inglês',
+		},
+		{
+			titulo: 'Professor Messer — Certificates (SY0-701, objetivo 1.4)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/certificates-sy0-701/',
+			nota: 'em inglês',
+		},
+	]}
+	links={[
+		{ titulo: 'RFC 5280 — Perfil de certificado X.509 e de CRL', url: 'https://www.rfc-editor.org/rfc/rfc5280' },
+		{ titulo: 'RFC 6960 — OCSP', url: 'https://www.rfc-editor.org/rfc/rfc6960' },
+		{ titulo: 'ITI — ICP-Brasil', url: 'https://www.gov.br/iti/pt-br' },
+	]}
+/>

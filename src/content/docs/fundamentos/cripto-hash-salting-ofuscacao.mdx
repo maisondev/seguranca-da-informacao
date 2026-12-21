@@ -1,0 +1,196 @@
+---
+title: Hash, salting e ofuscação
+description: Como o hash garante integridade, por que senhas precisam de salt e de funções lentas, o que é HMAC e por que ofuscação não é criptografia.
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Referencias from '../../../components/Referencias.astro';
+import Teste from '../../../components/Teste.astro';
+
+<Foco objetivo="1.3" item="Hashing; Salting; Obfuscation (steganography, tokenization, data masking)" concursos="Hash garante integridade (não sigilo); MD5 e SHA-1 obsoletos; hash é de via única; salt contra rainbow table" />
+
+<Caixa tipo="resumo">
+
+- **[Hash](../../glossario/#hash)** é uma função de **via única**: transforma qualquer entrada em um resumo de tamanho fixo (*digest*). Serve para **integridade**.
+- **MD5** e **SHA-1** estão **quebrados** para segurança. Use **SHA-2** (como SHA-256) ou **SHA-3**.
+- **Salt** é um valor aleatório, **diferente por senha**, misturado antes do hash. Derrota as *rainbow tables*.
+- **Senhas** pedem funções **lentas** de propósito: bcrypt, scrypt, Argon2 e PBKDF2.
+- **Ofuscação** esconde ou confunde, mas **não é [criptografia](../../glossario/#criptografia)**. Nunca é o controle principal.
+
+</Caixa>
+
+## 1. O que é um hash
+
+Uma função de **hash** recebe dados de **qualquer tamanho** e devolve um valor de **tamanho fixo**, o *digest* (ou resumo). Quatro propriedades definem uma boa função:
+
+| Propriedade | Significado |
+|---|---|
+| **Via única** | Não dá para recuperar a entrada a partir do digest |
+| **Determinística** | A mesma entrada gera sempre o mesmo digest |
+| **Efeito avalanche** | Mudar **um bit** da entrada muda o digest por completo |
+| **Resistência a colisões** | É inviável achar duas entradas diferentes com o mesmo digest |
+
+<Caixa tipo="analogia">
+
+O hash é a **impressão digital** de um arquivo. Ela identifica o arquivo, mas ninguém reconstrói o arquivo a partir da impressão. Se uma vírgula do documento mudar, a impressão é outra.
+
+</Caixa>
+
+**Hash não é cifragem.** Cifrar é reversível com a chave. Hash não tem chave e não é reversível. Por isso ele garante [integridade](../../glossario/#integridade), e **não** [confidencialidade](../../glossario/#confidencialidade).
+
+Usos principais:
+
+| Uso | Como funciona |
+|---|---|
+| **Verificar integridade** | Compara o hash de um download com o publicado pelo fabricante |
+| **Guardar senhas** | O sistema guarda o hash, nunca a senha |
+| **[Assinatura digital](../../glossario/#assinatura-digital)** | Assina-se o hash do documento, e não o documento inteiro |
+| **Detectar alteração** | Ferramentas de monitoramento de arquivos comparam hashes ao longo do tempo |
+
+## 2. Algoritmos de hash
+
+| Algoritmo | Digest | Situação |
+|---|---|---|
+| **MD5** | 128 bits | **Quebrado** (colisões conhecidas desde 2004). Só serve como soma de verificação sem fins de segurança |
+| **SHA-1** | 160 bits | **Obsoleto** para segurança. Em 2017, pesquisadores do Google e do CWI produziram uma colisão real |
+| **SHA-2** | 224, 256, 384 ou 512 bits | **Atual.** O SHA-256 é o mais usado |
+| **SHA-3** | Mesmos tamanhos do SHA-2 | **Atual.** Escolhido pelo NIST em 2015 como alternativa de estrutura diferente |
+| **RIPEMD** | 128 a 320 bits | Pouco usado; o RIPEMD-160 aparece em endereços de Bitcoin |
+
+Uma **colisão** acontece quando duas entradas diferentes geram o mesmo digest. Quando é possível provocá-la, alguém pode trocar um documento por outro sem que o hash mude. Foi isso que condenou o MD5 e o SHA-1.
+
+### HMAC
+
+O **HMAC** não é um algoritmo novo. É uma **construção** que mistura um hash (por exemplo, SHA-256) com uma **chave secreta**. O hash simples prova que o dado não mudou. O HMAC prova isso **e** que quem gerou o resumo conhece a chave, ou seja, dá **integridade e [autenticidade](../../glossario/#autenticidade)**.
+
+| | Hash simples | HMAC |
+|---|---|---|
+| **Usa chave?** | Não | Sim, secreta e compartilhada |
+| **Garante integridade?** | Sim | Sim |
+| **Garante autenticidade?** | Não | Sim (de quem tem a chave) |
+
+## 3. Por que guardar senhas só com hash não basta
+
+Se o banco de dados vazar, o atacante não vê as senhas, apenas os hashes. Mas:
+
+- Duas pessoas com a **mesma senha** têm o **mesmo hash**.
+- O atacante pode **calcular antes** os hashes de milhões de senhas comuns e montar uma tabela de consulta, a **rainbow table**. Descobrir a senha vira uma simples busca.
+
+### Salt
+
+O **salt** é um valor **aleatório, único para cada senha**, concatenado a ela antes do hash e guardado junto do resultado (ele não é segredo).
+
+| | Sem salt | Com salt |
+|---|---|---|
+| Senhas iguais | Mesmo hash | **Hashes diferentes** |
+| Rainbow table | Funciona | **Inútil**: seria preciso uma tabela por salt |
+| Ataque | Busca na tabela | Obriga a quebrar **uma senha por vez** |
+
+<Caixa tipo="analogia">
+
+O salt é como o **tempero que o cozinheiro anota na receita de cada prato**. A receita base é igual para todos, mas cada prato tem um toque único. Quem tentar adivinhar os pratos com um cardápio pronto (a rainbow table) não acerta nenhum.
+
+</Caixa>
+
+### Alongamento de chave (*key stretching*)
+
+O salt não impede que o atacante teste senhas **uma a uma**, e hashes como SHA-256 são rápidos demais para isso. Por isso senhas devem usar funções **deliberadamente lentas**, que repetem o cálculo milhares de vezes:
+
+| Função | Característica |
+|---|---|
+| **bcrypt** | Fator de custo ajustável, muito difundida |
+| **scrypt** | Exige também muita **memória**, o que dificulta ataques com hardware especializado |
+| **Argon2** | Projeto mais recente, também exige memória e é recomendado hoje |
+| **PBKDF2** | Repete um HMAC muitas vezes; padronizado e bastante usado |
+
+Combinação recomendada: **salt único + função lenta**. Alguns sistemas acrescentam ainda um *pepper*, segredo global guardado fora do banco de dados.
+
+## 4. Ofuscação
+
+**Ofuscar** é esconder a existência ou o significado de algo para dificultar a análise. Diferente da criptografia, **não depende necessariamente de uma chave** e costuma poder ser desfeita por quem tiver tempo e persistência.
+
+| Técnica | O que faz | Exemplo |
+|---|---|---|
+| **Esteganografia** | Esconde **que existe** uma mensagem dentro de outro arquivo | Alterar o bit menos significativo dos pixels de uma imagem |
+| **Mascaramento de dados** (*data masking*) | Substitui parte do dado por símbolos ou valores fictícios | Mostrar só `****-****-****-1234` de um cartão |
+| **Tokenização** | Troca o dado sensível por um **[token](../../glossario/#token)** sem valor próprio; o dado real fica em um cofre separado | Cartão guardado em um cofre e o sistema usando só o token |
+| **Ofuscação de código** | Torna o código difícil de entender, sem mudar o que ele faz | Renomear variáveis para `a1`, `b2` |
+
+<Caixa tipo="exemplo">
+
+Em um aplicativo de pagamentos, o sistema de atendimento mostra ao atendente o cartão **mascarado** (`****1234`). A loja guarda só o **token** da compra. O número real fica em um cofre protegido. Mesmo que o banco de dados da loja vaze, o atacante não leva os números dos cartões.
+
+</Caixa>
+
+Na ofuscação de código, a mesma técnica serve a dois lados: desenvolvedores a usam para proteger propriedade intelectual, e criadores de malware a usam para escapar de antivírus e de analistas.
+
+## 5. Pegadinhas
+
+<Caixa tipo="pegadinha">
+
+- **Hash não é criptografia.** Não tem chave e não se desfaz. Garante integridade, não sigilo.
+- **"Decifrar um hash" é imprecisão.** O que se faz é **adivinhar** a entrada e comparar.
+- **Salt não é segredo.** Fica guardado junto do hash. Sua função é tornar cada hash único.
+- **Hash comum é rápido demais para senhas.** Use bcrypt, scrypt, Argon2 ou PBKDF2.
+- **Dado ofuscado não é dado cifrado.** Esteganografia, mascaramento e ofuscação de código **não substituem** a criptografia.
+- **MD5 serve para checar corrupção acidental**, mas não para provar que alguém não adulterou o arquivo.
+
+</Caixa>
+
+<Caixa tipo="prova">
+
+Pergunta sobre **integridade** de arquivo ou mensagem: **hash**. Se a questão fala em **proteger senhas contra rainbow tables**: **salt**. Se fala em **dificultar força bruta**: **bcrypt, Argon2, PBKDF2 ou scrypt**. Se pede **integridade e autenticidade com chave**: **HMAC**. Se há um dado escondido dentro de uma imagem: **esteganografia**.
+
+</Caixa>
+
+## 6. Como isso se liga
+
+- O hash é metade da [assinatura digital](../cripto-assinatura-digital/): assina-se o resumo, e não o documento.
+- O hash sustenta a [integridade](../cia/) da tríade CID. A [criptografia](../cripto-fundamentos/) cuida do sigilo.
+- A [autenticação](../aaa/) por senha depende de como o hash é guardado.
+
+## 7. Teste rápido
+
+<Teste pergunta="Um hash pode ser revertido para recuperar o dado original?">
+
+**Não.** É uma função de via única. Atacantes só conseguem adivinhar entradas e comparar os resultados.
+
+</Teste>
+
+<Teste pergunta="O que o salt impede?">
+
+O uso de **rainbow tables** e a identificação de senhas repetidas, pois senhas iguais passam a gerar hashes diferentes.
+
+</Teste>
+
+<Teste pergunta="Qual a diferença entre hash e HMAC?">
+
+O hash simples garante apenas **integridade**. O HMAC usa uma **chave secreta** e garante também **autenticidade**.
+
+</Teste>
+
+<Teste pergunta="Esteganografia é uma forma de criptografia?">
+
+**Não.** Ela esconde que a mensagem **existe**, mas não a torna ilegível. Para proteção real, o dado deve ser cifrado antes.
+
+</Teste>
+
+<Referencias
+	videos={[
+		{
+			titulo: 'Professor Messer — Hashing and Digital Signatures (SY0-701, objetivo 1.4)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/hashing-and-digital-signatures-sy0-701/',
+			nota: 'em inglês',
+		},
+		{
+			titulo: 'Professor Messer — Obfuscation (SY0-701, objetivo 1.4)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/obfuscation-sy0-701/',
+			nota: 'em inglês',
+		},
+	]}
+	links={[
+		{ titulo: 'NIST FIPS 180-4 — Secure Hash Standard (SHA)', url: 'https://csrc.nist.gov/pubs/fips/180-4/final' },
+		{ titulo: 'RFC 2104 — HMAC', url: 'https://www.rfc-editor.org/rfc/rfc2104' },
+	]}
+/>

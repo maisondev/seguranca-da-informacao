@@ -1,0 +1,45 @@
+<figure class="figura">
+	<svg class="dg" viewBox="0 0 760 330" role="img" aria-label="Criptografia híbrida: o remetente gera uma chave de sessão simétrica, cifra essa chave com a chave pública do destinatário e cifra os dados com a chave de sessão; o destinatário decifra a chave de sessão com sua chave privada e então decifra os dados">
+		<defs>
+			<marker id="seta-hib" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+				<path d="M0 0 10 5 0 10z" class="seta"></path>
+			</marker>
+		</defs>
+
+		<text x="130" y="22" text-anchor="middle" class="t">Remetente</text>
+		<text x="630" y="22" text-anchor="middle" class="t">Destinatário</text>
+
+		<rect x="20" y="40" width="220" height="64" rx="10" class="azul"></rect>
+		<text x="130" y="66" text-anchor="middle" class="t" style="font-size:13px">1. Gera a chave de sessão</text>
+		<text x="130" y="86" text-anchor="middle" class="s">simétrica, aleatória, pequena</text>
+
+		<rect x="20" y="130" width="220" height="64" rx="10" class="roxo"></rect>
+		<text x="130" y="156" text-anchor="middle" class="t" style="font-size:13px">2. Cifra a chave de sessão</text>
+		<text x="130" y="176" text-anchor="middle" class="s">com a chave PÚBLICA dele</text>
+
+		<rect x="20" y="220" width="220" height="64" rx="10" class="verde"></rect>
+		<text x="130" y="246" text-anchor="middle" class="t" style="font-size:13px">3. Cifra os dados</text>
+		<text x="130" y="266" text-anchor="middle" class="s">com a chave de sessão (rápido)</text>
+
+		<rect x="520" y="130" width="220" height="64" rx="10" class="roxo"></rect>
+		<text x="630" y="156" text-anchor="middle" class="t" style="font-size:13px">4. Decifra a chave de sessão</text>
+		<text x="630" y="176" text-anchor="middle" class="s">com a sua chave PRIVADA</text>
+
+		<rect x="520" y="220" width="220" height="64" rx="10" class="verde"></rect>
+		<text x="630" y="246" text-anchor="middle" class="t" style="font-size:13px">5. Decifra os dados</text>
+		<text x="630" y="266" text-anchor="middle" class="s">com a chave de sessão</text>
+
+		<line x1="130" y1="106" x2="130" y2="128" class="linha" marker-end="url(#seta-hib)"></line>
+		<line x1="130" y1="196" x2="130" y2="218" class="linha" marker-end="url(#seta-hib)"></line>
+		<line x1="242" y1="162" x2="518" y2="162" class="linha" marker-end="url(#seta-hib)"></line>
+		<text x="380" y="154" text-anchor="middle" class="s">chave de sessão cifrada</text>
+		<line x1="242" y1="252" x2="518" y2="252" class="linha" marker-end="url(#seta-hib)"></line>
+		<text x="380" y="244" text-anchor="middle" class="s">dados cifrados</text>
+		<line x1="630" y1="196" x2="630" y2="218" class="linha" marker-end="url(#seta-hib)"></line>
+
+		<text x="380" y="312" text-anchor="middle" class="s">Roxo: assimétrica (resolve a troca de chaves). Verde: simétrica (cifra o volume de dados).</text>
+	</svg>
+	<figcaption>
+		Criptografia híbrida, usada em HTTPS, VPNs e e-mail cifrado. A assimétrica, lenta, protege só a chave de sessão. A simétrica, rápida, protege os dados.
+	</figcaption>
+</figure>

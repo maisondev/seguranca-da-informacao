@@ -10,8 +10,8 @@ import { LinkCard, CardGrid } from '@astrojs/starlight/components';
 <Caixa tipo="resumo">
 
 - **Domínio 1** da Security+ V8, com peso de **16%** do exame.
-- Tem três objetivos: **1.1** conceitos e controles, **1.2** gerenciamento de mudanças, **1.3** [criptografia](../glossario/#criptografia) (este ainda em breve).
-- Hoje estão disponíveis os **9 temas do 1.1** e os **4 temas do 1.2**, em uma ordem pensada para você nunca encontrar um conceito antes de ter visto o seu pré-requisito.
+- Tem três objetivos: **1.1** conceitos e controles, **1.2** gerenciamento de mudanças, **1.3** [criptografia](../glossario/#criptografia).
+- Hoje estão disponíveis os **9 temas do 1.1**, os **4 temas do 1.2** e os **7 temas do 1.3**, em uma ordem pensada para você nunca encontrar um conceito antes de ter visto o seu pré-requisito.
 
 </Caixa>
 
@@ -76,6 +76,18 @@ Siga a trilha na ordem. Cada tema começa pelo **resumo**, explica a **origem** 
   <LinkCard title="4. Documentação e controle de versão" description="Atualizar diagramas e procedimentos; rastrear e reverter alterações." href="mudancas-documentacao/" />
 </CardGrid>
 
+## Trilha do objetivo 1.3: Soluções criptográficas
+
+<CardGrid>
+  <LinkCard title="1. Fundamentos da criptografia" description="Kerckhoffs, simétrica × assimétrica e o modelo híbrido." href="cripto-fundamentos/" />
+  <LinkCard title="2. Algoritmos e tamanho de chave" description="AES, RSA, ECC, Diffie-Hellman, sigilo futuro e a ameaça quântica." href="cripto-algoritmos-chaves/" />
+  <LinkCard title="3. Hash, salting e ofuscação" description="Integridade, senhas, HMAC, esteganografia, mascaramento e tokenização." href="cripto-hash-salting-ofuscacao/" />
+  <LinkCard title="4. Assinatura digital" description="Autoria, integridade e não repúdio; digital × eletrônica." href="cripto-assinatura-digital/" />
+  <LinkCard title="5. PKI e certificados" description="AC, cadeia de confiança, CSR, tipos de certificado, CRL e OCSP." href="cripto-pki-certificados/" />
+  <LinkCard title="6. Gestão de chaves e ferramentas" description="Ciclo de vida, custódia, TPM, HSM, KMS e secure enclave." href="cripto-gestao-chaves/" />
+  <LinkCard title="7. Níveis e transporte" description="Disco, arquivo, banco e campo; TLS, SSH, IPsec e S/MIME." href="cripto-niveis-transporte/" />
+</CardGrid>
+
 ## Pré-requisitos entre os temas
 
 | Tema | Precisa ter visto antes |
@@ -95,6 +107,6 @@ Siga a trilha na ordem. Cada tema começa pelo **resumo**, explica a **origem** 
 
 ## O que vem a seguir
 
-- **1.3 Soluções criptográficas:** PKI, certificados, simétrica e assimétrica, [assinatura digital](../glossario/#assinatura-digital), [hash](../glossario/#hash).
+- **1.3 Soluções criptográficas:** [PKI](../glossario/#pki), certificados, simétrica e assimétrica, [assinatura digital](../glossario/#assinatura-digital), [hash](../glossario/#hash).
 
 O andamento completo está no `MELHORIAS.md` do repositório.

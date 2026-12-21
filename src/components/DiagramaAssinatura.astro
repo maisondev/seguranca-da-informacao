@@ -1,0 +1,62 @@
+<figure class="figura">
+	<svg class="dg" viewBox="0 0 760 340" role="img" aria-label="Assinatura digital: o remetente calcula o hash da mensagem e cifra o hash com sua chave privada, gerando a assinatura; o destinatário calcula o hash da mensagem recebida, decifra a assinatura com a chave pública do remetente e compara os dois hashes">
+		<defs>
+			<marker id="seta-ass" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+				<path d="M0 0 10 5 0 10z" class="seta"></path>
+			</marker>
+		</defs>
+
+		<text x="380" y="20" text-anchor="middle" class="t">Assinar (remetente)</text>
+		<rect x="20" y="36" width="150" height="62" rx="10" class="azul"></rect>
+		<text x="95" y="63" text-anchor="middle" class="t" style="font-size:13px">Mensagem</text>
+		<text x="95" y="83" text-anchor="middle" class="s">o documento original</text>
+
+		<rect x="215" y="36" width="150" height="62" rx="10" class="azul"></rect>
+		<text x="290" y="63" text-anchor="middle" class="t" style="font-size:13px">Hash</text>
+		<text x="290" y="83" text-anchor="middle" class="s">resumo de tamanho fixo</text>
+
+		<rect x="410" y="36" width="180" height="62" rx="10" class="roxo"></rect>
+		<text x="500" y="63" text-anchor="middle" class="t" style="font-size:13px">Cifra o hash</text>
+		<text x="500" y="83" text-anchor="middle" class="s">com a chave PRIVADA dele</text>
+
+		<rect x="635" y="36" width="110" height="62" rx="10" class="verde"></rect>
+		<text x="690" y="63" text-anchor="middle" class="t" style="font-size:13px">Assinatura</text>
+		<text x="690" y="83" text-anchor="middle" class="s">anexada</text>
+
+		<line x1="172" y1="67" x2="213" y2="67" class="linha" marker-end="url(#seta-ass)"></line>
+		<line x1="367" y1="67" x2="408" y2="67" class="linha" marker-end="url(#seta-ass)"></line>
+		<line x1="592" y1="67" x2="633" y2="67" class="linha" marker-end="url(#seta-ass)"></line>
+
+		<line x1="380" y1="110" x2="380" y2="146" class="linha tracejado" marker-end="url(#seta-ass)"></line>
+		<text x="392" y="132" class="s">mensagem + assinatura seguem juntas</text>
+
+		<text x="380" y="168" text-anchor="middle" class="t">Verificar (destinatário)</text>
+		<rect x="20" y="184" width="170" height="62" rx="10" class="azul"></rect>
+		<text x="105" y="211" text-anchor="middle" class="t" style="font-size:13px">Hash da mensagem</text>
+		<text x="105" y="231" text-anchor="middle" class="s">calculado por ele</text>
+
+		<rect x="20" y="262" width="170" height="62" rx="10" class="roxo"></rect>
+		<text x="105" y="289" text-anchor="middle" class="t" style="font-size:13px">Decifra a assinatura</text>
+		<text x="105" y="309" text-anchor="middle" class="s">com a chave PÚBLICA dele</text>
+
+		<rect x="300" y="222" width="150" height="62" rx="10" class="ambar"></rect>
+		<text x="375" y="249" text-anchor="middle" class="t" style="font-size:13px">Compara os dois</text>
+		<text x="375" y="269" text-anchor="middle" class="s">hashes</text>
+
+		<rect x="540" y="188" width="205" height="58" rx="10" class="verde"></rect>
+		<text x="642" y="213" text-anchor="middle" class="t" style="font-size:13px">Iguais: válida</text>
+		<text x="642" y="233" text-anchor="middle" class="s">íntegra, autêntica, sem repúdio</text>
+
+		<rect x="540" y="262" width="205" height="58" rx="10" class="ambar"></rect>
+		<text x="642" y="287" text-anchor="middle" class="t" style="font-size:13px">Diferentes: inválida</text>
+		<text x="642" y="307" text-anchor="middle" class="s">alterada ou de outra pessoa</text>
+
+		<line x1="192" y1="215" x2="298" y2="245" class="linha" marker-end="url(#seta-ass)"></line>
+		<line x1="192" y1="293" x2="298" y2="265" class="linha" marker-end="url(#seta-ass)"></line>
+		<line x1="452" y1="245" x2="538" y2="218" class="linha" marker-end="url(#seta-ass)"></line>
+		<line x1="452" y1="263" x2="538" y2="288" class="linha tracejado" marker-end="url(#seta-ass)"></line>
+	</svg>
+	<figcaption>
+		Assinar usa a chave privada do remetente. Verificar usa a chave pública dele. A mensagem em si não é cifrada: a assinatura não dá confidencialidade.
+	</figcaption>
+</figure>

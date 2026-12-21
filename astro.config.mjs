@@ -48,6 +48,18 @@ export default defineConfig({
 								{ label: '4. Documentação e controle de versão', slug: 'fundamentos/mudancas-documentacao' },
 							],
 						},
+						{
+							label: '1.3 Soluções criptográficas',
+							items: [
+								{ label: '1. Fundamentos da criptografia', slug: 'fundamentos/cripto-fundamentos' },
+								{ label: '2. Algoritmos e tamanho de chave', slug: 'fundamentos/cripto-algoritmos-chaves' },
+								{ label: '3. Hash, salting e ofuscação', slug: 'fundamentos/cripto-hash-salting-ofuscacao' },
+								{ label: '4. Assinatura digital', slug: 'fundamentos/cripto-assinatura-digital' },
+								{ label: '5. PKI e certificados', slug: 'fundamentos/cripto-pki-certificados' },
+								{ label: '6. Gestão de chaves e ferramentas', slug: 'fundamentos/cripto-gestao-chaves' },
+								{ label: '7. Níveis e transporte', slug: 'fundamentos/cripto-niveis-transporte' },
+							],
+						},
 					],
 				},
 				{ label: 'Autores e fontes de referência', slug: 'autores' },

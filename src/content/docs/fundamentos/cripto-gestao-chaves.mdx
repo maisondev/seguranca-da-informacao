@@ -1,0 +1,142 @@
+---
+title: Gestão de chaves e ferramentas criptográficas
+description: "O ciclo de vida das chaves, a custódia (key escrow) e as ferramentas que protegem chaves em hardware e na nuvem: TPM, HSM, KMS e secure enclave."
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Referencias from '../../../components/Referencias.astro';
+import Teste from '../../../components/Teste.astro';
+
+<Foco objetivo="1.3" item="Key escrow; Tools (TPM, HSM, key management system, secure enclave)" concursos="Guardar a chave é mais importante que o algoritmo; TPM × HSM; custódia de chaves" />
+
+<Caixa tipo="resumo">
+
+- A força de um sistema criptográfico depende de **como as chaves são gerenciadas**, e não só do algoritmo.
+- **Ciclo de vida:** gerar → distribuir → armazenar → usar → rotacionar → revogar → destruir.
+- **Key escrow** (custódia) guarda uma cópia da chave com um terceiro de confiança, para recuperação. Vira um alvo valioso.
+- **TPM:** chip da máquina. **HSM:** equipamento corporativo resistente a violação. **KMS:** serviço central de chaves. **Secure enclave:** área isolada do processador.
+
+</Caixa>
+
+## 1. Por que gerir chaves
+
+De nada adianta um AES-256 se a chave está anotada em um arquivo de texto, no código-fonte ou no mesmo servidor que os dados. A [criptografia](../cripto-fundamentos/) transforma o problema de proteger **muitos dados** no de proteger **poucas chaves**. Portanto o cuidado com a chave é o ponto central.
+
+## 2. Ciclo de vida da chave
+
+| Etapa | Boa prática |
+|---|---|
+| **Geração** | Usar fonte **realmente aleatória** e o [tamanho adequado](../cripto-algoritmos-chaves/) |
+| **Distribuição** | Por canal protegido ou por [troca de chaves](../cripto-algoritmos-chaves/) |
+| **Armazenamento** | Em hardware protegido; **nunca** em texto claro junto dos dados |
+| **Uso** | Separar chaves por finalidade (cifrar, assinar) e limitar o acesso |
+| **Rotação** | Trocar periodicamente e **após qualquer suspeita** de comprometimento |
+| **Revogação** | Invalidar a chave comprometida (certificados: [CRL e OCSP](../cripto-pki-certificados/)) |
+| **Destruição** | Apagar de forma segura quando a chave sair de uso |
+
+## 3. Custódia de chaves (*key escrow*)
+
+*Key escrow* é guardar **uma cópia da chave com um terceiro de confiança**, para que os dados possam ser recuperados se o titular a perder, sair da empresa ou se houver exigência legal.
+
+| Benefício | [Risco](../../glossario/#risco) |
+|---|---|
+| **Continuidade:** funcionário sai ou perde a chave e os dados não ficam perdidos para sempre | O repositório de chaves vira **alvo de alto valor**: se for comprometido, expõe tudo o que ele cobre |
+| **Atende investigações legais** | Quem controla a custódia passa a ter poder sobre os dados |
+
+Por isso a custódia exige proteção reforçada: **HSM**, acesso por **mais de uma pessoa** (dupla custódia) e **auditoria** detalhada.
+
+<Caixa tipo="analogia">
+
+É a **cópia da chave do cofre guardada no banco**. Evita a perda total se você perder a sua, mas agora existe um segundo lugar que um ladrão pode tentar arrombar.
+
+</Caixa>
+
+## 4. Ferramentas criptográficas
+
+| Ferramenta | O que é | Onde aparece | Exemplo |
+|---|---|---|---|
+| **TPM** (*Trusted Platform Module*) | **Chip** dedicado na placa-mãe, com processador e memória protegidos | Computador individual | BitLocker, *secure boot*, Windows Hello |
+| **HSM** (*Hardware Security Module*) | **Equipamento** resistente a violação que gera e guarda chaves e executa operações sem expô-las | Servidores e datacenters | Chave raiz de uma AC, chaves de pagamento, assinatura de código |
+| **KMS** (*Key Management Service*) | **Serviço** central que gerencia o ciclo de vida das chaves, geralmente em nuvem, apoiado em HSMs | Nuvem e aplicações | AWS KMS, Azure Key Vault, Google Cloud KMS |
+| **Secure enclave** | Região **isolada** do processador, com seu próprio firmware, inacessível ao sistema operacional | Celulares e processadores modernos | Secure Enclave da Apple, Intel SGX, ARM TrustZone |
+
+Pontos em comum:
+
+- A chave **não sai em texto claro** do hardware. Pede-se à ferramenta que cifre, decifre ou assine.
+- **Resistência a violação** (*tamper resistance*): o HSM pode apagar as chaves se detectar tentativa de abertura.
+- A certificação **FIPS 140** atesta que o módulo foi avaliado por terceiros, e costuma ser exigida em governo, finanças e saúde.
+
+<Caixa tipo="exemplo">
+
+Um notebook corporativo usa o **TPM** para guardar a chave do disco cifrado. Os dados da aplicação na nuvem são cifrados por um **KMS**, cujas chaves mestras ficam em **HSMs**. Já o celular do usuário guarda a [biometria](../../glossario/#biometria) no **secure enclave**. Cada ferramenta cobre uma camada, o que combina com a [defesa em profundidade](../defesa-em-profundidade/).
+
+</Caixa>
+
+## 5. TPM × HSM
+
+| | TPM | HSM |
+|---|---|---|
+| **Escala** | Uma máquina | Organização inteira |
+| **Formato** | Chip soldado na placa | Placa, equipamento de rede ou serviço em nuvem |
+| **Desempenho** | Limitado | Alto, feito para muitas operações |
+| **Uso típico** | Disco, boot e identidade do dispositivo | Chaves de AC, pagamentos, assinatura |
+
+## 6. Pegadinhas
+
+<Caixa tipo="pegadinha">
+
+- **Algoritmo forte com chave mal guardada é segurança fraca.**
+- **Custódia não é [backup](../../glossario/#backup) comum.** É guardar a chave com terceiro, o que cria novo ponto de risco.
+- **TPM não é HSM.** Um é chip local, o outro é equipamento corporativo de maior capacidade.
+- **KMS gerencia chaves; não é necessariamente hardware.** Costuma apoiar-se em HSM.
+- **Secure enclave protege até contra um sistema operacional comprometido.**
+- **Chave guardada junto dos dados que ela protege** anula o benefício da cifragem.
+
+</Caixa>
+
+<Caixa tipo="prova">
+
+**Chip na placa-mãe para disco e boot:** TPM. **Equipamento resistente a violação para chaves da AC:** HSM. **Serviço central de chaves na nuvem:** KMS. **Área isolada do processador:** secure enclave. **Recuperar chave perdida com terceiro:** key escrow.
+
+</Caixa>
+
+## 7. Como isso se liga
+
+- As chaves das ACs ficam em HSM na [PKI](../cripto-pki-certificados/).
+- O TPM e o KMS sustentam a [cifragem de disco e de banco](../cripto-niveis-transporte/).
+- Fazem parte dos [controles técnicos](../controles/) da organização.
+
+## 8. Teste rápido
+
+<Teste pergunta="Qual o principal risco do key escrow?">
+
+O repositório de custódia vira um alvo de alto valor: se for comprometido, expõe as chaves de tudo o que ele cobre.
+
+</Teste>
+
+<Teste pergunta="Qual a diferença entre TPM e HSM?">
+
+O TPM é um chip na máquina local, com uso limitado. O HSM é um equipamento corporativo resistente a violação, de alto desempenho, usado para proteger chaves de toda a organização.
+
+</Teste>
+
+<Teste pergunta="Quando se deve rotacionar uma chave?">
+
+Periodicamente e **imediatamente** após qualquer suspeita de comprometimento.
+
+</Teste>
+
+<Referencias
+	videos={[
+		{
+			titulo: 'Professor Messer — Encrypting Data (SY0-701, objetivo 1.4)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/encrypting-data-sy0-701/',
+			nota: 'em inglês; cobre TPM, HSM e enclave',
+		},
+	]}
+	links={[
+		{ titulo: 'NIST SP 800-57 Parte 1 — Gestão de chaves', url: 'https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final' },
+		{ titulo: 'NIST — Glossário: key escrow', url: 'https://csrc.nist.gov/glossary/term/key_escrow' },
+	]}
+/>

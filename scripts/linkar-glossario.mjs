@@ -9,6 +9,16 @@ const GLOSSARIO = join(RAIZ, 'glossario.mdx');
 
 // Variantes de escrita de cada termo. cs = diferencia maiúsculas de minúsculas (siglas).
 const ALIASES = {
+	'autoridade-certificadora-ac': { v: ['autoridades certificadoras', 'autoridade certificadora'] },
+	'certificado-digital': { v: ['certificados digitais', 'certificado digital'] },
+	'criptografia-simétrica-e-assimétrica': { v: ['criptografia simétrica', 'criptografia assimétrica'] },
+	'crl-e-ocsp': { cs: true, v: ['CRL', 'OCSP'] },
+	csr: { cs: true, v: ['CSR'] },
+	hsm: { cs: true, v: ['HSMs', 'HSM'] },
+	'key-escrow-custódia-de-chaves': { v: ['key escrow'] },
+	pki: { cs: true, v: ['PKI'] },
+	salt: { v: ['salting', 'salt'] },
+	tpm: { cs: true, v: ['TPM'] },
 	acl: { cs: true, v: ['ACLs', 'ACL'] },
 	ameaça: { v: ['ameaças', 'ameaça'] },
 	'análise-de-impacto': { v: ['análise de impacto'] },

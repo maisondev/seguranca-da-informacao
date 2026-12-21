@@ -1,0 +1,143 @@
+---
+title: Níveis de criptografia e criptografia em trânsito
+description: "Onde aplicar a criptografia (disco, partição, volume, arquivo, banco de dados e registro) e os protocolos que protegem dados em trânsito: TLS, SSH, IPsec e S/MIME."
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Referencias from '../../../components/Referencias.astro';
+import Teste from '../../../components/Teste.astro';
+
+<Foco objetivo="1.3" item="Encryption levels (full-disk, partition, file, volume, database, record); Transport/communication" concursos="Cifragem de disco protege contra furto; TLS no HTTPS; VPN/IPsec; dados em repouso × em trânsito" />
+
+<Caixa tipo="resumo">
+
+- **Níveis** (do maior ao menor): **disco inteiro, partição, volume, arquivo, banco de dados e registro**. Quanto mais fino, mais controle e mais complexidade.
+- **Disco cifrado** protege contra **furto** do equipamento desligado, mas não com o sistema ligado e desbloqueado.
+- **Em trânsito:** **TLS** (HTTPS), **SSH**, **IPsec** (VPN) e **S/MIME** (e-mail).
+- Normalmente se **combinam** vários níveis.
+
+</Caixa>
+
+## 1. Níveis de criptografia
+
+Escolher o nível é equilibrar **o que proteger**, o **custo de desempenho** e **quão fino deve ser o [controle de acesso](../../glossario/#controle-de-acesso)**.
+
+| Nível | O que cifra | Exemplos de ferramenta | Protege bem contra | Limite |
+|---|---|---|---|---|
+| **Disco inteiro** (*full-disk*) | **Tudo** no disco, inclusive sistema e arquivos temporários | BitLocker, FileVault, LUKS | **Furto** do equipamento desligado | Com o sistema ligado e desbloqueado, os dados ficam acessíveis a malware e a usuários |
+| **Partição** | Uma partição específica | Recursos do sistema operacional | Isolar uma parte sensível | Outras partições podem ficar abertas |
+| **Volume** | Um contêiner lógico que pode abranger partições ou discos | VeraCrypt, BitLocker | Dados portáteis e dispositivos removíveis | Depende da senha e do manuseio |
+| **Arquivo** | Arquivos individuais | EFS, cofres de arquivos | Controle **por usuário e por arquivo** | Nomes e datas podem continuar visíveis; o usuário pode salvar em local não cifrado |
+| **Banco de dados** | Arquivos, tabelas ou colunas do banco | TDE em SQL Server e Oracle | Roubo dos arquivos do banco ou [backups](../../glossario/#backup) | O administrador do banco, com acesso ao sistema ligado, ainda pode enxergar os dados |
+| **Registro / campo** | **Campos específicos**, como CPF ou cartão | Cifragem em nível de coluna | Até do **administrador do banco** | Mais complexo, com muitas chaves e custo por consulta |
+
+<Caixa tipo="analogia">
+
+É como proteger uma casa: trancar o **portão do condomínio** (disco), **a porta da casa** (partição ou volume), **o quarto** (arquivo) ou **o cofre dentro do quarto** (campo). Quanto mais interno, mais fino o controle, mas também mais chaves para guardar.
+
+</Caixa>
+
+<Caixa tipo="exemplo">
+
+Uma empresa usa **BitLocker nos notebooks** (se forem furtados, os discos são ilegíveis), **cifragem de banco de dados** no servidor de clientes (protege os arquivos e os backups) e **cifragem de campo** nas colunas de CPF e cartão (nem o administrador do banco consegue ler sem a chave). Os três níveis se complementam.
+
+</Caixa>
+
+Dica de prova: **cifragem de disco protege dados em repouso só enquanto o equipamento está desligado ou bloqueado**. Contra um administrador ou contra malware com o sistema aberto, a resposta é **cifragem de arquivo ou de registro**, com controle de acesso às chaves.
+
+## 2. Estados dos dados e protocolos
+
+| Estado | Proteção típica |
+|---|---|
+| **Em repouso** | Os níveis acima (disco, arquivo, banco, campo) |
+| **Em trânsito** | **TLS, SSH, IPsec, S/MIME** (esta seção) |
+| **Em uso** | Ambientes isolados no processador, como o [secure enclave](../cripto-gestao-chaves/) |
+
+## 3. Criptografia em trânsito
+
+| Protocolo | Camada e uso | Como protege | Porta ou identificador |
+|---|---|---|---|
+| **TLS** | Transporte; **HTTPS**, e-mail e bancos de dados | Assimétrica autentica e troca chaves; simétrica cifra os dados. Usa [certificado](../cripto-pki-certificados/) X.509 | **TCP 443** (HTTPS) |
+| **SSH** | Acesso remoto, comandos e transferência de arquivos (SFTP) | Autentica o servidor por [chave pública](../../glossario/#chave-pública-e-chave-privada) e cifra a sessão. Substitui o Telnet | **TCP 22** |
+| **IPsec** | **Rede**; cifra pacotes IP inteiros, base de muitas **VPNs** | **ESP** cifra e autentica. **AH** só autentica. **IKE** negocia as chaves | ESP = protocolo 50; AH = protocolo 51; IKE = **UDP 500** |
+| **S/MIME** | **E-mail**; cifra e assina de **ponta a ponta** | Certificados X.509 por usuário | Sem porta própria |
+
+### TLS e suas versões
+
+| Versão | Situação |
+|---|---|
+| **SSL 2.0 e 3.0** | Obsoletos e inseguros |
+| **TLS 1.0 e 1.1** | Aposentados pela **RFC 8996** (2021) |
+| **TLS 1.2** | Ainda aceito |
+| **TLS 1.3** | **Atual.** Remove cifras fracas, abandona a troca por RSA em favor do Diffie-Hellman efêmero (sigilo futuro) e reduz o início da conexão |
+
+### IPsec: modos
+
+| Modo | O que cifra | Uso típico |
+|---|---|---|
+| **Transporte** | Só o **conteúdo** do pacote | Comunicação entre dois hosts |
+| **Túnel** | O pacote **inteiro**, dentro de um novo pacote | **VPN** entre redes |
+
+<Caixa tipo="pegadinha">
+
+- **AH não cifra.** Dá [integridade](../../glossario/#integridade) e autenticação; quem cifra é o **ESP**.
+- **TLS protege o canal, não o e-mail em repouso.** O texto fica legível nos servidores. **S/MIME** protege de ponta a ponta.
+- **HTTPS não garante que o site seja legítimo ou confiável**, só que a conexão é cifrada e o certificado é válido.
+- **Cifrar o disco não protege a rede**, e TLS não protege o disco. São estados diferentes.
+- **TLS 1.0 e 1.1 estão aposentados**, e a resposta moderna é TLS 1.2 ou 1.3.
+
+</Caixa>
+
+<Caixa tipo="prova">
+
+Questão sobre **furto de notebook**: **cifragem de disco inteiro**. **Proteger campo sensível até do DBA**: **cifragem de registro/coluna**. **Navegação segura**: **TLS (porta 443)**. **Administração remota segura**: **SSH (porta 22)**. **VPN**: **IPsec** (túnel). **E-mail cifrado de ponta a ponta**: **S/MIME**.
+
+</Caixa>
+
+## 4. Como isso se liga
+
+- Cada nível usa [algoritmos e tamanhos de chave](../cripto-algoritmos-chaves/) adequados.
+- O TLS depende da [PKI e dos certificados](../cripto-pki-certificados/) e da [troca de chaves](../cripto-algoritmos-chaves/).
+- As chaves de disco e de banco ficam em [TPM, HSM ou KMS](../cripto-gestao-chaves/).
+- Cada camada é um exemplo de [defesa em profundidade](../defesa-em-profundidade/).
+
+## 5. Teste rápido
+
+<Teste pergunta="Um notebook cifrado com BitLocker é roubado, desligado. Os dados estão protegidos?">
+
+**Sim**, é exatamente o cenário que a cifragem de disco inteiro protege. Com o sistema ligado e desbloqueado, a proteção deixa de valer.
+
+</Teste>
+
+<Teste pergunta="Qual nível impede até o administrador do banco de ler o CPF dos clientes?">
+
+A cifragem em nível de **registro (campo ou coluna)**, com as chaves controladas fora do alcance do administrador.
+
+</Teste>
+
+<Teste pergunta="Qual a diferença entre AH e ESP no IPsec?">
+
+O **AH** dá integridade e autenticação, mas **não cifra**. O **ESP** dá [confidencialidade](../../glossario/#confidencialidade), integridade e autenticação.
+
+</Teste>
+
+<Teste pergunta="Por que o TLS não substitui o S/MIME?">
+
+O TLS protege a conexão entre dois pontos, mas a mensagem fica legível nos servidores. O S/MIME cifra e assina a mensagem de ponta a ponta.
+
+</Teste>
+
+<Referencias
+	videos={[
+		{
+			titulo: 'Professor Messer — Encryption Technologies (SY0-701, objetivo 1.4)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/encryption-technologies-sy0-701/',
+			nota: 'em inglês; cobre os níveis de criptografia',
+		},
+	]}
+	links={[
+		{ titulo: 'RFC 8446 — TLS 1.3', url: 'https://www.rfc-editor.org/rfc/rfc8446' },
+		{ titulo: 'RFC 8996 — Fim do TLS 1.0 e 1.1', url: 'https://www.rfc-editor.org/rfc/rfc8996' },
+	]}
+/>

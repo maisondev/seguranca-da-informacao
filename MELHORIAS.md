@@ -18,7 +18,7 @@ Ordem = prioridade. Critério: **risco de perder trabalho** > **correção de er
 | 2 | ~~Validar e publicar~~ (commit `2fb1344`, 36 links externos OK, deploy com sucesso em 20/12/2026) | P | 1 | **concluído** |
 | 3 | ~~Revisar a linkagem do glossário e verificá-la no CI~~ (sem falsos positivos; `npm run glossario:verificar`) | P | 2 | **concluído** |
 | 4 | ~~Lacunas de 1.1~~ (modelos DAC/MAC/RBAC/ABAC, contabilização e SIEM, JIT, sete camadas, princípios do Zero Trust, superfície de ataque, tipo "mitigador") | M | 2 | **concluído** |
-| 5 | **Objetivo 1.3** (criptografia): 14 tópicos do guia, na ordem lógica simétrica → hash → PKI → certificados → assinatura | G | 4 | pendente |
+| 5 | **Objetivo 1.3** (criptografia): 14 tópicos do guia, na ordem lógica simétrica → hash → PKI → certificados → assinatura | G | 4 | ✅ concluído |
 | 6 | **Validador do banco de questões** (`npm run validar`) e ampliar as questões de 1.1 a 1.3 | M | 4, 5 | pendente |
 | 7 | **Páginas Quiz e Flashcards** (filtros, níveis, correção comentada, revisão espaçada no navegador) | G | 6 | pendente |
 | 8 | Figuras e tabelas que faltam nas 13 páginas + seção "Como isso se liga" | M | 2 | pendente |
@@ -43,7 +43,7 @@ Fonte: PDF de objetivos linkado em https://www.comptia.org/en-us/certifications/
 
 | # | Domínio | Peso | Status |
 |---|---------|------|--------|
-| 1 | Conceitos Gerais de Segurança | 16% | 🟡 1.1 e 1.2 prontos; falta o 1.3 |
+| 1 | Conceitos Gerais de Segurança | 16% | ✅ 1.1, 1.2 e 1.3 prontos (falta cruzar as questões e os casos reais) |
 | 2 | Ameaças, Vulnerabilidades e Ataques | 24% | ⬜ |
 | 3 | Arquitetura de Segurança | 19% | ⬜ |
 | 4 | Operações de Segurança | 27% | ⬜ |
@@ -68,9 +68,9 @@ Fonte: PDF de objetivos linkado em https://www.comptia.org/en-us/certifications/
   - [ ] Questões de fixação e cenários do 1.2 (cobrança em formato de cenário)
   - [ ] Conferir o sentido de "atividades restritas" quando a CompTIA publicar material oficial de apoio
 - **1.3 Soluções criptográficas**
-  - [ ] PKI (chave pública e privada, custódia de chaves), certificados (AC, CRL, OCSP, autoassinado, raiz de confiança, CSR, curinga)
-  - [ ] Criptografia simétrica × assimétrica, níveis (disco, partição, arquivo, volume, banco, registro), troca de chaves, tamanho de chave
-  - [ ] Assinatura digital, *salting*, hash, ofuscação
+  - [x] PKI (chave pública e privada, custódia de chaves), certificados (AC, CRL, OCSP, autoassinado, raiz de confiança, CSR, curinga)
+  - [x] Criptografia simétrica × assimétrica, níveis (disco, partição, arquivo, volume, banco, registro), troca de chaves, tamanho de chave
+  - [x] Assinatura digital, *salting*, hash, ofuscação
 
 ### Domínio 2 — Ameaças, Vulnerabilidades e Ataques (24%)
 - [ ] 2.1 Características de ameaças e vulnerabilidades

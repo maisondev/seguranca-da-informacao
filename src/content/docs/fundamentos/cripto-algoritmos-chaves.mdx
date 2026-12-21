@@ -1,0 +1,178 @@
+---
+title: Algoritmos e tamanho de chave
+description: Os algoritmos simétricos e assimétricos que você precisa reconhecer, o que significa o tamanho da chave, a troca de chaves e o impacto da computação quântica.
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Referencias from '../../../components/Referencias.astro';
+import Teste from '../../../components/Teste.astro';
+
+<Foco objetivo="1.3" item="Encryption: Algorithms, Key length, Key exchange" concursos="Reconhecer AES, DES, 3DES, RSA e ECC; atual × obsoleto; quanto maior a chave, mais forte; Diffie-Hellman como troca de chaves" />
+
+<Caixa tipo="resumo">
+
+- **Simétricos:** **AES** é o padrão atual (chaves de 128, 192 e 256 bits). **DES**, **3DES**, **RC4** e semelhantes estão **obsoletos**.
+- **Assimétricos:** **RSA** (mínimo de 2048 bits), **ECC** (chaves menores para a mesma força) e **Diffie-Hellman** (troca de chaves, e não cifra de dados).
+- **Tamanho da chave:** cada bit a mais **dobra** o esforço de um ataque de força bruta.
+- **Computação quântica:** [ameaça](../../glossario/#ameaça) os assimétricos atuais e enfraquece os simétricos, o que leva à adoção de algoritmos **pós-quânticos**.
+
+</Caixa>
+
+Esta página parte do que você viu em [fundamentos da criptografia](../cripto-fundamentos/) e responde a duas perguntas: **qual algoritmo** usar e **de que tamanho** deve ser a chave.
+
+## 1. Algoritmos simétricos
+
+| Algoritmo | Situação | Detalhes que costumam cair |
+|---|---|---|
+| **AES** (*Advanced Encryption Standard*) | **Padrão atual** | Cifra de bloco de 128 bits; chaves de 128, 192 ou 256 bits; adotado em 2001 no lugar do DES |
+| **DES** | **Quebrado** | Chave efetiva de 56 bits, que pode ser descoberta por força bruta em pouco tempo |
+| **3DES** (*Triple DES*) | **Descontinuado** | Aplica o DES três vezes; o NIST deixou de permiti-lo para novas proteções |
+| **Blowfish** e **Twofish** | Pouco usados | Criados por Bruce Schneier; o Twofish foi finalista da disputa que escolheu o AES |
+| **RC4** | **Proibido no TLS** | Cifra de fluxo que foi usada no WEP e nas primeiras versões do SSL/TLS; hoje é considerada insegura |
+
+Como lembrar: **na vida real, a resposta é quase sempre AES**, com a chave maior dando a maior segurança. Os demais você precisa **reconhecer pelo nome** como antigos ou obsoletos.
+
+<Caixa tipo="analogia">
+
+O **DES** é uma fechadura de gaveta, de 1970, que hoje se abre com um grampo. O **3DES** é a mesma fechadura trocada três vezes: ainda funciona, mas ficou pesada e foi aposentada. O **AES** é a fechadura moderna.
+
+</Caixa>
+
+## 2. Algoritmos assimétricos
+
+| Algoritmo | Base matemática | Para que serve | Detalhes |
+|---|---|---|---|
+| **RSA** | Dificuldade de **fatorar** o produto de dois primos enormes | Cifrar, trocar chaves e **assinar** | O mais usado; mínimo atual de **2048 bits** |
+| **ECC** (curvas elípticas) | Problema do logaritmo discreto em curvas elípticas | Cifrar, trocar chaves e assinar | **Chaves bem menores** para a mesma força: ideal para celulares, IoT e cartões |
+| **Diffie-Hellman** | Logaritmo discreto | **Somente troca de chaves** | Permite combinar uma chave por um canal aberto |
+| **ElGamal** | Baseado no Diffie-Hellman | Cifrar e assinar | Mais antigo; aparece no GPG |
+
+Variantes do ECC que aparecem com frequência:
+
+| Sigla | Significado | Uso |
+|---|---|---|
+| **ECDSA** | Algoritmo de [assinatura digital](../../glossario/#assinatura-digital) com curvas elípticas | Assinar |
+| **ECDH** | Diffie-Hellman com curvas elípticas | Trocar chaves |
+| **ECDHE** | ECDH **efêmero** (uma chave nova a cada sessão) | Trocar chaves no TLS moderno |
+
+<Caixa tipo="pegadinha">
+
+**Diffie-Hellman não cifra dados.** Ele só permite que duas partes **cheguem à mesma chave secreta** por um canal inseguro, sem transmiti-la. A cifra dos dados é feita depois, por um algoritmo simétrico como o AES.
+
+</Caixa>
+
+## 3. Troca de chaves
+
+A **troca de chaves** responde a um dilema: para conversar em segredo é preciso de uma chave simétrica, mas para combinar a chave é preciso um canal já seguro. Há dois métodos principais:
+
+| Método | Como funciona | Sigilo futuro (*forward secrecy*) |
+|---|---|---|
+| **Diffie-Hellman** (e variantes efêmeras **DHE** e **ECDHE**) | As duas partes combinam uma chave secreta sem transmiti-la | **Sim**, quando a chave é efêmera |
+| **Troca por RSA** | O cliente gera a chave de sessão, cifra com a [chave pública](../../glossario/#chave-pública-e-chave-privada) do servidor e envia | **Não** |
+
+<Caixa tipo="analogia">
+
+Duas pessoas querem combinar uma cor secreta de tinta diante de um público. Cada uma mistura a **sua cor secreta** com uma **cor base conhecida por todos** e troca o resultado em voz alta. Depois, cada uma mistura o que recebeu com a **sua própria** cor secreta. As duas chegam à **mesma cor final**, que o público, vendo apenas misturas, não consegue reproduzir. Esse é o princípio do Diffie-Hellman.
+
+</Caixa>
+
+O **sigilo futuro** (*forward secrecy*) significa que, mesmo que alguém roube a chave privada do servidor no futuro, as **conversas passadas continuam protegidas**, porque cada sessão usou uma chave própria que já foi descartada. Na troca por RSA, quem gravou o tráfego e depois roubar a chave privada consegue decifrar tudo o que foi gravado. Por isso o **TLS 1.3 abandonou a troca por RSA** e usa só variantes efêmeras do Diffie-Hellman.
+
+## 4. Tamanho da chave
+
+O **tamanho da chave** (*key length*) é o número de bits dela. Quanto maior, maior o **espaço de chaves** e mais difícil um ataque de **força bruta** (testar todas as chaves). **Cada bit a mais dobra o espaço**, e 20 bits a mais tornam a força bruta cerca de **um milhão de vezes** mais trabalhosa.
+
+| Tipo | Algoritmo | Tamanho |
+|---|---|---|
+| Simétrico | **AES** | **128 bits** é seguro para uso geral; **256 bits** é seguro até contra ameaças futuras |
+| Simétrico | DES | 56 bits: pode ser quebrado em horas |
+| Assimétrico | **RSA** | **2048 bits** é o mínimo atual; 3072 e 4096 bits para proteção de longo prazo |
+| Assimétrico | **ECC** | **256 bits** dá, aproximadamente, a força de um RSA de 3072 bits |
+
+Os números **não são comparáveis entre tipos**: uma chave RSA de 2048 bits **não** é "mais forte" que uma AES de 256 bits. A base matemática é outra, e por isso o RSA precisa de chaves bem maiores para um nível parecido de segurança.
+
+<Caixa tipo="exemplo">
+
+Uma empresa precisa escolher como proteger o banco de dados de clientes por 20 anos. Para os dados, escolhe **AES-256**. Para as assinaturas dos contratos, **RSA de 3072 bits** (ou ECC de 256 bits). A escolha de tamanhos maiores custa um pouco de desempenho, mas protege por mais tempo.
+
+</Caixa>
+
+## 5. A ameaça quântica
+
+Um computador **quântico** suficientemente grande poderia quebrar o RSA, o ECC e o Diffie-Hellman usando o **algoritmo de Shor**, independentemente do tamanho da chave. Já os algoritmos simétricos sofrem menos: o **algoritmo de Grover** reduz a força efetiva de uma chave simétrica **pela metade** (um AES-256 passaria a ter, na prática, a força de um de 128 bits). Por isso se recomenda o **AES-256** para dados que precisam de sigilo por décadas.
+
+O NIST já padronizou os primeiros algoritmos **pós-quânticos**, projetados para resistir a esses ataques: **ML-KEM** (troca de chaves), **ML-DSA** e **SLH-DSA** (assinaturas). A migração dos assimétricos atuais para eles está em curso.
+
+Há ainda um [risco](../../glossario/#risco) imediato: o adversário pode **gravar hoje** o tráfego cifrado e **decifrar no futuro**, quando tiver o computador quântico. Esse ataque é chamado de **"colher agora, decifrar depois"** (*harvest now, decrypt later*).
+
+## 6. Pegadinhas
+
+<Caixa tipo="pegadinha">
+
+- **Chave maior não é "sempre mais lento de forma relevante" nem "sempre necessária".** Escolha pelo nível de proteção e pelo tempo de vida do dado.
+- **3DES não é "três vezes mais forte" que o DES de forma útil.** Foi descontinuado.
+- **RC4 foi muito usado, mas é inseguro.** Não o recomende em cenário nenhum.
+- **ECC e RSA não têm o mesmo tamanho de chave para a mesma força.** O ECC precisa de chaves muito menores.
+- **Diffie-Hellman é troca de chaves, não cifra nem assinatura.**
+- **Sigilo futuro** vem de chaves **efêmeras**, e não de chaves maiores.
+
+</Caixa>
+
+<Caixa tipo="prova">
+
+Quando a pergunta é "qual algoritmo simétrico usar", responda **AES**. Reconheça **DES, 3DES, Blowfish, Twofish e RC4** como obsoletos ou pouco usados. Para assimétricos, associe **RSA** a fatoração e a 2048 bits no mínimo, **ECC** a chaves menores, e **Diffie-Hellman** a troca de chaves. A palavra-chave **"sigilo futuro"** aponta para **DHE ou ECDHE**.
+
+</Caixa>
+
+## 7. Como isso se liga
+
+- A escolha do algoritmo e do tamanho vale para cada nível de [criptografia em repouso e em trânsito](../cripto-niveis-transporte/).
+- O ECDHE e o RSA aparecem nos [certificados e na PKI](../cripto-pki-certificados/).
+- O tamanho da chave também depende de como ela é [gerada, guardada e renovada](../cripto-gestao-chaves/).
+
+## 8. Teste rápido
+
+<Teste pergunta="Qual é o algoritmo simétrico padrão atual?">
+
+O **AES**, com chaves de 128, 192 ou 256 bits.
+
+</Teste>
+
+<Teste pergunta="Diffie-Hellman serve para cifrar dados?">
+
+**Não.** Ele é um método de **troca de chaves**: permite que duas partes cheguem à mesma chave secreta por um canal aberto.
+
+</Teste>
+
+<Teste pergunta="O que significa sigilo futuro (forward secrecy)?">
+
+Que, se a chave privada do servidor for roubada depois, as **sessões passadas continuam protegidas**, porque cada sessão usou uma chave efêmera já descartada (DHE ou ECDHE).
+
+</Teste>
+
+<Teste pergunta="Por que se recomenda AES-256 para dados que precisam de sigilo por décadas?">
+
+Porque o algoritmo de Grover (computação quântica) reduz a força efetiva de uma chave simétrica à metade. O AES-256 mantém uma margem de segurança grande mesmo assim.
+
+</Teste>
+
+<Referencias
+	videos={[
+		{
+			titulo: 'Professor Messer — Key Exchange (SY0-701, objetivo 1.4)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/key-exchange-sy0-701/',
+			nota: 'em inglês; no SY0-701 o tema era o objetivo 1.4, e na V8 passou a ser o 1.3',
+		},
+		{
+			titulo: 'Professor Messer — Encryption Technologies (SY0-701, objetivo 1.4)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/encryption-technologies-sy0-701/',
+			nota: 'em inglês',
+		},
+	]}
+	links={[
+		{ titulo: 'NIST FIPS 197 — Advanced Encryption Standard (AES)', url: 'https://csrc.nist.gov/pubs/fips/197/final' },
+		{ titulo: 'RFC 7465 — Proibição do RC4 no TLS', url: 'https://www.rfc-editor.org/rfc/rfc7465' },
+		{ titulo: 'RFC 8446 — TLS 1.3', url: 'https://www.rfc-editor.org/rfc/rfc8446' },
+	]}
+/>

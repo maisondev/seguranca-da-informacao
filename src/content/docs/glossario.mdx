@@ -41,6 +41,10 @@ Tudo que tem valor para a organização: informação, sistemas, equipamentos, p
 
 Garantia de que a informação, ou quem a enviou, é genuína e vem de quem diz vir. Veja [tríade CID](../fundamentos/cia/) e [AAA](../fundamentos/aaa/).
 
+## Autoridade certificadora (AC)
+
+Entidade de confiança que **emite, assina e revoga** [certificados digitais](#certificado-digital). Ao assinar, atesta que a [chave pública](#chave-pública-e-chave-privada) pertence àquela identidade. Veja [PKI e certificados](../fundamentos/cripto-pki-certificados/).
+
 ## Backup
 
 Cópia dos dados guardada em outro local ou mídia para permitir a restauração após perda, falha ou ataque. Contribui principalmente para a **[disponibilidade](#disponibilidade)**. Veja [tríade CID](../fundamentos/cia/).
@@ -52,6 +56,10 @@ Autenticação por característica física ou comportamental (impressão digital
 ## CAB
 
 *Change Advisory Board* (comitê consultivo de mudanças). Grupo que avalia e aprova mudanças relevantes, considerando [impacto](#impacto), [risco](#risco) e recursos. Veja [visão geral do gerenciamento de mudanças](../fundamentos/mudancas-visao-geral/).
+
+## Certificado digital
+
+Documento eletrônico (padrão X.509) que liga uma **[chave pública](#chave-pública-e-chave-privada)** a uma identidade e é **assinado por uma [AC](#autoridade-certificadora-ac)**. Veja [PKI e certificados](../fundamentos/cripto-pki-certificados/).
 
 ## Chave pública e chave privada
 
@@ -84,6 +92,18 @@ Registro organizado de cada alteração (quem, quando e o quê) em arquivos, có
 ## Criptografia
 
 Transformação de um dado legível em ilegível, por meio de algoritmo e chave. Só quem tem a chave correta consegue desfazer. Protege a **[confidencialidade](#confidencialidade)**.
+
+## Criptografia simétrica e assimétrica
+
+Na **simétrica**, uma mesma chave cifra e decifra (rápida, mas exige entregar a chave com segurança). Na **assimétrica**, há um par de [chaves pública e privada](#chave-pública-e-chave-privada) (resolve a entrega, porém é mais lenta). Na prática, usam-se as duas em modelo híbrido. Veja [fundamentos da criptografia](../fundamentos/cripto-fundamentos/).
+
+## CRL e OCSP
+
+Mecanismos de **revogação** de certificados. A **CRL** é uma lista assinada de certificados revogados. O **OCSP** é uma consulta em tempo real ao status de um certificado. Veja [PKI e certificados](../fundamentos/cripto-pki-certificados/).
+
+## CSR
+
+*Certificate Signing Request*. Pedido de [certificado](#certificado-digital) enviado à AC, com a **[chave pública](#chave-pública-e-chave-privada)** e a identificação do solicitante. A chave privada não vai junto. Veja [PKI e certificados](../fundamentos/cripto-pki-certificados/).
 
 ## DAC
 
@@ -133,6 +153,10 @@ Equipamento ou software que filtra o tráfego de rede conforme regras. É um con
 
 Função que transforma qualquer conteúdo em um resumo de tamanho fixo. Mudar um único caractere altera o resumo por completo, e o caminho inverso não é viável. Serve para verificar **[integridade](#integridade)**, não para ocultar dados.
 
+## HSM
+
+*Hardware Security Module*. Equipamento resistente a violação que gera e guarda chaves e executa operações criptográficas sem expô-las. Protege, por exemplo, a chave raiz de uma AC. Veja [gestão de chaves](../fundamentos/cripto-gestao-chaves/).
+
 ## IDS e IPS
 
 *Intrusion Detection System* **detecta** e alerta. *Intrusion Prevention System* detecta e **bloqueia**, pois fica no caminho do tráfego.
@@ -156,6 +180,10 @@ Garantia de que a informação é exata e só muda por quem tem autorização. S
 ## Janela de manutenção
 
 Período previamente combinado, geralmente de baixo uso, para executar mudanças com o menor [impacto](#impacto) possível. Veja [o processo de mudança](../fundamentos/mudancas-processo/).
+
+## Key escrow (custódia de chaves)
+
+Guarda de uma cópia da chave com um **terceiro de confiança**, para recuperação em caso de perda ou exigência legal. Torna-se um alvo de alto valor. Veja [gestão de chaves](../fundamentos/cripto-gestao-chaves/).
 
 ## Lista de permissão e lista de negação
 
@@ -201,6 +229,10 @@ Qualquer alteração em um sistema, configuração, processo ou documento. Veja 
 
 Correção publicada pelo fabricante para uma falha ou [vulnerabilidade](#vulnerabilidade).
 
+## PKI
+
+*Public Key Infrastructure*. Conjunto de pessoas, políticas, hardware e software que emite, distribui, usa e revoga [certificados digitais](#certificado-digital). Não é o mesmo que a [criptografia](#criptografia) de [chave pública](#chave-pública-e-chave-privada), que é só a matemática. Veja [PKI e certificados](../fundamentos/cripto-pki-certificados/).
+
 ## Plano de retorno (backout)
 
 Procedimento documentado para **desfazer** uma mudança e voltar ao estado anterior se algo der errado, também chamado de *rollback*. Não é o mesmo que [backup](#backup). Veja [o processo de mudança](../fundamentos/mudancas-processo/).
@@ -237,6 +269,10 @@ Duplicação de componentes críticos (discos, servidores, links) para que a fal
 
 Possibilidade de uma [ameaça](#ameaça) explorar uma [vulnerabilidade](#vulnerabilidade) e causar [impacto](#impacto). Depende da probabilidade e da gravidade. Veja [o que é segurança da informação](../fundamentos/o-que-e-seguranca-da-informacao/).
 
+## Salt
+
+Valor **aleatório e único** por senha, misturado a ela antes do [hash](#hash). Faz senhas iguais gerarem hashes diferentes e inutiliza as *rainbow tables*. Não é segredo. Veja [hash, salting e ofuscação](../fundamentos/cripto-hash-salting-ofuscacao/).
+
 ## Segregação de funções
 
 Divisão de tarefas críticas entre pessoas diferentes, para que ninguém execute sozinho todas as etapas de uma operação sensível. Veja [menor privilégio](../fundamentos/menor-privilegio/).
@@ -264,6 +300,10 @@ Teste que confirma que **o que já funcionava continua funcionando** depois de u
 ## Token
 
 Dispositivo ou aplicativo que gera códigos de uso único. É o fator "algo que você tem". Veja [AAA](../fundamentos/aaa/).
+
+## TPM
+
+*Trusted Platform Module*. Chip dedicado na placa-mãe que guarda chaves e apoia o BitLocker, o *secure boot* e o Windows Hello. Veja [gestão de chaves](../fundamentos/cripto-gestao-chaves/).
 
 ## Trilha de auditoria
 

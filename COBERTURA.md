@@ -72,23 +72,23 @@ Todas preenchidas em 20/12/2026, exceto os estudos de caso, que dependem de font
 
 ## 1.3 Soluções criptográficas
 
-Nenhuma página criada. Tópicos do guia da Dion a cobrir (conferir com o PDF da CompTIA, que lista PKI, certificados, criptografia, assinatura digital, *salting*, hash e ofuscação):
+Sete páginas criadas (20/12/2026). Tópicos do guia da Dion a cobrir (conferir com o PDF da CompTIA, que lista PKI, certificados, criptografia, assinatura digital, *salting*, hash e ofuscação):
 
 | Tópico | Situação |
 |---|---|
-| Criptografia simétrica × assimétrica | ⬜ |
-| Algoritmos de criptografia e tamanho de chave | ⬜ |
-| Níveis de criptografia (disco, partição, arquivo, volume, banco, registro) | ⬜ |
-| *Hashing* e *salting* | ⬜ |
-| Infraestrutura de chaves públicas (PKI) | ⬜ |
-| Autoridades certificadoras | ⬜ |
-| Certificados digitais (CSR, curinga, autoassinado, CRL, OCSP) | ⬜ |
-| Ciclo de vida do certificado | ⬜ |
-| Assinaturas digitais | ⬜ |
-| Gestão de chaves (custódia de chaves) | ⬜ |
-| Criptografia em trânsito e troca de chaves | ⬜ |
-| Ferramentas criptográficas | ⬜ |
-| Ofuscação | ⬜ |
+| Criptografia simétrica × assimétrica | ✅ |
+| Algoritmos de criptografia e tamanho de chave | ✅ |
+| Níveis de criptografia (disco, partição, arquivo, volume, banco, registro) | ✅ |
+| *Hashing* e *salting* | ✅ |
+| Infraestrutura de chaves públicas (PKI) | ✅ |
+| Autoridades certificadoras | ✅ |
+| Certificados digitais (CSR, curinga, autoassinado, CRL, OCSP) | ✅ |
+| Ciclo de vida do certificado | ✅ |
+| Assinaturas digitais | ✅ |
+| Gestão de chaves (custódia de chaves) | ✅ |
+| Criptografia em trânsito e troca de chaves | ✅ |
+| Ferramentas criptográficas | ✅ |
+| Ofuscação | ✅ |
 
 ## Domínios 2 a 5
 

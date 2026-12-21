@@ -1,0 +1,157 @@
+---
+title: Assinatura digital
+description: Como a assinatura digital combina hash e criptografia assimétrica para dar integridade, autenticidade e não repúdio, e como ela difere da assinatura eletrônica.
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Referencias from '../../../components/Referencias.astro';
+import Teste from '../../../components/Teste.astro';
+import DiagramaAssinatura from '../../../components/DiagramaAssinatura.astro';
+
+<Foco objetivo="1.3" item="Digital signatures" concursos="Assina com a chave privada, verifica com a pública; integridade, autenticidade e não repúdio; não dá sigilo; ICP-Brasil" />
+
+<Caixa tipo="resumo">
+
+- A [assinatura digital](../../glossario/#assinatura-digital) prova **quem** assinou ([autenticidade](../../glossario/#autenticidade)), que **nada mudou** ([integridade](../../glossario/#integridade)) e que o autor **não pode negar** (não repúdio).
+- Ela combina um **[hash](../../glossario/#hash)** do documento com a **[chave privada](../../glossario/#chave-pública-e-chave-privada)** do signatário.
+- **Assina-se com a chave privada** e **verifica-se com a pública**.
+- Ela **não cifra** o documento: não dá [confidencialidade](../../glossario/#confidencialidade).
+- Depende de **certificados** ([PKI](../../glossario/#pki)) para saber que a chave pública é mesmo de quem diz ser.
+
+</Caixa>
+
+## 1. O que a assinatura digital garante
+
+| Propriedade | O que significa | Como é obtida |
+|---|---|---|
+| **Autenticidade** | O documento veio de quem diz ter assinado | Só a chave privada do signatário produz aquela assinatura |
+| **Integridade** | O documento não foi alterado depois | Qualquer mudança altera o hash e a verificação falha |
+| **Não repúdio** | O signatário não pode negar a autoria | A chave privada é só dele |
+
+<Caixa tipo="analogia">
+
+É uma **assinatura com firma reconhecida e lacre**. A firma diz quem assinou, e o lacre denuncia qualquer alteração depois. A diferença é que, aqui, o "lacre" é matemático e muito mais difícil de forjar.
+
+</Caixa>
+
+## 2. Como funciona
+
+<DiagramaAssinatura />
+
+**Para assinar:**
+1. Calcula-se o **hash** da mensagem (por exemplo, SHA-256).
+2. **Cifra-se o hash** com a **chave privada** do remetente. Esse resultado é a assinatura.
+3. A assinatura é anexada à mensagem.
+
+**Para verificar:**
+1. O destinatário calcula o hash da mensagem recebida.
+2. **Decifra a assinatura** com a **chave pública** do remetente e obtém o hash original.
+3. **Compara** os dois. Iguais: válida. Diferentes: a mensagem foi alterada ou a assinatura não é dessa pessoa.
+
+Por que assinar o **hash** em vez do documento inteiro? Porque a [criptografia assimétrica](../../glossario/#criptografia-simétrica-e-assimétrica) é lenta. O hash tem tamanho pequeno e fixo, e qualquer mudança no documento muda o hash.
+
+### A direção das chaves
+
+| | Confidencialidade | Assinatura digital |
+|---|---|---|
+| **Cifra com** | Chave **pública do destinatário** | Chave **privada do remetente** |
+| **Quem consegue desfazer** | Só o destinatário (chave privada dele) | **Qualquer pessoa** (chave pública do remetente) |
+| **Objetivo** | Esconder o conteúdo | Provar autoria e integridade |
+
+<Caixa tipo="pegadinha">
+
+**Assinar não é cifrar a mensagem.** O conteúdo segue legível. Para ter também sigilo, é preciso cifrar a mensagem **além** de assiná-la (por exemplo, com a chave pública do destinatário).
+
+</Caixa>
+
+## 3. Por que a assinatura precisa de PKI
+
+A verificação usa a chave pública do remetente. Mas como ter certeza de que **aquela chave pública é mesmo dele**? Sem isso, um impostor poderia gerar um par de chaves, divulgar a pública dizendo ser outra pessoa e assinar em nome dela.
+
+A solução é o **[certificado digital](../cripto-pki-certificados/)**: uma [autoridade certificadora](../../glossario/#autoridade-certificadora-ac) de confiança assina o vínculo entre a chave pública e a identidade do dono.
+
+## 4. Algoritmos de assinatura
+
+| Algoritmo | Observação |
+|---|---|
+| **RSA** | O mais difundido para assinaturas |
+| **DSA** | Padrão do governo dos EUA (parte do *Digital Signature Standard*) |
+| **ECDSA** | Versão com curvas elípticas: chaves menores, bom para celulares e cartões |
+| **EdDSA** (Ed25519) | Mais recente, rápido e usado em SSH e no TLS 1.3 |
+
+## 5. Assinatura digital × assinatura eletrônica
+
+| | Assinatura **digital** | Assinatura **eletrônica** |
+|---|---|---|
+| **O que é** | Mecanismo **criptográfico** (hash + chave assimétrica) | **Qualquer** marca eletrônica de concordância |
+| **Exemplos** | Documento assinado com certificado ICP-Brasil | Digitar o nome, marcar "li e aceito", rabiscar na tela |
+| **Garantia** | Verificável matematicamente | Depende do contexto e de outras provas |
+
+<Caixa tipo="exemplo">
+
+Você marca "li e aceito os termos" em um aplicativo: é uma assinatura **eletrônica**. Você assina um contrato em PDF usando seu **[certificado digital](../../glossario/#certificado-digital)** em [token](../../glossario/#token) ou nuvem: é uma assinatura **digital**, verificável por qualquer pessoa com o certificado da autoridade.
+
+</Caixa>
+
+### No Brasil
+
+No Brasil, a **ICP-Brasil**, criada pela Medida Provisória 2.200-2/2001, define a infraestrutura oficial de chaves públicas. Documentos assinados com certificado ICP-Brasil têm presunção legal de autenticidade. A **Lei 14.063/2020** trata dos níveis de assinatura eletrônica nas relações com entes públicos: simples, avançada e qualificada (esta última é a que usa certificado ICP-Brasil). Para concursos, vale conhecer essa classificação.
+
+## 6. Pegadinhas
+
+<Caixa tipo="pegadinha">
+
+- **Assina-se com a chave privada; verifica-se com a pública.** A inversão é o erro mais cobrado.
+- **Assinatura digital não garante sigilo.**
+- **Digital ≠ eletrônica.** Toda assinatura digital é eletrônica, mas nem toda eletrônica é digital.
+- **Sem certificado, não há prova de identidade.** A assinatura prova que *aquela chave* assinou, e o certificado vincula a chave à pessoa.
+- **Não repúdio depende de a chave privada ser realmente só do dono.** Se ela vazou, a garantia cai.
+
+</Caixa>
+
+<Caixa tipo="prova">
+
+Questão pede **integridade + autenticidade + não repúdio**: **assinatura digital**. Se perguntar qual chave **assina**: **privada do remetente**. Qual **verifica**: **pública do remetente**. Se mencionar **sigilo** como garantia da assinatura, está errado.
+
+</Caixa>
+
+## 7. Como isso se liga
+
+- Usa o [hash](../cripto-hash-salting-ofuscacao/) e a [criptografia assimétrica](../cripto-fundamentos/).
+- Sustenta o [não repúdio](../nao-repudio/) da tríade e da tabela de [AAA](../aaa/).
+- Só é confiável com [certificados e PKI](../cripto-pki-certificados/).
+
+## 8. Teste rápido
+
+<Teste pergunta="Qual chave o remetente usa para assinar um documento?">
+
+A **sua chave privada**. Qualquer pessoa verifica com a chave pública correspondente.
+
+</Teste>
+
+<Teste pergunta="Uma assinatura digital protege o conteúdo contra leitura por terceiros?">
+
+**Não.** Ela garante autoria e integridade. Para sigilo é preciso cifrar o conteúdo.
+
+</Teste>
+
+<Teste pergunta="Por que se assina o hash e não o documento inteiro?">
+
+Porque a [criptografia](../../glossario/#criptografia) assimétrica é lenta e o hash é pequeno, fixo e muda se o documento mudar.
+
+</Teste>
+
+<Referencias
+	videos={[
+		{
+			titulo: 'Professor Messer — Hashing and Digital Signatures (SY0-701, objetivo 1.4)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/hashing-and-digital-signatures-sy0-701/',
+			nota: 'em inglês',
+		},
+	]}
+	links={[
+		{ titulo: 'NIST FIPS 186-5 — Digital Signature Standard (DSS)', url: 'https://csrc.nist.gov/pubs/fips/186-5/final' },
+		{ titulo: 'ITI — Instituto Nacional de Tecnologia da Informação (ICP-Brasil)', url: 'https://www.gov.br/iti/pt-br' },
+	]}
+/>
