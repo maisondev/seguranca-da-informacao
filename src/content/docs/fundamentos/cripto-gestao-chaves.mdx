@@ -5,10 +5,13 @@ description: "O ciclo de vida das chaves, a custódia (key escrow) e as ferramen
 
 import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
+import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
 import Teste from '../../../components/Teste.astro';
 
 <Foco objetivo="1.3" item="PKI: Key escrow; Tools" concursos="Guardar a chave é mais importante que o algoritmo; TPM × HSM; custódia de chaves" />
+
+<Video url="https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/encrypting-data-sy0-801/" nota="Vídeo do SY0-801 (V8)." />
 
 <Caixa tipo="resumo">
 
@@ -136,9 +139,14 @@ Periodicamente e **imediatamente** após qualquer suspeita de comprometimento.
 <Referencias
 	videos={[
 		{
-			titulo: 'Professor Messer — Encrypting Data (SY0-701, objetivo 1.4)',
-			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/encrypting-data-sy0-701/',
-			nota: 'em inglês; cobre TPM, HSM e enclave',
+			titulo: 'Professor Messer — Encrypting Data (SY0-801)',
+			url: 'https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/encrypting-data-sy0-801/',
+			nota: 'em inglês; vídeo do SY0-801 (V8)',
+		},
+		{
+			titulo: 'Blue Team Academy — Tudo o que você precisa saber sobre módulo de segurança em hardware',
+			url: 'https://www.youtube.com/watch?v=9h8pCX0gKkI',
+			nota: 'em português; foco em HSM',
 		},
 	]}
 	links={[

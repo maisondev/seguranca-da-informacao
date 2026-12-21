@@ -7,8 +7,10 @@ interface Props {
 	item?: string;
 	/** Texto curto sobre o foco em concursos. */
 	concursos: string;
+	/** Tema EXTRA (fora do exame): objetivo oficial em que ele foi encaixado, ex.: "1.1". */
+	encaixe?: string;
 }
-const { objetivo, item, concursos } = Astro.props;
+const { objetivo, item, concursos, encaixe } = Astro.props;
 ---
 
 <div class="foco">
@@ -21,7 +23,7 @@ const { objetivo, item, concursos } = Astro.props;
 				</span>
 			) : (
 				<span>
-					<strong>Complemento</strong>: fora dos objetivos oficiais{item ? ` (${item})` : ''}
+					<span class="foco-extra">Extra</span> fora dos objetivos oficiais{encaixe ? <>, encaixado no objetivo <strong>{encaixe}</strong></> : ''}{item ? <>: <em>{item}</em></> : ''}
 				</span>
 			)
 		}

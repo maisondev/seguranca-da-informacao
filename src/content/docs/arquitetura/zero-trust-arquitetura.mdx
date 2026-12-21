@@ -5,10 +5,13 @@ description: "Os três pilares do Zero Trust na prática: autenticação do usu�
 
 import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
+import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
 import Teste from '../../../components/Teste.astro';
 
 <Foco objetivo="3.2" item="Zero Trust architecture: User authentication, Device management (Health, Inventory), Application access control" concursos="Nunca confie, sempre verifique; três pilares (usuário, dispositivo, aplicação); ZTNA substitui a VPN; é uma jornada, não um produto" />
+
+<Video url="https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/zero-trust-sy0-801/" nota="Vídeo do SY0-801 (V8)." />
 
 <Caixa tipo="resumo">
 
@@ -123,9 +126,14 @@ SO **atualizado**, disco **criptografado**, **EDR** ativo e ausência de **jailb
 <Referencias
 	videos={[
 		{
-			titulo: 'Professor Messer — Zero Trust (SY0-701)',
-			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/zero-trust-sy0-701/',
-			nota: 'em inglês; vídeo do SY0-701, teoria equivalente',
+			titulo: 'Professor Messer — Zero Trust (SY0-801)',
+			url: 'https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/zero-trust-sy0-801/',
+			nota: 'em inglês; vídeo do SY0-801 (V8)',
+		},
+		{
+			titulo: 'Faculdade Infnet — Zero Trust: implementando segurança de perímetro zero nas organizações',
+			url: 'https://www.youtube.com/watch?v=5ur5-LBDCj8',
+			nota: 'em português',
 		},
 	]}
 	links={[

@@ -3201,25 +3201,31 @@ export const DOMINIOS = [
       "f": [
        {
         "t": "Provisionamento de usuários",
-        "en": "User provisioning"
+        "en": "User provisioning",
+        "p": "operacoes/automacao-orquestracao"
        },
        {
         "t": "Provisionamento de recursos",
-        "en": "Resource provisioning"
+        "en": "Resource provisioning",
+        "p": "operacoes/automacao-orquestracao"
        },
        {
         "t": "Gerenciamento do estado desejado",
-        "en": "Desired state management"
+        "en": "Desired state management",
+        "p": "operacoes/automacao-orquestracao"
        },
        {
         "t": "Detecção de anomalias",
-        "en": "Anomaly detection"
+        "en": "Anomaly detection",
+        "p": "operacoes/automacao-orquestracao"
        },
        {
         "t": "Gerenciamento de chamados (tickets)",
-        "en": "Ticket management"
+        "en": "Ticket management",
+        "p": "operacoes/automacao-orquestracao"
        }
-      ]
+      ],
+      "p": "operacoes/automacao-orquestracao"
      },
      {
       "t": "Considerações",
@@ -3227,33 +3233,41 @@ export const DOMINIOS = [
       "f": [
        {
         "t": "Barreiras de proteção (guardrails)",
-        "en": "Guardrails"
+        "en": "Guardrails",
+        "p": "operacoes/automacao-orquestracao"
        },
        {
         "t": "Lógica de automação",
-        "en": "Automation logic"
+        "en": "Automation logic",
+        "p": "operacoes/automacao-orquestracao"
        },
        {
         "t": "Engenharia de processos",
-        "en": "Process engineering"
+        "en": "Process engineering",
+        "p": "operacoes/automacao-orquestracao"
        },
        {
         "t": "Complexidade",
-        "en": "Complexity"
+        "en": "Complexity",
+        "p": "operacoes/automacao-orquestracao"
        },
        {
         "t": "Financeiro",
-        "en": "Financial"
+        "en": "Financial",
+        "p": "operacoes/automacao-orquestracao"
        },
        {
         "t": "Riscos do processo",
-        "en": "Process risks"
+        "en": "Process risks",
+        "p": "operacoes/automacao-orquestracao"
        },
        {
         "t": "Implantação",
-        "en": "Deployment"
+        "en": "Deployment",
+        "p": "operacoes/automacao-orquestracao"
        }
-      ]
+      ],
+      "p": "operacoes/automacao-orquestracao"
      },
      {
       "t": "Inteligência artificial (IA)",
@@ -3265,22 +3279,28 @@ export const DOMINIOS = [
         "f": [
          {
           "t": "Agêntica (agentes autônomos)",
-          "en": "Agentic"
+          "en": "Agentic",
+          "p": "operacoes/automacao-orquestracao"
          },
          {
-          "t": "Chatbot"
+          "t": "Chatbot",
+          "p": "operacoes/automacao-orquestracao"
          },
          {
           "t": "Análise preditiva",
-          "en": "Predictive analysis"
+          "en": "Predictive analysis",
+          "p": "operacoes/automacao-orquestracao"
          },
          {
           "t": "Linhas de base ampliadas por IA",
-          "en": "AI-augmented baselines"
+          "en": "AI-augmented baselines",
+          "p": "operacoes/automacao-orquestracao"
          }
-        ]
+        ],
+        "p": "operacoes/automacao-orquestracao"
        }
-      ]
+      ],
+      "p": "operacoes/automacao-orquestracao"
      },
      {
       "t": "Resultados esperados",
@@ -3288,29 +3308,36 @@ export const DOMINIOS = [
       "f": [
        {
         "t": "Eficiência e economia de tempo",
-        "en": "Efficiency/time saving"
+        "en": "Efficiency/time saving",
+        "p": "operacoes/automacao-orquestracao"
        },
        {
         "t": "Aplicação de linhas de base",
-        "en": "Enforcing baselines"
+        "en": "Enforcing baselines",
+        "p": "operacoes/automacao-orquestracao"
        },
        {
         "t": "Melhorias contínuas",
-        "en": "Continuous improvements"
+        "en": "Continuous improvements",
+        "p": "operacoes/automacao-orquestracao"
        },
        {
         "t": "Ganhos de produtividade",
-        "en": "Productivity improvements"
+        "en": "Productivity improvements",
+        "p": "operacoes/automacao-orquestracao"
        },
        {
         "t": "Menos indisponibilidade",
-        "en": "Reduced downtime"
+        "en": "Reduced downtime",
+        "p": "operacoes/automacao-orquestracao"
        },
        {
         "t": "Mais proatividade",
-        "en": "Increased proactivity"
+        "en": "Increased proactivity",
+        "p": "operacoes/automacao-orquestracao"
        }
-      ]
+      ],
+      "p": "operacoes/automacao-orquestracao"
      },
      {
       "t": "SecOps (operações de segurança)",
@@ -3318,9 +3345,11 @@ export const DOMINIOS = [
       "f": [
        {
         "t": "Integração e entrega contínuas (CI/CD)",
-        "en": "Continuous integration and continuous deployment (CI/CD)"
+        "en": "Continuous integration and continuous deployment (CI/CD)",
+        "p": "operacoes/automacao-orquestracao"
        }
-      ]
+      ],
+      "p": "operacoes/automacao-orquestracao"
      },
      {
       "t": "Fluxos de trabalho",
@@ -3328,13 +3357,16 @@ export const DOMINIOS = [
       "f": [
        {
         "t": "Automação",
-        "en": "Automation"
+        "en": "Automation",
+        "p": "operacoes/automacao-orquestracao"
        },
        {
         "t": "Integrações",
-        "en": "Integrations"
+        "en": "Integrations",
+        "p": "operacoes/automacao-orquestracao"
        }
-      ]
+      ],
+      "p": "operacoes/automacao-orquestracao"
      }
     ]
    },

@@ -419,3 +419,11 @@ Avaliação franca do que foi construído hoje (domínio 2 completo, player de v
 - [ ] Casos citados do guia sem fonte primária: Target (alertas ignorados), Uber (fadiga de MFA, 2022), LastPass (2022), Okta (2022/2023), Equifax (2017).
 - [ ] Diretrizes NIST SP 800-63B: conferir a revisão vigente (rev. 4) para os valores de comprimento mínimo.
 - [ ] Bug do dia: a sidebar tinha o domínio 4 antes do 3; corrigido.
+
+### Itens a validar do objetivo 4.6 e ajustes de 21/12/2026
+- [ ] Casos do guia sem fonte primária: CrowdStrike (julho de 2024), Codecov, SolarWinds e CircleCI (como alvos de *pipeline*). Exemplos de ferramentas (SOAR, IGA, SAST/DAST/SCA) mudam de dono e nome; revisar de tempos em tempos.
+- [ ] Vídeo do 4.6 é do SY0-701 (`scripting-and-automation`); não achei equivalente do SY0-801 na página do curso. Reconferir quando o Messer publicar.
+- [ ] Regra de vídeos: quando o Messer não tiver o tema, usar a melhor referência com áudio em português (faixa dublada ou vídeo nativo). Varrer as páginas sem `<Video>` (ameacas/ia-*, vulnerabilidades-*, vetores-navegador-*, zero-trust-arquitetura, menor-privilegio, hexagrama, cripto-gestao-chaves, o-que-e-seguranca-da-informacao).
+- [x] Defesa em profundidade ganhou o vídeo do Messer (SY0-801) e passou a ser a primeira aula do 1.1, como no sumário de objetivos.
+- [x] Barra de progresso de leitura adicionada (script no `<head>` + CSS).
+- [x] Faixa `Foco` desalinhada: o Starlight aplicava margem ao segundo bloco.

@@ -1,6 +1,93 @@
-// Vídeos do Professor Messer (YouTube) usados no site. Os IDs foram extraídos da própria página do Messer e confirmados no oEmbed do YouTube.
+// Vídeos (YouTube) usados no site: do Professor Messer e, quando ele não cobre o tema, de canais com áudio em português (campo `canal`). Os IDs foram extraídos da própria página do Messer e confirmados no oEmbed do YouTube.
 // Chave = URL da página do Messer (a mesma usada em <Referencias>).
 export const VIDEOS = {
+ "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/the-cia-triad-sy0-801/": {
+  "id": "dtxmcv1lBKk",
+  "titulo": "The CIA Triad"
+ },
+ "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/zero-trust-sy0-801/": {
+  "id": "JQo9OBdKJsw",
+  "titulo": "Zero Trust"
+ },
+ "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/encrypting-data-sy0-801/": {
+  "id": "dx_UYePRdZY",
+  "titulo": "Encrypting Data"
+ },
+ "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/browser-threat-vectors-sy0-801/": {
+  "id": "DTY3wIrdZXc",
+  "titulo": "Browser Threat Vectors"
+ },
+ "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/network-threat-vectors-sy0-801/": {
+  "id": "5LdDHYU7oh4",
+  "titulo": "Network Threat Vectors"
+ },
+ "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/remote-access-threat-vectors-sy0-801/": {
+  "id": "P7EZIszP2Vs",
+  "titulo": "Remote Access Threat Vectors"
+ },
+ "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/endpoint-threat-vectors-sy0-801/": {
+  "id": "G6XFkjAYriY",
+  "titulo": "Endpoint Threat Vectors"
+ },
+ "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/operating-system-vulnerabilities-sy0-701/": {
+  "id": "narir8qpGq8",
+  "titulo": "Operating System Vulnerabilities"
+ },
+ "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/zero-day-vulnerabilities-sy0-701/": {
+  "id": "FDFxGLnZtoY",
+  "titulo": "Zero-day Vulnerabilities"
+ },
+ "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/misconfiguration-vulnerabilities-sy0-701/": {
+  "id": "NBKzlUqzVmE",
+  "titulo": "Misconfiguration Vulnerabilities"
+ },
+ "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/mobile-device-vulnerabilities-sy0-701/": {
+  "id": "DRfAwwdzYpU",
+  "titulo": "Mobile Device Vulnerabilities"
+ },
+ "https://www.youtube.com/watch?v=eHD7RzgKXiY": {
+  "id": "eHD7RzgKXiY",
+  "titulo": "Aula 2/15: Segurança da Informação, conceitos fundamentais",
+  "canal": "Horácio Ribeiro"
+ },
+ "https://www.youtube.com/watch?v=PRQBKgpEZcg": {
+  "id": "PRQBKgpEZcg",
+  "titulo": "CIS Controls v8, Controle 06: controle de acesso, privilégio mínimo e MFA",
+  "canal": "Cyber Shield Brasil"
+ },
+ "https://www.youtube.com/watch?v=XgqG8i2vitE": {
+  "id": "XgqG8i2vitE",
+  "titulo": "Riscos de segurança e privacidade para empresas ao usar IA",
+  "canal": "ESET BR"
+ },
+ "https://www.youtube.com/watch?v=JENUuD1RjoE": {
+  "id": "JENUuD1RjoE",
+  "titulo": "Prompt Injection: entenda o ataque e a remediação",
+  "canal": "Guardsi Cybersecurity"
+ },
+ "https://www.youtube.com/watch?v=jEDm2w_3BVY": {
+  "id": "jEDm2w_3BVY",
+  "titulo": "Por que você deveria parar de usar MD5",
+  "canal": "Engenharia Reversa"
+ },
+ "https://www.youtube.com/watch?v=oSIEprYfpGE": {
+  "id": "oSIEprYfpGE",
+  "titulo": "Ataque Evil Twin: o que é e como se proteger",
+  "canal": "Engenharia Detalhada"
+ },
+ "https://www.youtube.com/watch?v=N9mCeStkK0I": {
+  "id": "N9mCeStkK0I",
+  "titulo": "ME Explica: o que é shadow IT?",
+  "canal": "ManageEngine Brasil"
+ },
+ "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/scripting-and-automation-sy0-701/": {
+  "id": "R9ojg881dLs",
+  "titulo": "Scripting and Automation"
+ },
+ "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/defense-in-depth-sy0-801/": {
+  "id": "wBTMyD_lp_A",
+  "titulo": "Defense in Depth"
+ },
  "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/authentication-authorization-and-accounting-sy0-701/": {
   "id": "AhaZtj5P2a8",
   "titulo": "Authentication, Authorization, and Accounting"

@@ -1,0 +1,249 @@
+---
+title: "Automação e orquestração"
+description: "Casos de uso (provisionamento, estado desejado, anomalias, chamados), considerações, resultados esperados, SecOps e CI/CD, IA e fluxos de trabalho."
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Video from '../../../components/Video.astro';
+import Referencias from '../../../components/Referencias.astro';
+import Teste from '../../../components/Teste.astro';
+import DiagramaOrquestracao from '../../../components/DiagramaOrquestracao.astro';
+
+<Foco objetivo="4.6" item="Use cases of automation and scripting: User provisioning, Resource provisioning, Desired state management, Anomaly detection, Ticket management; Considerations: Guardrails, Automation logic, Process engineering, Complexity, Financial, Process risks, Deployment; AI: Capabilities (Agentic, Chatbot, Predictive analysis, AI-augmented baselines); Intended outcomes; SecOps: CI/CD; Workflows: Automation, Integrations" concursos="Automação = uma regra para um evento; orquestração = várias automações e ferramentas num fluxo (SOAR); os seis resultados esperados; as sete considerações, com guardrails em destaque; SAST × DAST × SCA; continuous delivery × deployment." />
+
+<Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/scripting-and-automation-sy0-701/" nota="Vídeo do SY0-701 (objetivo 4.7 de lá); a teoria é a mesma." />
+
+<Caixa tipo="resumo">
+
+- **Automação** executa uma tarefa com pouca ou nenhuma intervenção humana, em geral uma regra para um evento. **Orquestração** coordena várias automações, ferramentas e sistemas em um **fluxo maior**.
+- O fluxo se constrói com **automação** (o *quando isso, então aquilo*) mais **integrações** (APIs, *webhooks*, conectores). A categoria de ferramenta é o **[SOAR](../../glossario/#soar)**.
+- Automatizar traz ganhos, mas exige **barreiras de proteção**: uma regra ruim, rodando na velocidade da máquina, erra em escala.
+
+</Caixa>
+
+## 1. Automação × orquestração
+
+Um analista que, a cada alerta de *[phishing](../../glossario/#phishing)*, abre o e-mail, consulta a reputação do link, apaga a mensagem das caixas postais e registra um chamado repete as mesmas etapas centenas de vezes. Cada etapa isolada pode virar uma **automação**; ligar todas, de ponta a ponta, é **orquestração**.
+
+| | Automação | Orquestração |
+|---|---|---|
+| **O que faz** | Uma tarefa ou resposta, guiada por regra | Coordena várias tarefas, ferramentas e sistemas |
+| **Gatilho** | Um evento específico | Um fluxo com etapas, condições e aprovações |
+| **Exemplo** | Bloquear um IP quando o *[firewall](../../glossario/#firewall)* reporta varredura | Alerta do [SIEM](../../glossario/#siem), consulta de reputação, isolamento no [EDR](../../glossario/#edr-xdr-e-antivírus), chamado e aviso à equipe |
+| **Como lembrar** | A **peça** | A **orquestra** |
+
+<Caixa tipo="analogia">
+
+Uma **linha de montagem**: cada máquina faz uma operação (automação), e a esteira com o controle de qualidade que as liga em sequência é a orquestração.
+
+</Caixa>
+
+## 2. Fluxos de trabalho: automação e integrações
+
+Um ***workflow*** é uma **sequência definida de passos** que completa um processo: do alerta no [SIEM](../monitoramento-ferramentas-protocolos/) até o chamado fechado e o relatório gerado. Dois ingredientes o formam:
+
+- **Automação:** a regra *quando este gatilho ocorrer, execute esta ação*. Funciona melhor com regras claras, entradas previsíveis e resultado bem definido.
+- **Integrações:** a conexão que permite a duas ferramentas conversarem sozinhas, por **APIs**, ***webhooks*** ou conectores prontos. Sem elas, a automação só age dentro de uma única ferramenta.
+
+<DiagramaOrquestracao />
+
+Plataformas **[SOAR](../../glossario/#soar)** (*Security Orchestration, Automation and Response*), como Splunk SOAR, Tines, Torq e Microsoft Sentinel, oferecem editores visuais para montar esses fluxos e conectá-los a SIEM, [EDR](../../glossario/#edr), *firewall* e sistemas de chamados.
+
+Boas práticas ao montar um fluxo:
+
+- Todo passo tem **gatilho e ação claros**; regras vagas geram [ameaças](../../glossario/#ameaça) perdidas ou falsos positivos.
+- **Registre cada ação** da automação, para auditoria posterior.
+- **Teste em ambiente seguro** antes da produção: uma regra não testada pode isolar sistemas críticos e causar uma [indisponibilidade](../../glossario/#downtime).
+
+## 3. Casos de uso
+
+### Provisionamento de usuários
+
+Criar, alterar e desativar contas em todos os sistemas de que o empregado precisa. Feito à mão, é lento, sujeito a erro e deixa **[contas órfãs](../../glossario/#contas-órfãs)**. Automatizado, o ciclo de vida acompanha eventos do RH, que é a fonte autoritativa:
+
+| Evento | O que a automação faz |
+|---|---|
+| **Admissão** | Cria contas e permissões conforme o papel ([RBAC](../../glossario/#rbac)) |
+| **Mudança de função** | Ajusta as permissões e **remove o que deixou de ser necessário**, evitando o *[privilege creep](../../glossario/#privilege-creep)* |
+| **Desligamento** | Desativa todas as contas, idealmente no mesmo dia |
+
+Ferramentas de **[IGA](../../glossario/#scim-e-iga)** (governança e administração de identidades, como SailPoint, Saviynt e Microsoft Entra ID Governance) executam o trabalho, e o **SCIM** é o protocolo moderno com que o [provedor de identidade](../../glossario/#provedor-de-identidade-idp) empurra as mudanças para os aplicativos, sem integração sob medida para cada um. Detalhes do ciclo em [provisionamento e contas](../iam-provisionamento-contas/); revisões periódicas de acesso em [modelos de acesso e revisão](../iam-modelos-acesso-revisao/).
+
+### Provisionamento de recursos
+
+Criar sob demanda servidores, redes e armazenamento. A forma moderna é a **[infraestrutura como código](../../glossario/#infraestrutura-como-código-iac)**: um arquivo de texto declara a infraestrutura desejada, e a ferramenta (Terraform, CloudFormation, modelos ARM) chama a API da nuvem para criá-la. Como é texto, vai para o [controle de versão](../../glossario/#controle-de-versão): revisão, histórico e retorno ao estado anterior. Ver [IaC, microsserviços e OT](../../arquitetura/iac-microsservicos-ot/).
+
+Cuidados de segurança: segredos em um **gerenciador de segredos** (nunca no arquivo), **varredura do IaC** para achar configuração insegura antes de aplicar e controle rígido de **quem pode aplicar** mudanças.
+
+### Gerenciamento do estado desejado
+
+Declara-se **como o sistema deve estar** (o *estado desejado*) e a ferramenta o impõe continuamente. Quando o estado real se afasta do desejado, ocorre a **[deriva de configuração](../../glossario/#deriva-de-configuração-drift)** (*configuration drift*), por mudança manual, atualização que falhou ou atacante. Se alguém desativa o antivírus, a próxima execução da ferramenta o reativa.
+
+| Ferramenta | Característica |
+|---|---|
+| **Ansible** | Sem agente; *playbooks* em YAML; conecta por SSH ou WinRM |
+| **Puppet** | Cliente-servidor: agentes buscam um catálogo no servidor; comum em grandes empresas, com relatórios de conformidade |
+| **Chef** | Linguagem baseada em Ruby; *recipes* agrupadas em *cookbooks* |
+| **Terraform** | IaC que **cria os recursos de nuvem**; mesma filosofia declarativa |
+
+Como lembrar: **Ansible, Puppet e Chef configuram por dentro dos servidores**; **Terraform cria** os servidores e recursos. Costumam ser usados juntos. O **GitOps** leva a ideia adiante: o estado desejado vive em um repositório Git, e ferramentas como Argo CD ou Flux reconciliam o real com ele sem parar. Como a alteração é aplicada em toda parte, o próprio arquivo de configuração passa por revisão e aprovação.
+
+### Detecção de anomalias
+
+Identificar **desvios do comportamento normal** (o [*baseline*](../../glossario/#baseline)): viagem impossível, exfiltração incomum, movimento lateral, escalada de privilégio.
+
+- **Baseada em regras:** o analista escreve o que é anômalo. É precisa e auditável, mas só pega o que alguém previu e pede ajuste constante.
+- **Aprendizado de máquina:** o sistema aprende o normal pelo histórico e sinaliza o que destoa. Acha padrões difíceis de descrever em regra.
+- **[UEBA](../../glossario/#ueba)** (*User and Entity Behavior Analytics*) mantém perfis de comportamento de usuários e dispositivos, pontua o [risco](../../glossario/#risco) e pode agir (exigir nova autenticação, desativar a conta).
+
+Os dois enfoques se complementam. Cuidado com o equilíbrio entre **falsos positivos e negativos** e com a qualidade do *baseline*: um modelo treinado em ambiente já comprometido trata o ataque como normal. Ver [alertas e ajuste](../monitoramento-atividades/).
+
+### Gerenciamento de chamados
+
+Todo alerta e todo *phishing* reportado vira um **chamado** (*ticket*) em sistemas como ServiceNow, Jira Service Management e Freshdesk. A automação cobre quatro ações:
+
+| Ação | O que faz |
+|---|---|
+| **Criar** | Abre o chamado no ato do evento, com usuário, *host*, indicadores, horário e link do alerta |
+| **Priorizar** | Atribui severidade por regras ou aprendizado: malware em controlador de domínio passa à frente do de um quiosque |
+| **Atribuir** | Encaminha à equipe certa por categoria, severidade e escala de plantão, equilibrando a carga |
+| **Resolver** | Fecha o rotineiro (bloqueio de conta que se desfaz, falso positivo confirmado) |
+
+<Caixa tipo="pegadinha">
+
+A **resolução automática** só vale para casos de **alta confiança** e bem compreendidos, sempre com registro de tudo. Fechar sozinho um chamado que era ataque real é o pior erro possível aqui.
+
+</Caixa>
+
+## 4. Resultados esperados
+
+| Resultado | Em uma frase |
+|---|---|
+| **Eficiência e economia de tempo** | O que levava 30 minutos de um analista roda em segundos, 24 horas por dia |
+| **Aplicação de linhas de base** | Ansible, Puppet e Chef impõem padrões (como os CIS Benchmarks) e corrigem a deriva continuamente, sem esperar a auditoria |
+| **Melhorias contínuas** | Os dados dos fluxos realimentam e refinam regras e passos |
+| **Ganhos de produtividade** | Libera analistas do repetitivo para caça a ameaças e resposta a [incidentes](../../glossario/#incidente) |
+| **Menos indisponibilidade** | Reduz o tempo entre detecção e resposta ([MTTR](../../glossario/#mttr-e-mtbf)) e recria sistemas por IaC |
+| **Mais proatividade** | Caça, varredura e simulações de *phishing* contínuas, em vez de apenas reagir |
+
+## 5. Considerações antes de automatizar
+
+Automação não é varinha mágica: aplicada sem cuidado, cria mais problemas do que resolve. São sete pontos:
+
+| Consideração | O que significa |
+|---|---|
+| **Barreiras de proteção** (*guardrails*) | Limites que impedem dano quando algo dá errado: aprovação humana para ação de alto [impacto](../../glossario/#impacto), teto de *hosts* afetados por execução, exclusão de sistemas críticos |
+| **Lógica da automação** | As regras que decidem o quê e quando; lógica ruim na velocidade da máquina produz muitos erros rápido, então deve refletir como o negócio realmente funciona |
+| **Engenharia de processos** | Mapear, documentar e refinar o processo **antes** de automatizar; automatizar um processo quebrado só o faz quebrar mais depressa |
+| **Complexidade** | Cresce com o tempo e traz risco; prefira fluxos **simples e modulares** a um fluxo monolítico |
+| **Financeiro** | Licenças (SOAR, IGA, IaC) e as pessoas que constroem e mantêm os fluxos: exige análise de custo-benefício |
+| **Riscos do processo** | Avaliar o risco de cada fluxo, sobretudo de ações destrutivas ou irreversíveis (apagar um *host*, revogar um certificado) |
+| **Implantação** | Passar por desenvolvimento, teste e homologação antes da produção, com **[plano de retorno](../../glossario/#plano-de-retorno-backout)**, monitoramento e liberação em fases |
+
+<Caixa tipo="exemplo">
+
+A atualização defeituosa da **CrowdStrike**, em julho de 2024, é o exemplo citado no guia de estudo para mostrar o valor de **implantação em fases**, botão de desligamento e barreiras de proteção: uma mudança empurrada a todos de uma vez, sem testes, causa falha em cascata na escala da máquina.
+
+</Caixa>
+
+## 6. SecOps, CI/CD e DevSecOps
+
+***SecOps*** integra a segurança às operações de TI e ao desenvolvimento. Seu braço no ciclo de desenvolvimento é o **[DevSecOps](../../glossario/#cicd-e-devsecops)**: segurança em **todas** as etapas, com a automação fazendo o trabalho pesado, normalmente pelo *pipeline* de **CI/CD**.
+
+- **Integração contínua (CI):** desenvolvedores integram código ao repositório compartilhado várias vezes ao dia, com *build* e testes automáticos.
+- **Entrega contínua (*continuous delivery*):** o código passa automaticamente por teste e homologação, mas o **último passo para a produção exige aprovação humana**.
+- **Implantação contínua (*continuous deployment*):** igual à entrega, **sem** a aprovação final; vai sozinho à produção.
+
+Um *pipeline* com segurança embutida tem **portões automáticos** em cada etapa:
+
+| Portão | O que verifica | Exemplos |
+|---|---|---|
+| **Varredura de segredos** | Chaves de API, senhas e *[tokens](../../glossario/#token)* em cada *commit* (e pode revogar o vazado) | GitHub Advanced Security, GitGuardian, Trufflehog |
+| **[SAST](../../glossario/#sast-dast-e-sca)** | O **código-fonte**, sem executá-lo | Checkmarx, Veracode |
+| **DAST** | A **aplicação em execução**, por fora | Veracode, Burp, ZAP |
+| **SCA** | **Bibliotecas e [dependências](../../glossario/#dependência)** de terceiros | Snyk |
+| **Outros** | Imagens de contêiner, IaC e **assinatura de código** (contra ataques à [cadeia de suprimentos](../../glossario/#ataque-à-cadeia-de-suprimentos)) | Trivy, Aqua, Checkov, tfsec, Terrascan |
+
+Calibre os portões: se bloquearem mudanças de baixo risco, os desenvolvedores passarão a contorná-los. E lembre que o **próprio *pipeline* é um alvo de alto valor** (casos Codecov, SolarWinds e CircleCI, segundo o guia): deve ser endurecido, monitorado e **separado da produção**, com segredos injetados em tempo de execução por um gerenciador de segredos, não guardados na configuração. Ver também [aplicações e repositórios](../controles-aplicacao-email-so/) e [identificação de vulnerabilidades](../vulnerabilidades-identificacao-priorizacao/).
+
+## 7. Inteligência artificial na automação
+
+| Capacidade | O que é | Exemplo |
+|---|---|---|
+| **Agêntica** | Agente autônomo que **analisa e age**, às vezes sem que ninguém peça | Enriquecer um alerta e isolar o *host* sozinho |
+| ***Chatbot*** | Interface conversacional: o analista consulta e comanda em linguagem natural, sem dominar a linguagem de consulta | Pedir "mostre logins de fora do país nesta semana" |
+| **Análise preditiva** | Dados históricos e aprendizado de máquina para **prever** ameaças | Quais usuários mais caem em *phishing*; quais [vulnerabilidades](../../glossario/#vulnerabilidade) serão exploradas |
+| **Linhas de base ampliadas por IA** | O sistema **descobre e atualiza** o normal sozinho, em vez de limiares fixos | Plataformas UEBA |
+
+A IA pode **alucinar**, errar a classificação ou ser enganada por entradas adversariais (ver [riscos de uso](../../ameacas/ia-riscos-de-uso/) e [ataques ao modelo](../../ameacas/ia-ataques-ao-modelo/)). A resposta de prova que se repete: **ação de alto impacto passa por revisão humana, e tudo que a IA faz fica auditável**. Os atacantes também usam IA, e há implicações de privacidade e de regulação.
+
+<Caixa tipo="pegadinha">
+
+**Chatbot** facilita a consulta, mas não age sozinho; **agêntica** age. O risco do primeiro é a dependência excessiva do analista; o do segundo é a ação errada em escala.
+
+</Caixa>
+
+<Caixa tipo="prova">
+
+- **Automação** = uma regra para um evento; **orquestração** = vários passos e ferramentas; o **SOAR** entrega a orquestração.
+- Os **seis resultados:** eficiência, aplicação de linhas de base, melhoria contínua, produtividade, menos indisponibilidade, proatividade.
+- As **sete considerações:** *guardrails*, lógica, engenharia de processos, complexidade, financeiro, riscos do processo, implantação. O *guardrail* é o controle que limita o dano.
+- **Quatro ações de chamado:** criar, priorizar, atribuir e resolver. **IGA** e **SCIM** = provisionamento automático; o desligamento atrelado ao RH elimina contas órfãs.
+- **SAST** = código-fonte; **DAST** = aplicação rodando; **SCA** = dependências. **Entrega** contínua exige aprovação humana no fim; **implantação** contínua, não.
+- Nunca grave segredos em IaC, Git ou configuração de *pipeline*: use um gerenciador de segredos.
+
+</Caixa>
+
+## 8. Como isso se liga ao resto
+
+- A automação **consome** o que o [monitoramento](../monitoramento-ferramentas-protocolos/) produz e **executa** os *playbooks* da resposta a incidentes (objetivo 4.7, ainda sem página).
+- O provisionamento automático depende dos [modelos de acesso](../iam-modelos-acesso-revisao/); o estado desejado reforça o [hardening](../controles-acesso-hardening-sandbox/).
+- Toda automação tem de respeitar o [gerenciamento de mudanças](../../fundamentos/mudancas-processo/): fluxo novo é mudança.
+
+## 9. Teste rápido
+
+<Teste pergunta="Qual a diferença entre automação e orquestração?">
+
+**Automação** é uma tarefa guiada por regra para um evento; **orquestração** coordena várias automações e ferramentas em um fluxo maior, tipicamente em uma plataforma **SOAR**.
+
+</Teste>
+
+<Teste pergunta="Cite as sete considerações antes de automatizar e diga qual limita o dano de uma regra que falha.">
+
+Barreiras de proteção, lógica da automação, engenharia de processos, complexidade, financeiro, riscos do processo e implantação. As **barreiras de proteção** (*guardrails*) limitam o dano.
+
+</Teste>
+
+<Teste pergunta="Qual ferramenta cria os servidores na nuvem e quais configuram o que há dentro deles?">
+
+**Terraform** (IaC) cria os recursos; **Ansible, Puppet e Chef** impõem a configuração por dentro, e costumam ser usados juntos.
+
+</Teste>
+
+<Teste pergunta="Certo ou errado: na entrega contínua, o código vai à produção sem nenhuma aprovação humana.">
+
+**Errado.** Isso descreve a **implantação** contínua. Na **entrega** contínua, o último passo exige aprovação humana.
+
+</Teste>
+
+<Teste pergunta="O que SAST, DAST e SCA analisam?">
+
+**SAST:** o código-fonte. **DAST:** a aplicação em execução. **SCA:** bibliotecas e dependências de terceiros.
+
+</Teste>
+
+<Referencias
+	videos={[
+		{
+			titulo: 'Professor Messer — Scripting and Automation (SY0-701)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/scripting-and-automation-sy0-701/',
+			nota: 'em inglês; vídeo do SY0-701, teoria equivalente',
+		},
+	]}
+	links={[
+		{ titulo: 'NIST SP 800-218 — Secure Software Development Framework (SSDF)', url: 'https://csrc.nist.gov/pubs/sp/800/218/final' },
+		{ titulo: 'RFC 7644 — SCIM: protocolo', url: 'https://www.rfc-editor.org/rfc/rfc7644' },
+		{ titulo: 'Terraform — site oficial', url: 'https://www.terraform.io/' },
+	]}
+/>

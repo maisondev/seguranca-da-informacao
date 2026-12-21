@@ -5,10 +5,19 @@ description: "Extensões, JavaScript, cookies e tokens de sessão; dispositivos 
 
 import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
+import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
 import Teste from '../../../components/Teste.astro';
 
 <Foco objetivo="2.3" item="Browser-based: Extensions, JavaScript, Password managers, Cookies, Session tokens; Network-based: Infrastructure devices, Virtualized devices, Session keys; Remote access: Remote desktop, VNC, VPN; Endpoint-based: Mobile devices, Workstations, Servers, Tablets, Trusted devices, Built-in tools, Living-off-the-land tools" concursos="Roubo de cookie ou token contorna o MFA; não expor RDP à internet; reconhecer 'living off the land'" />
+
+<Video url="https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/browser-threat-vectors-sy0-801/" nota="Vídeo do SY0-801 (V8)." />
+
+<Video url="https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/network-threat-vectors-sy0-801/" nota="Vídeo do SY0-801 (V8)." />
+
+<Video url="https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/remote-access-threat-vectors-sy0-801/" nota="Vídeo do SY0-801 (V8)." />
+
+<Video url="https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/endpoint-threat-vectors-sy0-801/" nota="Vídeo do SY0-801 (V8)." />
 
 <Caixa tipo="resumo">
 
@@ -138,9 +147,26 @@ O **acesso de rede Zero Trust** (ZTNA), que dá acesso a **aplicações específ
 </Teste>
 
 <Referencias
-	videos={[]}
-	links={[
-		{ titulo: 'LOLBAS — Living Off The Land Binaries and Scripts', url: 'https://lolbas-project.github.io/' },
-		{ titulo: 'CISA — Ameaças e alertas cibernéticos', url: 'https://www.cisa.gov/topics/cyber-threats-and-advisories' },
+	videos={[
+		{
+			titulo: 'Professor Messer — Browser Threat Vectors (SY0-801)',
+			url: 'https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/browser-threat-vectors-sy0-801/',
+			nota: 'em inglês; vídeo do SY0-801 (V8)',
+		},
+		{
+			titulo: 'Professor Messer — Network Threat Vectors (SY0-801)',
+			url: 'https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/network-threat-vectors-sy0-801/',
+			nota: 'em inglês; vídeo do SY0-801 (V8)',
+		},
+		{
+			titulo: 'Professor Messer — Remote Access Threat Vectors (SY0-801)',
+			url: 'https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/remote-access-threat-vectors-sy0-801/',
+			nota: 'em inglês; vídeo do SY0-801 (V8)',
+		},
+		{
+			titulo: 'Professor Messer — Endpoint Threat Vectors (SY0-801)',
+			url: 'https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/endpoint-threat-vectors-sy0-801/',
+			nota: 'em inglês; vídeo do SY0-801 (V8)',
+		},
 	]}
 />

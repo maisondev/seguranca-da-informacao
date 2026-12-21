@@ -5,11 +5,14 @@ description: Proteger a informação em camadas independentes, para que a falha 
 
 import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
+import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
 import Teste from '../../../components/Teste.astro';
 import DiagramaDefesa from '../../../components/DiagramaDefesa.astro';
 
 <Foco objetivo="1.1" item="Defense in depth" concursos="Camadas independentes × controle único no perímetro" />
+
+<Video url="https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/defense-in-depth-sy0-801/" nota="Vídeo do SY0-801 (V8), o mesmo objetivo desta página." />
 
 <Caixa tipo="resumo">
 
@@ -30,6 +33,16 @@ O conceito vem da **estratégia militar**: em vez de uma única muralha, o defen
 Um **castelo medieval**: fosso, muralha externa, muralha interna, torre de vigia e, no centro, o cofre do tesouro. Quem passa pelo fosso ainda enfrenta a muralha. E uma **cebola**: para chegar ao centro, é preciso descascar camada por camada.
 
 </Caixa>
+
+### A definição do NIST
+
+O glossário do NIST (CSRC) define ***defense in depth*** (tradução livre) como uma **estratégia de segurança da informação que integra pessoas, tecnologia e capacidades de operação para criar barreiras variáveis em várias camadas** da organização.
+
+Dela saem três ideias que a prova costuma explorar:
+
+- **Pessoas, tecnologia e operações:** não basta comprar ferramentas. Treinamento, [políticas](../controles/) e processos também são camadas.
+- **Barreiras variáveis:** as camadas são **diferentes entre si**; repetir o mesmo controle muitas vezes não dá diversidade.
+- **Várias camadas da organização:** a proteção atravessa rede, sistemas, aplicações, dados e as pessoas, e não só o perímetro.
 
 ## 2. As camadas e seus controles
 
@@ -124,13 +137,27 @@ Porque o objetivo é evitar **pontos únicos de falha**, combinando controles t�
 <Referencias
 	videos={[
 		{
-			titulo: 'Professor Messer — curso Security+ SY0-801 (V8)',
-			url: 'https://www.professormesser.com/sy0-801-certification-course/',
-			nota: 'em inglês; página do curso completo, ainda sem vídeo verificado só sobre este tema',
+			titulo: 'Professor Messer — Defense in Depth (SY0-801)',
+			url: 'https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/defense-in-depth-sy0-801/',
+			nota: 'em inglês; vídeo do objetivo 1.1 da V8',
+		},
+		{
+			titulo: 'Viking CyberOps — Estratégia de Defesa em Profundidade para Segurança da Informação',
+			url: 'https://www.youtube.com/watch?v=payVjaCsnmc',
+			nota: 'em português; complemento ao vídeo do Messer',
+		},
+		{
+			titulo: 'Workshop SegInfo — Defesa em Profundidade e Monitoração (Ricardo Salvatore)',
+			url: 'https://www.youtube.com/watch?v=YCdaaftL06w',
+			nota: 'em português; palestra com visão gerencial',
 		},
 	]}
 	links={[
-		{ titulo: 'NIST — glossário: defense in depth', url: 'https://csrc.nist.gov/glossary/term/defense_in_depth' },
-		{ titulo: 'CompTIA — Security+ V8 e objetivos do exame', url: 'https://www.comptia.org/en-us/certifications/security/v8/' },
+		{ titulo: 'Serpro — Defesa em profundidade: a estratégia de múltiplas camadas contra as fraudes cibernéticas', url: 'https://www.serpro.gov.br/menu/noticias/noticias-2025/defesa-em-profundidade/', nota: 'em português; órgão público federal' },
+		{ titulo: 'WeLiveSecurity (ESET) — Defesa em profundidade: como implementar essa estratégia de cibersegurança', url: 'https://www.welivesecurity.com/br/2022/09/16/defesa-em-profundidade-como-implementar-essa-estrategia-de-ciberseguranca/', nota: 'em português; artigo de divulgação' },
+		{ titulo: 'NIST — glossário: defense in depth', url: 'https://csrc.nist.gov/glossary/term/defense_in_depth', nota: 'em inglês; definição oficial' },
+		{ titulo: 'NIST SP 800-53 Rev. 5 — Security and Privacy Controls', url: 'https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final', nota: 'em inglês' },
+		{ titulo: 'NIST SP 800-39 — Managing Information Security Risk', url: 'https://csrc.nist.gov/pubs/sp/800/39/final', nota: 'em inglês' },
+		{ titulo: 'CompTIA — Security+ V8 e objetivos do exame', url: 'https://www.comptia.org/en-us/certifications/security/v8/', nota: 'em inglês' },
 	]}
 />

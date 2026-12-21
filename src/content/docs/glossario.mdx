@@ -105,6 +105,10 @@ Documento eletrônico (padrão X.509) que liga uma **[chave pública](#chave-pú
 
 Par de chaves da [criptografia](#criptografia) assimétrica. O que uma chave cifra, só a outra decifra. A **privada** é secreta e fica com o dono. A **pública** pode ser distribuída.
 
+## CI/CD e DevSecOps
+
+**CI/CD** é a integração contínua mais a entrega ou implantação contínua de código. **DevSecOps** embute segurança em cada etapa desse *pipeline*. Na **entrega** contínua o último passo à produção exige aprovação humana; na **implantação** contínua, não. Veja [automação e orquestração](../operacoes/automacao-orquestracao/).
+
 ## Classificação da informação
 
 Atribuição de um nível de sensibilidade (por exemplo, pública, interna, confidencial, restrita) para definir como cada informação deve ser protegida. Apoia a **[confidencialidade](#confidencialidade)**.
@@ -184,6 +188,10 @@ Ataque de negação de serviço **distribuído**: muitos dispositivos enviam req
 ## Dependência
 
 Sistema, serviço ou componente de que outro precisa para funcionar. Mudar um pode quebrar o outro, e por isso a ordem das mudanças importa. Veja [implicações técnicas](../fundamentos/mudancas-implicacoes-tecnicas/).
+
+## Deriva de configuração (drift)
+
+Situação em que o estado **real** de um sistema deixa de coincidir com o estado **desejado**, por mudança manual, atualização falha ou ataque. Ferramentas de estado desejado (Ansible, Puppet, Chef) detectam e corrigem. Veja [automação e orquestração](../operacoes/automacao-orquestracao/).
 
 ## Dia zero (zero-day)
 
@@ -593,9 +601,17 @@ Execução de código ou arquivo suspeito em ambiente isolado para observar o co
 
 Níveis da NIST SP 800-88: *clear* (lógica), *purge* (resiste a laboratório) e *destroy* (inutiliza a mídia). Desmagnetização só atua em mídia magnética; SSD pede apagamento criptográfico ou trituração. Ver [descarte de ativos](../operacoes/ativos-ciclo-de-vida/).
 
+## SAST, DAST e SCA
+
+Testes de segurança de aplicações: **SAST** analisa o código-fonte sem executá-lo; **DAST** testa a aplicação em execução, por fora; **SCA** examina bibliotecas e [dependências](#dependência) de terceiros. Veja [automação e orquestração](../operacoes/automacao-orquestracao/).
+
 ## SBOM
 
 *Software Bill of Materials*. Lista de todos os componentes de um software, usada para saber se ele contém bibliotecas vulneráveis ou comprometidas. Veja [cadeia de suprimentos](../ameacas/vetores-cadeia-midia-humano/).
+
+## SCIM e IGA
+
+**SCIM** (*System for Cross-domain Identity Management*) é o protocolo com que o [provedor de identidade](#provedor-de-identidade-idp) envia criações, mudanças e remoções de contas aos aplicativos. **IGA** (*Identity Governance and Administration*) são as ferramentas que automatizam o ciclo de vida das contas. Veja [automação e orquestração](../operacoes/automacao-orquestracao/).
 
 ## Segmentação de rede
 
@@ -632,6 +648,10 @@ Sites de recuperação: **quente** (minutos, mais caro), **morno** (horas a dias
 ## Sniffing
 
 Captura e leitura do tráfego de rede. Em redes sem [criptografia](#criptografia), expõe o conteúdo.
+
+## SOAR
+
+Plataforma de **orquestração, automação e resposta** de segurança (*Security Orchestration, Automation and Response*): liga [SIEM](#siem), [EDR](#edr-xdr-e-antivírus), *[firewall](#firewall)* e sistemas de chamados em fluxos de várias etapas. Exemplos: Splunk SOAR, Tines, Torq. Veja [automação e orquestração](../operacoes/automacao-orquestracao/).
 
 ## Soberania de dados
 
@@ -693,6 +713,10 @@ Registro cronológico, com data e hora, das ações atribuídas a pessoas ou sis
 
 **Trojan** é malware disfarçado de programa útil, instalado pelo próprio usuário. **RAT** é o trojan que dá controle remoto; **backdoor** é qualquer acesso oculto que burla a autenticação. Veja [malware](../ameacas/ataques-malware/).
 
+## UEBA
+
+*User and Entity Behavior Analytics*. Constrói perfis de comportamento de usuários e dispositivos, pontua o [risco](#risco) e pode disparar respostas automáticas. Veja [automação e orquestração](../operacoes/automacao-orquestracao/).
+
 ## UPS
 
 *Uninterruptible Power Supply* (nobreak): bateria que mantém a energia por **5 a 30 minutos**, até o gerador assumir. Veja [sites e redundância](../arquitetura/resiliencia-sites-redundancia/).
@@ -720,6 +744,7 @@ Ataque em que o invasor **sai da máquina virtual** e alcança o *hypervisor* ou
 ## Vulnerabilidade
 
 Fraqueza em um ativo ou em um controle que pode ser explorada por uma [ameaça](#ameaça). Exemplo: sistema sem [patch](#patch). Veja [o que é segurança da informação](../fundamentos/o-que-e-seguranca-da-informacao/).
+
 ## WAF
 
 *Web Application [Firewall](#firewall)*. *Firewall* de camada 7 na frente de uma aplicação web, que inspeciona requisições HTTP/HTTPS (injeção, XSS) e faz *virtual patching*. Ver [firewalls](../operacoes/controles-ids-firewall-filtro/).
@@ -727,7 +752,6 @@ Fraqueza em um ativo ou em um controle que pode ser explorada por uma [ameaça](
 ## Watering hole
 
 Ataque que compromete **um site que o grupo-alvo já visita** e espera as vítimas chegarem. Difere do [phishing](#phishing), em que a mensagem vai até a vítima. Veja [vetores humanos](../ameacas/vetores-cadeia-midia-humano/).
-
 
 ## Worm
 
@@ -740,4 +764,3 @@ Modelo de segurança de **nunca confiar, sempre verificar**: toda requisição �
 ## ZTNA
 
 *[Zero Trust](#zero-trust) Network Access*: conecta um usuário e um dispositivo verificados **apenas a uma aplicação específica**, substituindo a [VPN](#vpn). Veja [Zero Trust na arquitetura](../arquitetura/zero-trust-arquitetura/).
-

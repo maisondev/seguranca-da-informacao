@@ -5,10 +5,15 @@ description: "Produtos sem suporte, sem correção, obsoletos e não gerenciados
 
 import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
+import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
 import Teste from '../../../components/Teste.astro';
 
 <Foco objetivo="2.4" item="Unsupported products, Unpatched systems, Obsolete systems, Unmanaged systems, Rogue devices, Shadow IT; Ports and services, Misconfiguration, Public repositories, Public object storage" concursos="Distinguir sem suporte × sem correção × obsoleto × não gerenciado; rogue device × shadow IT; configuração incorreta não é falha de código" />
+
+<Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/misconfiguration-vulnerabilities-sy0-701/" nota="Vídeo do SY0-701 (objetivo 2.3 de lá); a teoria é a mesma." />
+
+<Video url="https://www.youtube.com/watch?v=N9mCeStkK0I" nota="Cobre a parte de TI paralela." />
 
 <Caixa tipo="resumo">
 
@@ -122,9 +127,16 @@ Porque nasce de **escolhas de implantação** (padrões, erros humanos), e não 
 </Teste>
 
 <Referencias
-	videos={[]}
-	links={[
-		{ titulo: 'CISA — Ameaças e alertas cibernéticos', url: 'https://www.cisa.gov/topics/cyber-threats-and-advisories' },
-		{ titulo: 'CISA — Catálogo KEV (falhas exploradas)', url: 'https://www.cisa.gov/known-exploited-vulnerabilities-catalog' },
+	videos={[
+		{
+			titulo: 'Professor Messer — Misconfiguration Vulnerabilities (SY0-701)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/misconfiguration-vulnerabilities-sy0-701/',
+			nota: 'em inglês; vídeo do SY0-701, teoria equivalente',
+		},
+		{
+			titulo: 'ManageEngine Brasil — ME Explica: o que é shadow IT?',
+			url: 'https://www.youtube.com/watch?v=N9mCeStkK0I',
+			nota: 'em português; shadow IT',
+		},
 	]}
 />

@@ -178,5 +178,6 @@ Divergências a registrar: no guia, o 3.1 enumera IaaS/PaaS/SaaS (o PDF lista s�
 | 4.5 | MFA, Password concepts (passkey, gerenciadores, sem senha, boas práticas) | `operacoes/iam-autenticacao-mfa-senhas` | ✅ |
 | 4.5 | Federation, SSO (SAML, LDAP, OAuth) | `operacoes/iam-federacao-sso` | ✅ |
 | 4.5 | Access control models, Access management, Access review | `operacoes/iam-modelos-acesso-revisao` | ✅ |
+| 4.6 | Use cases (user/resource provisioning, desired state, anomaly detection, tickets), Considerations (7), Intended outcomes (6), SecOps/CI/CD, AI capabilities (4), Workflows (automation, integrations) | `operacoes/automacao-orquestracao` | ✅ |
 
-Guia da Dion: seções de hardening a deception, ativos (4.2), gestão de vulnerabilidades (4.3), monitoramento (4.4) e IAM (4.5) lidas por inteiro. Pendentes: 4.6 a 4.8.
+Guia da Dion: seções de hardening a deception, ativos (4.2), gestão de vulnerabilidades (4.3), monitoramento (4.4), IAM (4.5) e automação (4.6) lidas por inteiro. Pendentes: 4.7 e 4.8.

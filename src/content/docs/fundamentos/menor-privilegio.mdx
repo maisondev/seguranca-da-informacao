@@ -5,10 +5,13 @@ description: Dar a cada pessoa e sistema apenas o acesso necessário, e a difere
 
 import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
+import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
 import Teste from '../../../components/Teste.astro';
 
 <Foco objetivo="1.1" item="Least privilege" concursos="Violação de menor privilégio e de segregação de funções em cenários" />
+
+<Video url="https://www.youtube.com/watch?v=PRQBKgpEZcg" nota="Trata o privilégio mínimo dentro do Controle 06 do CIS." />
 
 <Caixa tipo="resumo">
 
@@ -119,9 +122,9 @@ A **revisão periódica de acessos**: confirmar, de tempos em tempos, quem ainda
 <Referencias
 	videos={[
 		{
-			titulo: 'Professor Messer — curso Security+ SY0-801 (V8)',
-			url: 'https://www.professormesser.com/sy0-801-certification-course/',
-			nota: 'em inglês; página do curso completo, ainda sem vídeo verificado só sobre este tema',
+			titulo: 'Cyber Shield Brasil — CIS Controls v8, Controle 06: controle de acesso, privilégio mínimo e MFA',
+			url: 'https://www.youtube.com/watch?v=PRQBKgpEZcg',
+			nota: 'em português; CIS Controls v8',
 		},
 	]}
 	links={[

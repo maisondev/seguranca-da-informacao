@@ -92,7 +92,7 @@ O sistema de controle de versão mais usado é o **Git**, por trás de serviços
 | **Repositório** | Onde ficam os arquivos e todo o seu histórico | Guarda o "antes" e o "depois" |
 | **Solicitação de mesclagem** (*pull/merge request*) | Pedido para incorporar uma alteração, que **outras pessoas revisam** | Funciona como **aprovação** da mudança |
 | **Infraestrutura como código** ([IaC](../../glossario/#infraestrutura-como-código-iac)) | Servidores e redes descritos em arquivos, como se fossem programas | A mudança de infraestrutura passa por revisão, teste e aprovação |
-| **GitOps** | O repositório é a **fonte única da verdade** do ambiente | Alterações manuais fora do repositório são **detectadas** (deriva) e corrigidas |
+| **GitOps** | O repositório é a **fonte única da verdade** do ambiente | Alterações manuais fora do repositório são **detectadas** ([deriva](../../glossario/#deriva-de-configuração-drift)) e corrigidas |
 | **Deriva** (*drift*) | Diferença entre o que está no repositório e o que roda de fato | Indica uma mudança não autorizada |
 
 O histórico forma uma **[trilha de auditoria](../../glossario/#trilha-de-auditoria)**, que padrões como SOC 2, ISO/IEC 27001 e [PCI DSS](../../glossario/#hipaa-gdpr-e-pci-dss) exigem para comprovar que as mudanças foram autorizadas.

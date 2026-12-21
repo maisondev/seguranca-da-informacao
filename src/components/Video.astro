@@ -7,7 +7,7 @@ if (!v) throw new Error(`Vídeo sem ID em src/data/videos-messer.mjs: ${url}`);
 ---
 
 <figure class="video-messer">
-	<div class="video-messer__quadro" data-video-id={v.id} data-video-titulo={`Vídeo: ${v.titulo} (Professor Messer)`}>
+	<div class="video-messer__quadro" data-video-id={v.id} data-video-titulo={`Vídeo: ${v.titulo} (${v.canal ?? 'Professor Messer'})`}>
 		<button type="button" class="video-messer__play" aria-label={`Reproduzir o vídeo: ${v.titulo}`}>
 			<svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">
 				<circle cx="32" cy="32" r="30" fill="currentColor" opacity="0.18"></circle>
@@ -20,27 +20,112 @@ if (!v) throw new Error(`Vídeo sem ID em src/data/videos-messer.mjs: ${url}`);
 		<noscript><a href={url}>Abrir o vídeo na página do curso</a></noscript>
 	</div>
 	<figcaption>
-		<strong>Assista antes de ler:</strong> {v.titulo}, do Professor Messer (em inglês). {nota ?? 'Vídeo do SY0-701; a teoria é equivalente.'}
-		<a href={url}>Abrir na página do curso</a>
-		<br /><small>No player, clique na engrenagem: <em>Faixa de áudio → Português (BR)</em>, quando existir; senão, <em>Legendas → Tradução automática → Português</em>.</small>
+		{
+			v.canal ? (
+				<>
+					<strong>Assista antes de ler:</strong> {v.titulo}, do canal {v.canal} (em português). {nota}
+					<a href={url} target="_blank" rel="noopener noreferrer">Abrir no YouTube</a>
+				</>
+			) : (
+				<>
+					<strong>Assista antes de ler:</strong> {v.titulo}, do Professor Messer (em inglês). {nota ?? 'Vídeo do SY0-701; a teoria é equivalente.'}
+					<a href={url}>Abrir na página do curso</a>
+					<br /><small>No player, clique na engrenagem: <em>Faixa de áudio → Português (BR)</em>, quando existir; senão, <em>Legendas → Tradução automática → Português</em>.</small>
+				</>
+			)
+		}
 	</figcaption>
 </figure>
 
 <script>
 	// Fachada: o player do YouTube só é carregado depois do toque.
+	// Depois do toque, a API do player (IFrame Player API) informa o tempo atual, que fica no localStorage
+	// deste navegador; na próxima visita o vídeo recomeça de onde o leitor parou.
+	const chave = (id: string) => `video-pos:${id}`;
+	const lerPonto = (id: string): number => {
+		try {
+			const n = Number(localStorage.getItem(chave(id)));
+			return Number.isFinite(n) && n >= 5 ? Math.floor(n) : 0;
+		} catch {
+			return 0;
+		}
+	};
+	const guardarPonto = (id: string, segundos: number) => {
+		try {
+			if (segundos >= 5) localStorage.setItem(chave(id), String(Math.floor(segundos)));
+		} catch {}
+	};
+	const limparPonto = (id: string) => {
+		try {
+			localStorage.removeItem(chave(id));
+		} catch {}
+	};
+	const formatar = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+
+	// Avisa, na fachada, que há um ponto salvo.
+	document.querySelectorAll<HTMLElement>('.video-messer__quadro').forEach((q) => {
+		const t = lerPonto(q.dataset.videoId ?? '');
+		const dica = q.querySelector('.video-messer__dica');
+		if (t && dica) dica.textContent = `Você parou em ${formatar(t)}. Toque para continuar de onde parou.`;
+	});
+
+	let apiPronta: Promise<any> | null = null;
+	const carregarApi = (): Promise<any> => {
+		if (apiPronta) return apiPronta;
+		apiPronta = new Promise((resolve) => {
+			const w = window as any;
+			if (w.YT?.Player) return resolve(w.YT);
+			const anterior = w.onYouTubeIframeAPIReady;
+			w.onYouTubeIframeAPIReady = () => {
+				anterior?.();
+				resolve(w.YT);
+			};
+			const tag = document.createElement('script');
+			tag.src = 'https://www.youtube.com/iframe_api';
+			document.head.appendChild(tag);
+		});
+		return apiPronta;
+	};
+
 	document.addEventListener('click', (e) => {
 		const botao = (e.target as HTMLElement).closest('.video-messer__play');
 		if (!botao) return;
 		const quadro = botao.closest('.video-messer__quadro') as HTMLElement | null;
 		if (!quadro || quadro.dataset.carregado) return;
 		quadro.dataset.carregado = '1';
+		const id = quadro.dataset.videoId ?? '';
+		const inicio = lerPonto(id);
 		const iframe = document.createElement('iframe');
 		// Interface em português e legendas ligadas. A faixa de áudio e a tradução são escolhidas pelo leitor no menu do player.
-		iframe.src = `https://www.youtube.com/embed/${quadro.dataset.videoId}?autoplay=1&hl=pt-BR&cc_load_policy=1`;
+		iframe.src =
+			`https://www.youtube.com/embed/${id}?autoplay=1&hl=pt-BR&cc_load_policy=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}` +
+			(inicio ? `&start=${inicio}` : '');
 		iframe.title = quadro.dataset.videoTitulo ?? 'Vídeo';
 		iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
 		iframe.referrerPolicy = 'strict-origin-when-cross-origin';
 		iframe.allowFullscreen = true;
 		quadro.replaceChildren(iframe);
+
+		carregarApi().then((YT) => {
+			let timer: number | undefined;
+			let player: any;
+			const salvar = () => {
+				try {
+					guardarPonto(id, player.getCurrentTime());
+				} catch {}
+			};
+			player = new YT.Player(iframe, {
+				events: {
+					onStateChange: (ev: { data: number }) => {
+						clearInterval(timer);
+						if (ev.data === YT.PlayerState.PLAYING) timer = window.setInterval(salvar, 5000);
+						else if (ev.data === YT.PlayerState.ENDED) limparPonto(id);
+						else salvar();
+					},
+				},
+			});
+			addEventListener('pagehide', salvar);
+			document.addEventListener('visibilitychange', () => document.hidden && salvar());
+		});
 	});
 </script>

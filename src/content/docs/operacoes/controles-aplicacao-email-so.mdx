@@ -50,7 +50,7 @@ Associe cada atributo ao ataque: **Secure** → [sniffing](../../glossario/#snif
 
 Corrigir uma falha em produção pode custar muito mais do que durante o desenvolvimento; por isso se "desloca a segurança para a esquerda" (*shift left*).
 
-- **Análise estática (SAST):** examina o **código-fonte sem executar**, achando injeção, XSS, credenciais fixas no código, [criptografia](../../glossario/#criptografia) fraca e desserialização insegura. Ferramentas: SonarQube, Checkmarx, Snyk Code, GitHub Advanced Security, Veracode, integradas à IDE e ao pipeline.
+- **Análise estática ([SAST](../../glossario/#sast-dast-e-sca)):** examina o **código-fonte sem executar**, achando injeção, XSS, credenciais fixas no código, [criptografia](../../glossario/#criptografia) fraca e desserialização insegura. Ferramentas: SonarQube, Checkmarx, Snyk Code, GitHub Advanced Security, Veracode, integradas à IDE e ao pipeline.
 - **DAST:** testa a aplicação **em execução**, enviando requisições. **SCA** varre [dependências](../../glossario/#dependência) de terceiros atrás de falhas conhecidas (importante após o Log4Shell, 2021).
 - **Assinatura de código:** assina o *software* com [chave privada](../../glossario/#chave-pública-e-chave-privada), provando **[autenticidade](../../glossario/#autenticidade)** (veio do fabricante) e **[integridade](../../glossario/#integridade)** (não foi alterado), com certificado de uma AC confiável. Só vale se a **chave privada** for protegida: no ataque à [cadeia de suprimentos](../../glossario/#ataque-à-cadeia-de-suprimentos) da 3CX (2023), o malware entrou no instalador oficial assinado. Proteja a chave em **[HSM](../../glossario/#hsm)**, com ambiente de *build* endurecido, [MFA](../../glossario/#mfa) e registro de auditoria imutável.
 

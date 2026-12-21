@@ -5,10 +5,13 @@ description: "Envenenamento de dados, manipulação do modelo, injeção de prom
 
 import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
+import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
 import Teste from '../../../components/Teste.astro';
 
 <Foco objetivo="2.6" item="Model manipulation, Poisoning, Prompt injection, Jailbreaking, Evasion, Session hijacking, Code execution" concursos="Envenenamento (dados de treino) × evasão (entrada em produção); injeção de prompt × jailbreak; tratar a entrada e a saída do modelo como não confiáveis" />
+
+<Video url="https://www.youtube.com/watch?v=JENUuD1RjoE" nota="Foco em injeção de prompt; os demais ataques desta página não estão no vídeo." />
 
 <Caixa tipo="resumo">
 
@@ -155,10 +158,11 @@ Porque pode conter **falhas** (como injeção de SQL) ou ser fruto de uma **inje
 </Teste>
 
 <Referencias
-	videos={[]}
-	links={[
-		{ titulo: 'OWASP — Top 10 para aplicações com LLM', url: 'https://genai.owasp.org/llm-top-10/' },
-		{ titulo: 'NIST — AI Risk Management Framework', url: 'https://www.nist.gov/itl/ai-risk-management-framework' },
-		{ titulo: 'MITRE ATLAS — Táticas e técnicas contra sistemas de IA', url: 'https://atlas.mitre.org/' },
+	videos={[
+		{
+			titulo: 'Guardsi Cybersecurity — Prompt Injection: entenda o ataque e a remediação',
+			url: 'https://www.youtube.com/watch?v=JENUuD1RjoE',
+			nota: 'em português',
+		},
 	]}
 />

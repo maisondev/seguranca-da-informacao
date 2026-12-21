@@ -5,10 +5,15 @@ description: "Wi-Fi, Bluetooth, Zigbee, Z-Wave, NFC e RFID; BYOD, malware móvel
 
 import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
+import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
 import Teste from '../../../components/Teste.astro';
 
 <Foco objetivo="2.4" item="Wireless and low-powered communications; Mobile devices; Large language models (LLMs)" concursos="Rogue AP × evil twin; WEP→WPA3; jailbreak (iOS) × root (Android); MDM + MAM no BYOD; injeção de prompt é o 'SQL injection' dos LLMs" />
+
+<Video url="https://www.youtube.com/watch?v=oSIEprYfpGE" nota="Cobre a parte sem fio (evil twin)." />
+
+<Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/mobile-device-vulnerabilities-sy0-701/" nota="Vídeo do SY0-701 (objetivo 2.3 de lá); a teoria é a mesma." />
 
 <Caixa tipo="resumo">
 
@@ -131,10 +136,16 @@ Porque em ambas a **entrada que deveria ser dado vira instrução**. A defesa é
 </Teste>
 
 <Referencias
-	videos={[]}
-	links={[
-		{ titulo: 'OWASP — Top 10 para aplicações com LLM', url: 'https://owasp.org/www-project-top-10-for-large-language-model-applications/' },
-		{ titulo: 'NIST SP 800-153 — Segurança de redes locais sem fio', url: 'https://csrc.nist.gov/pubs/sp/800/153/final' },
-		{ titulo: 'CISA — Protegendo redes sem fio', url: 'https://www.cisa.gov/news-events/news/securing-wireless-networks' },
+	videos={[
+		{
+			titulo: 'Engenharia Detalhada — Ataque Evil Twin: o que é e como se proteger',
+			url: 'https://www.youtube.com/watch?v=oSIEprYfpGE',
+			nota: 'em português; sem fio',
+		},
+		{
+			titulo: 'Professor Messer — Mobile Device Vulnerabilities (SY0-701)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/mobile-device-vulnerabilities-sy0-701/',
+			nota: 'em inglês; vídeo do SY0-701, teoria equivalente',
+		},
 	]}
 />

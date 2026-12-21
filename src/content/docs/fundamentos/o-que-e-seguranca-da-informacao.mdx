@@ -5,10 +5,13 @@ description: Dado, informação e ativo; ameaça, vulnerabilidade, risco, impact
 
 import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
+import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
 import Teste from '../../../components/Teste.astro';
 
-<Foco item="Base do 1.1: ameaça, vulnerabilidade, risco e impacto" concursos="Conceitos-base que as questões trocam entre si em cenários" />
+<Foco encaixe="1.1" item="base do 1.1: ameaça, vulnerabilidade, risco e impacto" concursos="Conceitos-base que as questões trocam entre si em cenários" />
+
+<Video url="https://www.youtube.com/watch?v=eHD7RzgKXiY" nota="Segunda aula de uma série de 15; cobre os conceitos-base desta página." />
 
 <Caixa tipo="resumo">
 
@@ -145,9 +148,14 @@ Não. Reduz o risco, mas sempre sobra algum **risco residual**.
 <Referencias
 	videos={[
 		{
-			titulo: 'Professor Messer — curso Security+ SY0-801 (V8)',
-			url: 'https://www.professormesser.com/sy0-801-certification-course/',
-			nota: 'em inglês; página do curso completo',
+			titulo: 'Horácio Ribeiro — Aula 2/15: Segurança da Informação, conceitos fundamentais',
+			url: 'https://www.youtube.com/watch?v=eHD7RzgKXiY',
+			nota: 'em português; série de aulas',
+		},
+		{
+			titulo: 'PodCyber — O que é vulnerabilidade em segurança da informação?',
+			url: 'https://www.youtube.com/watch?v=sZCz1IInlIE',
+			nota: 'em português; aprofunda o conceito de vulnerabilidade',
 		},
 	]}
 	links={[

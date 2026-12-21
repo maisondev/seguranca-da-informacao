@@ -1,0 +1,48 @@
+<figure class="figura">
+	<svg class="dg" viewBox="0 0 760 250" role="img" aria-label="Fluxo de orquestração: um evento do SIEM dispara o gatilho; a plataforma SOAR enriquece os dados por integrações, passa por uma barreira de proteção com aprovação humana para ações de alto impacto, executa a ação no EDR ou firewall e registra tudo no chamado e no log.">
+		<defs>
+			<marker id="seta-orq" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+				<path d="M0 0 10 5 0 10z" class="seta"></path>
+			</marker>
+		</defs>
+
+		<rect x="11" y="40" width="130" height="76" rx="10" class="azul"></rect>
+		<text x="76" y="70" text-anchor="middle" class="t" style="font-size:13px">1. Gatilho</text>
+		<text x="76" y="90" text-anchor="middle" class="s">alerta do SIEM</text>
+
+		<rect x="171" y="40" width="130" height="76" rx="10" class="azul"></rect>
+		<text x="236" y="70" text-anchor="middle" class="t" style="font-size:13px">2. Enriquecer</text>
+		<text x="236" y="90" text-anchor="middle" class="s">integrações (APIs)</text>
+
+		<rect x="331" y="40" width="130" height="76" rx="10" class="roxo"></rect>
+		<text x="396" y="70" text-anchor="middle" class="t" style="font-size:13px">3. Guardrail</text>
+		<text x="396" y="90" text-anchor="middle" class="s">aprovação humana?</text>
+
+		<rect x="491" y="40" width="130" height="76" rx="10" class="verde"></rect>
+		<text x="556" y="70" text-anchor="middle" class="t" style="font-size:13px">4. Agir</text>
+		<text x="556" y="90" text-anchor="middle" class="s">isolar host, bloquear</text>
+
+		<rect x="651" y="40" width="98" height="76" rx="10" class="azul"></rect>
+		<text x="700" y="70" text-anchor="middle" class="t" style="font-size:13px">5. Registrar</text>
+		<text x="700" y="90" text-anchor="middle" class="s">chamado e log</text>
+
+		<line x1="143" y1="78" x2="169" y2="78" class="linha" marker-end="url(#seta-orq)"></line>
+		<line x1="303" y1="78" x2="329" y2="78" class="linha" marker-end="url(#seta-orq)"></line>
+		<line x1="463" y1="78" x2="489" y2="78" class="linha" marker-end="url(#seta-orq)"></line>
+		<line x1="623" y1="78" x2="649" y2="78" class="linha" marker-end="url(#seta-orq)"></line>
+
+		<rect x="171" y="160" width="130" height="58" rx="10" class="plano"></rect>
+		<text x="236" y="184" text-anchor="middle" class="s" style="font-size:12px">EDR, IdP, reputação,</text>
+		<text x="236" y="202" text-anchor="middle" class="s" style="font-size:12px">inventário de ativos</text>
+		<line x1="236" y1="118" x2="236" y2="158" class="linha tracejado" marker-end="url(#seta-orq)"></line>
+
+		<rect x="491" y="160" width="130" height="58" rx="10" class="plano"></rect>
+		<text x="556" y="184" text-anchor="middle" class="s" style="font-size:12px">EDR, firewall,</text>
+		<text x="556" y="202" text-anchor="middle" class="s" style="font-size:12px">identidade</text>
+		<line x1="556" y1="118" x2="556" y2="158" class="linha tracejado" marker-end="url(#seta-orq)"></line>
+
+		<text x="396" y="146" text-anchor="middle" class="s roxo-t" style="font-size:12px">alto impacto: pausa</text>
+		<text x="396" y="164" text-anchor="middle" class="s roxo-t" style="font-size:12px">e espera o analista</text>
+	</svg>
+	<figcaption>Orquestração é uma <strong>sequência de automações ligadas por integrações</strong>. A barreira de proteção (<em>guardrail</em>) impede que uma regra ruim aja sozinha sobre sistemas críticos.</figcaption>
+</figure>

@@ -188,7 +188,9 @@
 	border-radius: 8px;
 	font-size: var(--sl-text-sm);
 }
-.foco-item { display: flex; flex-direction: column; gap: 0.15rem; }
+.foco-item { display: flex; flex-direction: column; gap: 0.15rem; margin: 0; }
+.foco-item > * { margin: 0; }
+.foco-extra { display: inline-block; padding: 0 0.45rem; margin-right: 0.15rem; border-radius: 4px; font-size: var(--sl-text-xs); font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--sl-color-black); background: var(--sl-color-orange, #f5a623); }
 .foco-rotulo {
 	font-size: var(--sl-text-xs);
 	font-weight: 700;
@@ -234,3 +236,12 @@
 .video-messer__play svg { transition: transform 0.15s ease; color: var(--sl-color-accent-high); }
 .video-messer__titulo { font-weight: 600; font-size: var(--sl-text-base); }
 .video-messer__dica { font-size: var(--sl-text-xs); color: var(--sl-color-gray-3); }
+
+/* Barra de progresso de leitura (criada por script no <head>; ver astro.config.mjs) */
+.progresso-leitura { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 1000; pointer-events: none; background: transparent; }
+.progresso-leitura__barra { height: 100%; width: 100%; background: var(--sl-color-accent); transform: scaleX(0); transform-origin: left; will-change: transform; }
+@media (prefers-reduced-motion: no-preference) { .progresso-leitura__barra { transition: transform 0.08s linear; } }
+@media print { .progresso-leitura { display: none; } }
+
+/* Termo buscado, destacado na página aberta pelo resultado da busca (public/destaque-busca.js) */
+mark.destaque-busca { background: #ffd54a; color: #1a1a1a; border-radius: 3px; padding: 0 0.12em; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15); }

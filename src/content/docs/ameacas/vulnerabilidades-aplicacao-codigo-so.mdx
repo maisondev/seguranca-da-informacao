@@ -5,11 +5,16 @@ description: "Condição de corrida (TOC/TOU) e atualização maliciosa; segredo
 
 import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
+import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
 import Teste from '../../../components/Teste.astro';
 import DiagramaCorrida from '../../../components/DiagramaCorrida.astro';
 
 <Foco objetivo="2.4" item="Applications: Race conditions (Time-of-check [TOC], Time-of-use [TOU]), Malicious update; Code: Hardcoded secrets, Unsafe exception handling; Operating system (OS)-based; Virtualization; Zero-day" concursos="TOC/TOU (corrida); fail closed × fail open; VM escape; dia zero: vulnerabilidade × exploit × ataque" />
+
+<Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/operating-system-vulnerabilities-sy0-701/" nota="Vídeo do SY0-701 (objetivo 2.3 de lá); a teoria é a mesma." />
+
+<Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/zero-day-vulnerabilities-sy0-701/" nota="Vídeo do SY0-701 (objetivo 2.3 de lá); a teoria é a mesma." />
 
 <Caixa tipo="resumo">
 
@@ -173,9 +178,26 @@ O atacante **sai da máquina virtual convidada** e alcança o *hypervisor* ou ou
 </Teste>
 
 <Referencias
-	videos={[]}
-	links={[
-		{ titulo: 'NIST — Glossário: zero-day attack', url: 'https://csrc.nist.gov/glossary/term/zero_day_attack' },
-		{ titulo: 'CISA — SBOM (lista de materiais de software)', url: 'https://www.cisa.gov/sbom' },
+	videos={[
+		{
+			titulo: 'Professor Messer — Operating System Vulnerabilities (SY0-701)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/operating-system-vulnerabilities-sy0-701/',
+			nota: 'em inglês; vídeo do SY0-701, teoria equivalente',
+		},
+		{
+			titulo: 'Professor Messer — Zero-day Vulnerabilities (SY0-701)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/zero-day-vulnerabilities-sy0-701/',
+			nota: 'em inglês; vídeo do SY0-701, teoria equivalente',
+		},
+		{
+			titulo: 'Professor Messer — Virtualization Vulnerabilities (SY0-701)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/virtualization-vulnerabilities-sy0-701/',
+			nota: 'em inglês; vídeo do SY0-701, teoria equivalente',
+		},
+		{
+			titulo: 'BHS — Zero Day: o que é essa ameaça e por que se atentar à proteção de dados',
+			url: 'https://www.youtube.com/watch?v=bKs7oEURZKI',
+			nota: 'em português; zero-day',
+		},
 	]}
 />

@@ -17,6 +17,13 @@ export default defineConfig({
 			locales: { root: { label: 'Português', lang: 'pt-BR' } },
 			customCss: ['./src/styles/custom.css'],
 			components: { PageTitle: './src/components/PageTitle.astro' },
+			head: [
+				{ tag: 'script', attrs: { src: `${process.env.NODE_ENV === 'production' ? '/seguranca-da-informacao' : ''}/destaque-busca.js`, defer: true } },
+				{
+					tag: 'script',
+					content: `(function(){var d=document;function i(){if(d.querySelector('.progresso-leitura'))return;var w=d.createElement('div');w.className='progresso-leitura';w.setAttribute('role','progressbar');w.setAttribute('aria-label','Progresso de leitura');w.setAttribute('aria-valuemin','0');w.setAttribute('aria-valuemax','100');var b=d.createElement('div');b.className='progresso-leitura__barra';w.appendChild(b);d.body.appendChild(w);var t=false;function u(){t=false;var e=d.documentElement,m=e.scrollHeight-e.clientHeight,p=m>0?Math.min(1,Math.max(0,e.scrollTop/m)):0;b.style.transform='scaleX('+p+')';w.setAttribute('aria-valuenow',Math.round(p*100))}function r(){if(!t){t=true;requestAnimationFrame(u)}}addEventListener('scroll',r,{passive:true});addEventListener('resize',r);u()}if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',i);else i()})();`,
+				},
+			],
 			social: [
 				{ icon: 'github', label: 'GitHub', href: 'https://github.com/maisondev/seguranca-da-informacao' },
 			],
@@ -28,13 +35,13 @@ export default defineConfig({
 						{
 							label: '1.1 Conceitos e controles',
 							items: [
-								{ label: '1. O que é segurança da informação', slug: 'fundamentos/o-que-e-seguranca-da-informacao' },
-								{ label: '2. Tríade CID', slug: 'fundamentos/cia' },
-								{ label: '3. Hexagrama Parkeriano', slug: 'fundamentos/hexagrama-parkeriano' },
-								{ label: '4. AAA', slug: 'fundamentos/aaa' },
-								{ label: '5. Não repúdio', slug: 'fundamentos/nao-repudio' },
-								{ label: '6. Menor privilégio', slug: 'fundamentos/menor-privilegio' },
-								{ label: '7. Defesa em profundidade', slug: 'fundamentos/defesa-em-profundidade' },
+								{ label: '1. Defesa em profundidade', slug: 'fundamentos/defesa-em-profundidade' },
+								{ label: '2. O que é segurança da informação', slug: 'fundamentos/o-que-e-seguranca-da-informacao' },
+								{ label: '3. Tríade CID', slug: 'fundamentos/cia' },
+								{ label: '4. Hexagrama Parkeriano', slug: 'fundamentos/hexagrama-parkeriano' },
+								{ label: '5. AAA', slug: 'fundamentos/aaa' },
+								{ label: '6. Não repúdio', slug: 'fundamentos/nao-repudio' },
+								{ label: '7. Menor privilégio', slug: 'fundamentos/menor-privilegio' },
 								{ label: '8. Zero Trust', slug: 'fundamentos/zero-trust' },
 								{ label: '9. Categorias e tipos de controles', slug: 'fundamentos/controles' },
 							],
@@ -196,6 +203,10 @@ export default defineConfig({
 						{ label: '3. Federação e SSO', slug: 'operacoes/iam-federacao-sso' },
 						{ label: '4. Modelos de acesso e revisão', slug: 'operacoes/iam-modelos-acesso-revisao' },
 					],
+				},
+{
+					label: '4.6 Automação e orquestração',
+					items: [{ label: '1. Automação, orquestração e SecOps', slug: 'operacoes/automacao-orquestracao' }],
 				},
 					],
 				},

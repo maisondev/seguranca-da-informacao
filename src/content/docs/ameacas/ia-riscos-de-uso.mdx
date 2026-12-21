@@ -5,10 +5,13 @@ description: "Vazamento de dados, privacidade, viés, explicabilidade, alucinaç
 
 import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
+import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
 import Teste from '../../../components/Teste.astro';
 
 <Foco objetivo="2.6" item="Data loss, Bias, Explainability, Hallucinations, Privacy, Ethical considerations" concursos="Alucinação = resposta falsa dita com confiança; viés vem dos dados; explicabilidade × caixa-preta; não colar dado sensível em IA pública" />
+
+<Video url="https://www.youtube.com/watch?v=XgqG8i2vitE" nota="Visão corporativa dos riscos de IA." />
 
 <Caixa tipo="resumo">
 
@@ -117,9 +120,16 @@ O viés é a **saída injusta** causada por dados distorcidos; a explicabilidade
 </Teste>
 
 <Referencias
-	videos={[]}
-	links={[
-		{ titulo: 'NIST — AI Risk Management Framework', url: 'https://www.nist.gov/itl/ai-risk-management-framework' },
-		{ titulo: 'OWASP — Top 10 para aplicações com LLM', url: 'https://genai.owasp.org/llm-top-10/' },
+	videos={[
+		{
+			titulo: 'ESET BR — Riscos de segurança e privacidade para empresas ao usar IA',
+			url: 'https://www.youtube.com/watch?v=XgqG8i2vitE',
+			nota: 'em português',
+		},
+		{
+			titulo: 'Instituto Observatório do Direito Autoral — Quais os riscos do uso da inteligência artificial?',
+			url: 'https://www.youtube.com/watch?v=aJLm6wfvE4M',
+			nota: 'em português',
+		},
 	]}
 />
