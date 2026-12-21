@@ -275,6 +275,14 @@ Fonte: Exam Objectives 2.0 (máx. 90 questões, múltipla escolha e **baseadas e
 
 ---
 
+## Dicas de estudo do guia da Dion (21/12/2026)
+
+- [x] Página **Como estudar e fazer a prova** (`como-estudar.mdx`): formato do exame, profundidade esperada, como ler a pergunta, palavras-gatilho, estratégia de PBQ. Complemento, fora dos objetivos.
+- [ ] **Incorporar as ~307 "Exam Tips" do guia** na caixa "Cai em prova" de cada página, com palavras próprias. Feito para o 1.3; **revisar 1.1 e 1.2** e aplicar a cada objetivo novo.
+- [ ] **Divergência registrada:** o guia da Dion cita pesos de domínio 12/22/18/28/20 (os do SY0-701); o PDF oficial da V8 traz 16/24/19/27/14. Vale o PDF.
+- [ ] "Não há penalidade por chute" e "85% em simulados" são afirmações **do guia**, não da CompTIA: confirmar na fonte oficial antes de tratar como regra.
+- [ ] Concursos: levantar as regras de pontuação do Certo/Errado por banca antes de recomendar chutar (depende do edital).
+
 ## Oportunidades futuras
 Ideias de maior alcance, ainda sem prioridade firme. Reavaliar a cada ciclo.
 

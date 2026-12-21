@@ -130,6 +130,12 @@ O TLS protege a conexão entre dois pontos, mas a mensagem fica legível nos ser
 
 </Teste>
 
+<Teste pergunta="Certo ou errado: o AH do IPsec cifra o conteúdo dos pacotes, e o ESP apenas autentica a origem.">
+
+**Errado.** Os papéis estão trocados. O **ESP** cifra (e também autentica). O **AH** dá integridade e autenticação, mas **não cifra**.
+
+</Teste>
+
 <Referencias
 	videos={[
 		{

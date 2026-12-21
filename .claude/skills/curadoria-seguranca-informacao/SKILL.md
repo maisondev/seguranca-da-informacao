@@ -103,6 +103,7 @@ Como usar ao escrever uma página:
 2. Leia a seção correspondente no guia para checar **terminologia, escopo e profundidade** esperados na prova, e para achar exemplos e pegadinhas que faltam.
 3. Escreva o texto **com palavras próprias**, em português, seguindo a sequência da seção 3. **Nunca copiar trechos, tabelas ou figuras** do guia, nem citar mais que o necessário.
 4. Se o guia divergir do PDF da CompTIA, **vale o PDF da CompTIA**; registre a divergência no `MELHORIAS.md`.
+4a. Cada seção do guia traz uma lista **Exam Tips**: reescreva-as, com palavras próprias, na caixa **Cai em prova** da página. As dicas gerais de estudo e de prova ficam em `como-estudar.mdx`. Afirmações que são só do guia (por exemplo, "85% nos simulados") devem ser marcadas como do guia.
 5. Se o guia trouxer um tópico que não está nos objetivos, marque-o como "Complemento" na faixa `Foco`.
 6. Cite o guia em `autores.mdx` apenas como fonte consultada, sem link para o arquivo.
 

@@ -192,6 +192,12 @@ O hash simples garante apenas **integridade**. O HMAC usa uma **chave secreta** 
 
 </Teste>
 
+<Teste pergunta="Certo ou errado: o salt precisa ser mantido em segredo, separado do hash, para proteger as senhas.">
+
+**Errado.** O salt **não é segredo**: costuma ficar guardado junto do hash. Sua função é tornar cada hash único e inutilizar as *rainbow tables*.
+
+</Teste>
+
 <Referencias
 	videos={[
 		{

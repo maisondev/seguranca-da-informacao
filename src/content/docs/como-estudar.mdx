@@ -1,0 +1,143 @@
+---
+title: Como estudar e fazer a prova
+description: "Formato do exame, estratégia de prova, como ler as questões e como usar este site para estudar para a Security+ V8 e para concursos."
+---
+
+import Caixa from '../../components/Caixa.astro';
+import Foco from '../../components/Foco.astro';
+import Referencias from '../../components/Referencias.astro';
+import Teste from '../../components/Teste.astro';
+
+<Foco item="Estratégia de estudo e de prova" concursos="Ler a pergunta com atenção; escolher a melhor resposta; identificar o distrator; Certo/Errado exige atenção a palavras absolutas" />
+
+<Caixa tipo="resumo">
+
+- A Security+ cobra **reconhecer conceitos e raciocinar em cenários**, e não decorar comandos.
+- O exame tem **no máximo 90 questões em 90 minutos**; passa com **750 em uma escala de 100 a 900**.
+- Cada questão tem **uma melhor resposta** e quase sempre um **distrator** escrito para desviar você.
+- Estude pelos **objetivos oficiais** e confira, item por item, o que já dominou.
+
+</Caixa>
+
+Esta página é um **complemento**: ela não faz parte dos objetivos do exame. As dicas gerais aqui foram organizadas a partir do guia de estudo da Dion Training, consultado como referência, e do documento oficial de objetivos da CompTIA. Quando a fonte é só o guia, isso é dito no texto.
+
+## 1. O formato do exame
+
+| Item | O que a CompTIA informa |
+|---|---|
+| **Versão** | SY0-801 (V8) |
+| **Questões** | No máximo 90, de múltipla escolha e **baseadas em desempenho** (*performance-based*, PBQ) |
+| **Tempo** | 90 minutos |
+| **Nota** | De 100 a 900; aprovação com **750** |
+| **Conteúdo** | 5 domínios e 27 objetivos |
+
+Os **pesos dos domínios** da V8 são: Conceitos Gerais **16%**, [Ameaças](../glossario/#ameaça), [Vulnerabilidades](../glossario/#vulnerabilidade) e Ataques **24%**, Arquitetura **19%**, Operações **27%** e Gestão do Programa **14%**.
+
+<Caixa tipo="pegadinha">
+
+**Cuidado com materiais que trazem outros pesos.** O guia da Dion cita 12%, 22%, 18%, 28% e 20%, que são os pesos da versão anterior (SY0-701). Para a V8, vale o documento oficial da CompTIA.
+
+</Caixa>
+
+As questões práticas (PBQ) simulam uma tarefa, como arrastar itens ou escolher regras em uma tela simples. O foco é **saber o que a ferramenta faz e por que usá-la**, e não dominar todas as opções de configuração.
+
+## 2. A profundidade esperada
+
+A Security+ é "**uma milha de largura e uma polegada de profundidade**": cobre muitos assuntos sem aprofundar nenhum. Na prática:
+
+| Assunto | O que se espera |
+|---|---|
+| **[Logs](../glossario/#log) e [SIEM](../glossario/#siem)** | Reconhecer o ataque em poucas linhas de log (por exemplo, injeção de SQL ou *password spraying*) |
+| **[Firewall](../glossario/#firewall)** | Montar poucas regras simples, escolhendo permitir ou bloquear |
+| **Ferramentas (como o Nmap)** | Saber **o que é** e **por que usar**, sem decorar cada opção |
+| **IA** | Reconhecer conceitos como injeção de prompt, envenenamento de modelo e vazamento de dados |
+
+Concursos pedem mais **definição, comparação e palavra exata** do que a certificação. Por isso o site mostra, em cada tema, o item oficial **e** o foco em concursos.
+
+## 3. Como ler a pergunta
+
+<Caixa tipo="analogia">
+
+Uma questão de prova é como um **formulário com uma armadilha**: todas as alternativas parecem razoáveis, mas só uma responde exatamente ao que foi perguntado.
+
+</Caixa>
+
+- **Responda ao que foi perguntado**, e não ao que você supõe. As questões são escritas para casar com o material estudado.
+- **Procure o distrator.** Quase sempre há uma alternativa feita para puxar você para longe da certa, e eliminá-la melhora suas chances.
+- **Atenção às palavras em destaque**, como negrito, itálico ou maiúsculas: elas costumam indicar o ponto decisivo.
+- **Escolha a MELHOR resposta.** Mais de uma pode ser tecnicamente correta, mas só uma é a mais completa ou a que vale na maior parte das situações.
+- **Use os termos do material de estudo**, e não a prática do seu local de trabalho. A prova usa o vocabulário padrão.
+
+### Palavras-gatilho
+
+Alguns objetivos de segurança se ligam a soluções típicas, e reconhecer isso acelera a resposta:
+
+| Quando a questão fala em… | Pense em… |
+|---|---|
+| **[Confidencialidade](../glossario/#confidencialidade)** | [Criptografia](../glossario/#criptografia) |
+| **[Integridade](../glossario/#integridade)** | [Hash](../glossario/#hash) |
+| **[Disponibilidade](../glossario/#disponibilidade)** | [Redundância](../glossario/#redundância) e resiliência |
+
+Para ver cada um em detalhe, estude a [tríade CID](../fundamentos/cia/) e a [criptografia](../fundamentos/cripto-fundamentos/).
+
+## 4. Estratégia durante a prova
+
+<Caixa tipo="prova">
+
+- **Questões práticas (PBQ):** costumam vir no início. Se uma consumir muito tempo, **marque, pule e volte no fim**, depois de resolver as de múltipla escolha, que levam em média menos de 30 segundos.
+- **Ritmo:** cerca de **um minuto por questão**. Pressa e nervosismo são as maiores causas de erro em questões que você sabia.
+- **Não deixe em branco**: segundo o guia da Dion, não há penalidade por chute na Security+, então elimine o que for errado e escolha.
+
+</Caixa>
+
+Em **concursos**, a regra é outra e depende do edital. Em provas do tipo Certo/Errado, **uma resposta errada pode anular uma certa**, e deixar em branco pode ser melhor que chutar. **Leia sempre as regras da prova antes de decidir se vale chutar.**
+
+## 5. Como usar este site para estudar
+
+| Passo | O que fazer |
+|---|---|
+| **1. Veja o sumário** | Use os objetivos oficiais como lista de verificação do que falta |
+| **2. Leia na ordem** | Cada trilha segue uma sequência lógica: o pré-requisito vem antes |
+| **3. Use as caixas** | Resumo para a visão geral, **Pegadinha** e **Cai em prova** para fixar o que é cobrado |
+| **4. Responda os testes** | Cada página fecha com perguntas, inclusive Certo/Errado |
+| **5. Revise espaçadamente** | Volte aos temas em que errou depois de alguns dias |
+| **6. Simule a prova** | Quando houver simulados, use-os para treinar o tempo e para entender **por que cada alternativa está certa ou errada**, sem decorar as respostas |
+
+Uma regra de bolso do guia: obter de forma consistente **85% ou mais** em simulados é um bom sinal de que você está pronto. Ela é uma referência do guia, e não da CompTIA.
+
+## 6. Pegadinhas de estudo
+
+<Caixa tipo="pegadinha">
+
+- **Decorar definições palavra por palavra** não é necessário: não há questões de completar lacunas.
+- **Estudar só as ferramentas** deixa buracos. A prova pede entender o **conceito** por trás delas.
+- **Responder pela experiência do trabalho** pode errar a questão: a prova segue o vocabulário padrão.
+- **Deixar a prova para depois** faz o conteúdo esfriar. O guia sugere marcar a data entre 30 e 90 dias à frente.
+
+</Caixa>
+
+## 7. Teste rápido
+
+<Teste pergunta="Certo ou errado: na Security+, para escolher a resposta você deve se basear principalmente na sua experiência de trabalho.">
+
+**Errado.** A prova usa o vocabulário e os conceitos do material de estudo. Quando a prática do seu trabalho diverge, vale o padrão da certificação.
+
+</Teste>
+
+<Teste pergunta="O que fazer com uma questão prática que está consumindo muito tempo?">
+
+**Marcá-la, pulá-la e voltar depois** de resolver as de múltipla escolha, para que uma única simulação não gaste o tempo da prova.
+
+</Teste>
+
+<Teste pergunta="Qual conceito costuma ser o gatilho para 'integridade'?">
+
+O **hash**. Confidencialidade aponta para criptografia, e disponibilidade aponta para redundância e resiliência.
+
+</Teste>
+
+<Referencias
+	links={[
+		{ titulo: 'CompTIA — página oficial da Security+ V8 (objetivos do exame)', url: 'https://www.comptia.org/en-us/certifications/security/v8/' },
+	]}
+/>
