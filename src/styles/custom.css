@@ -334,3 +334,19 @@ mark.destaque-busca { background: #ffd54a; color: #1a1a1a; border-radius: 3px; p
 .termos-pagina { margin: 1.25rem 0; border: 1px solid var(--sl-color-gray-5); border-radius: 8px; padding: 0.5rem 0.9rem; background: var(--sl-color-gray-6); }
 .termos-pagina > summary { cursor: pointer; font-size: var(--sl-text-sm); font-weight: 600; color: var(--sl-color-gray-2); }
 .termos-pagina[open] > summary { margin-bottom: 0.5rem; }
+
+/* Leitor em voz alta (botão "Ouvir", barra de controles e destaque do trecho lido) */
+.ouvir-pagina { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.25rem 0.7rem; margin: 0.4rem 0 0; margin-inline-start: 0.5rem; border: 1px solid var(--sl-color-gray-4); border-radius: 999px; background: transparent; color: var(--sl-color-gray-2); font: inherit; font-size: var(--sl-text-sm); cursor: pointer; }
+.ouvir-pagina:hover { border-color: var(--sl-color-accent); color: var(--sl-color-white); }
+.ouvir-pagina[aria-pressed='true'] { border-color: var(--sl-color-accent); color: var(--sl-color-white); background: var(--sl-color-accent-low); }
+.ouvir-barra { display: none; position: fixed; left: 50%; bottom: 1rem; transform: translateX(-50%); z-index: 40; align-items: center; gap: 0.4rem; padding: 0.4rem 0.7rem; border: 1px solid var(--sl-color-gray-4); border-radius: 999px; background: var(--sl-color-bg-nav); box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25); font-size: var(--sl-text-sm); color: var(--sl-color-gray-2); max-width: calc(100vw - 1rem); }
+.ouvir-barra.ativa { display: flex; }
+.ouvir-barra button { display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; border: 0; border-radius: 50%; background: transparent; color: var(--sl-color-white); cursor: pointer; }
+.ouvir-barra button:hover { background: var(--sl-color-accent-low); }
+.ouvir-barra button:focus-visible, .ouvir-pagina:focus-visible { outline: 2px solid var(--sl-color-accent); outline-offset: 2px; }
+.ouvir-rotulo { white-space: nowrap; min-width: 7.5rem; text-align: center; }
+.ouvir-vel { display: inline-flex; align-items: center; gap: 0.35rem; white-space: nowrap; }
+.ouvir-vel select { font: inherit; color: var(--sl-color-white); background: var(--sl-color-bg); border: 1px solid var(--sl-color-gray-4); border-radius: 6px; padding: 0.1rem 0.3rem; }
+.ouvindo { background: var(--sl-color-accent-low); outline: 2px solid var(--sl-color-accent); outline-offset: 3px; border-radius: 4px; scroll-margin: 6rem; }
+@media (max-width: 40rem) { .ouvir-vel { display: none; } .ouvir-rotulo { min-width: 0; } }
+@media print { .ouvir-pagina, .ouvir-barra { display: none; } }
