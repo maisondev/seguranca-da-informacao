@@ -403,3 +403,6 @@ a.home-card:hover { border-color: var(--sl-color-accent); transform: translateY(
 @media (max-width: 40rem) { .home-numeros { grid-template-columns: repeat(2, 1fr); } }
 .sl-markdown-content .home-grade > *, .sl-markdown-content .home-card > * { margin-top: 0; }
 .sl-markdown-content .home-card > * + * { margin-top: 0.45rem; }
+.sl-markdown-content .home-numeros > * { margin-top: 0; }
+.sl-markdown-content .home-numeros { align-items: stretch; }
+.sl-markdown-content .home-progresso > * { margin-top: 0; }
