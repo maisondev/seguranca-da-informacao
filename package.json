@@ -9,7 +9,10 @@
     "preview": "astro preview",
     "astro": "astro",
     "links": "node scripts/verificar-links.mjs",
-    "glossario": "node scripts/linkar-glossario.mjs"
+    "glossario": "node scripts/linkar-glossario.mjs",
+    "glossario:verificar": "node scripts/linkar-glossario.mjs --verificar",
+    "internos": "node scripts/verificar-internos.mjs dist",
+    "verificar": "npm run glossario:verificar && npm run build && npm run internos"
   },
   "dependencies": {
     "@astrojs/starlight": "^0.43.3",

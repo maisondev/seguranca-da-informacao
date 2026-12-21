@@ -16,7 +16,7 @@ Ordem = prioridade. Critério: **risco de perder trabalho** > **correção de er
 |---|---|---|---|---|
 | 1 | ~~Corrigir "atividades restritas" e preencher as lacunas de 1.2~~ (feito em 20/12/2026; falta só verificar os casos CrowdStrike e Fastly) | M | nada | **concluído** |
 | 2 | **Validar e publicar**: build, links internos, `npm run links`, commit e push do 1.2, do glossário linkado e do mapa (nada disso está no GitHub ainda) | P | 1 | pendente |
-| 3 | Revisar a linkagem automática do glossário (falsos positivos) e rodá-la no CI | P | 2 | pendente |
+| 3 | ~~Revisar a linkagem do glossário e verificá-la no CI~~ (sem falsos positivos; `npm run glossario:verificar`) | P | 2 | **concluído** |
 | 4 | Preencher as lacunas de **1.1** (DAC/MAC/RBAC/ABAC, contabilização e SIEM, JIT, camadas, Zero Trust) | M | 2 | pendente |
 | 5 | **Objetivo 1.3** (criptografia): 14 tópicos do guia, na ordem lógica simétrica → hash → PKI → certificados → assinatura | G | 4 | pendente |
 | 6 | **Validador do banco de questões** (`npm run validar`) e ampliar as questões de 1.1 a 1.3 | M | 4, 5 | pendente |
@@ -24,12 +24,12 @@ Ordem = prioridade. Critério: **risco de perder trabalho** > **correção de er
 | 8 | Figuras e tabelas que faltam nas 13 páginas + seção "Como isso se liga" | M | 2 | pendente |
 | 9 | Grupos **Frameworks** e **Legislação** no menu e primeiras páginas (LGPD, NIST CSF, MITRE ATT&CK, OWASP) | G | 2 | pendente |
 | 10 | `npm run cobertura` e percentual de cobertura na home | M | 4 | pendente |
-| 11 | CI: build + links internos + links externos antes do deploy | P | 2 | pendente |
+| 11 | ~~CI: build, links internos e externos antes do deploy~~ (links externos avisam, sem bloquear) | P | 2 | **concluído** |
 | 12 | **Domínio 4** (27%), depois 2, 3 e 5; cruzar cada um com o índice da Dion antes de escrever | G | 5 | pendente |
 | 13 | Simulado no formato oficial e PBQ interativo | G | 7 | pendente |
 | 14 | Página "Materiais de estudo recomendados" e pesquisa de materiais em português | M | nada | pendente |
 | 15 | Vídeos em português e troca dos vídeos SY0-701 pelos do SY0-801 | M | nada | pendente |
-| 16 | Renomear a pasta local `untitled` (fechar o WebStorm e parar o servidor antes) | P | você | pendente |
+| 16 | Renomear a pasta local `untitled` | P | você fechar o WebStorm | **bloqueado** (só você pode fechar o IDE) |
 | 17 | Acessibilidade (contraste, teclado) e mapa em versão vertical para celular | M | 8 | pendente |
 | 18 | Itens de "Oportunidades futuras" (PWA, exportar Anki, analytics, revisão por pares) | G | 12 | ideias |
 
@@ -202,14 +202,14 @@ Fonte: Exam Objectives 2.0 (máx. 90 questões, múltipla escolha e **baseadas e
 
 ### Publicação
 - [x] Repositório público e deploy automático no GitHub Pages
-- [ ] Rodar `npm run links` e `npm run build` no GitHub Actions antes do deploy
+- [x] Rodar `npm run links` e `npm run build` no GitHub Actions antes do deploy (também links internos e glossário)
 - [ ] **Validar e publicar o objetivo 1.2** (build, verificador de links internos, `npm run links`, commit sem `Co-Authored-By`, conferir o deploy)
 - [ ] Renomear a pasta local `untitled` → `seguranca-da-informacao` (exige fechar o WebStorm e parar o servidor de desenvolvimento)
 
 ### Glossário (pedido: "links para o que já tem nele")
 - [x] Script `npm run glossario` que linka a primeira menção de cada termo em cada página (idempotente)
-- [ ] Revisar o resultado do script (falsos positivos, como "ativo" e "token" em sentido comum) e validar o build
-- [ ] Rodar o script também no CI, para que páginas novas nunca fiquem sem links
+- [x] Revisar o resultado do script (falsos positivos, como "ativo" e "token" em sentido comum) e validar o build
+- [x] Rodar o script também no CI, para que páginas novas nunca fiquem sem links
 - [ ] Ao criar termo novo no glossário, incluir o apelido no script (`ALIASES`)
 - [ ] Tabela "termos em português × inglês" no glossário (ver P1)
 

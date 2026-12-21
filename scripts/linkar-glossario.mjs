@@ -1,5 +1,6 @@
 // Linka, em cada página, a PRIMEIRA menção de cada termo do glossário.
-// Idempotente: termos já linkados na página são ignorados. Uso: npm run glossario
+// Idempotente: termos já linkados na página são ignorados.
+// Uso: npm run glossario (aplica) · npm run glossario:verificar (só confere; sai com erro se faltar link, para o CI)
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join, relative, sep } from 'node:path';
 
@@ -165,6 +166,7 @@ function processar(texto, { hrefDe, pular, usadosIniciais }) {
 	return { texto: saida.join('\n'), total };
 }
 
+const VERIFICAR = process.argv.includes('--verificar');
 let alterados = 0;
 for (const arquivo of await listar(RAIZ)) {
 	const rel = relative(RAIZ, arquivo).split(sep).join('/');
@@ -204,10 +206,14 @@ for (const arquivo of await listar(RAIZ)) {
 	}
 
 	if (resultado !== original) {
-		await writeFile(arquivo, resultado, 'utf8');
+		if (!VERIFICAR) await writeFile(arquivo, resultado, 'utf8');
 		const novos = (resultado.match(/glossario\/#|\]\(#/g) ?? []).length - (original.match(/glossario\/#|\]\(#/g) ?? []).length;
 		console.log(`+${novos} links  ${rel}`);
 		alterados++;
 	}
+}
+if (VERIFICAR && alterados) {
+	console.error(`\n${alterados} arquivo(s) com termos do glossário sem link. Rode: npm run glossario`);
+	process.exit(1);
 }
 console.log(alterados ? `\n${alterados} arquivo(s) atualizado(s).` : 'Nada a alterar.');

@@ -3,6 +3,7 @@ name: Deploy no GitHub Pages
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -11,11 +12,34 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
+  verificar:
+    name: Verificar conteúdo
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Termos do glossário linkados
+        run: npm run glossario:verificar
+      - name: Build
+        run: npm run build
+      - name: Links e âncoras internos
+        run: npm run internos
+      # Links externos dependem de terceiros e podem falhar por instabilidade: avisa, mas não bloqueia o deploy.
+      - name: Links externos
+        run: npm run links
+        continue-on-error: true
+
   build:
+    needs: verificar
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -25,6 +49,7 @@ jobs:
 
   deploy:
     needs: build
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
