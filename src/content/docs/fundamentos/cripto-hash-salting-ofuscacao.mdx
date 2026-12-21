@@ -8,7 +8,7 @@ import Foco from '../../../components/Foco.astro';
 import Referencias from '../../../components/Referencias.astro';
 import Teste from '../../../components/Teste.astro';
 
-<Foco objetivo="1.3" item="Hashing; Salting; Obfuscation (steganography, tokenization, data masking)" concursos="Hash garante integridade (não sigilo); MD5 e SHA-1 obsoletos; hash é de via única; salt contra rainbow table" />
+<Foco objetivo="1.3" item="Hashing algorithms; Salting; Obfuscation" concursos="Hash garante integridade (não sigilo); MD5 e SHA-1 obsoletos; hash é de via única; salt contra rainbow table" />
 
 <Caixa tipo="resumo">
 
@@ -108,6 +108,8 @@ Combinação recomendada: **salt único + função lenta**. Alguns sistemas acre
 
 ## 4. Ofuscação
 
+O objetivo 1.3 da CompTIA lista apenas **"Obfuscation"**, sem detalhar técnicas. As quatro abaixo são as que os materiais de estudo costumam associar ao tema; **mascaramento** e **tokenização** são complemento e aparecem também na proteção de dados.
+
 **Ofuscar** é esconder a existência ou o significado de algo para dificultar a análise. Diferente da criptografia, **não depende necessariamente de uma chave** e costuma poder ser desfeita por quem tiver tempo e persistência.
 
 | Técnica | O que faz | Exemplo |
@@ -123,7 +125,21 @@ Em um aplicativo de pagamentos, o sistema de atendimento mostra ao atendente o c
 
 </Caixa>
 
-Na ofuscação de código, a mesma técnica serve a dois lados: desenvolvedores a usam para proteger propriedade intelectual, e criadores de malware a usam para escapar de antivírus e de analistas.
+### Esteganografia na prática
+
+A forma mais comum esconde dados nos **bits menos significativos** dos pixels de uma imagem: a alteração é invisível a olho nu. Também há esteganografia em áudio, vídeo e até em texto (espaços, maiúsculas, caracteres invisíveis). O ideal é **cifrar antes de esconder**: se o conteúdo for descoberto, continua ilegível. Grupos de ataque avançados já usaram imagens em redes sociais para exfiltrar dados e esconder comunicação de comando e controle.
+
+### Ofuscação de código
+
+| Técnica | O que faz |
+|---|---|
+| **Renomear identificadores** | Troca nomes claros por nomes sem sentido (`a1`, `b2`) |
+| **Cifrar textos fixos** | Esconde dados como chaves de API e só os revela durante a execução |
+| **Achatar o fluxo de controle** | Reorganiza o código em uma máquina de estados difícil de seguir |
+| **Inserir código inútil** | Acrescenta trechos sem função para confundir quem lê |
+| **Antidepuração** | Detecta o depurador e se comporta de outra forma |
+
+Os dois lados usam as mesmas técnicas. Desenvolvedores protegem propriedade intelectual e verificações de licença com ferramentas como ProGuard e R8. Criadores de malware usam *packers* e *crypters* para escapar de antivírus e de analistas. Em ambos os casos, quem tiver tempo consegue desfazer: a ofuscação **atrasa**, não impede.
 
 ## 5. Pegadinhas
 

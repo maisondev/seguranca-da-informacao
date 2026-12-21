@@ -8,7 +8,7 @@ import Foco from '../../../components/Foco.astro';
 import Referencias from '../../../components/Referencias.astro';
 import Teste from '../../../components/Teste.astro';
 
-<Foco objetivo="1.3" item="Encryption levels (full-disk, partition, file, volume, database, record); Transport/communication" concursos="Cifragem de disco protege contra furto; TLS no HTTPS; VPN/IPsec; dados em repouso × em trânsito" />
+<Foco objetivo="1.3" item="Encryption: Protocols, Level (full disk, partition, file, volume, database, record), Transport/communication" concursos="Cifragem de disco protege contra furto; TLS no HTTPS; VPN/IPsec; dados em repouso × em trânsito" />
 
 <Caixa tipo="resumo">
 
@@ -56,10 +56,12 @@ Dica de prova: **cifragem de disco protege dados em repouso só enquanto o equip
 
 ## 3. Criptografia em trânsito
 
+O objetivo 1.3 chama esse item de **"Protocols"** e de **"Transport/communication"**: são os protocolos que cifram dados enquanto eles viajam.
+
 | Protocolo | Camada e uso | Como protege | Porta ou identificador |
 |---|---|---|---|
 | **TLS** | Transporte; **HTTPS**, e-mail e bancos de dados | Assimétrica autentica e troca chaves; simétrica cifra os dados. Usa [certificado](../cripto-pki-certificados/) X.509 | **TCP 443** (HTTPS) |
-| **SSH** | Acesso remoto, comandos e transferência de arquivos (SFTP) | Autentica o servidor por [chave pública](../../glossario/#chave-pública-e-chave-privada) e cifra a sessão. Substitui o Telnet | **TCP 22** |
+| **SSH** | Acesso remoto, comandos e transferência de arquivos (SFTP) | Autentica o servidor por [chave pública](../../glossario/#chave-pública-e-chave-privada) usa Diffie-Hellman efêmero em cada conexão e cifra a sessão. Substitui o Telnet. Chaves Ed25519 são a escolha moderna | **TCP 22** |
 | **IPsec** | **Rede**; cifra pacotes IP inteiros, base de muitas **VPNs** | **ESP** cifra e autentica. **AH** só autentica. **IKE** negocia as chaves | ESP = protocolo 50; AH = protocolo 51; IKE = **UDP 500** |
 | **S/MIME** | **E-mail**; cifra e assina de **ponta a ponta** | Certificados X.509 por usuário | Sem porta própria |
 
@@ -70,7 +72,7 @@ Dica de prova: **cifragem de disco protege dados em repouso só enquanto o equip
 | **SSL 2.0 e 3.0** | Obsoletos e inseguros |
 | **TLS 1.0 e 1.1** | Aposentados pela **RFC 8996** (2021) |
 | **TLS 1.2** | Ainda aceito |
-| **TLS 1.3** | **Atual.** Remove cifras fracas, abandona a troca por RSA em favor do Diffie-Hellman efêmero (sigilo futuro) e reduz o início da conexão |
+| **TLS 1.3** | **Atual.** Remove cifras fracas (RC4, 3DES), abandona a troca por RSA em favor do Diffie-Hellman efêmero (sigilo futuro) e reduz o início da conexão a **uma ida e volta** |
 
 ### IPsec: modos
 

@@ -109,6 +109,8 @@ Como usar ao escrever uma página:
 ## 8. Checklist antes de concluir
 
 - [ ] Objetivo oficial da V8 relido; **todos** os tópicos e exemplos listados no PDF cobertos (regra do usuário: nenhum assunto do PDF fica de fora); `COBERTURA.md` atualizado.
+- [ ] **Conferência dupla**: bullets oficiais do PDF **e** os tópicos do study guide da Dion para o objetivo (via `indice-topicos-dion.tsv`), registrada no `COBERTURA.md`.
+- [ ] Servidor de desenvolvimento intacto: arquivos criados **antes** de entrarem na sidebar; validar só com `npm run verificar`.
 - [ ] Sequência lógica da seção respeitada (`sidebar.order`).
 - [ ] Links internos nas primeiras menções; glossário atualizado.
 - [ ] Faixa `<Foco>` presente e com o item oficial copiado do PDF.

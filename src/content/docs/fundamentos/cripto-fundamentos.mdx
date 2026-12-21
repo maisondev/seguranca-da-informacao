@@ -9,7 +9,7 @@ import Referencias from '../../../components/Referencias.astro';
 import Teste from '../../../components/Teste.astro';
 import DiagramaHibrida from '../../../components/DiagramaHibrida.astro';
 
-<Foco objetivo="1.3" item="Encryption: Symmetric, Asymmetric; Public key, Private key" concursos="Simétrica × assimétrica; qual chave cifra e qual decifra; criptografia como meio de garantir a confidencialidade" />
+<Foco objetivo="1.3" item="PKI: Public key, Private key; Encryption: Symmetric, Asymmetric" concursos="Simétrica × assimétrica; qual chave cifra e qual decifra; criptografia como meio de garantir a confidencialidade" />
 
 <Caixa tipo="resumo">
 
@@ -72,7 +72,7 @@ Um **cofre com uma única chave**. Quem guarda o documento e quem vai buscá-lo 
 
 </Caixa>
 
-**Vantagem:** é muito **rápida**, o que a torna ideal para cifrar grandes volumes (um disco inteiro, uma videochamada).
+**Vantagem:** é muito **rápida** (costuma ser de 100 a 1.000 vezes mais rápida que a assimétrica), o que a torna ideal para cifrar grandes volumes (um disco inteiro, uma videochamada). O AES, por exemplo, mistura os dados com a chave em 10, 12 ou 14 rodadas, conforme o tamanho da chave.
 
 **Desvantagem:** o **problema da distribuição de chaves**. Como entregar a chave a quem vai decifrar sem que ela seja interceptada? E o problema cresce com o número de pessoas. Se cada par de pessoas precisa de uma chave própria, o total é de **n × (n − 1) ÷ 2**:
 

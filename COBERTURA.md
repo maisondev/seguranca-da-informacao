@@ -72,23 +72,33 @@ Todas preenchidas em 20/12/2026, exceto os estudos de caso, que dependem de font
 
 ## 1.3 Soluções criptográficas
 
-Sete páginas criadas (20/12/2026). Tópicos do guia da Dion a cobrir (conferir com o PDF da CompTIA, que lista PKI, certificados, criptografia, assinatura digital, *salting*, hash e ofuscação):
+Conferido item a item com o texto oficial do PDF *Exam Objectives 2.0* (20/12/2026). A tabela segue os itens da CompTIA; a da Dion fica como apoio.
 
-| Tópico | Situação |
-|---|---|
-| Criptografia simétrica × assimétrica | ✅ |
-| Algoritmos de criptografia e tamanho de chave | ✅ |
-| Níveis de criptografia (disco, partição, arquivo, volume, banco, registro) | ✅ |
-| *Hashing* e *salting* | ✅ |
-| Infraestrutura de chaves públicas (PKI) | ✅ |
-| Autoridades certificadoras | ✅ |
-| Certificados digitais (CSR, curinga, autoassinado, CRL, OCSP) | ✅ |
-| Ciclo de vida do certificado | ✅ |
-| Assinaturas digitais | ✅ |
-| Gestão de chaves (custódia de chaves) | ✅ |
-| Criptografia em trânsito e troca de chaves | ✅ |
-| Ferramentas criptográficas | ✅ |
-| Ofuscação | ✅ |
+| Item oficial | Onde está | Situação |
+|---|---|---|
+| PKI: chave pública, chave privada | [Fundamentos](src/content/docs/fundamentos/cripto-fundamentos.mdx) | ✅ |
+| PKI: custódia de chaves (*key escrow*) | [Gestão de chaves](src/content/docs/fundamentos/cripto-gestao-chaves.mdx) | ✅ |
+| Certificados: autoridades certificadoras | [PKI e certificados](src/content/docs/fundamentos/cripto-pki-certificados.mdx) | ✅ |
+| Certificados: CRL e OCSP | PKI e certificados | ✅ |
+| Certificados: autoassinado, de terceiros, raiz de confiança, curinga | PKI e certificados | ✅ |
+| Certificados: geração de CSR | PKI e certificados | ✅ |
+| Criptografia: protocolos | [Níveis e transporte](src/content/docs/fundamentos/cripto-niveis-transporte.mdx) | ✅ |
+| Criptografia: simétrica e assimétrica | Fundamentos | ✅ |
+| Criptografia: nível (disco, partição, arquivo, volume, banco, registro) | Níveis e transporte | ✅ |
+| Criptografia: transporte/comunicação | Níveis e transporte | ✅ |
+| Criptografia: troca de chaves | [Algoritmos e tamanho de chave](src/content/docs/fundamentos/cripto-algoritmos-chaves.mdx) | ✅ |
+| Criptografia: algoritmos e tamanho de chave | Algoritmos e tamanho de chave | ✅ |
+| Assinaturas digitais | [Assinatura digital](src/content/docs/fundamentos/cripto-assinatura-digital.mdx) | ✅ |
+| *Salting* | [Hash, salting e ofuscação](src/content/docs/fundamentos/cripto-hash-salting-ofuscacao.mdx) | ✅ |
+| Ferramentas (*Tools*) | Gestão de chaves (TPM, HSM, KMS, *secure enclave*, segundo a Dion) | ✅ |
+| Ofuscação | Hash, salting e ofuscação | ✅ |
+| Algoritmos de hash | Hash, salting e ofuscação | ✅ |
+
+Observação: o PDF não detalha "Tools" nem "Obfuscation". Os subitens vêm do guia da Dion e de materiais do SY0-701, e as páginas indicam isso.
+
+Conferência com o **guia de estudo da Dion**: os 14 tópicos do 1.3 (soluções criptográficas, simétrica × assimétrica, algoritmos, níveis, hash e salting, PKI, autoridades, certificados, ciclo de vida, assinaturas, gestão de chaves, transporte, ferramentas e ofuscação) foram lidos e comparados com as páginas em 20/12/2026. Lacunas pequenas foram fechadas (técnicas de ofuscação de código, ACME, uma ida e volta no TLS 1.3, Ed25519 no SSH). Os textos do guia não foram copiados.
+
+Tópicos da Dion sem item oficial próprio, tratados como complemento: ciclo de vida do certificado, ICP-Brasil, MD5/SHA-1 obsoletos, ameaça quântica, mascaramento e tokenização.
 
 ## Domínios 2 a 5
 
