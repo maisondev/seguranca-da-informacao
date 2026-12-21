@@ -337,7 +337,7 @@ mark.destaque-busca { background: #ffd54a; color: #1a1a1a; border-radius: 3px; p
 .figura figcaption::before { content: "Figura " counter(figura) " – "; font-weight: 700; color: var(--sl-color-white); }
 .figura figcaption .fonte { display: block; margin-top: 0.25rem; font-size: var(--sl-text-xs); opacity: 0.85; }
 .figura figcaption { max-width: 46rem; margin-inline: auto; }
-.figura-externa img { display: block; margin-inline: auto; max-width: min(100%, 640px); height: auto; background: #fff; border-radius: 8px; padding: 0.5rem; }
+.figura-externa img { display: block; margin-inline: auto; max-width: min(100%, 640px); height: auto; max-height: 30rem; object-fit: contain; background: #fff; border-radius: 8px; padding: 0.5rem; }
 
 /* Mapa de termos da página: recolhido por padrão, para não atrasar a leitura */
 .termos-pagina { margin: 1.25rem 0; border: 1px solid var(--sl-color-gray-5); border-radius: 8px; padding: 0.5rem 0.9rem; background: var(--sl-color-gray-6); }

@@ -4,6 +4,7 @@ description: Como impedir que alguém negue uma ação, qual a diferença para a
 ---
 
 import Caixa from '../../../components/Caixa.astro';
+import Figura from '../../../components/Figura.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
@@ -37,6 +38,19 @@ O **reconhecimento de firma em cartório** e o **recibo assinado**. Depois de as
 2. Qualquer pessoa confere a assinatura com a **chave pública**.
 3. Se a conferência der certo, três coisas ficam provadas: o conteúdo **não mudou** ([integridade](../../glossario/#integridade)), **veio dessa chave** ([autenticidade](../../glossario/#autenticidade)) e o titular **não pode negar** o uso dela (não repúdio).
 4. Os [logs](../../glossario/#log), com data e hora confiáveis, registram quando a ação ocorreu.
+
+A [Figura 1](#fig-assinatura-digital) mostra os dois lados: o signatário gera a assinatura e o receptor a confere.
+
+<Figura
+	id="fig-assinatura-digital"
+	arquivo="assinatura-digital.svg"
+	alt="Esquema da assinatura digital: gera-se o hash dos dados, cifra-se o hash com a chave privada e o receptor confere com a chave pública"
+	legenda="Assinatura digital. <strong>Assinar:</strong> calcula-se o <em>hash</em> (resumo) dos dados e ele é cifrado (<em>Encrypt hash</em>) com a <strong>chave privada</strong> do signatário; o resultado é a assinatura, enviada junto com os dados. <strong>Verificar:</strong> o receptor recalcula o <em>hash</em> dos dados e compara com o <em>hash</em> obtido ao decifrar a assinatura com a <strong>chave pública</strong>. Se forem iguais, o conteúdo não mudou e a assinatura veio de quem tem a chave privada, o que sustenta a integridade, a autenticidade e o não repúdio."
+	autor="Acdx"
+	licenca="CC BY-SA 3.0"
+	fonteUrl="https://commons.wikimedia.org/wiki/File:Digital_Signature_diagram.svg"
+	licencaUrl="https://creativecommons.org/licenses/by-sa/3.0/deed.pt_BR"
+/>
 
 <Caixa tipo="exemplo">
 

@@ -1,0 +1,68 @@
+<?xml version="1.0" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1052" height="747">
+  <style>
+    .label { font-size: 48px; line-height: 120%; font-family: "DejaVu Sans"; text-anchor: middle; }
+  </style>
+
+  <switch>
+    <!-- af -->
+    <!-- am -->
+    <!-- ar -->
+    <!-- be -->
+    <!-- bg -->
+    <!-- bn -->
+    <!-- ca -->
+    <!-- el -->
+    <!-- es -->
+    <!-- fa -->
+    <!-- gl -->
+    <!-- ha -->
+    <!-- he -->
+    <!-- hi -->
+    <!-- hu -->
+    <!-- id -->
+    <!-- ja -->
+    <!-- kl -->
+    <!-- ko -->
+    <!-- lt -->
+    <!-- lv -->
+    <!-- mg -->
+    <!-- mk -->
+    <!-- ml -->
+    <!-- mr -->
+    <!-- pa -->
+    <!-- pl -->
+    <!-- ru -->
+    <!-- so -->
+    <!-- sr -->
+    <!-- sw -->
+    <!-- ta -->
+    <!-- te -->
+    <!-- th -->
+    <!-- uk -->
+    <!-- ur -->
+    <!-- yo -->
+    <!-- zh -->
+    <!-- zu -->
+    <!-- default -->
+    <g>
+      <text class="label" x="149" y="228">
+        <tspan id="trsvg1">Alice</tspan>
+      </text>
+      <text class="label" x="535" y="228">
+        <tspan id="trsvg2">Mallory</tspan>
+      </text>
+      <text class="label" x="912" y="228">
+        <tspan id="trsvg3">Bob</tspan>
+      </text>
+    </g>
+  </switch>
+
+  <g stroke="#00F" stroke-width="7" fill="#CFF">
+    <circle cx="149" cy="358" r="99"/>
+    <circle cx="912" cy="358" r="99"/>
+    <path stroke-width="5" d="M149,358H912"/>
+    <circle stroke="#F00" fill="#FDF" cx="535" cy="358" r="99"/>
+  </g>
+  <path stroke="#F00" stroke-width="5" fill="none" d="M436,358a55,65 0 0,1 99,0a55,65 0 0,0 99,0"/>
+</svg>

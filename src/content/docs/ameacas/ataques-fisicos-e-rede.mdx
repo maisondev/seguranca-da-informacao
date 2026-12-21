@@ -4,6 +4,7 @@ description: "Tailgating, shoulder surfing, skimming e entrada forçada; DDoS, d
 ---
 
 import Caixa from '../../../components/Caixa.astro';
+import Figura from '../../../components/Figura.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
@@ -33,6 +34,18 @@ import QuizLink from '../../../components/QuizLink.astro';
 
 O **DoS** ataca a **disponibilidade**, a terceira perna da [tríade CID](../../fundamentos/cia/). No **DDoS**, o tráfego vem de **muitas fontes ao mesmo tempo**, em geral uma **[botnet](../../glossario/#botnet)** (rede de dispositivos comprometidos, os *bots* ou "zumbis", comandados por um servidor de **comando e controle**).
 
+A [Figura 1](#fig-ddos-botnet) mostra a estrutura típica: o atacante comanda controladores (*handlers*), que mandam as máquinas comprometidas inundarem o alvo.
+
+<Figura
+	id="fig-ddos-botnet"
+	arquivo="ddos-stachledraht.svg"
+	alt="Esquema de um ataque DDoS: a máquina do atacante comanda controladores, que dirigem máquinas comprometidas pela Internet contra os servidores-alvo"
+	legenda="Estrutura de um DDoS com <em>botnet</em>. O atacante (<em>Attacker machine</em>) controla um ou mais controladores (<em>Handler</em>), que dirigem as máquinas comprometidas (<em>Compromised</em>, os «zumbis») a enviar tráfego pela <em>Internet</em> ao servidor-alvo (<em>Targeted server</em>). O alvo recebe tráfego de muitas origens ao mesmo tempo e não consegue separar o legítimo."
+	autor="Everaldo Coelho e YellowIcon (ícones), diagrama «Stachledraht DDoS Attack»"
+	licenca="LGPL"
+	fonteUrl="https://commons.wikimedia.org/wiki/File:Stachledraht_DDos_Attack.svg"
+/>
+
 | Categoria | Alvo | Como funciona | Medida típica |
 |---|---|---|---|
 | **Volumétrico** | A **banda** | Inunda com tráfego (UDP, amplificação) | **bits por segundo** |
@@ -50,6 +63,20 @@ O **DoS** ataca a **disponibilidade**, a terceira perna da [tríade CID](../../f
 | ***Sniffing*** | **Capturar e ler** tráfego da rede. Em rede comutada é mais difícil, pois o *switch* só entrega ao destinatário | Ferramentas: **Wireshark** (gráfica) e **tcpdump** (linha de comando). Protocolos sem [criptografia](../../glossario/#criptografia) (HTTP, FTP, Telnet) vazam tudo. **Defesa: criptografar em trânsito** ([TLS](../../glossario/#tls-e-https), SSH, [IPsec](../../glossario/#ipsec), [VPN](../../glossario/#vpn)) |
 | ***Spoofing*** | **Forjar identidade** (a origem) para o tráfego ou a mensagem parecer legítima | Veja abaixo os tipos. **Defesa geral: autenticar a origem** |
 | **On-path** | O atacante se **posiciona entre duas partes**, lê e às vezes altera a comunicação. É o **novo nome** do *[man-in-the-middle](../../glossario/#man-in-the-middle-mitm)* | Defesa: criptografia ponta a ponta, validação rigorosa de certificados |
+
+A [Figura 2](#fig-on-path-mitm) mostra o *on-path*: Alice e Bob acreditam que falam um com o outro, mas Mallory (o atacante) está no meio da comunicação.
+
+<Figura
+	id="fig-on-path-mitm"
+	arquivo="on-path-mitm.svg"
+	alt="Esquema de ataque on-path: Alice e Bob se comunicam por meio de Mallory, que intercepta e retransmite as mensagens"
+	legenda="Ataque <em>on-path</em> (antes chamado <em>man-in-the-middle</em>). Alice e Bob acham que conversam diretamente, mas Mallory (o atacante) fica entre os dois: <strong>recebe</strong> cada mensagem, pode <strong>ler e alterar</strong> e a <strong>repassa</strong> ao destinatário. Por isso a defesa é <strong>cifrar e autenticar</strong> a comunicação. Os rótulos usam os nomes tradicionais da criptografia: Alice e Bob (as partes) e Mallory (o atacante ativo)."
+	autor="Miraceti (arquivo simplificado: mantidos só os nomes em alfabeto latino)"
+	licenca="CC BY-SA 3.0"
+	fonteUrl="https://commons.wikimedia.org/wiki/File:Man_in_the_middle_attack.svg"
+	licencaUrl="https://creativecommons.org/licenses/by-sa/3.0/deed.pt_BR"
+	idioma=""
+/>
 
 Tipos de *spoofing*:
 

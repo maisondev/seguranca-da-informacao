@@ -455,3 +455,9 @@ Avaliação franca do que foi construído hoje (domínio 2 completo, player de v
 - **Fatos de memória a conferir no texto oficial** (ISO é pago; o site da ISO bloqueia robôs): títulos das normas 27003 a 27037, contagem 37/8/14/34 e os 11 controles novos (conferidos em fontes secundárias), "prazo de transição terminou em 31/10/2025", validade de 3 anos da certificação e etapas 1 e 2, os cinco atributos da 27002 e os cinco passos de uso do CSF 2.0 (síntese).
 - **CSF 2.0:** 6 funções, 22 categorias e 106 subcategorias conferidas em fontes secundárias; a tradução oficial em português do CSWP 29 está na seção de referências.
 - Figuras próprias (5): família ISO, ciclo do SGSI, Anexo A, funções do CSF, perfis e níveis.
+
+### Figuras externas, 2ª rodada (21/12/2026)
+- Adicionadas (Commons, com legenda, fonte e referência no texto): DDoS com botnet (LGPL) e on-path/MITM (CC BY-SA 3.0; arquivo simplificado para manter só Alice, Mallory e Bob) em `ameacas/ataques-fisicos-e-rede`; assinatura digital (CC BY-SA 3.0) em `fundamentos/nao-repudio`. Legenda do componente `Figura` aceita HTML, não Markdown.
+- Imagens do Commons com vários idiomas usam `<switch systemLanguage>`: conferir no navegador qual idioma aparece e, se preciso, deixar só o rótulo em latim.
+- Candidatas ainda não usadas (existem e têm licença livre): `DMZ network diagram 1 firewall.svg` (domínio público), `Botnet.svg` (CC BY-SA 3.0), `Diffie-Hellman Key Exchange.svg` e `Public key shared secret.svg` (domínio público). A busca do Commons segue instável (`cirrussearch-too-busy`): buscar por título exato com `prop=imageinfo`.
+- Ainda sem figura: ~32 páginas dos domínios 2 a 5 (SQL injection, XSS, ransomware, OAuth/SAML, RPO/RTO sem arquivo encontrado).
