@@ -39,9 +39,9 @@ export default defineConfig({
 							label: '1.1 Conceitos e controles',
 							items: [
 								{ label: '1. Defesa em profundidade', slug: 'fundamentos/defesa-em-profundidade' },
-								{ label: '2. O que é segurança da informação', slug: 'fundamentos/o-que-e-seguranca-da-informacao' },
+								{ label: '2. O que é segurança da informação', slug: 'fundamentos/o-que-e-seguranca-da-informacao', attrs: { 'data-extra': 'true' } },
 								{ label: '3. Tríade CID', slug: 'fundamentos/cia' },
-								{ label: '4. Hexagrama Parkeriano', slug: 'fundamentos/hexagrama-parkeriano' },
+								{ label: '4. Hexagrama Parkeriano', slug: 'fundamentos/hexagrama-parkeriano', attrs: { 'data-extra': 'true' } },
 								{ label: '5. AAA', slug: 'fundamentos/aaa' },
 								{ label: '6. Não repúdio', slug: 'fundamentos/nao-repudio' },
 								{ label: '7. Menor privilégio', slug: 'fundamentos/menor-privilegio' },

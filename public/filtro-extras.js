@@ -21,6 +21,11 @@
 				var li = d.closest('li') || d;
 				li.classList.toggle('filtro-oculto', !mostrarExtras && !emExtras());
 			});
+			// 1b) páginas extras soltas dentro dos domínios (fora dos objetivos da CompTIA), marcadas com data-extra
+			sc.querySelectorAll('a[data-extra]').forEach(function (a) {
+				var atual = a.getAttribute('aria-current') === 'page';
+				a.parentElement.classList.toggle('filtro-oculto', !mostrarExtras && !atual);
+			});
 			// 2) estudados: esconde os itens-folha marcados, menos a página aberta
 			var folhas = sc.querySelectorAll('li > a[href]');
 			folhas.forEach(function (a) {
