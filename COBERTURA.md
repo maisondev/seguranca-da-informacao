@@ -168,4 +168,8 @@ Divergências a registrar: no guia, o 3.1 enumera IaaS/PaaS/SaaS (o PDF lista s�
 | 4.1 | MDM, Application control (allow/block), Endpoint security (EDR, XDR, antivírus), NAC (portal cativo, 802.1X, postura) | `operacoes/controles-endpoint-nac-mdm` | ✅ |
 | 4.1 | Repositories/Secrets scanning, Application security, Email security (SPF, DKIM, DMARC, BIMI), OS security (GPO, SELinux) | `operacoes/controles-aplicacao-email-so` | ✅ |
 
-Guia da Dion: seções "Hardening" a "Deception Technology" lidas por inteiro. Pendentes: 4.2 a 4.8.
+| 4.2 | Asset management life cycle (5 fases), com enumeração, procurement e sanitização NIST 800-88 | `operacoes/ativos-ciclo-de-vida` | ✅ |
+| 4.3 | Identification methods (scanning, IPAM, CSPM, source code review), Prioritization | `operacoes/vulnerabilidades-identificacao-priorizacao` | ✅ |
+| 4.3 | Remediation, Verification, Reporting (interno e externo, bounty, divulgação responsável) | `operacoes/vulnerabilidades-remediacao-relatorio` | ✅ |
+
+Guia da Dion: seções de hardening a deception, ativos (4.2) e gestão de vulnerabilidades (4.3) lidas por inteiro. Pendentes: 4.4 a 4.8.

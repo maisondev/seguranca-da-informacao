@@ -407,3 +407,8 @@ Avaliação franca do que foi construído hoje (domínio 2 completo, player de v
 - [ ] **Multa da LGPD** (até 2% do faturamento, limitada a R$ 50 milhões por infração): conferir o texto do art. 52.
 - [ ] **Prazos de retenção do Marco Civil** (1 ano de conexão; 6 meses de aplicações): conferir os arts. 13 e 15.
 - [ ] Figuras novas do domínio 3 (responsabilidade compartilhada, segmentação, zonas, estados dos dados, sites, RPO/RTO) não foram revisadas visualmente em tela estreita.
+
+### Itens a validar dos objetivos 4.1 a 4.3 (21/12/2026)
+- [ ] Casos e números vindos do guia, sem fonte primária conferida: atualização da CrowdStrike (julho de 2024), multa do Morgan Stanley por descarte de discos, violação da Okta (2023), Capital One (2019), 3CX (2023).
+- [ ] Prazos de correção por severidade (7/30/60/90 dias) são exemplo do guia; a página já avisa, mas convém citar referência.
+- [ ] 4.1: a página de monitoramento é breve por desenho; o detalhe virá no 4.4.
