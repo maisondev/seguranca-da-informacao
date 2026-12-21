@@ -5,7 +5,8 @@ import starlight from '@astrojs/starlight';
 // GitHub Pages: https://maisondev.github.io/seguranca-da-informacao
 export default defineConfig({
 	site: 'https://maisondev.github.io',
-	base: '/seguranca-da-informacao',
+	// Em desenvolvimento o site abre na raiz (localhost:4321/); o prefixo só vale no GitHub Pages.
+	base: process.env.NODE_ENV === 'production' ? '/seguranca-da-informacao' : '/',
 	prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
 	integrations: [
 		starlight({
