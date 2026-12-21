@@ -275,6 +275,13 @@ Fonte: Exam Objectives 2.0 (máx. 90 questões, múltipla escolha e **baseadas e
 
 ---
 
+## Granularidade das páginas (21/12/2026)
+
+- [x] Plano de páginas do domínio 2 em `PLANO-PAGINAS.md` (15 páginas).
+- [ ] Planejar os domínios 3, 4 e 5 ao abrir cada um.
+- [ ] Avaliar dividir **PKI e certificados** em três páginas (autoridades, tipos e CSR, revogação e ciclo de vida).
+- [ ] Ligar cada item do sumário a uma **seção** da página (âncora), e não só à página, para o leitor achar o item exato.
+
 ## Dicas de estudo do guia da Dion (21/12/2026)
 
 - [x] Página **Como estudar e fazer a prova** (`como-estudar.mdx`): formato do exame, profundidade esperada, como ler a pergunta, palavras-gatilho, estratégia de PBQ. Complemento, fora dos objetivos.

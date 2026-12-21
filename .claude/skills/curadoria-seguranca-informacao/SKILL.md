@@ -48,6 +48,11 @@ Cada tema responde, nesta ordem (omita só o que não se aplica):
 
 Temas de uma mesma seção seguem uma **ordem pedagógica** (do mais básico ao mais dependente), definida por `sidebar.order`. Todo pré-requisito é citado e linkado antes de ser usado.
 
+### Granularidade (regra do usuário)
+
+- **Todo item oficial do PDF é mencionado** em alguma página; os **assuntos grandes têm página própria**, e os pequenos podem ser agrupados (como a página de controles).
+- Antes de escrever um objetivo, consulte e atualize o `PLANO-PAGINAS.md`. Ao concluir a página, ligue os itens em `src/data/objetivos.mjs` (campo `p`).
+
 ## 4. Links internos obrigatórios
 
 - Todo **conceito importante** que tem página própria é linkado **na primeira menção da página** (links relativos, ex.: `[AAA](../aaa/)`, pois o site roda sob `base`).
