@@ -406,3 +406,4 @@ a.home-card:hover { border-color: var(--sl-color-accent); transform: translateY(
 .sl-markdown-content .home-numeros > * { margin-top: 0; }
 .sl-markdown-content .home-numeros { align-items: stretch; }
 .sl-markdown-content .home-progresso > * { margin-top: 0; }
+.filtros-menu__titulo { font-size: var(--sl-text-xs); text-transform: uppercase; letter-spacing: .04em; color: var(--sl-color-gray-3); }

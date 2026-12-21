@@ -45,7 +45,7 @@
 		// sumário da página inicial: bloco de extras
 		document.querySelectorAll('.sum-extra').forEach(function (e) { e.classList.toggle('filtro-oculto', !mostrarExtras); });
 		document.querySelectorAll('.filtro-extras input[data-f="extras"]').forEach(function (c) { c.checked = mostrarExtras; });
-		document.querySelectorAll('.filtro-extras input[data-f="estudados"]').forEach(function (c) { c.checked = ocultarEstudados; });
+		document.querySelectorAll('.filtro-extras input[data-f="estudados"]').forEach(function (c) { c.checked = !ocultarEstudados; });
 	}
 
 	function criar() {
@@ -54,13 +54,15 @@
 			var caixa = document.createElement('div');
 			caixa.className = 'filtros-menu';
 			caixa.innerHTML =
-				'<label class="filtro-extras" title="Assuntos além do conteúdo da CompTIA: ISO/IEC 27000 e família, NIST CSF"><input type="checkbox" data-f="extras"> <span>Mostrar assuntos extras</span></label>' +
-				'<label class="filtro-extras" title="Esconde do menu os assuntos já marcados como estudados"><input type="checkbox" data-f="estudados"> <span>Ocultar assuntos estudados</span></label>';
+				'<span class="filtros-menu__titulo">Mostrar no menu</span>' +
+				'<label class="filtro-extras" title="Assuntos além do conteúdo da CompTIA: ISO/IEC 27000 e família, NIST CSF"><input type="checkbox" data-f="extras"> <span>Assuntos extras</span></label>' +
+				'<label class="filtro-extras" title="Desmarque para esconder do menu os assuntos já marcados como estudados"><input type="checkbox" data-f="estudados"> <span>Assuntos estudados</span></label>';
 			sc.insertBefore(caixa, sc.firstChild);
 			caixa.addEventListener('change', function (e) {
 				var t = e.target;
 				if (!t || t.tagName !== 'INPUT') return;
-				gravar(t.getAttribute('data-f') === 'extras' ? CH_EXTRAS : CH_ESTUDADOS, t.checked);
+				if (t.getAttribute('data-f') === 'extras') gravar(CH_EXTRAS, t.checked);
+				else gravar(CH_ESTUDADOS, !t.checked); // marcado = estudados visíveis
 				aplicar();
 			});
 		});
