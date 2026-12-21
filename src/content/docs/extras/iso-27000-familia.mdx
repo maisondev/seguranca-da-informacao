@@ -63,7 +63,7 @@ A [Figura 1](#fig-familia-iso) mostra as normas que mais aparecem em estudo e em
 
 | Norma | Assunto | Para que serve | Certifica? |
 |---|---|---|---|
-| **27000** | Visão geral e vocabulário | Define os termos e apresenta a família | Não |
+| **27000** | Visão geral | Apresenta os conceitos, os princípios e as relações entre as normas da família (a edição de 2026 deixou de ser só um vocabulário) | Não |
 | **27001** | Requisitos do [SGSI](../../glossario/#sgsi) | Diz o que o sistema de gestão precisa ter. É a norma-base | **Sim** |
 | **27002** | Código de prática (controles) | Catálogo de 93 controles, com orientação de aplicação | Não |
 | **27003** | Orientação de implementação | Passo a passo para montar o SGSI | Não |
@@ -71,9 +71,9 @@ A [Figura 1](#fig-familia-iso) mostra as normas que mais aparecem em estudo e em
 | **27005** | Gestão de riscos de segurança da informação | Como identificar, analisar e tratar riscos | Não |
 | **27006** | Organismos de certificação | Requisitos para quem audita e certifica | Voltada às certificadoras |
 | **27007** | Auditoria de SGSI | Diretrizes para auditar o sistema de gestão | Não |
-| **27017** | Controles para a nuvem | Complementa a 27002 para serviços em nuvem | Não |
-| **27018** | [Dados pessoais](../../glossario/#dados-pessoais-e-pii) na nuvem | Proteção de dados pessoais (PII) em [nuvem pública](../../glossario/#nuvem-pública-privada-e-híbrida) | Não |
-| **27701** | Gestão de privacidade | Estende a 27001 e a 27002 para a privacidade (SGPI) | Como extensão do SGSI |
+| **27017** | Controles para a nuvem | Complementa a 27002 para serviços em nuvem (edição de 2026) | Não |
+| **27018** | [Dados pessoais](../../glossario/#dados-pessoais-e-pii) na nuvem | Proteção de dados pessoais (PII), edição de 2025, em [nuvem pública](../../glossario/#nuvem-pública-privada-e-híbrida) | Não |
+| **27701** | Gestão de privacidade | Sistema de gestão de privacidade (SGPI). Desde a edição de 2025 é uma norma **independente**, que não precisa mais ser acoplada à 27001 | **Sim**, por si só |
 | **27031** | Continuidade das TIC | Prontidão da tecnologia para a [continuidade de negócios](../../glossario/#recuperação-de-desastres-dr-e-continuidade-de-negócios-bc) | Não |
 | **27035** | Gestão de [incidentes](../../glossario/#incidente) | Como se preparar, detectar e responder a incidentes | Não |
 | **27036** | Relações com fornecedores | Segurança na contratação e no relacionamento com terceiros | Não |
@@ -95,8 +95,20 @@ Veja como a 27001 monta o sistema em [SGSI e certificação](../iso-27001-sgsi/)
 
 ## 4. Versões e adoção no Brasil
 
-- As edições atuais das principais normas são de **2022**: **ISO/IEC 27001:2022** e **ISO/IEC 27002:2022** (a 27005 também foi revista em 2022). A edição anterior da 27001 era de **2013**, com 114 controles; o prazo de transição para a nova terminou em **31 de outubro de 2025**.
-- A própria **27000** foi revista em **2026** e passou a ser uma **visão geral** dos conceitos. Confira sempre a edição vigente na ISO ou na ABNT.
+As edições **vigentes** (conferidas em fontes secundárias; confirme no catálogo da ISO antes de citar em documento formal):
+
+| Norma | Edição vigente | Observação |
+|---|---|---|
+| **27000** | **2026** (6ª edição, julho de 2026) | Passou a ser uma **visão geral**; substitui a de 2018 |
+| **27001** | **2022**, com a **Emenda 1 de 2024** | A emenda acrescenta a mudança climática em 4.1 e 4.2. A transição da edição de 2013 terminou em **31 de outubro de 2025** |
+| **27002** | **2022** | 93 controles; a de 2013 tinha 114 |
+| **27005** | **2022** | Alinhada à 27001:2022 e à ISO 31000:2018; a anterior era de 2018 |
+| **27017** | **2026** | Substitui a de 2015 |
+| **27018** | **2025** | Substitui a de 2019 |
+| **27701** | **2025** | Substitui a de 2019 (que era uma extensão) |
+
+As edições vigentes de 27003, 27004, 27006, 27007 e das normas 27031 a 27037 **não foram conferidas** aqui: consulte o catálogo.
+
 - No Brasil, a **ABNT** publica as normas como **ABNT NBR ISO/IEC** (por exemplo, ABNT NBR ISO/IEC 27001:2022). O conteúdo é o mesmo, em português.
 - As normas ISO são **textos pagos**. Este site explica a estrutura e as ideias; para o texto completo, consulte a ISO ou a ABNT.
 
@@ -130,7 +142,7 @@ Em prova, procure o **número certo**: requisitos e certificação = **27001**; 
 <Caixa tipo="resumo">
 
 - A **série ISO/IEC 27000** reúne normas internacionais de **segurança da informação**; no Brasil, a ABNT as adota como **NBR ISO/IEC**.
-- **27000** = vocabulário. **27001** = requisitos do **SGSI** (**certificável**). **27002** = **93 controles** (guia, sem certificação). **27005** = riscos. **27701** = privacidade. **27017/27018** = nuvem.
+- **27000** = visão geral da família. **27001** = requisitos do **SGSI** (**certificável**). **27002** = **93 controles** (guia, sem certificação). **27005** = riscos. **27701** = privacidade (norma independente desde 2025). **27017/27018** = nuvem.
 - Os textos principais são de **2022**; a transição da 27001:2013 terminou em **outubro de 2025**.
 - A certificação vale para a **organização e o escopo**, e não para pessoas.
 
