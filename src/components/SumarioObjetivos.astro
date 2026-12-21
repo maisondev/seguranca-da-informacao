@@ -2,6 +2,7 @@
 // Sumário completo: domínios → objetivos → grupos e itens oficiais da Security+ V8.
 // Os dados vêm de src/data/objetivos.mjs. Itens com `p` já têm página; os demais aparecem como pendentes.
 import { DOMINIOS } from '../data/objetivos.mjs';
+import { EXTRAS } from '../data/extras.mjs';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -55,4 +56,24 @@ const pct = Math.round((feitos / total) * 100);
 			);
 		})
 	}
+	<details class="sum-dom sum-extra">
+		<summary>
+			<span class="sum-titulo">Extras: além do conteúdo da CompTIA</span>
+			<span class="sum-meta">{EXTRAS.reduce((n, e) => n + e.itens.length, 0)} páginas · fora da contagem oficial</span>
+		</summary>
+		<p class="sum-extra-nota">Temas que não fazem parte do exame Security+ SY0-801, mas que complementam o estudo e aparecem em concursos.</p>
+		{
+			EXTRAS.map((e) => (
+				<details class="sum-obj completo">
+					<summary>
+						<span class="sum-cod">{e.cod}</span>
+						<span class="sum-titulo">{e.nome}</span>
+						<span class="sum-meta">{e.itens.length} páginas</span>
+					</summary>
+					<p class="sum-extra-nota">{e.resumo}</p>
+					<ul class="sum-arvore" set:html={e.itens.map((i) => `<li class="ok"><span><a href="${base}/${i.p}/">${esc(i.t)}</a></span></li>`).join('')} />
+				</details>
+			))
+		}
+	</details>
 </div>

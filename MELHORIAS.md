@@ -448,3 +448,10 @@ Avaliação franca do que foi construído hoje (domínio 2 completo, player de v
 - Incorporadas (Wikimedia Commons): VPN (Ludovic.ferre, CC BY-SA 4.0), hash criptográfico (Jorge Stolfi, domínio público), backup incremental × diferencial (Toniperis, CC BY-SA 3.0, rótulos em espanhol), RAID 5 e RAID 6 (Cburnett, CC BY-SA 3.0). Apenas link: onion da defesa em profundidade (CC BY-SA 3.0, simples demais).
 - Avaliadas e descartadas: exemplo de golpe no Signal (específico demais), 3-2-1 em alemão, SSO "aproaches" (pouco claro), Kerberos (excelente, CC BY-SA 4.0, mas o site só cita o protocolo; usar se criarmos uma seção sobre ele).
 - A busca do Commons retornou `cirrussearch-too-busy` em muitas consultas; refazer depois para: SQL injection, DDoS, XSS, DMZ, OSI, nuvem, ransomware, botnet, OAuth, SAML, Diffie-Hellman, chave pública. Ainda sem figura: cerca de 35 páginas dos domínios 2 e 3, e fundamentos.
+
+## Extras: ISO/IEC 27000 e NIST CSF (21/12/2026)
+
+- **Sem vídeo ainda.** As páginas extras não têm `<Video>` (o Professor Messer não cobre o tema). Falta achar vídeos em português (ID do YouTube conferido no oEmbed) e acrescentar em `src/data/videos-messer.mjs`.
+- **Fatos de memória a conferir no texto oficial** (ISO é pago; o site da ISO bloqueia robôs): títulos das normas 27003 a 27037, contagem 37/8/14/34 e os 11 controles novos (conferidos em fontes secundárias), "prazo de transição terminou em 31/10/2025", validade de 3 anos da certificação e etapas 1 e 2, os cinco atributos da 27002 e os cinco passos de uso do CSF 2.0 (síntese).
+- **CSF 2.0:** 6 funções, 22 categorias e 106 subcategorias conferidas em fontes secundárias; a tradução oficial em português do CSWP 29 está na seção de referências.
+- Figuras próprias (5): família ISO, ciclo do SGSI, Anexo A, funções do CSF, perfis e níveis.

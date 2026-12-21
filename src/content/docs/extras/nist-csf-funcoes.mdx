@@ -1,0 +1,141 @@
+---
+title: "NIST CSF 2.0: as seis funções e as categorias"
+description: "O que é o Cybersecurity Framework do NIST, para que serve, as seis funções da versão 2.0 (Governar, Identificar, Proteger, Detectar, Responder e Recuperar), as 22 categorias e como se liga ao conteúdo do site."
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Referencias from '../../../components/Referencias.astro';
+import QuizLink from '../../../components/QuizLink.astro';
+import DiagramaCSFFuncoes from '../../../components/DiagramaCSFFuncoes.astro';
+
+<Foco encaixe="5.5" item="Frameworks and standards" concursos="Seis funções (Govern é a nova da 2.0), categorias de cada função, framework voluntário e sem certificação, diferença para a ISO/IEC 27001" />
+
+<details class="termos-pagina">
+<summary>Termos usados nesta página e onde estudar cada um</summary>
+
+| Termo | Em uma frase | Onde estudar |
+|---|---|---|
+| **[Risco](../../glossario/#risco)** | Possibilidade de dano ao negócio | [Identificação e análise de riscos](../../programa/risco-identificacao-analise/) |
+| **[Incidente](../../glossario/#incidente)** | Evento que compromete a segurança | [Resposta a incidentes](../../operacoes/incidentes-preparacao-deteccao/) |
+| **[Ativo](../../glossario/#ativo)** | Algo de valor para a organização | [Ativos: ciclo de vida](../../operacoes/ativos-ciclo-de-vida/) |
+| **[Cadeia de suprimentos](../../glossario/#ataque-à-cadeia-de-suprimentos)** | Fornecedores e parceiros de que a organização depende | [Risco de terceiros](../../programa/terceiros-selecao-acordos/) |
+| **[Governança](../../glossario/#governança)** | Como a organização dirige a segurança | [Governança: diretrizes e planos](../../programa/governanca-diretrizes-padroes-planos/) |
+
+</details>
+
+## 1. O que é e para que serve
+
+O **NIST Cybersecurity Framework ([CSF](../../glossario/#nist-csf))** é uma estrutura do **NIST** (instituto de padrões dos EUA) que ajuda qualquer organização a **entender, avaliar, priorizar e comunicar** o que faz em segurança cibernética. Ela descreve **resultados desejados** (o que alcançar), e não tecnologias ou ferramentas obrigatórias.
+
+<Caixa tipo="definicao">
+
+O **CSF** é uma estrutura **voluntária** que organiza os resultados de segurança cibernética em **funções, categorias e subcategorias**, para que organizações de qualquer porte ou setor gerenciem e comuniquem seus riscos de forma comum.
+
+*Síntese do NIST Cybersecurity Framework 2.0 (publicação CSWP 29, fevereiro de 2024; tradução livre).*
+
+</Caixa>
+
+Para que serve:
+
+| Problema | Como o CSF ajuda |
+|---|---|
+| Direção e equipe técnica falam línguas diferentes | Os resultados são descritos de forma **não técnica**, para conversar de cima a baixo |
+| Não saber por onde começar | Oferece uma **lista organizada** de resultados e permite priorizar |
+| Dificuldade de medir progresso | Compara o **estado atual** com o **estado desejado** (veja [perfis e níveis](../nist-csf-perfis-tiers/)) |
+| Várias normas e leis ao mesmo tempo | Serve de **ponte**: as subcategorias se mapeiam para outras referências, como a [ISO/IEC 27001](../../glossario/#isoiec-27000-27001-e-27002) e a NIST SP 800-53 |
+| Fornecedores e parceiros | Linguagem comum para falar de **risco da cadeia de suprimentos** |
+
+<Caixa tipo="analogia">
+
+O CSF é como o **painel de um carro**: não diz que marca de motor usar, mas mostra o que **precisa estar funcionando** (velocidade, combustível, temperatura) para você saber se pode seguir viagem.
+
+</Caixa>
+
+**Versões.** A **versão 1.0** é de 2014 e a **1.1**, de 2018, nasceram para a infraestrutura crítica dos EUA, com **cinco funções**. A **versão 2.0**, de **fevereiro de 2024**, ampliou o público para **qualquer organização**, **acrescentou a função Governar** e passou a trazer **exemplos de implementação** e guias de início rápido.
+
+## 2. As seis funções
+
+O núcleo (*Core*) da versão 2.0 tem **6 funções**, **22 categorias** e **106 subcategorias** (resultados mais específicos). A [Figura 1](#fig-csf-funcoes) mostra as funções e a tabela detalha as categorias.
+
+<DiagramaCSFFuncoes />
+
+| Função | Pergunta que responde | Categorias (sigla) |
+|---|---|---|
+| **Governar** (*Govern*, GV) | Quem decide, com quais regras e riscos aceitos? | Contexto organizacional (GV.OC), estratégia de gestão de riscos (GV.RM), papéis, responsabilidades e autoridades (GV.RR), política (GV.PO), supervisão (GV.OV), gestão de riscos da cadeia de suprimentos (GV.SC) |
+| **Identificar** (*Identify*, ID) | O que temos e quais riscos correm? | Gestão de ativos (ID.AM), avaliação de riscos (ID.RA), melhoria (ID.IM) |
+| **Proteger** (*Protect*, PR) | Como evitar ou reduzir o dano? | Identidade, [autenticação](../../glossario/#autenticação) e [controle de acesso](../../glossario/#controle-de-acesso) (PR.AA), conscientização e treinamento (PR.AT), segurança de dados (PR.DS), segurança de plataformas (PR.PS), [resiliência](../../glossario/#resiliência) da infraestrutura tecnológica (PR.IR) |
+| **Detectar** (*Detect*, DE) | Como perceber que algo acontece? | Monitoramento contínuo (DE.CM), análise de eventos adversos (DE.AE) |
+| **Responder** (*Respond*, RS) | O que fazer quando acontece? | Gestão de incidentes (RS.MA), análise de incidentes (RS.AN), comunicação e relatórios de resposta (RS.CO), [mitigação](../../glossario/#mitigação) de incidentes (RS.MI) |
+| **Recuperar** (*Recover*, RC) | Como voltar ao normal? | Execução do plano de recuperação (RC.RP), comunicação da recuperação (RC.CO) |
+
+A contagem é **6 + 3 + 5 + 2 + 4 + 2 = 22 categorias**.
+
+<Caixa tipo="exemplo">
+
+Um hospital sofre um ataque de [ransomware](../../glossario/#ransomware). **Detectar:** o [monitoramento](../../glossario/#siem) alerta sobre a [criptografia](../../glossario/#criptografia) em massa. **Responder:** a equipe isola os servidores e comunica a direção. **Recuperar:** restaura os dados do [backup](../../glossario/#backup). **Identificar:** depois, atualiza o inventário e o risco. **Proteger:** reforça o acesso e o treinamento. **Governar:** a direção revê a política e o orçamento. Todas as funções entram, em momentos diferentes.
+
+</Caixa>
+
+## 3. Cada função, no conteúdo do site
+
+| Função do CSF | O que estudar neste site |
+|---|---|
+| **Governar** | [Governança](../../programa/governanca-diretrizes-padroes-planos/), [políticas](../../programa/governanca-politicas/), [riscos de terceiros](../../programa/terceiros-selecao-acordos/) |
+| **Identificar** | [Ativos](../../operacoes/ativos-ciclo-de-vida/), [identificação de riscos](../../programa/risco-identificacao-analise/), [vulnerabilidades](../../operacoes/vulnerabilidades-identificacao-priorizacao/) |
+| **Proteger** | [Controles](../../fundamentos/controles/), [identidade e acesso](../../operacoes/iam-autenticacao-mfa-senhas/), [proteção de dados](../../arquitetura/dados-metodos-protecao/), [treinamento](../../programa/conscientizacao-treinamento/) |
+| **Detectar** | [Monitoramento](../../operacoes/monitoramento-atividades/), [logs e fontes](../../operacoes/investigacao-logs-fontes/), [indicadores de comprometimento](../../ameacas/ataques-indicadores-comprometimento/) |
+| **Responder** | [Preparação e detecção](../../operacoes/incidentes-preparacao-deteccao/), [contenção e recuperação](../../operacoes/incidentes-contencao-recuperacao-pos/), [forense](../../operacoes/investigacao-forense-evidencias/) |
+| **Recuperar** | [Backups](../../arquitetura/resiliencia-backups/), [testes de DR e BC](../../arquitetura/resiliencia-testes-dr-bc/), [métricas RTO e RPO](../../arquitetura/resiliencia-metricas/) |
+
+## 4. O que mudou da versão 1.1 para a 2.0
+
+| Ponto | 1.1 (2018) | 2.0 (2024) |
+|---|---|---|
+| **Funções** | 5 | **6** (nova: **Governar**) |
+| **Público** | Infraestrutura crítica | **Qualquer organização** |
+| **Cadeia de suprimentos** | Aparecia de forma limitada | Categoria própria dentro de Governar |
+| **Melhoria** | Espalhada | Categoria **ID.IM**, na função Identificar |
+| **Apoio à adoção** | Poucos exemplos | **Exemplos de implementação**, referências informativas e guias de início rápido |
+
+## 5. Pegadinhas
+
+<Caixa tipo="pegadinha">
+
+- **O CSF é voluntário e não gera certificado.** Não existe "certificação NIST CSF" emitida pelo NIST; o que existe são avaliações e relatórios.
+- **As funções não são etapas obrigatórias em fila.** Elas são resultados perseguidos ao mesmo tempo; Detectar, Responder e Recuperar entram em ação num incidente.
+- **Governar é a função nova de 2.0.** A 1.1 tinha só as cinco clássicas.
+- **O CSF não é uma lista de controles.** As subcategorias descrevem **resultados**; para os controles, use referências como a NIST SP 800-53 ou a ISO/IEC 27002.
+- **Não confunda com a ISO/IEC 27001.** A [27001](../iso-27001-sgsi/) exige um sistema de gestão e permite certificação; o CSF é uma estrutura flexível.
+
+</Caixa>
+
+<Caixa tipo="prova">
+
+Costuma cair: **"quantas funções?"** (seis), **"qual é a nova?"** (Governar), **"qual função cobre monitoramento contínuo?"** (Detectar) e **"o CSF é certificável?"** (não, é voluntário).
+
+</Caixa>
+
+<Caixa tipo="resumo">
+
+- **NIST CSF 2.0** (fevereiro de 2024): estrutura **voluntária** para organizar e comunicar resultados de segurança cibernética.
+- **Seis funções:** **Governar**, **Identificar**, **Proteger**, **Detectar**, **Responder**, **Recuperar**; **22 categorias** e **106 subcategorias**.
+- **Governar** é a nova da 2.0 e orienta as demais (estratégia, política, papéis, supervisão, cadeia de suprimentos).
+- Descreve **resultados**, e não ferramentas; **não é certificável**.
+- Ver [perfis e níveis](../nist-csf-perfis-tiers/) para saber como usar.
+
+</Caixa>
+
+## 6. Quiz deste assunto
+
+<QuizLink objetivo="E2" />
+
+<Referencias
+	links={[
+		{ titulo: 'NIST — Cybersecurity Framework 2.0 (CSWP 29), tradução em português', url: 'https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.por.pdf', nota: 'em português; tradução do documento oficial' },
+		{ titulo: 'NIST — Cybersecurity Framework 2.0 (CSWP 29), original', url: 'https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf', nota: 'em inglês; texto de referência' },
+		{ titulo: 'NIST — página do Cybersecurity Framework', url: 'https://www.nist.gov/cyberframework', nota: 'em inglês' },
+		{ titulo: 'NIST — SP 1300: guia de início rápido para pequenas empresas (português)', url: 'https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.1300.por.pdf', nota: 'em português' },
+		{ titulo: 'NIST — anúncio do lançamento do CSF 2.0', url: 'https://www.nist.gov/news-events/news/2024/02/nist-releases-version-20-landmark-cybersecurity-framework', nota: 'em inglês' },
+	]}
+/>

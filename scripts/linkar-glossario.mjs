@@ -198,6 +198,11 @@ const ALIASES = {
 	token: { v: ['tokens', 'token'] },
 	vulnerabilidade: { v: ['vulnerabilidades', 'vulnerabilidade'] },
 	// termos acrescentados na ampliação do glossário (21/12/2026)
+	'sgsi': { cs: true, v: ["SGSI", "ISMS"] },
+	'isoiec-27000-27001-e-27002': { cs: false, v: ["ISO/IEC 27001", "ISO 27001", "ISO/IEC 27002", "ISO 27002", "ISO/IEC 27000", "ISO 27000", "NBR ISO/IEC 27001"] },
+	'declaração-de-aplicabilidade-soa': { cs: false, v: ["declaração de aplicabilidade", "Statement of Applicability"] },
+	'nist-csf': { cs: true, v: ["NIST CSF", "CSF 2.0", "CSF"] },
+	'perfil-e-níveis-tiers-do-csf': { cs: false, v: ["perfil alvo", "perfil atual", "tiers"] },
 	'atacante': { cs: false, v: ["atacante", "atacantes", "invasor", "invasores"] },
 	'aaa': { cs: true, v: ["AAA"] },
 	'aceitação-transferência-mitigação-e-evasão-de-risco': { cs: false, v: ["aceitação de risco", "transferência de risco", "evasão de risco"] },

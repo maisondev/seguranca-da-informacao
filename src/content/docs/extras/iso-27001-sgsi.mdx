@@ -1,0 +1,154 @@
+---
+title: "ISO/IEC 27001: o sistema de gestão (SGSI) e a certificação"
+description: "O que é um SGSI, as cláusulas 4 a 10 da ISO/IEC 27001:2022, a avaliação e o tratamento de riscos, a Declaração de Aplicabilidade e como funciona a certificação (estágios 1 e 2, auditorias de manutenção e recertificação)."
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Referencias from '../../../components/Referencias.astro';
+import QuizLink from '../../../components/QuizLink.astro';
+import DiagramaCicloSGSI from '../../../components/DiagramaCicloSGSI.astro';
+
+<Foco encaixe="5.5" item="Frameworks and standards" concursos="Cláusulas 4 a 10, avaliação e tratamento de riscos, Declaração de Aplicabilidade, ciclo de certificação (estágios 1 e 2, vigilância anual, recertificação em 3 anos)" />
+
+<details class="termos-pagina">
+<summary>Termos usados nesta página e onde estudar cada um</summary>
+
+| Termo | Em uma frase | Onde estudar |
+|---|---|---|
+| **[Risco](../../glossario/#risco)** | Possibilidade de dano ao negócio | [Identificação e análise de riscos](../../programa/risco-identificacao-analise/) |
+| **[Tratamento de risco](../../glossario/#tratamento-de-risco)** | Aceitar, transferir, [mitigar](../../glossario/#mitigação) ou evitar | [Tratamento e registro de riscos](../../programa/risco-tratamento-registro/) |
+| **[Partes interessadas](../../glossario/#partes-interessadas)** | Quem tem interesse ou é afetado pela segurança | [Mudanças: processo](../../fundamentos/mudancas-processo/) |
+| **[Política de segurança](../../programa/governanca-politicas/)** | Documento de alto nível aprovado pela direção | [Governança: políticas](../../programa/governanca-politicas/) |
+| **[Auditoria](../../programa/auditoria-coleta-escopo-tipos/)** | Exame independente de controles | [Auditoria: coleta, escopo e tipos](../../programa/auditoria-coleta-escopo-tipos/) |
+| **[Controle](../../glossario/#controle)** | Medida que reduz um risco | [Categorias e tipos de controles](../../fundamentos/controles/) |
+
+</details>
+
+## 1. O que é e para que serve
+
+A **[ISO/IEC 27001](../../glossario/#isoiec-27000-27001-e-27002)** especifica os **requisitos** para criar, implementar, manter e melhorar continuamente um **Sistema de Gestão de Segurança da Informação ([SGSI](../../glossario/#sgsi))**, em inglês *Information Security Management System* (ISMS).
+
+<Caixa tipo="definicao">
+
+**SGSI** é a parte do sistema de gestão da organização que, com base em uma abordagem de **riscos de negócio**, estabelece, implementa, opera, monitora, analisa criticamente, mantém e melhora a segurança da informação.
+
+*Segundo a ISO/IEC 27000 (tradução livre).*
+
+</Caixa>
+
+Em português simples: o SGSI é **a forma organizada de cuidar da segurança**, com responsáveis, regras, riscos conhecidos, controles escolhidos e revisões periódicas. A 27001 não diz **qual tecnologia** comprar; diz **o que a gestão precisa fazer** e deixa a escolha dos controles para a análise de riscos de cada organização.
+
+Para que serve:
+
+| Problema | Como o SGSI ajuda |
+|---|---|
+| Segurança improvisada, que depende de uma pessoa | Papéis, processos e documentos definidos |
+| Controles comprados sem saber o que protegem | Os controles saem da **análise de riscos** e se justificam |
+| Direção distante do assunto | A **liderança** tem obrigações explícitas (cláusula 5) |
+| Dificuldade de provar maturidade a clientes | **Certificação** por terceiro independente |
+| Segurança que envelhece | Auditoria interna e **melhoria contínua** |
+
+<Caixa tipo="analogia">
+
+O SGSI é como um **sistema de gestão da qualidade**, mas para a informação: não basta ter um bom produto um dia; é preciso um **processo que se repete, se mede e se corrige**.
+
+</Caixa>
+
+## 2. Cláusulas 4 a 10: a espinha dorsal
+
+A norma tem 10 cláusulas. As de **1 a 3** (escopo, referências normativas e termos) são introdutórias; os **requisitos** estão nas cláusulas **4 a 10**.
+
+| Cláusula | Tema | O que exige, em resumo |
+|---|---|---|
+| **4** | **Contexto da organização** | Entender o contexto, as [partes interessadas](../../glossario/#partes-interessadas) e suas exigências; **definir o escopo** do SGSI |
+| **5** | **Liderança** | A direção se compromete, aprova a **política de segurança** e atribui papéis e responsabilidades |
+| **6** | **Planejamento** | Avaliar e **tratar riscos**, definir objetivos de segurança e planejar mudanças no SGSI |
+| **7** | **Apoio** | Recursos, competência, **conscientização**, comunicação e **informação documentada** |
+| **8** | **Operação** | Executar o que foi planejado: processos, avaliação e tratamento de riscos de forma periódica |
+| **9** | **Avaliação de desempenho** | Monitorar e medir, fazer **auditoria interna** e **análise crítica pela direção** |
+| **10** | **Melhoria** | Tratar não conformidades, agir de forma corretiva e **melhorar continuamente** |
+
+A [Figura 1](#fig-ciclo-sgsi) mostra como essas cláusulas podem ser lidas como um ciclo de melhoria contínua.
+
+<DiagramaCicloSGSI />
+
+## 3. Do risco ao controle: o coração do SGSI
+
+A cláusula 6 é a que mais cai. O caminho é sempre o mesmo:
+
+1. **Identificar** os riscos ao [ativo](../../glossario/#ativo) informação, em cada processo do escopo.
+2. **Analisar e avaliar**: probabilidade, [impacto](../../glossario/#impacto) e nível de risco, comparado com os critérios de aceitação.
+3. **Tratar** cada risco: [mitigar, transferir, evitar ou aceitar](../../glossario/#aceitação-transferência-mitigação-e-evasão-de-risco).
+4. **Escolher os controles** necessários, do Anexo A ou de outras fontes, para o tratamento.
+5. Elaborar a **[Declaração de Aplicabilidade](../../glossario/#declaração-de-aplicabilidade-soa)** (*Statement of Applicability*, SoA).
+6. Aprovar o **plano de tratamento de riscos** e os **riscos residuais** com os donos dos riscos.
+
+A **Declaração de Aplicabilidade** é o documento que lista **todos os controles do Anexo A**, diz **quais foram escolhidos e por quê**, se estão **implementados** e **justifica os que foram excluídos**. Ela amarra riscos e controles e é um dos documentos que o auditor mais examina.
+
+<Caixa tipo="exemplo">
+
+Uma empresa identifica o risco de **perda de dados por [ransomware](../../glossario/#ransomware)** em seus servidores de arquivos. Ela decide **mitigar**: escolhe os controles de **[backup](../../glossario/#backup)** e de **proteção contra [malware](../../glossario/#malware)** (Anexo A), registra a escolha na SoA e implementa. Sobra um **risco residual** pequeno, aprovado formalmente pelo diretor responsável. Já o controle de **segurança de aplicações em nuvem** foi **excluído** da SoA, com a justificativa de que a empresa não usa nuvem.
+
+</Caixa>
+
+## 4. Certificação
+
+A organização pode **optar** por certificar o SGSI com um **organismo de certificação**, normalmente acreditado. O processo, em linhas gerais:
+
+| Etapa | O que acontece |
+|---|---|
+| **Preparação** | Implantar o SGSI, fazer a **auditoria interna** e a **análise crítica pela direção** |
+| **Estágio 1** | O auditor examina a **documentação** e a prontidão para o estágio seguinte |
+| **Estágio 2** | Auditoria de **implementação e eficácia**: o SGSI funciona na prática? |
+| **Certificado** | Emitido para o **escopo** auditado, com validade de **3 anos** |
+| **Manutenção** | Auditorias periódicas, em geral **anuais**, para confirmar a [conformidade](../../glossario/#compliance-conformidade) |
+| **Recertificação** | Nova auditoria completa ao fim do ciclo de 3 anos |
+
+<Caixa tipo="pegadinha">
+
+- **O certificado é do escopo definido.** Uma empresa pode certificar só um setor, um sistema ou um serviço, e isso precisa estar claro no certificado.
+- **A 27001 não exige todos os 93 controles.** Exige tratar os riscos e **justificar** o que entra e o que sai da SoA.
+- **Não é obrigatória por lei.** A certificação é voluntária; costuma ser pedida em contratos e licitações.
+- **Auditoria interna não substitui a de terceiro.** A interna é obrigatória para o SGSI; a certificação exige o organismo externo.
+
+</Caixa>
+
+<Caixa tipo="prova">
+
+Perguntas frequentes: qual documento justifica os controles escolhidos (**Declaração de Aplicabilidade**), qual cláusula trata de **liderança** (5) e de **melhoria** (10), e de quanto em quanto tempo o certificado precisa ser renovado (**3 anos**, com auditorias de manutenção).
+
+</Caixa>
+
+## 5. Conceitos relacionados: onde estudar cada um
+
+| Quando você vir… | Ideia | Onde estudar |
+|---|---|---|
+| Controles do Anexo A | Os 93 controles em quatro temas | [ISO/IEC 27002: catálogo de controles](../iso-27002-controles/) |
+| Avaliação e tratamento de riscos | Calcular e decidir | [Riscos: identificação](../../programa/risco-identificacao-analise/) e [tratamento](../../programa/risco-tratamento-registro/) |
+| Política de segurança | Documento de direção | [Governança: políticas](../../programa/governanca-politicas/) |
+| Auditoria interna e externa | Verificação independente | [Auditoria](../../programa/auditoria-coleta-escopo-tipos/) |
+| Conscientização | Treinamento (cláusula 7) | [Conscientização e treinamento](../../programa/conscientizacao-treinamento/) |
+| Melhoria contínua | Lições aprendidas | [Resposta a incidentes: pós-incidente](../../operacoes/incidentes-contencao-recuperacao-pos/) |
+
+<Caixa tipo="resumo">
+
+- **ISO/IEC 27001** = requisitos para um **SGSI** (*ISMS*), **certificável**.
+- Requisitos nas cláusulas **4 a 10**: contexto, liderança, planejamento, apoio, operação, avaliação de desempenho e melhoria.
+- O núcleo é a **análise de riscos** (cláusula 6): escolher controles, registrar na **Declaração de Aplicabilidade** e aprovar o **risco residual**.
+- Certificação por **organismo externo**: estágio 1 (documentos), estágio 2 (prática), validade de **3 anos**, auditorias de manutenção **anuais**.
+- A norma exige **tratar riscos e justificar**, e não adotar todos os 93 controles.
+
+</Caixa>
+
+## 6. Quiz deste assunto
+
+<QuizLink objetivo="E1" />
+
+<Referencias
+	links={[
+		{ titulo: 'ISO — ISO/IEC 27001, segurança da informação (página oficial)', url: 'https://www.iso.org/standard/27001', nota: 'em inglês; o site da ISO pode bloquear acessos automáticos, mas abre no navegador' },
+		{ titulo: 'Advisera — O que é um SGSI de acordo com a ISO 27001', url: 'https://advisera.com/27001academy/pt-br/blog/2016/05/30/o-que-e-um-sistema-de-gestao-de-seguranca-da-informacao-sgsi-de-acordo-com-a-iso-27001/', nota: 'em português' },
+		{ titulo: 'WeLiveSecurity (ESET) — ISO 27001:2022: principais mudanças', url: 'https://www.welivesecurity.com/br/2023/02/09/iso-270012022-quais-foram-as-principais-mudancas-na-nova-norma-de-seguranca/', nota: 'em português' },
+	]}
+/>

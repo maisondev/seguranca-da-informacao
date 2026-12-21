@@ -1,0 +1,137 @@
+---
+title: "NIST CSF 2.0: perfis, níveis (tiers) e como usar"
+description: "Perfil atual e perfil alvo, análise de lacunas, os quatro níveis (Parcial, Informado sobre riscos, Repetível e Adaptável), os passos para usar o CSF 2.0 e a comparação com a ISO/IEC 27001 e a NIST SP 800-53."
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Referencias from '../../../components/Referencias.astro';
+import QuizLink from '../../../components/QuizLink.astro';
+import DiagramaPerfisTiers from '../../../components/DiagramaPerfisTiers.astro';
+
+<Foco encaixe="5.5" item="Frameworks and standards" concursos="Perfil atual × perfil alvo, análise de lacunas, quatro níveis (tiers) e o fato de que o CSF é flexível, voluntário e não certificável" />
+
+<details class="termos-pagina">
+<summary>Termos usados nesta página e onde estudar cada um</summary>
+
+| Termo | Em uma frase | Onde estudar |
+|---|---|---|
+| **Funções e categorias do [CSF](../../glossario/#nist-csf)** | As seis funções e seus grupos de resultados | [NIST CSF: funções](../nist-csf-funcoes/) |
+| **Análise de lacunas** | Comparar o que existe com o que se quer | [Auditoria: coleta, escopo e tipos](../../programa/auditoria-coleta-escopo-tipos/) |
+| **[Risco](../../glossario/#risco)** | Possibilidade de dano ao negócio | [Identificação e análise de riscos](../../programa/risco-identificacao-analise/) |
+| **[Apetite ao risco](../../glossario/#apetite-e-tolerância-ao-risco)** | Quanto risco a organização aceita | [Identificação e análise de riscos](../../programa/risco-identificacao-analise/) |
+| **[Governança](../../glossario/#governança)** | Como a organização dirige a segurança | [Governança](../../programa/governanca-diretrizes-padroes-planos/) |
+
+</details>
+
+## 1. O que é e para que serve
+
+O CSF descreve resultados para **qualquer** organização, mas cada uma tem riscos, recursos e prioridades diferentes. Dois instrumentos permitem **personalizar** a estrutura:
+
+| Instrumento | O que é | Para que serve |
+|---|---|---|
+| **Perfil** (*Profile*) | Retrato dos resultados do CSF que a organização busca ou já alcança | Dizer **onde estamos** e **aonde queremos chegar**, em linguagem comum |
+| **Nível** (*Tier*) | Grau de **rigor** das práticas de governança e de gestão de risco | Descrever **como** a organização trata o risco, de 1 a 4 |
+
+A [Figura 1](#fig-csf-perfis-tiers) mostra os dois lado a lado.
+
+<DiagramaPerfisTiers />
+
+## 2. Perfis
+
+Um perfil é uma **seleção** de resultados (subcategorias) do CSF, adaptada ao contexto da organização. Há dois principais:
+
+| Perfil | O que mostra |
+|---|---|
+| **[Perfil atual](../../glossario/#perfil-e-níveis-tiers-do-csf)** (*Current Profile*) | Os resultados que a organização **já alcança** hoje |
+| **Perfil alvo** (*Target Profile*) | Os resultados **desejados**, de acordo com objetivos, riscos e recursos |
+
+A diferença entre os dois é a **análise de lacunas** (*gap analysis*): ela mostra o que falta e permite montar um **plano de ação priorizado**. Quando um grupo de organizações do mesmo setor compartilha resultados comuns, fala-se em **perfil da comunidade** (*Community Profile*).
+
+<Caixa tipo="exemplo">
+
+Uma prefeitura faz o **perfil atual**: já tem *[backup](../../glossario/#backup)*, mas não testa a restauração, nem tem plano de [resposta a incidentes](../../glossario/#resposta-a-incidentes). O **perfil alvo** exige backup testado a cada trimestre e um plano de resposta com simulação anual. A **lacuna** vira o plano de ação, em ordem de risco: primeiro o teste de restauração, depois o plano e a simulação.
+
+</Caixa>
+
+## 3. Níveis (tiers)
+
+Os níveis descrevem **como a organização gere o risco de segurança cibernética**: quão estruturada, integrada e adaptável é a governança. São quatro:
+
+| Nível | Nome | Como costuma ser |
+|---|---|---|
+| **1** | **Parcial** (*Partial*) | Gestão de risco **improvisada**, sem processos formais e com pouca consciência do risco |
+| **2** | **Informado sobre riscos** (*Risk Informed*) | A direção **aprova** práticas de risco, mas a aplicação ainda é irregular |
+| **3** | **Repetível** (*Repeatable*) | Práticas **formais, aprovadas e repetidas**, atualizadas conforme mudanças |
+| **4** | **Adaptável** (*Adaptive*) | A organização **aprende e se adapta** de forma contínua, com base em lições e indicadores |
+
+<Caixa tipo="pegadinha">
+
+- **Os níveis não são "certificados" nem "notas de maturidade" obrigatórias.** Subir de nível só faz sentido se reduz risco a um custo aceitável; a meta de cada organização depende do seu risco.
+- **O nível 4 não é "o melhor para todos".** Uma pequena empresa de baixo risco pode ter como alvo o nível 2 ou 3.
+- **Perfil e nível são coisas diferentes.** O perfil diz **quais resultados**; o nível diz **com que rigor** a gestão de risco funciona.
+
+</Caixa>
+
+## 4. Como usar: passo a passo
+
+O CSF 2.0 sugere um ciclo simples para criar e usar perfis:
+
+1. **Definir o escopo** do perfil da organização (a empresa toda, uma unidade, um sistema).
+2. **Reunir informações**: [ativos](../../glossario/#ativo), requisitos legais, riscos, práticas atuais.
+3. **Criar o perfil atual e o alvo**, escolhendo as categorias e subcategorias que importam.
+4. **Analisar as lacunas** e montar um **plano de ação** priorizado.
+5. **Executar o plano**, medir e **atualizar os perfis** de tempos em tempos.
+
+O ciclo se repete: depois de executar, o perfil atual muda e o alvo pode ser revisto.
+
+## 5. CSF, ISO/IEC 27001 e NIST SP 800-53: o que muda
+
+| | **NIST CSF 2.0** | **[ISO/IEC 27001](../../glossario/#isoiec-27000-27001-e-27002)** | **NIST SP 800-53** |
+|---|---|---|---|
+| **Tipo** | Estrutura de resultados, flexível | Norma de requisitos de um sistema de gestão | Catálogo detalhado de controles |
+| **Obrigatoriedade** | **Voluntária** | Voluntária (certificação opcional) | Exigida para agências federais dos EUA; voluntária para o resto |
+| **Certificação** | **Não** | **Sim**, por organismo acreditado | Não |
+| **Foco** | Comunicar e priorizar o gerenciamento de risco | Gerir a segurança de forma contínua e auditável | Especificar controles técnicos e administrativos |
+| **Uso conjunto** | Mapeia os resultados para ISO e 800-53 | Usa controles da [27002](../iso-27002-controles/) | Fonte de controles para o CSF e outras |
+
+Elas **se complementam**: é comum usar o CSF para planejar e comunicar, a ISO/IEC 27001 para certificar o sistema de gestão e a SP 800-53 (ou a 27002) como catálogo de controles.
+
+<Caixa tipo="prova">
+
+Se a questão falar em **"estrutura flexível, voluntária, baseada em resultados, com perfil alvo e níveis"**, é o **NIST CSF**. Se falar em **"requisitos de um sistema de gestão, com certificação por terceiro"**, é a **ISO/IEC 27001**. Se falar em **"catálogo de controles com famílias"**, pense na **NIST SP 800-53**.
+
+</Caixa>
+
+## 6. Conceitos relacionados: onde estudar cada um
+
+| Quando você vir… | Ideia | Onde estudar |
+|---|---|---|
+| Funções e categorias | Resultados agrupados | [NIST CSF: funções](../nist-csf-funcoes/) |
+| Análise de lacunas | Comparar situação atual e desejada | [Auditoria](../../programa/auditoria-coleta-escopo-tipos/) |
+| Apetite ao risco | Quanto risco aceitar | [Riscos: identificação](../../programa/risco-identificacao-analise/) |
+| Catálogo de controles | Medidas de segurança | [ISO/IEC 27002](../iso-27002-controles/) |
+| Sistema de gestão certificável | Requisitos e auditoria | [ISO/IEC 27001](../iso-27001-sgsi/) |
+
+<Caixa tipo="resumo">
+
+- **Perfil atual** = onde estamos; **perfil alvo** = onde queremos chegar; a **lacuna** vira o **plano de ação**.
+- **Quatro níveis (tiers):** 1 **Parcial**, 2 **Informado sobre riscos**, 3 **Repetível**, 4 **Adaptável**; descrevem o **rigor da gestão de risco**, e não uma certificação.
+- O CSF é **voluntário e flexível**; o nível-alvo depende do risco de cada organização.
+- **Uso:** definir escopo, reunir informações, criar perfis, analisar lacunas e executar o plano, revisando sempre.
+- O CSF **se complementa** com a ISO/IEC 27001 (gestão certificável) e a NIST SP 800-53 (controles).
+
+</Caixa>
+
+## 7. Quiz deste assunto
+
+<QuizLink objetivo="E2" />
+
+<Referencias
+	links={[
+		{ titulo: 'NIST — Cybersecurity Framework 2.0 (CSWP 29), tradução em português', url: 'https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.por.pdf', nota: 'em português; veja a seção sobre perfis e níveis' },
+		{ titulo: 'NIST — SP 1300: guia de início rápido para pequenas empresas (português)', url: 'https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.1300.por.pdf', nota: 'em português' },
+		{ titulo: 'NIST — Cybersecurity Framework: primeiros passos', url: 'https://www.nist.gov/cyberframework/getting-started', nota: 'em inglês' },
+		{ titulo: 'NIST — SP 800-53 Rev. 5: controles de segurança e privacidade', url: 'https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final', nota: 'em inglês' },
+	]}
+/>

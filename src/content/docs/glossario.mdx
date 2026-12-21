@@ -249,6 +249,10 @@ Os três **estados** dos dados: armazenados (disco, banco), trafegando pela rede
 
 Ataque de negação de serviço **distribuído**: muitos dispositivos enviam requisições ao mesmo tempo e esgotam o serviço. No DoS comum, a origem é uma só. Compromete a **[disponibilidade](#disponibilidade)**.
 
+## Declaração de aplicabilidade (SoA)
+
+*Statement of Applicability*. Documento do [SGSI](#sgsi) que lista os controles do Anexo A da [ISO/IEC 27001](#isoiec-27000-27001-e-27002), diz quais foram escolhidos, se estão implementados e **justifica os excluídos**. Veja [ISO/IEC 27001](../extras/iso-27001-sgsi/).
+
 ## Deepfake
 
 Áudio, vídeo ou imagem **sintéticos gerados por IA** para se passar por alguém. Ver ou ouvir deixou de ser prova de identidade. Veja [engenharia social](../ameacas/ataques-engenharia-social/).
@@ -477,6 +481,10 @@ Conjunto de protocolos que **autentica e cifra** o tráfego na camada de rede (I
 
 *Information Sharing and Analysis Center*. Organização que compartilha inteligência de [ameaças](#ameaça) **entre os membros de um mesmo setor** (por exemplo, o financeiro). Veja [ameaças](../ameacas/ameacas-probabilidade-inteligencia/).
 
+## ISO/IEC 27000, 27001 e 27002
+
+Família de normas internacionais de segurança da informação. A **27000** traz o vocabulário; a **27001** define os requisitos do [SGSI](#sgsi) e é **certificável**; a **27002** é o guia com 93 controles. No Brasil, a ABNT as publica como NBR ISO/IEC. Veja [a família ISO/IEC 27000](../extras/iso-27000-familia/).
+
 ## Jailbreak e root
 
 Contornar as restrições de segurança do fabricante para obter acesso administrativo: *jailbreak* no iOS, *root* no Android. Aparelhos assim devem ser bloqueados pelo [MDM](#mdm-e-mam). Veja [móveis](../ameacas/vulnerabilidades-semfio-movel-llm/).
@@ -593,6 +601,10 @@ Garantia de que alguém **não pode negar** ter feito uma ação ou enviado uma 
 
 Protocolos de monitoramento: NetFlow (e IPFIX) registra metadados de fluxo de rede; SNMP gerencia dispositivos (use SNMPv3); syslog envia mensagens de [log](#log) a um coletor, com severidade de 0 (emergência) a 7 (depuração). Ver [protocolos de monitoramento](../operacoes/monitoramento-ferramentas-protocolos/).
 
+## NIST CSF
+
+*Cybersecurity Framework* do NIST. Estrutura **voluntária** que organiza resultados de segurança cibernética em seis funções (Governar, Identificar, Proteger, Detectar, Responder e Recuperar), categorias e subcategorias. Não é certificável. Veja [NIST CSF 2.0: funções](../extras/nist-csf-funcoes/).
+
 ## Nuvem pública, privada e híbrida
 
 Modelos de implantação: **pública** (recursos compartilhados de um provedor), **privada** (uso exclusivo de uma organização) e **híbrida** (combinação das duas). Veja [modelos de nuvem](../arquitetura/modelos-nuvem/).
@@ -640,6 +652,10 @@ Testar **uma senha comum contra muitas contas** para evitar o bloqueio por tenta
 ## Patch
 
 Correção publicada pelo fabricante para uma falha ou [vulnerabilidade](#vulnerabilidade).
+
+## Perfil e níveis (tiers) do CSF
+
+No [NIST CSF](#nist-csf), o **perfil atual** mostra onde a organização está e o **perfil alvo**, aonde quer chegar; a diferença é a análise de lacunas. Os **níveis (tiers)**, de 1 (Parcial) a 4 (Adaptável), descrevem o rigor da gestão de [risco](#risco). Veja [perfis e níveis](../extras/nist-csf-perfis-tiers/).
 
 ## Phishing
 
@@ -784,6 +800,10 @@ Divisão de tarefas críticas entre pessoas diferentes, para que ninguém execut
 ## Serverless
 
 Modelo em que o provedor executa **funções sob demanda**, disparadas por eventos. O [risco](#risco) migra para as permissões da função. Veja [nuvem e modelos](../arquitetura/modelos-nuvem/).
+
+## SGSI
+
+*Sistema de Gestão de Segurança da Informação* (em inglês, *ISMS*). Conjunto de políticas, processos, papéis e [controles](#controle) gerido de forma contínua, com base em [riscos](#risco), para proteger a informação. É o objeto da [ISO/IEC 27001](#isoiec-27000-27001-e-27002), que permite certificá-lo. Veja [ISO/IEC 27001: SGSI e certificação](../extras/iso-27001-sgsi/).
 
 ## Shadow IT
 

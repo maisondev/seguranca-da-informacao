@@ -1,13 +1,22 @@
 ---
 import { DOMINIOS } from '../data/objetivos.mjs';
 import { QUESTOES } from '../data/questoes.mjs';
+import { EXTRAS } from '../data/extras.mjs';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const temas = DOMINIOS.map((d) => ({
-	n: d.n,
-	nome: d.nome,
-	objetivos: d.objetivos.map((o) => ({ cod: o.cod, titulo: o.titulo, total: (QUESTOES[o.cod] ?? []).length })),
-}));
+const temas = [
+	...DOMINIOS.map((d) => ({
+		n: d.n as number | string,
+		nome: d.nome,
+		objetivos: d.objetivos.map((o) => ({ cod: o.cod, titulo: o.titulo, total: (QUESTOES[o.cod] ?? []).length })),
+	})),
+	// Seções extras (além da CompTIA): um grupo à parte, no fim da lista
+	{
+		n: 'Extras' as number | string,
+		nome: 'além da CompTIA',
+		objetivos: EXTRAS.map((e) => ({ cod: e.cod, titulo: e.nome, total: (QUESTOES[e.cod] ?? []).length })),
+	},
+];
 // Só as questões vão para o navegador (sem a ordem de alternativas: o script embaralha).
 const dados = { base, temas, questoes: QUESTOES };
 ---
@@ -22,7 +31,7 @@ const dados = { base, temas, questoes: QUESTOES };
 	type Q = { nivel: number; enunciado: string; alternativas: string[]; explicacao: string; revisar: string };
 	type Dados = {
 		base: string;
-		temas: { n: number; nome: string; objetivos: { cod: string; titulo: string; total: number }[] }[];
+		temas: { n: number | string; nome: string; objetivos: { cod: string; titulo: string; total: number }[] }[];
 		questoes: Record<string, Q[]>;
 	};
 	const raiz = document.getElementById('quiz-tela')!;
@@ -61,7 +70,7 @@ const dados = { base, temas, questoes: QUESTOES };
 		cabecalho(null);
 		let html = '<p class="quiz__intro">Escolha um tema (os mesmos objetivos do sumário). Cada tema tem questões de <strong>4 alternativas</strong>, da mais fácil para a mais difícil. As alternativas são embaralhadas a cada tentativa.</p>';
 		for (const d of dados.temas) {
-			html += `<h2 class="quiz__dominio">Domínio ${d.n}: ${esc(d.nome)}</h2><ul class="quiz__lista">`;
+			html += `<h2 class="quiz__dominio">${typeof d.n === 'number' ? 'Domínio ' + d.n : d.n}: ${esc(d.nome)}</h2><ul class="quiz__lista">`;
 			for (const o of d.objetivos) {
 				const m = melhor(o.cod);
 				const pronto = o.total > 0;

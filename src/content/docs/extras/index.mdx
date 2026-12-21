@@ -1,0 +1,46 @@
+---
+title: "Extras: além da CompTIA"
+description: "Seções de estudo complementares ao exame Security+ SY0-801 (V8): a família de normas ISO/IEC 27000 e o NIST Cybersecurity Framework (CSF 2.0)."
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import { LinkCard, CardGrid } from '@astrojs/starlight/components';
+
+<Caixa tipo="resumo">
+
+- Estas seções vão **além dos objetivos da CompTIA Security+ SY0-801**: não fazem parte do exame, mas aparecem muito em **concursos**, auditorias e no dia a dia de quem trabalha com segurança.
+- Elas **conversam** com o conteúdo oficial: a [ISO/IEC 27001](../glossario/#isoiec-27000-27001-e-27002) e o [NIST CSF](../glossario/#nist-csf) são exemplos de "frameworks e padrões" (objetivo 5.5) e de gestão de [riscos](../glossario/#risco) (objetivo 5.2).
+- O [sumário da página inicial](../) lista as seções extras em um bloco separado, **fora da contagem dos itens oficiais**.
+
+</Caixa>
+
+## E1. ISO/IEC 27000 e família
+
+Normas internacionais de **gestão da segurança da informação**, adotadas no Brasil pela ABNT como NBR ISO/IEC.
+
+<CardGrid>
+	<LinkCard title="A família ISO/IEC 27000: mapa das normas" href="iso-27000-familia/" />
+	<LinkCard title="ISO/IEC 27001: o SGSI e a certificação" href="iso-27001-sgsi/" />
+	<LinkCard title="ISO/IEC 27002: o catálogo de 93 controles" href="iso-27002-controles/" />
+</CardGrid>
+
+## E2. NIST Cybersecurity Framework (CSF 2.0)
+
+Estrutura **voluntária** do NIST para organizar, medir e comunicar a gestão de riscos de segurança cibernética.
+
+<CardGrid>
+	<LinkCard title="As seis funções e as categorias do CSF 2.0" href="nist-csf-funcoes/" />
+	<LinkCard title="Perfis, níveis (tiers) e como usar o CSF" href="nist-csf-perfis-tiers/" />
+</CardGrid>
+
+## Como as duas se comparam
+
+| | **ISO/IEC 27001 e família** | **NIST CSF 2.0** |
+|---|---|---|
+| **Origem** | ISO e IEC (internacional); ABNT no Brasil | NIST (EUA), uso mundial |
+| **Natureza** | Norma de **requisitos** de um sistema de gestão | Estrutura **flexível** de resultados |
+| **Certificação** | **Sim** (ISO/IEC 27001, por organismo externo) | **Não** |
+| **Controles** | 93 controles (Anexo A e ISO/IEC 27002) | Resultados (106 subcategorias), sem lista de controles |
+| **Melhor para** | Comprovar um sistema de gestão a clientes e reguladores | Planejar, priorizar e comunicar riscos |
+
+Veja onde cada tema se encaixa no exame em [auditoria: testes de intrusão, referenciais e testes funcionais](../programa/auditoria-pentest-frameworks/).

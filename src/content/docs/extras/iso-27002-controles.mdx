@@ -1,0 +1,154 @@
+---
+title: "ISO/IEC 27002: o catálogo de 93 controles"
+description: "Os 93 controles da ISO/IEC 27002:2022 (e do Anexo A da 27001:2022), os quatro temas, os 11 controles novos, os cinco atributos e como cada controle se liga ao conteúdo do site."
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Referencias from '../../../components/Referencias.astro';
+import QuizLink from '../../../components/QuizLink.astro';
+import DiagramaAnexoA from '../../../components/DiagramaAnexoA.astro';
+
+<Foco encaixe="1.1" item="Security controls (categories and types)" concursos="93 controles em 4 temas (organizacionais, pessoas, físicos, tecnológicos); 11 controles novos na edição 2022; 27002 é guia, não certificável" />
+
+<details class="termos-pagina">
+<summary>Termos usados nesta página e onde estudar cada um</summary>
+
+| Termo | Em uma frase | Onde estudar |
+|---|---|---|
+| **[Controle](../../glossario/#controle)** | Medida que reduz um [risco](../../glossario/#risco) | [Categorias e tipos de controles](../../fundamentos/controles/) |
+| **Tipos: preventivo, detectivo e corretivo** | Quando o controle atua em relação ao [incidente](../../glossario/#incidente) | [Categorias e tipos de controles](../../fundamentos/controles/) |
+| **[Tríade CID](../../fundamentos/cia/)** | [Confidencialidade](../../glossario/#confidencialidade), [integridade](../../glossario/#integridade) e [disponibilidade](../../glossario/#disponibilidade) | [Tríade CID](../../fundamentos/cia/) |
+| **[SGSI](../iso-27001-sgsi/)** | Sistema de gestão da segurança da informação | [ISO/IEC 27001](../iso-27001-sgsi/) |
+| **Funções do [CSF](../../glossario/#nist-csf)** | Identificar, proteger, detectar, responder, recuperar | [NIST CSF: funções](../nist-csf-funcoes/) |
+
+</details>
+
+## 1. O que é e para que serve
+
+A **[ISO/IEC 27002](../../glossario/#isoiec-27000-27001-e-27002)** é o **código de prática** da família: um catálogo de **controles de segurança da informação** com **orientação de como aplicá-los**. Cada controle traz o **título**, os **atributos**, a **finalidade**, a **orientação** e **informações adicionais**.
+
+Ela serve para a organização **escolher e implementar** os controles que saíram da sua análise de riscos. A [ISO/IEC 27001](../iso-27001-sgsi/) lista os mesmos 93 controles no **Anexo A**, só com os títulos; a 27002 explica cada um. Por isso é comum dizer que **a 27001 manda tratar os riscos e a 27002 ensina a fazê-lo**.
+
+| Documento | O que traz sobre os controles |
+|---|---|
+| **27001, Anexo A** | Lista normativa dos 93 controles (título), usada para montar a [Declaração de Aplicabilidade](../../glossario/#declaração-de-aplicabilidade-soa) |
+| **27002** | Os mesmos 93 controles, com finalidade, orientação e atributos. **Não é certificável** |
+
+<Caixa tipo="analogia">
+
+O Anexo A é o **índice** de um livro; a 27002 é o **livro inteiro**. Você consulta o índice para decidir o que ler e o livro para aprender como aplicar.
+
+</Caixa>
+
+## 2. Os quatro temas
+
+A edição de 2022 reorganizou os controles em **quatro temas**. A numeração mostra o tema: **5.x**, **6.x**, **7.x** e **8.x**. A [Figura 1](#fig-anexo-a) mostra o tamanho de cada um.
+
+<DiagramaAnexoA />
+
+| Tema | Números | Qtde | Do que trata | Exemplos |
+|---|---|---|---|---|
+| **Organizacionais** | 5.1 a 5.37 | **37** | Regras, papéis, gestão e relação com terceiros | Políticas de segurança (5.1), [inteligência de ameaças](../../glossario/#inteligência-de-ameaças) (5.7), uso de serviços em nuvem (5.23), prontidão das TIC para a continuidade (5.30) |
+| **Pessoas** | 6.1 a 6.8 | **8** | O fator humano | Triagem de candidatos (6.1), conscientização e treinamento (6.3), trabalho remoto (6.7) |
+| **Físicos** | 7.1 a 7.14 | **14** | Instalações e equipamentos | Entrada física (7.2), monitoramento da segurança física (7.4), descarte seguro de equipamentos (7.14) |
+| **Tecnológicos** | 8.1 a 8.34 | **34** | Sistemas, redes e aplicações | [Autenticação](../../glossario/#autenticação) segura (8.5), proteção contra [malware](../../glossario/#malware) (8.7), [backup](../../glossario/#backup) (8.13), gestão de mudanças (8.32) |
+
+## 3. O que mudou da edição 2013 para a 2022
+
+| | 2013 | 2022 |
+|---|---|---|
+| **Controles** | 114 | **93** |
+| **Estrutura** | 14 domínios | **4 temas** |
+| **Como mudaram** | | **11 novos**, 24 resultantes da **fusão** de 57 antigos e 58 apenas atualizados |
+| **Atributos** | Não havia | **Cinco atributos** por controle |
+
+Os **11 controles novos** refletem a tecnologia e as [ameaças](../../glossario/#ameaça) de hoje:
+
+| Novo controle | Número | Assunto |
+|---|---|---|
+| Inteligência de ameaças | 5.7 | Coletar e analisar informação sobre ameaças ([inteligência de ameaças](../../ameacas/ameacas-probabilidade-inteligencia/)) |
+| Segurança na nuvem | 5.23 | Gerir o uso de serviços em nuvem |
+| Prontidão das TIC para a continuidade | 5.30 | Tecnologia preparada para a [continuidade de negócios](../../arquitetura/resiliencia-testes-dr-bc/) |
+| Monitoramento da segurança física | 7.4 | Vigiar instalações contra acesso não autorizado |
+| Gestão de configuração | 8.9 | Manter configurações seguras e documentadas ([hardening](../../operacoes/controles-acesso-hardening-sandbox/)) |
+| Exclusão de informação | 8.10 | Apagar dados que não são mais necessários |
+| [Mascaramento](../../glossario/#mascaramento) de dados | 8.11 | Ocultar dados sensíveis ([métodos de proteção](../../arquitetura/dados-metodos-protecao/)) |
+| Prevenção de vazamento de dados | 8.12 | [DLP](../../glossario/#dlp) |
+| Atividades de monitoramento | 8.16 | Detectar comportamento anômalo ([monitoramento](../../operacoes/monitoramento-atividades/)) |
+| Filtragem da web | 8.23 | Controlar o acesso a sites ([filtros](../../operacoes/controles-ids-firewall-filtro/)) |
+| Codificação segura | 8.28 | Boas práticas de desenvolvimento seguro |
+
+## 4. Os cinco atributos
+
+Cada controle vem classificado por **atributos**, que permitem filtrar e agrupar o catálogo:
+
+| Atributo | Valores | Para que serve |
+|---|---|---|
+| **Tipo de controle** | Preventivo, detectivo, corretivo | Quando o controle atua (veja [tipos de controle](../../fundamentos/controles/)) |
+| **Propriedades de segurança da informação** | Confidencialidade, integridade, disponibilidade | Qual pilar da [tríade CID](../../fundamentos/cia/) protege |
+| **Conceitos de cibersegurança** | Identificar, proteger, detectar, responder, recuperar | Liga o controle às funções do [NIST CSF](../nist-csf-funcoes/) |
+| **Capacidades operacionais** | [Governança](../../glossario/#governança), gestão de [ativos](../../glossario/#ativo), segurança de rede e outras | Agrupa por capacidade de gestão |
+| **Domínios de segurança** | Governança e ecossistema, proteção, defesa, [resiliência](../../glossario/#resiliência) | Visão por área de atuação |
+
+O atributo de **conceitos de cibersegurança** mostra que as duas referências conversam: dá para olhar um controle da 27002 e saber em qual função do CSF ele se encaixa.
+
+## 5. Do controle ao conteúdo do site
+
+Muitos controles reaparecem nos objetivos da Security+. A tabela liga alguns deles às páginas do site:
+
+| Controle da 27002:2022 | Onde estudar |
+|---|---|
+| 5.1 Políticas de segurança da informação | [Governança: políticas](../../programa/governanca-politicas/) |
+| 5.7 Inteligência de ameaças | [Probabilidade e inteligência de ameaças](../../ameacas/ameacas-probabilidade-inteligencia/) |
+| 5.19 a 5.22 Relações com fornecedores | [Risco de terceiros](../../programa/terceiros-selecao-acordos/) |
+| 5.24 a 5.28 Gestão de incidentes | [Resposta a incidentes](../../operacoes/incidentes-preparacao-deteccao/) |
+| 5.30 Prontidão das TIC para a continuidade | [Testes de DR e BC](../../arquitetura/resiliencia-testes-dr-bc/) |
+| 6.3 Conscientização e treinamento | [Conscientização e treinamento](../../programa/conscientizacao-treinamento/) |
+| 8.2 e 8.3 Direitos de acesso privilegiado e restrição de acesso | [Menor privilégio](../../fundamentos/menor-privilegio/) |
+| 8.5 Autenticação segura | [Autenticação, MFA e senhas](../../operacoes/iam-autenticacao-mfa-senhas/) |
+| 8.7 Proteção contra malware | [Ataques de malware](../../ameacas/ataques-malware/) |
+| 8.8 Gestão de [vulnerabilidades](../../glossario/#vulnerabilidade) técnicas | [Vulnerabilidades: identificação](../../operacoes/vulnerabilidades-identificacao-priorizacao/) |
+| 8.13 Backup de informação | [Backups](../../arquitetura/resiliencia-backups/) |
+| 8.15 e 8.16 Registro e monitoramento | [Logs e monitoramento](../../operacoes/investigacao-logs-fontes/) |
+| 8.24 Uso de [criptografia](../../glossario/#criptografia) | [Fundamentos da criptografia](../../fundamentos/cripto-fundamentos/) |
+| 8.32 Gestão de mudanças | [Gerenciamento de mudanças](../../fundamentos/mudancas-visao-geral/) |
+
+## 6. Pegadinhas
+
+<Caixa tipo="pegadinha">
+
+- **Os 93 controles não são "obrigatórios".** A organização escolhe os que seus riscos exigem e **justifica** os excluídos na Declaração de Aplicabilidade.
+- **A lista não é uma "receita completa".** A 27001 permite usar controles de **outras fontes** além do Anexo A.
+- **Mudar de 114 para 93 não é "perder controles".** Muitos foram **fundidos**; a cobertura é a mesma ou maior, com 11 temas novos.
+- **27002 não é certificável.** Quem certifica é a [27001](../iso-27001-sgsi/).
+
+</Caixa>
+
+<Caixa tipo="prova">
+
+Contas que caem: **93 controles em 4 temas** e **37 + 8 + 14 + 34**. Também: "qual é o **novo** controle de 2022?" (inteligência de ameaças, nuvem, DLP, mascaramento, filtragem da web, codificação segura, entre outros).
+
+</Caixa>
+
+<Caixa tipo="resumo">
+
+- **ISO/IEC 27002:2022** = catálogo de **93 controles** com orientação; guia, **não certificável**.
+- O **Anexo A da 27001** lista os mesmos 93 controles (só títulos).
+- Quatro temas: **organizacionais (37)**, **pessoas (8)**, **físicos (14)**, **tecnológicos (34)**.
+- Na edição 2022, saíram **114 controles em 14 domínios** e entraram **93 em 4 temas**, com **11 novos** e **cinco atributos** (tipo, propriedade [CID](../../glossario/#tríade-cid-cia), conceito de cibersegurança, capacidade operacional, domínio de segurança).
+- O atributo de conceito de cibersegurança liga a 27002 ao **NIST CSF**.
+
+</Caixa>
+
+## 7. Quiz deste assunto
+
+<QuizLink objetivo="E1" />
+
+<Referencias
+	links={[
+		{ titulo: 'ISO — ISO/IEC 27002:2022 (página oficial)', url: 'https://www.iso.org/standard/27002', nota: 'em inglês; o site da ISO pode bloquear acessos automáticos, mas abre no navegador' },
+		{ titulo: 'WeLiveSecurity (ESET) — ISO 27001:2022: principais mudanças', url: 'https://www.welivesecurity.com/br/2023/02/09/iso-270012022-quais-foram-as-principais-mudancas-na-nova-norma-de-seguranca/', nota: 'em português' },
+		{ titulo: 'Advisera — O que é a ISO 27001', url: 'https://advisera.com/27001academy/pt-br/o-que-e-a-iso-27001/', nota: 'em português' },
+	]}
+/>

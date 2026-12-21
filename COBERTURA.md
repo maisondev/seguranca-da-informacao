@@ -196,3 +196,11 @@ Guia da Dion: seções de hardening a deception, ativos (4.2), gestão de vulner
 | 5.6 | Tipos, entrega, temas, BEC, campanhas antiphishing, métricas | `programa/conscientizacao-treinamento` | ✅ |
 
 Guia da Dion: seções 5.1 a 5.6 lidas. Pendentes: nenhum no domínio 5.
+
+## Extras (além da CompTIA) — 21/12/2026
+
+Seções fora dos objetivos do exame, em `src/content/docs/extras/` (dados em `src/data/extras.mjs`, quiz em `src/data/questoes/extras.mjs`, temas E1 e E2):
+
+- **E1 ISO/IEC 27000 e família:** mapa da família, 27001 (SGSI, cláusulas 4 a 10, SoA, certificação), 27002 (93 controles, 4 temas, 11 novos, atributos).
+- **E2 NIST CSF 2.0:** seis funções e 22 categorias; perfis, níveis (tiers) e como usar.
+- Aparecem em bloco separado do sumário (fora da contagem oficial), no grupo "Extras" do menu lateral (com filtro "Mostrar assuntos extras") e no quiz (grupo "Extras").

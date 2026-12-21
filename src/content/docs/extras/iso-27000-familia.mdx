@@ -1,0 +1,145 @@
+---
+title: "ISO/IEC 27000: a família de normas de segurança da informação"
+description: "O que é a série ISO/IEC 27000, para que serve cada norma (27000, 27001, 27002, 27005, 27017, 27018, 27701 e outras), o que é certificável e como a ABNT adota esses textos no Brasil."
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Referencias from '../../../components/Referencias.astro';
+import QuizLink from '../../../components/QuizLink.astro';
+import DiagramaFamiliaISO from '../../../components/DiagramaFamiliaISO.astro';
+
+<Foco encaixe="5.5" item="Frameworks and standards" concursos="Muito cobrada: 27001 (requisitos, certificável) × 27002 (controles, guia); 27005 (riscos); 27701 (privacidade)" />
+
+<details class="termos-pagina">
+<summary>Termos usados nesta página e onde estudar cada um</summary>
+
+| Termo | Em uma frase | Onde estudar |
+|---|---|---|
+| **[Risco](../../glossario/#risco)** | Possibilidade de dano ao negócio por uma [ameaça](../../glossario/#ameaça) explorar uma [vulnerabilidade](../../glossario/#vulnerabilidade) | [Identificação e análise de riscos](../../programa/risco-identificacao-analise/) |
+| **[Controle](../../glossario/#controle)** | Medida que reduz um risco | [Categorias e tipos de controles](../../fundamentos/controles/) |
+| **[Governança](../../glossario/#governança)** | Como a organização dirige e controla a segurança | [Governança: diretrizes, padrões e planos](../../programa/governanca-diretrizes-padroes-planos/) |
+| **[Conformidade](../../glossario/#compliance-conformidade)** | Estar de acordo com leis e normas | [Conformidade e privacidade](../../programa/conformidade-privacidade-legal/) |
+| **[Auditoria](../../programa/auditoria-coleta-escopo-tipos/)** | Exame independente de controles | [Auditoria: coleta, escopo e tipos](../../programa/auditoria-coleta-escopo-tipos/) |
+
+</details>
+
+## 1. O que é e para que serve
+
+A **[ISO/IEC 27000](../../glossario/#isoiec-27000-27001-e-27002)** não é uma norma só: é uma **série** (uma família) de normas internacionais sobre **segurança da informação**, publicadas em conjunto pela **ISO** (*International Organization for Standardization*) e pela **IEC** (*International Electrotechnical Commission*). Cada número trata de um pedaço do problema: vocabulário, requisitos, controles, riscos, auditoria, nuvem, privacidade.
+
+<Caixa tipo="definicao">
+
+**Segurança da informação** é a **preservação da [confidencialidade](../../glossario/#confidencialidade), da [integridade](../../glossario/#integridade) e da [disponibilidade](../../glossario/#disponibilidade)** da informação, podendo incluir outras propriedades, como [autenticidade](../../glossario/#autenticidade), responsabilização, [não repúdio](../../glossario/#não-repúdio) e confiabilidade.
+
+*Segundo a ISO/IEC 27000 (tradução livre).*
+
+</Caixa>
+
+Para que ela serve:
+
+| Benefício | Como aparece na prática |
+|---|---|
+| **Linguagem comum** | Direção, TI, auditores e clientes usam os mesmos termos e a mesma estrutura |
+| **Segurança como gestão, e não só tecnologia** | Pessoas, processos e tecnologia são tratados juntos, com responsáveis e metas |
+| **Melhoria contínua** | A segurança é revista de tempos em tempos, e não "instalada e esquecida" |
+| **Confiança comprovável** | A certificação da [ISO/IEC 27001](../iso-27001-sgsi/) mostra a clientes, parceiros e órgãos que o sistema de gestão foi auditado por terceiro |
+| **Atender exigências** | Contratos, licitações e reguladores costumam pedir a norma ou um controle equivalente |
+
+<Caixa tipo="analogia">
+
+Pense em uma **biblioteca de manuais de qualidade**. A 27000 é o **dicionário**. A 27001 é o **edital**, que diz o que a organização precisa ter para ser aprovada. A 27002 é o **livro-texto**, que ensina como cumprir cada ponto. As outras são **guias de apoio** para riscos, auditoria, nuvem e privacidade.
+
+</Caixa>
+
+## 2. O mapa da família
+
+A [Figura 1](#fig-familia-iso) mostra as normas que mais aparecem em estudo e em prova; a tabela logo depois diz o que cada uma faz.
+
+<DiagramaFamiliaISO />
+
+| Norma | Assunto | Para que serve | Certifica? |
+|---|---|---|---|
+| **27000** | Visão geral e vocabulário | Define os termos e apresenta a família | Não |
+| **27001** | Requisitos do [SGSI](../../glossario/#sgsi) | Diz o que o sistema de gestão precisa ter. É a norma-base | **Sim** |
+| **27002** | Código de prática (controles) | Catálogo de 93 controles, com orientação de aplicação | Não |
+| **27003** | Orientação de implementação | Passo a passo para montar o SGSI | Não |
+| **27004** | Monitoramento e medição | Como medir se o SGSI funciona | Não |
+| **27005** | Gestão de riscos de segurança da informação | Como identificar, analisar e tratar riscos | Não |
+| **27006** | Organismos de certificação | Requisitos para quem audita e certifica | Voltada às certificadoras |
+| **27007** | Auditoria de SGSI | Diretrizes para auditar o sistema de gestão | Não |
+| **27017** | Controles para a nuvem | Complementa a 27002 para serviços em nuvem | Não |
+| **27018** | [Dados pessoais](../../glossario/#dados-pessoais-e-pii) na nuvem | Proteção de dados pessoais (PII) em [nuvem pública](../../glossario/#nuvem-pública-privada-e-híbrida) | Não |
+| **27701** | Gestão de privacidade | Estende a 27001 e a 27002 para a privacidade (SGPI) | Como extensão do SGSI |
+| **27031** | Continuidade das TIC | Prontidão da tecnologia para a [continuidade de negócios](../../glossario/#recuperação-de-desastres-dr-e-continuidade-de-negócios-bc) | Não |
+| **27035** | Gestão de [incidentes](../../glossario/#incidente) | Como se preparar, detectar e responder a incidentes | Não |
+| **27036** | Relações com fornecedores | Segurança na contratação e no relacionamento com terceiros | Não |
+| **27037** | Evidência digital | Identificação, coleta e preservação de evidências | Não |
+
+## 3. Como as principais se relacionam
+
+Duas normas formam o núcleo e costumam ser confundidas:
+
+| | **ISO/IEC 27001** | **ISO/IEC 27002** |
+|---|---|---|
+| **O que é** | Norma de **requisitos** | **Guia** de boas práticas |
+| **Pergunta que responde** | "O que o sistema de gestão precisa ter?" | "Quais controles posso usar e como aplicá-los?" |
+| **Certificável** | **Sim**, pela organização e para um escopo | **Não** |
+| **Controles** | Lista os 93 no Anexo A (só os títulos) | Descreve cada um (finalidade, orientação, atributos) |
+| **Quem a usa** | A organização que quer o certificado | Quem escolhe e implementa os controles |
+
+Veja como a 27001 monta o sistema em [SGSI e certificação](../iso-27001-sgsi/) e como a 27002 organiza os controles em [o catálogo de 93 controles](../iso-27002-controles/).
+
+## 4. Versões e adoção no Brasil
+
+- As edições atuais das principais normas são de **2022**: **ISO/IEC 27001:2022** e **ISO/IEC 27002:2022** (a 27005 também foi revista em 2022). A edição anterior da 27001 era de **2013**, com 114 controles; o prazo de transição para a nova terminou em **31 de outubro de 2025**.
+- No Brasil, a **ABNT** publica as normas como **ABNT NBR ISO/IEC** (por exemplo, ABNT NBR ISO/IEC 27001:2022). O conteúdo é o mesmo, em português.
+- As normas ISO são **textos pagos**. Este site explica a estrutura e as ideias; para o texto completo, consulte a ISO ou a ABNT.
+
+## 5. Pegadinhas
+
+<Caixa tipo="pegadinha">
+
+- **"Certificar a ISO 27002" não existe.** O que se certifica é o SGSI, pela **27001**.
+- **A certificação é da organização (e do escopo escolhido), e não de uma pessoa.** Cursos como *Lead Implementer* e *Lead Auditor* certificam **profissionais**.
+- **Ter a 27001 não garante que a organização nunca será invadida.** Ela mostra que há um sistema de gestão auditado, e não que os riscos foram eliminados.
+- **27001 não é o mesmo que [NIST CSF](../../glossario/#nist-csf).** A 27001 é **certificável** e exige um sistema de gestão; o [CSF](../nist-csf-funcoes/) é **voluntário** e não gera certificado.
+
+</Caixa>
+
+<Caixa tipo="prova">
+
+Em prova, procure o **número certo**: requisitos e certificação = **27001**; controles e boas práticas = **27002**; riscos = **27005**; privacidade = **27701**; nuvem = **27017** e **27018**.
+
+</Caixa>
+
+## 6. Conceitos relacionados: onde estudar cada um
+
+| Quando você vir… | Ideia | Onde estudar |
+|---|---|---|
+| Sistema de gestão (SGSI) | Conjunto de políticas, processos e controles gerido de forma contínua | [ISO/IEC 27001](../iso-27001-sgsi/) |
+| Controles de segurança | Medidas técnicas, administrativas, físicas e operacionais | [Categorias e tipos de controles](../../fundamentos/controles/) |
+| Gestão de riscos | Identificar, analisar e tratar riscos | [Riscos: identificação](../../programa/risco-identificacao-analise/) e [tratamento](../../programa/risco-tratamento-registro/) |
+| Auditoria e certificação | Verificar de forma independente | [Auditoria](../../programa/auditoria-coleta-escopo-tipos/) |
+| Outro referencial muito usado | Estrutura voluntária do NIST | [NIST CSF 2.0](../nist-csf-funcoes/) |
+
+<Caixa tipo="resumo">
+
+- A **série ISO/IEC 27000** reúne normas internacionais de **segurança da informação**; no Brasil, a ABNT as adota como **NBR ISO/IEC**.
+- **27000** = vocabulário. **27001** = requisitos do **SGSI** (**certificável**). **27002** = **93 controles** (guia, sem certificação). **27005** = riscos. **27701** = privacidade. **27017/27018** = nuvem.
+- Os textos principais são de **2022**; a transição da 27001:2013 terminou em **outubro de 2025**.
+- A certificação vale para a **organização e o escopo**, e não para pessoas.
+
+</Caixa>
+
+## 7. Quiz deste assunto
+
+<QuizLink objetivo="E1" />
+
+<Referencias
+	links={[
+		{ titulo: 'ISO — família ISO/IEC 27000 (página oficial)', url: 'https://www.iso.org/standard/iso-iec-27000-family', nota: 'em inglês; o site da ISO pode bloquear acessos automáticos, mas abre no navegador' },
+		{ titulo: 'Advisera — O que é a ISO 27001', url: 'https://advisera.com/27001academy/pt-br/o-que-e-a-iso-27001/', nota: 'em português' },
+		{ titulo: 'WeLiveSecurity (ESET) — ISO 27001:2022: principais mudanças', url: 'https://www.welivesecurity.com/br/2023/02/09/iso-270012022-quais-foram-as-principais-mudancas-na-nova-norma-de-seguranca/', nota: 'em português' },
+	]}
+/>

@@ -21,6 +21,7 @@ export default defineConfig({
 				{ tag: 'script', attrs: { src: `${process.env.NODE_ENV === 'production' ? '/seguranca-da-informacao' : ''}/destaque-busca.js`, defer: true } },
 				{ tag: 'script', attrs: { src: `${process.env.NODE_ENV === 'production' ? '/seguranca-da-informacao' : ''}/progresso-estudo.js`, defer: true } },
 				{ tag: 'script', attrs: { src: `${process.env.NODE_ENV === 'production' ? '/seguranca-da-informacao' : ''}/ouvir.js`, defer: true } },
+				{ tag: 'script', attrs: { src: `${process.env.NODE_ENV === 'production' ? '/seguranca-da-informacao' : ''}/filtro-extras.js`, defer: true } },
 				{
 					tag: 'script',
 					content: `(function(){var d=document;function i(){if(d.querySelector('.progresso-leitura'))return;var w=d.createElement('div');w.className='progresso-leitura';w.setAttribute('role','progressbar');w.setAttribute('aria-label','Progresso de leitura');w.setAttribute('aria-valuemin','0');w.setAttribute('aria-valuemax','100');var b=d.createElement('div');b.className='progresso-leitura__barra';w.appendChild(b);d.body.appendChild(w);var t=false;function u(){t=false;var e=d.documentElement,m=e.scrollHeight-e.clientHeight,p=m>0?Math.min(1,Math.max(0,e.scrollTop/m)):0;b.style.transform='scaleX('+p+')';w.setAttribute('aria-valuenow',Math.round(p*100))}function r(){if(!t){t=true;requestAnimationFrame(u)}}addEventListener('scroll',r,{passive:true});addEventListener('resize',r);u()}if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',i);else i()})();`,
@@ -269,6 +270,27 @@ export default defineConfig({
 							label: '5.6 Conscientização de segurança',
 							items: [
 								{ label: '1. Treinamento, campanhas e métricas', slug: 'programa/conscientizacao-treinamento' },
+							],
+						},
+					],
+				},
+				{
+					label: 'Extras: além da CompTIA',
+					items: [
+						{ label: 'Visão geral dos extras', slug: 'extras' },
+						{
+							label: 'E1 ISO/IEC 27000 e família',
+							items: [
+								{ label: '1. A família: mapa das normas', slug: 'extras/iso-27000-familia' },
+								{ label: '2. ISO/IEC 27001: SGSI e certificação', slug: 'extras/iso-27001-sgsi' },
+								{ label: '3. ISO/IEC 27002: 93 controles', slug: 'extras/iso-27002-controles' },
+							],
+						},
+						{
+							label: 'E2 NIST CSF 2.0',
+							items: [
+								{ label: '1. Funções e categorias', slug: 'extras/nist-csf-funcoes' },
+								{ label: '2. Perfis, níveis e como usar', slug: 'extras/nist-csf-perfis-tiers' },
 							],
 						},
 					],
