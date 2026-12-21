@@ -21,6 +21,8 @@ export default defineConfig({
 				{ tag: 'script', attrs: { src: `${process.env.NODE_ENV === 'production' ? '/seguranca-da-informacao' : ''}/destaque-busca.js`, defer: true } },
 				{ tag: 'script', attrs: { src: `${process.env.NODE_ENV === 'production' ? '/seguranca-da-informacao' : ''}/progresso-estudo.js`, defer: true } },
 				{ tag: 'script', attrs: { src: `${process.env.NODE_ENV === 'production' ? '/seguranca-da-informacao' : ''}/ouvir.js`, defer: true } },
+				{ tag: 'script', content: "try{if(localStorage.getItem('sem-barra-lateral')==='1')document.documentElement.classList.add('sem-barra')}catch(e){}" },
+				{ tag: 'script', attrs: { src: `${process.env.NODE_ENV === 'production' ? '/seguranca-da-informacao' : ''}/barra-lateral.js`, defer: true } },
 				{ tag: 'script', attrs: { src: `${process.env.NODE_ENV === 'production' ? '/seguranca-da-informacao' : ''}/filtro-extras.js`, defer: true } },
 				{
 					tag: 'script',

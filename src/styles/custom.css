@@ -427,6 +427,21 @@ a.home-card:hover { border-color: var(--sl-color-accent); transform: translateY(
 }
 @media (min-width: 1600px) {
 	/* "Nesta página" encostada à direita, com letra um pouco maior */
-	.right-sidebar-panel { margin-inline-start: auto; max-width: 20rem; }
+	.right-sidebar-panel { max-width: 20rem; }
 	.right-sidebar-panel :where(a) { font-size: var(--sl-text-sm) !important; }
+}
+
+/* Botão que esconde a barra lateral esquerda (só em telas com a barra fixa) */
+.btn-barra-lateral { display: none; }
+@media (min-width: 50rem) {
+	.btn-barra-lateral {
+		display: inline-flex; align-items: center; justify-content: center; flex: none;
+		width: 2.25rem; height: 2.25rem; margin-inline-end: .5rem; padding: 0; cursor: pointer;
+		color: var(--sl-color-gray-2); background: transparent;
+		border: 1px solid var(--sl-color-hairline); border-radius: .4rem;
+	}
+	.btn-barra-lateral:hover { color: var(--sl-color-white); border-color: var(--sl-color-gray-3); }
+	.btn-barra-lateral[aria-pressed='true'] { color: var(--sl-color-accent-high); }
+	html.sem-barra { --sl-sidebar-width: 0rem; --sl-content-inline-start: 0rem; }
+	html.sem-barra .sidebar-pane { display: none; }
 }
