@@ -1,0 +1,157 @@
+---
+title: "ISO/IEC 27000: conceitos, termos e fatores de sucesso do SGSI"
+description: "Os conceitos-base da família ISO/IEC 27000: informação como ativo, propriedades da segurança da informação, o vocabulário que as outras normas usam (evento × incidente, risco, risco residual, partes interessadas) e os fatores críticos de sucesso de um SGSI."
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Video from '../../../components/Video.astro';
+import Referencias from '../../../components/Referencias.astro';
+import QuizLink from '../../../components/QuizLink.astro';
+import DiagramaEventoIncidente from '../../../components/DiagramaEventoIncidente.astro';
+
+<Foco encaixe="5.5" item="Frameworks and standards" concursos="Vocabulário da ISO/IEC 27000: ativo, ameaça, vulnerabilidade, risco, risco residual, evento × incidente, partes interessadas, SGSI; propriedades da segurança da informação; fatores críticos de sucesso" />
+
+<Video url="https://www.youtube.com/watch?v=rXMwNYwCHh8" nota="Vídeo em português sobre a ISO 27000 e a sua família de normas." />
+
+<details class="termos-pagina">
+<summary>Termos usados nesta página e onde estudar cada um</summary>
+
+| Termo | Em uma frase | Onde estudar |
+|---|---|---|
+| **[Tríade CID](../../glossario/#tríade-cid-cia)** | [Confidencialidade](../../glossario/#confidencialidade), [integridade](../../glossario/#integridade) e [disponibilidade](../../glossario/#disponibilidade) | [Tríade CID](../../fundamentos/cia/) |
+| **[Não repúdio](../../glossario/#não-repúdio)** | Impedir que alguém negue uma ação | [Não repúdio](../../fundamentos/nao-repudio/) |
+| **[Risco](../../glossario/#risco)** | Chance e gravidade de um dano | [Identificação e análise de riscos](../../programa/risco-identificacao-analise/) |
+| **[Incidente](../../glossario/#incidente)** | Ocorrência que compromete a segurança | [Incidentes: preparação e detecção](../../operacoes/incidentes-preparacao-deteccao/) |
+| **[Controle](../../glossario/#controle)** | Medida que reduz um risco | [Categorias e tipos de controles](../../fundamentos/controles/) |
+| **[Partes interessadas](../../glossario/#partes-interessadas)** | Quem afeta ou é afetado pela segurança | [Mudanças: processo](../../fundamentos/mudancas-processo/) |
+
+</details>
+
+## 1. O que é e para que serve
+
+A **[ISO/IEC 27000](../../glossario/#isoiec-27000-27001-e-27002)** é a norma de **abertura** da [família](../iso-27000-familia/): ela dá a **visão geral** dos sistemas de gestão de segurança da informação ([SGSI](../../glossario/#sgsi)) e reúne os **termos e conceitos** que todas as outras normas da série usam. Não traz requisitos e **não é certificável**: quem pede requisitos é a [27001](../iso-27001-sgsi/).
+
+Para que serve:
+
+| Problema | Como a 27000 ajuda |
+|---|---|
+| Cada pessoa chama a mesma coisa de um jeito | **Vocabulário comum**: «incidente» ou «risco» significam o mesmo em um contrato, em uma auditoria e em um relatório |
+| Não saber por onde começar a ler as normas | Mostra **qual norma responde a qual pergunta** |
+| Confundir «segurança» com «tecnologia» | Apresenta a segurança como **gestão**: processo contínuo, com responsáveis e metas |
+
+<Caixa tipo="analogia">
+
+A 27000 é o **dicionário e o sumário** de uma enciclopédia. Ninguém é auditado pelo dicionário, mas, sem ele, os verbetes (as outras normas) deixam de ser entendidos da mesma forma.
+
+</Caixa>
+
+<Caixa tipo="pegadinha">
+
+**A 27000 foi revista em 2026.** A edição mais recente deixou de ser um «vocabulário» e passou a ser uma **visão geral** dos conceitos e das relações entre as normas; as definições de termos continuam na série. Confira a edição vigente na ISO ou na ABNT antes de citar o ano em um trabalho. Nas provas, o que cai é o **conceito**, que não mudou.
+
+</Caixa>
+
+## 2. Informação como ativo e as propriedades da segurança
+
+A norma parte de uma ideia simples: a **informação** (em qualquer forma: papel, arquivo, conversa, banco de dados) é um **ativo** que tem valor para a organização e, por isso, precisa de proteção adequada.
+
+**Segurança da informação** é a **preservação** de três propriedades, a tríade CID:
+
+| Propriedade | Significa | Pergunta |
+|---|---|---|
+| **Confidencialidade** | Só quem está autorizado acessa | «Quem pode ver?» |
+| **Integridade** | A informação está exata e completa | «Alguém alterou?» |
+| **Disponibilidade** | Acessível quando necessário | «Está no ar quando preciso?» |
+
+A norma admite que, conforme o contexto, outras propriedades entrem na conta: **[autenticidade](../../glossario/#autenticidade)** (a origem é a declarada), **responsabilização** (*accountability*: dá para atribuir a ação a alguém), **[não repúdio](../../fundamentos/nao-repudio/)** (o autor não consegue negar a ação) e **confiabilidade** (o sistema se comporta como esperado).
+
+## 3. O vocabulário que mais cai
+
+Os termos abaixo aparecem em todas as normas da série. As frases são resumos próprios, não a redação da norma.
+
+| Termo | O que significa | Observação |
+|---|---|---|
+| **Ativo** | Qualquer coisa que tenha valor para a organização | Informação, sistemas, pessoas, instalações, reputação |
+| **[Ameaça](../../glossario/#ameaça)** | Causa potencial de um incidente indesejado | Um criminoso, um erro, um incêndio |
+| **[Vulnerabilidade](../../glossario/#vulnerabilidade)** | Fraqueza de um ativo ou de um controle que uma ameaça pode explorar | Sistema sem correção, processo sem revisão |
+| **Risco** | Efeito da **incerteza** sobre os objetivos | Costuma ser expresso por **consequência × probabilidade** |
+| **Risco residual** | O risco que **sobra** depois do tratamento | Precisa ser **aceito** por quem é dono do risco |
+| **Controle** | Medida que mantém ou **modifica** um risco | Pode ser política, processo, técnica ou prática |
+| **Evento de segurança** | Ocorrência observada que pode indicar violação da política ou falha de controle | Ainda **não** é, necessariamente, um incidente |
+| **Incidente** | Evento, ou série de eventos, que **compromete** a segurança da informação | Aciona o processo de resposta |
+| **Partes interessadas** | Pessoas ou organizações que afetam, são afetadas ou se sentem afetadas pelo SGSI | Clientes, reguladores, empregados, fornecedores |
+| **Política** | Intenções e direção formalmente expressas **pela alta direção** | Ver [governança: políticas](../../programa/governanca-politicas/) |
+| **Objetivo** | Resultado a alcançar | Deve ser mensurável |
+| **Informação documentada** | Informação que a organização precisa controlar e manter, e o meio que a contém | Substitui «documentos e registros» das edições antigas |
+| **[Conformidade](../../glossario/#compliance-conformidade)** | Atender a um requisito | Requisito legal, contratual ou da norma |
+| **Não conformidade** | **Não** atender a um requisito | Dispara ação corretiva |
+| **Melhoria contínua** | Atividade recorrente para melhorar o desempenho | Fecha o ciclo do SGSI |
+
+### Evento × incidente
+
+A [Figura 1](#fig-evento-incidente) mostra a distinção que mais cai.
+
+<DiagramaEventoIncidente />
+
+Um alerta do [SIEM](../../glossario/#siem) é um **evento**; só depois de **avaliado** pode virar um **incidente**. Por isso a gestão de incidentes começa pela **triagem**.
+
+## 4. Fatores críticos de sucesso
+
+A norma lista fatores que, na experiência de quem implementa, decidem se o SGSI «pega» ou fica no papel. Os principais:
+
+| Fator | Em prática |
+|---|---|
+| **Comprometimento da direção** | A alta direção aprova a política, dá recursos e cobra resultados |
+| **Conscientização** | Todos sabem o que se espera deles e por quê |
+| **Responsabilidades atribuídas** | Cada risco e cada controle têm um dono |
+| **Os controles saem dos riscos** | Não se compra defesa «porque todo mundo tem»: ela responde a um risco avaliado |
+| **Segurança embutida** | Faz parte de redes, sistemas e processos desde o projeto |
+| **Prevenção e detecção ativas** | Não se espera o incidente para agir |
+| **Abordagem abrangente** | Pessoas, processos e tecnologia, e não só ferramentas |
+| **Reavaliação contínua** | O SGSI é revisto e melhorado de tempos em tempos |
+
+## 5. Pegadinhas
+
+<Caixa tipo="pegadinha">
+
+- **27000 não tem requisitos nem certificado.** Quem certifica é a 27001.
+- **Evento ≠ incidente.** Todo incidente começa como evento; a maioria dos eventos **não** vira incidente.
+- **Risco residual não é «risco zero».** É o que sobra e que a direção precisa **aceitar** formalmente.
+- **Política é da alta direção**, e não da equipe de TI.
+- **Controle não é só tecnologia:** política, processo e treinamento também são controles.
+
+</Caixa>
+
+<Caixa tipo="resumo">
+
+- A **27000** dá a **visão geral** e o **vocabulário** da família; não é certificável.
+- Segurança da informação preserva **confidencialidade, integridade e disponibilidade** (e, conforme o caso, autenticidade, responsabilização, não repúdio e confiabilidade).
+- **Risco** = efeito da incerteza sobre os objetivos; **risco residual** é o que sobra após o tratamento e precisa ser aceito.
+- **Evento** é a ocorrência observada; **incidente** é o evento avaliado que compromete a segurança.
+- Os fatores críticos de sucesso começam pelo **comprometimento da direção**.
+
+</Caixa>
+
+## 6. Conceitos relacionados: onde estudar cada um
+
+| Conceito | Onde estudar |
+|---|---|
+| A família de normas e o mapa de cada uma | [A família ISO/IEC 27000](../iso-27000-familia/) |
+| Os requisitos do SGSI e a certificação | [ISO/IEC 27001](../iso-27001-sgsi/) |
+| A gestão de riscos que a 27001 exige | [ISO/IEC 27005: o processo](../iso-27005-processo/) |
+| Triagem e [resposta a incidentes](../../glossario/#resposta-a-incidentes) | [Incidentes: preparação e detecção](../../operacoes/incidentes-preparacao-deteccao/) |
+
+## 7. Quiz deste assunto
+
+<QuizLink objetivo="E1" />
+
+<Referencias
+	videos={[
+		{ titulo: 'Marcos Assi — ISO 27000 e sua Família de Normas', url: 'https://www.youtube.com/watch?v=rXMwNYwCHh8', nota: 'em português' },
+	]}
+	links={[
+		{ titulo: 'ISO — ISO/IEC 27000 (página oficial)', url: 'https://www.iso.org/standard/27000', nota: 'em inglês; o site da ISO pode bloquear acessos automáticos, mas abre no navegador' },
+		{ titulo: 'ANSI Blog — ISO/IEC 27000:2026 ISMS overview', url: 'https://blog.ansi.org/ansi/iso-iec-27000-2026-isms-overview/', nota: 'em inglês' },
+	]}
+/>

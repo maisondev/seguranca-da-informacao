@@ -1,0 +1,194 @@
+---
+title: "ISO/IEC 27005: o processo de gestão de riscos de segurança da informação"
+description: "O processo da ISO/IEC 27005:2022: estabelecer o contexto e os critérios de risco, avaliar (identificar, analisar e avaliar), tratar com as quatro opções, aceitar o risco residual, comunicar, monitorar e registrar, e como isso se liga às cláusulas 6.1 e 8 da ISO/IEC 27001."
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Video from '../../../components/Video.astro';
+import Referencias from '../../../components/Referencias.astro';
+import QuizLink from '../../../components/QuizLink.astro';
+import DiagramaProcesso27005 from '../../../components/DiagramaProcesso27005.astro';
+
+<Foco encaixe="5.2" item="Risk management (identification, assessment, analysis, treatment)" concursos="Processo de gestão de riscos da ISO/IEC 27005: contexto, critérios de risco, identificação, análise, avaliação, tratamento (modificar, reter, evitar, compartilhar), risco residual, comunicação, monitoramento; relação com a 27001 (6.1.2, 6.1.3, 8.2, 8.3) e com a ISO 31000" />
+
+<Video url="https://www.youtube.com/watch?v=Cw4bsnFkCqs" nota="Aula em português (cerca de 2h40) da TIexames sobre a estrutura da 27005:2022; é longa: use os capítulos do vídeo para ir ao ponto." />
+
+<details class="termos-pagina">
+<summary>Termos usados nesta página e onde estudar cada um</summary>
+
+| Termo | Em uma frase | Onde estudar |
+|---|---|---|
+| **[Risco](../../glossario/#risco)** | Efeito da incerteza sobre os objetivos | [Identificação e análise de riscos](../../programa/risco-identificacao-analise/) |
+| **[Risco residual](../../glossario/#tratamento-de-risco)** | O que sobra depois do tratamento | [Tratamento e registro de riscos](../../programa/risco-tratamento-registro/) |
+| **[Tratamento de risco](../../glossario/#tratamento-de-risco)** | Aceitar, transferir, [mitigar](../../glossario/#mitigação) ou evitar | [Tratamento e registro de riscos](../../programa/risco-tratamento-registro/) |
+| **[Apetite e tolerância](../../glossario/#apetite-e-tolerância-ao-risco)** | Quanto risco a organização aceita | [Tratamento e registro de riscos](../../programa/risco-tratamento-registro/) |
+| **[Ameaça](../../glossario/#ameaça)** | Causa potencial de um [incidente](../../glossario/#incidente) | [Ameaças e atores](../../ameacas/atores-de-ameaca/) |
+| **[Vulnerabilidade](../../glossario/#vulnerabilidade)** | Fraqueza que uma ameaça pode explorar | [Vulnerabilidades: pontuação](../../ameacas/vulnerabilidades-pontuacao/) |
+
+</details>
+
+## 1. O que é e para que serve
+
+A **ISO/IEC 27005** é o **guia de gestão de riscos de segurança da informação** da [família 27000](../iso-27000-familia/). Ela **não é certificável** e **não impõe um método único**: descreve **um processo** e apresenta **técnicas** para executá-lo, de modo que a organização cumpra, com consistência, o que a [27001](../iso-27001-sgsi/) exige nas cláusulas **6.1.2** (avaliar riscos) e **6.1.3** (tratar riscos).
+
+Para que serve:
+
+| Problema | Como a 27005 ajuda |
+|---|---|
+| Cada gestor avalia risco «no olho» | Um **processo repetível**, com critérios e escalas definidos antes |
+| Resultados que não se comparam entre áreas ou anos | Critérios **consistentes, válidos e comparáveis** (exigência da 27001) |
+| Controles comprados sem saber por quê | Os controles vêm do **tratamento** dos riscos avaliados |
+| Direção que não sabe o que está aceitando | O **risco residual** é apresentado e **aceito formalmente** |
+
+A edição vigente é a de **2022** (4ª), revista para acompanhar a **27001:2022** e a **ISO 31000:2018**, norma geral de gestão de riscos; a anterior era de 2018. Confira no catálogo da ISO ou da ABNT se há revisão posterior.
+
+<Caixa tipo="analogia">
+
+A 27005 é um **protocolo de triagem hospitalar**: define como medir a gravidade (critérios), como registrar o que o paciente tem (identificação), como priorizar (avaliação), qual conduta tomar (tratamento) e quem **assina a alta** quando sobra um risco (aceitação do residual). Cada hospital escolhe as suas escalas, mas **segue o protocolo**.
+
+</Caixa>
+
+## 2. Visão geral do processo
+
+A [Figura 1](#fig-processo-27005) mostra as quatro etapas e as atividades que acontecem o tempo todo.
+
+<DiagramaProcesso27005 />
+
+| Etapa | O que se faz | Resultado |
+|---|---|---|
+| **Estabelecer o contexto** | Definir **escopo e limites**, quem participa, e os **critérios de risco** | Base para avaliar com consistência |
+| **Avaliar os riscos** | **Identificar**, **analisar** e **avaliar** | Lista de riscos com nível e prioridade |
+| **Tratar os riscos** | **Escolher opções**, definir controles e **plano** | Plano de tratamento e SoA |
+| **Aceitar o risco residual** | O **dono do risco** aceita o que sobrou | Registro de aceitação |
+| **Em paralelo** | **Comunicação e consulta**, **monitoramento e análise crítica**, **registro e relato** | Processo vivo e iterativo |
+
+## 3. Estabelecer o contexto e os critérios
+
+Antes de avaliar, a organização decide **como** vai avaliar:
+
+| Critério | Para que serve | Exemplo |
+|---|---|---|
+| **Critérios de avaliação de riscos** | Comparar o nível do risco com o que é aceitável e **priorizar** | Risco «alto» exige ação em 30 dias |
+| **Critérios de [impacto](../../glossario/#impacto) (consequência)** | Medir a **gravidade** do dano | Escala de 1 a 5, em horas de parada, reais perdidos ou [dados pessoais](../../glossario/#dados-pessoais-e-pii) expostos |
+| **Critérios de aceitação** | Definir quando se pode **conviver** com o risco, e **quem** decide | Até «médio», o gestor aceita; «alto», só a diretoria |
+| **Escala de probabilidade** | Estimar a **chance** de ocorrência | Rara, possível, provável, quase certa |
+| **Escopo e limites** | Definir **o que** entra na avaliação | Sistema de pagamentos e fornecedores ligados |
+
+<Caixa tipo="pegadinha">
+
+**Os critérios vêm antes da avaliação.** Escolher o que é «aceitável» **depois** de ver os resultados é o caminho para decidir o que é conveniente, e não o que é seguro. A 27001 (6.1.2) exige critérios de aceitação definidos **previamente**.
+
+</Caixa>
+
+## 4. Avaliar os riscos: identificar, analisar, avaliar
+
+| Atividade | Pergunta | O que produz |
+|---|---|---|
+| **Identificação** | O que pode dar errado, como e com que consequência? | Lista de **cenários de risco** com seus **donos** |
+| **Análise** | Qual é o **nível** do risco: quão provável e quão grave? | Nível de risco (qualitativo, semiquantitativo ou quantitativo) |
+| **Avaliação** | Esse nível é **aceitável**? Qual a **prioridade**? | Riscos ordenados e comparados com os critérios |
+
+As **abordagens** de identificação (por eventos ou por [ativos](../../glossario/#ativo)) e os **tipos de análise** estão na página [abordagens, cenários e técnicas](../iso-27005-abordagens-cenarios/).
+
+A 27001 exige que o processo produza resultados **consistentes, válidos e comparáveis**, e que os riscos tenham **donos**.
+
+## 5. Tratar os riscos
+
+Para cada risco que a avaliação considerou inaceitável, escolhe-se uma ou mais **opções de tratamento**:
+
+| Opção | O que é | Exemplo |
+|---|---|---|
+| **Modificar** (mitigar) | Aplicar controles para **reduzir** a probabilidade ou o impacto | Ativar [MFA](../../glossario/#mfa) para reduzir o risco de acesso indevido |
+| **Reter** (aceitar) | **Aceitar** o risco, conscientemente, dentro dos critérios | Manter um sistema antigo isolado, com monitoramento |
+| **Evitar** | **Eliminar** a atividade que gera o risco | Deixar de coletar um dado pessoal que não é necessário |
+| **Compartilhar** (transferir) | **Dividir** o risco com terceiros | Contratar seguro cibernético ou terceirizar a operação |
+
+Depois de escolher, a organização:
+
+1. **Determina todos os controles** necessários para implementar as opções (de **qualquer fonte**, como a [27002](../iso-27002-controles/));
+2. **Compara** com o Anexo A da 27001, para conferir que nada necessário foi omitido;
+3. Produz a **[Declaração de Aplicabilidade](../../glossario/#declaração-de-aplicabilidade-soa)** e o **plano de tratamento** (veja [SoA e certificação](../iso-27001-soa-certificacao/));
+4. Obtém a **aprovação do dono do risco** e a **aceitação do risco residual**.
+
+<Caixa tipo="pegadinha">
+
+- **Compartilhar não elimina a responsabilidade.** O seguro cobre perdas financeiras, mas não devolve a confiança do cliente nem **tira** a obrigação legal sobre os dados.
+- **Reter ≠ ignorar.** Reter é uma **decisão registrada**, tomada por quem tem autoridade; ignorar é omissão.
+- **Evitar** pode ser a **melhor** opção para riscos desproporcionais ao benefício.
+
+</Caixa>
+
+## 6. Comunicação, monitoramento, análise crítica e registro
+
+Essas atividades acontecem **durante todo o processo**:
+
+| Atividade | O que garante |
+|---|---|
+| **Comunicação e consulta** | As **[partes interessadas](../../glossario/#partes-interessadas)** entendem os riscos e contribuem com a avaliação |
+| **Monitoramento e análise crítica** | Mudanças em ativos, ameaças, vulnerabilidades e contexto são **detectadas** e os riscos são **reavaliados** |
+| **Registro e relato** | Há **evidência** do que foi decidido, para a direção e para a auditoria |
+
+Isso se liga à 27001: a avaliação é **repetida em intervalos planejados** e **quando há mudanças** (8.2), e o tratamento é implementado e registrado (8.3). Veja [cláusulas 8 a 10](../iso-27001-clausulas-8-a-10/).
+
+## 7. 27005 × 27001 × ISO 31000 × NIST
+
+| Referência | Papel |
+|---|---|
+| **[ISO/IEC 27001](../../glossario/#isoiec-27000-27001-e-27002)** | **Exige** que se avaliem e tratem riscos (6.1.2, 6.1.3, 8.2, 8.3), sem dizer **como** |
+| **ISO/IEC 27005** | **Orienta** como fazer: processo, critérios, abordagens e técnicas |
+| **ISO 31000** | Norma **geral** de gestão de riscos (não só de segurança), em que a 27005 se apoia |
+| **[NIST CSF](../../glossario/#nist-csf) 2.0** | Estrutura **voluntária** que organiza resultados de segurança; a avaliação de riscos está na função [Identificar](../nist-csf-funcoes/) |
+
+## 8. Pegadinhas
+
+<Caixa tipo="pegadinha">
+
+- **A 27005 não é certificável** e **não define uma fórmula única**: cada organização escolhe o seu método, desde que seja **consistente**.
+- **Quem exige avaliar riscos é a 27001**; a 27005 só orienta.
+- **Os critérios vêm antes.** Aceitação e escalas são definidas **antes** da avaliação.
+- **Identificar ≠ analisar ≠ avaliar:** listar, medir o nível e comparar com os critérios.
+- **Risco residual precisa de aceitação formal** do dono do risco.
+- **As opções são quatro:** modificar, reter, evitar, compartilhar.
+
+</Caixa>
+
+<Caixa tipo="prova">
+
+«Qual norma orienta a **gestão de riscos** de segurança da informação?» (**27005**). «Quais as opções de tratamento?» (**modificar, reter, evitar, compartilhar**). «Quem aceita o risco residual?» (o **dono do risco**). «O que vem **antes** da avaliação?» (**contexto e critérios**).
+
+</Caixa>
+
+<Caixa tipo="resumo">
+
+- **27005** = guia do **processo** de gestão de riscos; **não certificável**; apoia a 27001 (6.1.2, 6.1.3, 8.2, 8.3) e a ISO 31000.
+- Etapas: **contexto e critérios** → **avaliação** (identificar, analisar, avaliar) → **tratamento** → **aceitação do risco residual**, com **comunicação**, **monitoramento** e **registro** o tempo todo.
+- Opções de tratamento: **modificar, reter, evitar, compartilhar**.
+- A edição vigente é a de **2022**, alinhada à 27001:2022.
+
+</Caixa>
+
+## 9. Conceitos relacionados: onde estudar cada um
+
+| Conceito | Onde estudar |
+|---|---|
+| Abordagens, cenários e tipos de análise | [27005: abordagens e técnicas](../iso-27005-abordagens-cenarios/) |
+| Declaração de Aplicabilidade e plano | [SoA e certificação](../iso-27001-soa-certificacao/) |
+| Riscos na rotina do programa | [Risco: identificação e análise](../../programa/risco-identificacao-analise/) |
+| Registro e tratamento de riscos | [Risco: tratamento e registro](../../programa/risco-tratamento-registro/) |
+| Avaliação de riscos no NIST CSF | [NIST CSF: funções](../nist-csf-funcoes/) |
+
+## 10. Quiz deste assunto
+
+<QuizLink objetivo="E1" />
+
+<Referencias
+	videos={[
+		{ titulo: 'TIexames — ISO/IEC 27005:2022 Start: visão geral da norma para gestão de riscos', url: 'https://www.youtube.com/watch?v=Cw4bsnFkCqs', nota: 'em português; aula longa (cerca de 2h40)' },
+	]}
+	links={[
+		{ titulo: 'ISO — ISO/IEC 27005:2022 (página oficial)', url: 'https://www.iso.org/standard/80585.html', nota: 'em inglês; o site da ISO pode bloquear acessos automáticos, mas abre no navegador' },
+		{ titulo: 'PECB — ISO/IEC 27005:2022: principais mudanças e implicações', url: 'https://pecb.com/en/article/iso-iec-270052022-main-changes-and-implications', nota: 'em inglês' },
+		{ titulo: 'ANSI Blog — ISO/IEC 27005:2022 security risk management', url: 'https://blog.ansi.org/iso-iec-27005-2022-security-risk-management/', nota: 'em inglês' },
+	]}
+/>

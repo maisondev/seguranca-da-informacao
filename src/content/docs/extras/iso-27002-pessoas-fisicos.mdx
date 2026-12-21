@@ -1,0 +1,153 @@
+---
+title: "ISO/IEC 27002: controles de pessoas (6.1 a 6.8) e físicos (7.1 a 7.14)"
+description: "Os 8 controles de pessoas e os 14 controles físicos da ISO/IEC 27002:2022: triagem, termos de contratação, conscientização, trabalho remoto, perímetros, entrada física, monitoramento físico (novo), utilidades, mídias e descarte seguro de equipamentos."
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Video from '../../../components/Video.astro';
+import Referencias from '../../../components/Referencias.astro';
+import QuizLink from '../../../components/QuizLink.astro';
+import DiagramaPessoasFisicos from '../../../components/DiagramaPessoasFisicos.astro';
+
+<Foco encaixe="1.1" item="Security controls (categories and types)" concursos="Os 8 controles de pessoas (6.1 a 6.8) e os 14 controles físicos (7.1 a 7.14) da ISO/IEC 27002:2022; controle físico novo: monitoramento da segurança física (7.4)" />
+
+<Video url="https://www.youtube.com/watch?v=SBofOVhpQYA" nota="Vídeo em português (cerca de 25 min) sobre a versão 2022 da 27002, com os novos controles e temas." />
+
+<details class="termos-pagina">
+<summary>Termos usados nesta página e onde estudar cada um</summary>
+
+| Termo | Em uma frase | Onde estudar |
+|---|---|---|
+| **NDA** | Acordo de [confidencialidade](../../glossario/#confidencialidade) | [Terceiros: seleção e acordos](../../programa/terceiros-selecao-acordos/) |
+| **[Conscientização](../../programa/conscientizacao-treinamento/)** | Treinar as pessoas para agir com segurança | [Conscientização e treinamento](../../programa/conscientizacao-treinamento/) |
+| **Mesa limpa** | Nada sensível à vista quando a pessoa se afasta | [Governança: políticas](../../programa/governanca-politicas/) |
+| **[Sanitização de mídia](../../glossario/#sanitização-de-mídias-clear-purge-e-destroy)** | Apagar com segurança antes do descarte | [Dados: ciclo de vida](../../arquitetura/dados-ciclo-vida-conformidade/) |
+| **[Tailgating](../../glossario/#tailgating)** | Entrar logo atrás de quem tem acesso | [Vetores: cadeia, mídia e pessoas](../../ameacas/vetores-cadeia-midia-humano/) |
+
+</details>
+
+## 1. O que é e para que serve
+
+Dois dos quatro temas da [ISO/IEC 27002:2022](../iso-27002-controles/) são pequenos e tratam do que está **fora do computador**:
+
+- **Pessoas** (6.1 a 6.8): **8** controles sobre o **fator humano**.
+- **Físicos** (7.1 a 7.14): **14** controles sobre **instalações e equipamentos**.
+
+Para que servem: a maior parte dos [incidentes](../../glossario/#incidente) envolve alguém **errando, sendo enganado ou agindo de má-fé**, e muitos ataques começam por uma **porta física** (um crachá, um cabo, uma mídia). A [Figura 1](#fig-pessoas-fisicos) organiza os 22 controles. O agrupamento é **didático, deste site**; a norma só os numera.
+
+<DiagramaPessoasFisicos />
+
+## 2. Pessoas (6.1 a 6.8)
+
+Os controles acompanham o **ciclo do vínculo**: **antes**, **durante** e **depois**.
+
+| Nº | Controle | O que pede | Fase |
+|---|---|---|---|
+| **6.1** | Triagem | Verificar os antecedentes de candidatos **antes** da contratação, conforme a lei e o [risco](../../glossario/#risco) do cargo | Antes |
+| **6.2** | Termos e condições de contratação | O contrato define as **responsabilidades** de segurança do empregado e da organização | Antes |
+| **6.3** | Conscientização, educação e treinamento | Treinar todos e **atualizar** periodicamente, conforme o papel | Durante |
+| **6.4** | Processo disciplinar | Processo **formal e comunicado** para quem viola a política | Durante |
+| **6.5** | Responsabilidades após encerramento ou mudança de vínculo | Definir o que **continua valendo** (confidencialidade, devolução) depois da saída ou da troca de função | Depois |
+| **6.6** | Acordos de confidencialidade ou de não divulgação | **NDA** assinado e revisado | Acordos |
+| **6.7** | Trabalho remoto | Medidas para proteger a informação **fora das instalações** | Durante |
+| **6.8** | Relato de eventos de segurança | Canal para **comunicar rapidamente** eventos observados ou suspeitos | Durante |
+
+<Caixa tipo="analogia">
+
+Um empregado é como um **hóspede de hotel**: antes da chegada, o hotel confere a reserva (6.1, 6.2); na estadia, orienta sobre as regras (6.3), avisa as consequências de quebrá-las (6.4) e oferece uma recepção para relatar problemas (6.8); no check-out, recolhe a chave e lembra o que continua valendo (6.5).
+
+</Caixa>
+
+<Caixa tipo="pegadinha">
+
+- **Triagem (6.1) é antes da contratação**; as obrigações **após** a saída são a **6.5**.
+- **6.6 (NDA) é um acordo**, e **6.3 (treinamento)** é um processo contínuo: não se substituem.
+- **6.8 (relato de eventos)** pede um **canal fácil e rápido**; punir quem relata faz as pessoas **esconderem**.
+- **Trabalho remoto (6.7)** é um controle **de pessoas**, mas se apoia em controles técnicos ([VPN](../../glossario/#vpn), [criptografia](../../glossario/#criptografia) de disco).
+
+</Caixa>
+
+## 3. Físicos (7.1 a 7.14)
+
+| Nº | Controle | O que pede |
+|---|---|---|
+| **7.1** | Perímetros de segurança física | Definir **limites** e proteger áreas com informação e [ativos](../../glossario/#ativo) críticos |
+| **7.2** | Entrada física | Controlar a **entrada** (crachás, recepção, registro de visitantes) |
+| **7.3** | Proteção de escritórios, salas e instalações | Projetar a segurança de **cada ambiente** |
+| **7.4** | **Monitoramento da segurança física** *(novo)* | Vigiar **continuamente** as instalações (câmeras, alarmes, sensores) para detectar acesso não autorizado |
+| **7.5** | Proteção contra [ameaças](../../glossario/#ameaça) físicas e ambientais | Incêndio, inundação, tempestade, falta de energia |
+| **7.6** | Trabalho em áreas seguras | Regras de conduta **dentro** das áreas restritas |
+| **7.7** | Mesa limpa e tela limpa | Nada sensível **à vista** quando a pessoa se afasta |
+| **7.8** | Localização e proteção de equipamentos | Posicionar para **reduzir riscos** (ambiente, acesso, espionagem) |
+| **7.9** | Segurança de ativos fora das instalações | Proteger notebooks e celulares **em trânsito e em casa** |
+| **7.10** | Mídias de armazenamento | Gerenciar **todo o ciclo** das mídias: uso, transporte, descarte |
+| **7.11** | Serviços de infraestrutura | **Energia, telecomunicações, ar-condicionado**: proteger contra falhas |
+| **7.12** | Segurança do cabeamento | Proteger cabos de **energia e dados** contra interceptação e dano |
+| **7.13** | Manutenção de equipamentos | Manter para garantir **[disponibilidade](../../glossario/#disponibilidade) e [integridade](../../glossario/#integridade)** |
+| **7.14** | Descarte seguro ou reutilização de equipamentos | **Apagar** os dados antes de descartar ou reutilizar |
+
+<Caixa tipo="exemplo">
+
+Um técnico de uma empresa de manutenção chega ao datacenter. O **7.2** controla a entrada (registro, crachá de visitante, acompanhante); o **7.6** define o que ele pode fazer na sala; o **7.4** registra por câmera; o **7.13** exige que o equipamento retirado para conserto **não leve dados** (e o **7.14** vale se ele for descartado).
+
+</Caixa>
+
+<Caixa tipo="pegadinha">
+
+- **7.4 é o único controle físico novo em 2022** (os outros 13 já existiam, alguns fundidos).
+- **7.7 (mesa e tela limpas)** é diferente de **7.3 (proteção das salas)**: a primeira é **comportamento da pessoa**; a segunda, **projeto do ambiente**.
+- **7.10 (mídias)** cobre todo o ciclo; o **7.14** trata do **equipamento** (que contém mídias) no fim da vida.
+- **Cabeamento (7.12)** protege contra **interceptação** (confidencialidade) **e** dano (disponibilidade).
+- **Fora das instalações (7.9)** inclui o **notebook no café** e o **home office**.
+
+</Caixa>
+
+## 4. Pessoas e físicos que se encontram
+
+Alguns ataques cruzam os dois temas:
+
+| Situação | Controles envolvidos |
+|---|---|
+| **Tailgating** (entrar atrás de alguém) | 7.2 (entrada), 7.4 (monitoramento), 6.3 (treinar para barrar) |
+| **Funcionário demitido que ainda tem acesso** | 6.5 (após encerramento), 5.18 (direitos de acesso), 7.2 (crachá) |
+| **Laptop perdido em viagem** | 7.9 (fora das instalações), 8.1 (dispositivos de usuário) e criptografia |
+| **Documento esquecido na mesa** | 7.7 (mesa limpa), 6.3 (conscientização) |
+
+<Caixa tipo="prova">
+
+«Quantos controles de pessoas e físicos?» (**8 e 14**). «Qual controle físico é novo em 2022?» (**7.4**, monitoramento). «Qual trata das obrigações após a saída do empregado?» (**6.5**). «Qual protege o notebook em viagem?» (**7.9**).
+
+</Caixa>
+
+<Caixa tipo="resumo">
+
+- **Pessoas:** **8** controles (6.1 a 6.8), do **antes** (triagem e contrato) ao **depois** (6.5), com **treinamento, disciplina, NDA, trabalho remoto e relato de eventos**.
+- **Físicos:** **14** controles (7.1 a 7.14), do **perímetro** ao **descarte**; **7.4 monitoramento físico** é o novo.
+- Muitos incidentes cruzam os dois temas (tailgating, demissão, notebook perdido).
+
+</Caixa>
+
+## 5. Conceitos relacionados: onde estudar cada um
+
+| Conceito | Onde estudar |
+|---|---|
+| Visão geral dos 93 controles | [ISO/IEC 27002: o catálogo](../iso-27002-controles/) |
+| Controles organizacionais | [Organizacionais](../iso-27002-organizacionais/) |
+| Controles tecnológicos | [Tecnológicos](../iso-27002-tecnologicos/) |
+| Segurança física na prática | [Controles de acesso e hardening](../../operacoes/controles-acesso-hardening-sandbox/) |
+| Treinamento de usuários | [Conscientização e treinamento](../../programa/conscientizacao-treinamento/) |
+
+## 6. Quiz deste assunto
+
+<QuizLink objetivo="E1" />
+
+<Referencias
+	videos={[
+		{ titulo: 'Guru De Risco — A nova ISO 27002:2022: entenda de vez', url: 'https://www.youtube.com/watch?v=SBofOVhpQYA', nota: 'em português' },
+	]}
+	links={[
+		{ titulo: 'ISO — ISO/IEC 27002:2022 (página oficial)', url: 'https://www.iso.org/standard/27002', nota: 'em inglês; o site da ISO pode bloquear acessos automáticos, mas abre no navegador' },
+		{ titulo: 'WeLiveSecurity (ESET) — ISO 27001:2022: principais mudanças', url: 'https://www.welivesecurity.com/br/2023/02/09/iso-270012022-quais-foram-as-principais-mudancas-na-nova-norma-de-seguranca/', nota: 'em português' },
+	]}
+/>

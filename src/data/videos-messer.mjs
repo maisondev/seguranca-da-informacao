@@ -566,5 +566,10 @@ export const VIDEOS = {
  "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/analyzing-vulnerabilities-sy0-801/": {
   "id": "VcjEJScs-Rg",
   "titulo": "Analyzing Vulnerabilities"
+ },
+ "https://www.youtube.com/watch?v=Cw4bsnFkCqs": {
+  "id": "Cw4bsnFkCqs",
+  "titulo": "ISO/IEC 27005:2022 Start: visão geral da norma para gestão de riscos de segurança da informação",
+  "canal": "TIexames"
  }
 };

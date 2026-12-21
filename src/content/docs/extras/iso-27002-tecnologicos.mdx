@@ -1,0 +1,175 @@
+---
+title: "ISO/IEC 27002: os 34 controles tecnológicos (8.1 a 8.34)"
+description: "Os 34 controles tecnológicos da ISO/IEC 27002:2022 em seis blocos: acesso e autenticação, dispositivos e sistemas, proteção de dados, capacidade e registro, rede e desenvolvimento seguro, com os sete controles novos (8.9, 8.10, 8.11, 8.12, 8.16, 8.23 e 8.28)."
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Video from '../../../components/Video.astro';
+import Referencias from '../../../components/Referencias.astro';
+import QuizLink from '../../../components/QuizLink.astro';
+import DiagramaTecnologicos from '../../../components/DiagramaTecnologicos.astro';
+
+<Foco encaixe="1.1" item="Security controls (categories and types)" concursos="Os 34 controles tecnológicos (8.1 a 8.34) da ISO/IEC 27002:2022; controles novos: gestão de configuração (8.9), exclusão de informação (8.10), mascaramento (8.11), prevenção de vazamento (8.12), monitoramento (8.16), filtragem da web (8.23) e codificação segura (8.28)" />
+
+<Video url="https://www.youtube.com/watch?v=SBofOVhpQYA" nota="Vídeo em português (cerca de 25 min) sobre a versão 2022 da 27002, com os novos controles e temas." />
+
+<details class="termos-pagina">
+<summary>Termos usados nesta página e onde estudar cada um</summary>
+
+| Termo | Em uma frase | Onde estudar |
+|---|---|---|
+| **[Mascaramento](../../glossario/#mascaramento)** | Ocultar partes de um dado | [Dados: métodos de proteção](../../arquitetura/dados-metodos-protecao/) |
+| **[DLP](../../glossario/#dlp)** | Prevenção de vazamento de dados | [Controles de aplicação, e-mail e SO](../../operacoes/controles-aplicacao-email-so/) |
+| **[EDR](../../glossario/#edr-xdr-e-antivírus)** | Detecção e resposta no [endpoint](../../glossario/#endpoint) | [Controles de endpoint, NAC e MDM](../../operacoes/controles-endpoint-nac-mdm/) |
+| **[SIEM](../../glossario/#siem)** | Centraliza e correlaciona [logs](../../glossario/#log) | [Monitoramento: atividades](../../operacoes/monitoramento-atividades/) |
+| **[Segmentação](../../glossario/#segmentação-de-rede)** | Separar a rede em zonas | [Segmentação](../../arquitetura/segmentacao/) |
+| **[SDLC seguro](../../glossario/#cicd-e-devsecops)** | Segurança em todo o ciclo de desenvolvimento | [Controles de aplicação, e-mail e SO](../../operacoes/controles-aplicacao-email-so/) |
+
+</details>
+
+## 1. O que é e para que serve
+
+Os controles **tecnológicos** são o maior bloco depois dos organizacionais: **34 dos 93** (8.1 a 8.34), e os mais próximos do trabalho diário de TI: contas, sistemas, dados, rede e código. Eles **implementam** o que as regras (organizacionais) decidiram.
+
+Para que serve estudar o bloco: ele é a **ponte** com tudo que o site ensina em [operações](../../operacoes/) e [arquitetura](../../arquitetura/): cada controle da norma corresponde a uma técnica que você já estudou.
+
+A [Figura 1](#fig-tecnologicos) agrupa os 34 em seis blocos (agrupamento **didático, deste site**).
+
+<DiagramaTecnologicos />
+
+## 2. Acesso e autenticação
+
+| Nº | Controle | O que pede | Onde estudar |
+|---|---|---|---|
+| **8.2** | Direitos de acesso privilegiado | **Restringir e gerenciar** contas com poder elevado | [Gestão de identidade](../../arquitetura/gestao-identidade/) |
+| **8.3** | Restrição de acesso à informação | O acesso segue a **política de [controle de acesso](../../glossario/#controle-de-acesso)** | [Modelos de acesso](../../operacoes/iam-modelos-acesso-revisao/) |
+| **8.4** | Acesso ao código-fonte | **Controlar** quem lê e altera o código e as bibliotecas | [Mudanças: documentação](../../fundamentos/mudancas-documentacao/) |
+| **8.5** | [Autenticação](../../glossario/#autenticação) segura | Usar técnicas e procedimentos de autenticação **adequados ao [risco](../../glossario/#risco)** | [IAM: autenticação e MFA](../../operacoes/iam-autenticacao-mfa-senhas/) |
+| **8.18** | Uso de programas utilitários privilegiados | Restringir os utilitários que **burlam os controles** do sistema | [Hardening](../../operacoes/controles-acesso-hardening-sandbox/) |
+
+## 3. Dispositivos e sistemas
+
+| Nº | Controle | O que pede | Onde estudar |
+|---|---|---|---|
+| **8.1** | Dispositivos de usuário final | Proteger notebooks, celulares e afins | [Endpoint, NAC e MDM](../../operacoes/controles-endpoint-nac-mdm/) |
+| **8.7** | Proteção contra [malware](../../glossario/#malware) | Detectar, prevenir e **recuperar**, com conscientização | [Ataques de malware](../../ameacas/ataques-malware/) |
+| **8.8** | Gestão de [vulnerabilidades](../../glossario/#vulnerabilidade) técnicas | Obter informação, **avaliar** a exposição e agir | [Vulnerabilidades: identificação](../../operacoes/vulnerabilidades-identificacao-priorizacao/) |
+| **8.9** | **Gestão de configuração** *(novo)* | **Definir, documentar, implementar, monitorar e revisar** as configurações (inclusive de segurança) | [Hardening](../../operacoes/controles-acesso-hardening-sandbox/) |
+| **8.19** | Instalação de software em sistemas operacionais | **Controlar** o que é instalado | [Controles de aplicação](../../operacoes/controles-endpoint-nac-mdm/) |
+
+## 4. Proteção de dados
+
+| Nº | Controle | O que pede | Onde estudar |
+|---|---|---|---|
+| **8.10** | **Exclusão de informação** *(novo)* | **Apagar** quando não for mais necessária, de forma verificável | [Dados: ciclo de vida](../../arquitetura/dados-ciclo-vida-conformidade/) |
+| **8.11** | **[Mascaramento](../../glossario/#mascaramento) de dados** *(novo)* | Ocultar dados conforme a política de acesso e a lei | [Dados: métodos de proteção](../../arquitetura/dados-metodos-protecao/) |
+| **8.12** | **Prevenção de vazamento de dados** *(novo)* | Medidas contra a **saída indevida** de informação sensível | [Controles de aplicação e e-mail](../../operacoes/controles-aplicacao-email-so/) |
+| **8.13** | [Backup](../../glossario/#backup) de informação | Cópias **testadas** conforme a política | [Resiliência: backups](../../arquitetura/resiliencia-backups/) |
+| **8.24** | Uso de [criptografia](../../glossario/#criptografia) | Regras de **uso e gestão de chaves** | [Criptografia](../../fundamentos/cripto-fundamentos/) |
+
+## 5. Capacidade, redundância e registro
+
+| Nº | Controle | O que pede | Onde estudar |
+|---|---|---|---|
+| **8.6** | Gestão de capacidade | Monitorar e ajustar recursos para **atender à demanda** | [Considerações técnicas](../../arquitetura/consideracoes-tecnicas-negocio/) |
+| **8.14** | [Redundância](../../glossario/#redundância) das instalações de processamento | Redundância para atender à **[disponibilidade](../../glossario/#disponibilidade)** | [Resiliência: sites e redundância](../../arquitetura/resiliencia-sites-redundancia/) |
+| **8.15** | Registro (*logging*) | Produzir, guardar, proteger e **analisar logs** | [Investigação: logs](../../operacoes/investigacao-logs-fontes/) |
+| **8.16** | **Atividades de monitoramento** *(novo)* | **Monitorar** redes, sistemas e aplicações para detectar comportamento anômalo | [Monitoramento](../../operacoes/monitoramento-atividades/) |
+| **8.17** | Sincronização de relógio | Relógios **sincronizados** a uma fonte aprovada | [Não repúdio](../../fundamentos/nao-repudio/) |
+
+<Caixa tipo="analogia">
+
+**Registro (8.15)** é a **caixa-preta** do avião; **monitoramento (8.16)** é o **painel e o alarme** em tempo real; **sincronização de relógio (8.17)** garante que todos os instrumentos mostrem a **mesma hora**: sem ela, não se reconstrói a sequência do que aconteceu.
+
+</Caixa>
+
+## 6. Rede
+
+| Nº | Controle | O que pede | Onde estudar |
+|---|---|---|---|
+| **8.20** | Segurança de redes | Gerenciar e **controlar** redes e dispositivos | [Infraestrutura e zonas](../../arquitetura/infraestrutura-zonas/) |
+| **8.21** | Segurança dos serviços de rede | Definir e monitorar **requisitos de segurança** dos serviços (inclusive de terceiros) | [Comunicação e acesso seguro](../../arquitetura/comunicacao-acesso-seguro/) |
+| **8.22** | Segregação de redes | **Separar** grupos de serviços, usuários e sistemas | [Segmentação](../../arquitetura/segmentacao/) |
+| **8.23** | **Filtragem da web** *(novo)* | Controlar o acesso a **sites externos** para reduzir a exposição a conteúdo malicioso | [Controles: IDS, firewall e filtros](../../operacoes/controles-ids-firewall-filtro/) |
+
+## 7. Desenvolvimento seguro
+
+| Nº | Controle | O que pede |
+|---|---|---|
+| **8.25** | Ciclo de vida de desenvolvimento seguro | Regras de **segurança em todas as etapas** do desenvolvimento |
+| **8.26** | Requisitos de segurança de aplicações | Identificar e especificar **antes** de construir |
+| **8.27** | Arquitetura de sistemas segura e princípios de engenharia | Aplicar **princípios de segurança** ao projeto ([defesa em profundidade](../../glossario/#defesa-em-profundidade), [menor privilégio](../../glossario/#menor-privilégio)) |
+| **8.28** | **Codificação segura** *(novo)* | Aplicar **princípios de codificação segura** ao desenvolvimento |
+| **8.29** | Testes de segurança no desenvolvimento e na aceitação | Testar **durante** o ciclo e **antes** de aceitar |
+| **8.30** | Desenvolvimento terceirizado | **Dirigir, monitorar e revisar** o que o terceiro entrega |
+| **8.31** | Separação dos ambientes de desenvolvimento, teste e produção | Ambientes **separados** e protegidos |
+| **8.32** | Gestão de mudanças | Mudanças seguem **procedimentos** formais |
+| **8.33** | Informação de teste | **Selecionar, proteger e gerir** os dados usados em teste |
+| **8.34** | Proteção de sistemas durante testes de auditoria | Planejar auditorias para **não derrubar** a produção |
+
+Veja [mudanças: processo](../../fundamentos/mudancas-processo/) (ambientes e testes) e [defesa em profundidade](../../fundamentos/defesa-em-profundidade/).
+
+## 8. Os sete controles tecnológicos novos de 2022
+
+| Controle | Em uma frase |
+|---|---|
+| **8.9** Gestão de configuração | Configurações definidas, documentadas e revisadas |
+| **8.10** Exclusão de informação | Apagar o que não é mais necessário |
+| **8.11** Mascaramento de dados | Ocultar dados sensíveis conforme a necessidade |
+| **8.12** Prevenção de vazamento (DLP) | Evitar a saída indevida de dados |
+| **8.16** Atividades de monitoramento | Detectar comportamento anômalo |
+| **8.23** Filtragem da web | Reduzir a exposição a sites maliciosos |
+| **8.28** Codificação segura | Boas práticas no código desde o início |
+
+## 9. Pegadinhas
+
+<Caixa tipo="pegadinha">
+
+- **8.5 (autenticação segura) ≠ 5.17 (informação de autenticação).** A 8.5 é a **técnica**; a 5.17 é o **ciclo de vida do segredo** (senha, [token](../../glossario/#token)).
+- **8.15 (registro) ≠ 8.16 (monitoramento).** O primeiro **produz e guarda** logs; o segundo **observa** o ambiente para detectar anomalias.
+- **8.13 (backup) não é só «fazer cópia»:** exige **teste de restauração**, conforme a política.
+- **8.10 (exclusão) ≠ 8.13 (backup):** são opostos complementares: guardar o que importa e **apagar** o que não precisa mais.
+- **8.22 (segregação de redes)** separa **redes**; **5.3 ([segregação de funções](../../glossario/#segregação-de-funções))** separa **tarefas**: nomes parecidos, assuntos diferentes.
+- **8.32 (mudanças)** e **8.31 (ambientes separados)** andam juntos: mudança se testa **fora** da produção.
+
+</Caixa>
+
+<Caixa tipo="prova">
+
+«Qual controle é novo em 2022 e trata de **vazamento**?» (**8.12**). «Qual controle exige relógios sincronizados?» (**8.17**). «Quantos são os tecnológicos?» (**34**). «O que cobra a **8.31**?» (separar desenvolvimento, teste e produção).
+
+</Caixa>
+
+<Caixa tipo="resumo">
+
+- **34 controles tecnológicos** (8.1 a 8.34), em blocos didáticos: **acesso e autenticação**, **dispositivos e sistemas**, **proteção de dados**, **capacidade e registro**, **rede** e **desenvolvimento seguro**.
+- **Novos em 2022:** **8.9, 8.10, 8.11, 8.12, 8.16, 8.23, 8.28**.
+- Cada controle tem uma técnica correspondente nas páginas de operações e arquitetura do site.
+- Os 11 novos da norma somam **3 organizacionais, 1 físico e 7 tecnológicos**.
+
+</Caixa>
+
+## 10. Conceitos relacionados: onde estudar cada um
+
+| Conceito | Onde estudar |
+|---|---|
+| Visão geral dos 93 controles | [ISO/IEC 27002: o catálogo](../iso-27002-controles/) |
+| Controles organizacionais | [Organizacionais](../iso-27002-organizacionais/) |
+| Controles de pessoas e físicos | [Pessoas e físicos](../iso-27002-pessoas-fisicos/) |
+| Logs e monitoramento | [Monitoramento: atividades](../../operacoes/monitoramento-atividades/) |
+| Segmentação e zonas | [Segmentação](../../arquitetura/segmentacao/) |
+
+## 11. Quiz deste assunto
+
+<QuizLink objetivo="E1" />
+
+<Referencias
+	videos={[
+		{ titulo: 'Guru De Risco — A nova ISO 27002:2022: entenda de vez', url: 'https://www.youtube.com/watch?v=SBofOVhpQYA', nota: 'em português' },
+	]}
+	links={[
+		{ titulo: 'ISO — ISO/IEC 27002:2022 (página oficial)', url: 'https://www.iso.org/standard/27002', nota: 'em inglês; o site da ISO pode bloquear acessos automáticos, mas abre no navegador' },
+		{ titulo: 'WeLiveSecurity (ESET) — ISO 27001:2022: principais mudanças', url: 'https://www.welivesecurity.com/br/2023/02/09/iso-270012022-quais-foram-as-principais-mudancas-na-nova-norma-de-seguranca/', nota: 'em português' },
+	]}
+/>

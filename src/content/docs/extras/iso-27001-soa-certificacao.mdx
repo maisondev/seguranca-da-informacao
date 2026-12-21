@@ -1,0 +1,155 @@
+---
+title: "ISO/IEC 27001: Declaração de Aplicabilidade, plano de tratamento e certificação passo a passo"
+description: "Como se chega da avaliação de riscos à Declaração de Aplicabilidade (SoA) e ao plano de tratamento, e como funciona a certificação: escopo, estágios 1 e 2, não conformidades maiores e menores, ciclo de três anos, vigilância e recertificação."
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Video from '../../../components/Video.astro';
+import Referencias from '../../../components/Referencias.astro';
+import QuizLink from '../../../components/QuizLink.astro';
+import DiagramaCertificacao from '../../../components/DiagramaCertificacao.astro';
+
+<Foco encaixe="5.5" item="Frameworks and standards" concursos="Passo a passo da cláusula 6.1.3, conteúdo da SoA, plano de tratamento, aceitação do risco residual; certificação: escopo, estágio 1, estágio 2, não conformidade maior e menor, ciclo de 3 anos, vigilância e recertificação" />
+
+<Video url="https://www.youtube.com/watch?v=HMqWhI94xao" nota="Vídeo em português (cerca de 18 min) sobre a 27001; mostra o caminho até o certificado." />
+
+<details class="termos-pagina">
+<summary>Termos usados nesta página e onde estudar cada um</summary>
+
+| Termo | Em uma frase | Onde estudar |
+|---|---|---|
+| **[Risco residual](../../glossario/#tratamento-de-risco)** | O [risco](../../glossario/#risco) que sobra depois do tratamento | [Tratamento e registro de riscos](../../programa/risco-tratamento-registro/) |
+| **[Tratamento de risco](../../glossario/#tratamento-de-risco)** | Aceitar, transferir, [mitigar](../../glossario/#mitigação) ou evitar | [Tratamento e registro de riscos](../../programa/risco-tratamento-registro/) |
+| **[Controle](../../glossario/#controle)** | Medida que reduz um risco | [ISO/IEC 27002: o catálogo](../iso-27002-controles/) |
+| **[Auditoria](../../programa/auditoria-coleta-escopo-tipos/)** | Exame independente de controles | [Auditoria: coleta, escopo e tipos](../../programa/auditoria-coleta-escopo-tipos/) |
+| **[Atestado](../../programa/conformidade-monitoramento-consequencias/)** | Declaração de que um controle ou norma é cumprido | [Conformidade: monitoramento](../../programa/conformidade-monitoramento-consequencias/) |
+
+</details>
+
+## 1. O que é e para que serve
+
+Duas perguntas práticas quando alguém decide adotar a [ISO/IEC 27001](../../glossario/#isoiec-27000-27001-e-27002):
+
+1. **Como escolho os controles?** Pelo processo de **tratamento de riscos** (cláusula 6.1.3), que termina na **[Declaração de Aplicabilidade](../../glossario/#declaração-de-aplicabilidade-soa)** (*Statement of Applicability*, **SoA**) e no **plano de tratamento**.
+2. **Como provo que cumpro a norma?** Pela **certificação**, feita por um organismo externo.
+
+Esta página percorre as duas. Ela usa as cláusulas 6, 8 e 9 detalhadas nas páginas de [cláusulas 4 a 7](../iso-27001-clausulas-4-a-7/) e de [cláusulas 8 a 10](../iso-27001-clausulas-8-a-10/).
+
+## 2. Da avaliação de riscos à SoA: passo a passo
+
+| Passo | O que se faz | Resultado |
+|---|---|---|
+| **1** | **Avaliar** os riscos (6.1.2) contra os critérios de aceitação | Lista de riscos priorizados, cada um com um **dono** |
+| **2** | **Escolher as opções de tratamento** para cada risco (modificar, reter, evitar ou compartilhar) | Decisão por risco |
+| **3** | **Determinar todos os controles necessários** para implementar as opções escolhidas | Lista de controles, de **qualquer fonte** |
+| **4** | **Comparar** essa lista com o **Anexo A** e conferir se algum controle necessário foi esquecido | Checagem de completude |
+| **5** | **Produzir a SoA** | Documento com controles, justificativas e situação |
+| **6** | Formular o **plano de tratamento de riscos** | Ações, responsáveis, prazos e recursos |
+| **7** | Obter a **aprovação do dono do risco** para o plano e a **aceitação dos riscos residuais** | Registro da aprovação |
+
+<Caixa tipo="analogia">
+
+A avaliação de riscos é o **diagnóstico**; o plano de tratamento é a **receita**; a SoA é a **prescrição completa e assinada**, com o que será tomado e o que foi dispensado (com justificativa). A aceitação do risco residual é o paciente **concordando** em conviver com o que o remédio não resolve.
+
+</Caixa>
+
+## 3. A Declaração de Aplicabilidade (SoA)
+
+A SoA é obrigatória e é um dos documentos que o auditor **pede primeiro**. Ela contém:
+
+| Item | O que informa | Exemplo |
+|---|---|---|
+| **Controles necessários** | Quais controles a organização escolheu, de **qualquer fonte** | «5.15 [Controle de acesso](../../glossario/#controle-de-acesso)», «controle próprio de classificação de projetos» |
+| **Justificativa da inclusão** | **Por que** são necessários | «Reduz o risco R12 (acesso indevido a prontuários)» |
+| **Situação** | Se estão **implementados** ou não | «Implementado» / «Planejado para o 3º trimestre» |
+| **Justificativa da exclusão** | **Por que** controles do Anexo A **não** foram incluídos | «7.4 Monitoramento físico: não aplicável; não há instalações próprias, só nuvem» |
+
+<Caixa tipo="pegadinha">
+
+- **Excluir um controle exige justificativa.** «Não temos dinheiro» não é justificativa de **aplicabilidade**: o argumento é **o risco não existe ou já é tratado de outra forma**.
+- **A SoA vive.** Quando os riscos mudam, a SoA é **atualizada**.
+- **A SoA não é a lista dos 93 controles marcada com «sim».** Pode incluir controles **de fora do Anexo A** e **precisa** justificar as exclusões.
+- **Tratar o risco não é «ter o controle»:** é **escolher a opção** (modificar, reter, evitar, compartilhar) e **depois** os controles.
+
+</Caixa>
+
+## 4. O plano de tratamento e o risco residual
+
+O **plano de tratamento** transforma as escolhas em trabalho: **o que** será feito, **quem** é o responsável, **quando**, com **quais recursos** e **como o resultado será verificado**. A execução é a cláusula **8.3**.
+
+Depois do tratamento, sobra o **risco residual**. A norma exige que o **dono do risco** o **aceite** formalmente (e que aprove o plano). A aceitação é informação documentada e é refeita quando o risco ou o contexto mudam.
+
+## 5. A certificação passo a passo
+
+A **certificação** é opcional (a norma não obriga), mas muito pedida por clientes e em licitações. É emitida por um **organismo de certificação independente**, que deve atender à [ISO/IEC 27006](../iso-27000-familia/) e, em geral, ser **acreditado** por um órgão de acreditação. A [Figura 1](#fig-certificacao) mostra o caminho.
+
+<DiagramaCertificacao />
+
+| Etapa | O que acontece |
+|---|---|
+| **Preparação** | A organização define o **escopo**, faz a avaliação de riscos, monta a SoA, opera o [SGSI](../../glossario/#sgsi) por um período, realiza a **auditoria interna** (9.2) e a **análise crítica pela direção** (9.3). Sem essas duas, o auditor não prossegue |
+| **Estágio 1** | O auditor analisa a **documentação** e a **prontidão** para o estágio 2: escopo, política, SoA, processo de riscos. Confere se o SGSI está **projetado** de forma coerente e aponta riscos para o estágio 2 |
+| **Estágio 2** | O auditor verifica **na prática** se o SGSI está **implementado e é eficaz**: entrevistas, observação, amostras de registros e testes dos controles |
+| **Decisão** | A **certificadora** decide conceder o certificado, com base no relatório. O auditor **recomenda**; quem decide é a certificadora |
+| **Certificado** | **Validade de 3 anos**, para o **escopo** declarado |
+| **Vigilância** | **Auditorias periódicas** (em geral **anuais**) nos anos 1 e 2, que verificam **por amostragem** se o SGSI segue funcionando e se os problemas anteriores foram resolvidos |
+| **Recertificação** | No fim do ciclo, uma **nova auditoria completa** renova o certificado por mais 3 anos |
+
+### Não conformidades na auditoria
+
+| Tipo | O que significa | Consequência |
+|---|---|---|
+| **Maior** | Falha **grave**: ausência ou falha total de um requisito, ou conjunto de falhas que afeta a capacidade do SGSI de atingir os resultados | **Impede** a certificação (ou a manutenção) até ser **corrigida** e verificada |
+| **Menor** | Falha **isolada** ou de menor [impacto](../../glossario/#impacto) | Exige **plano de ação corretiva**; costuma ser verificada na auditoria seguinte |
+| **Observação / oportunidade de melhoria** | Sugestão, sem exigência | Não impede o certificado |
+
+<Caixa tipo="exemplo">
+
+Uma empresa chega ao estágio 2 com a SoA e a política prontas, mas **sem ter feito a auditoria interna**. O auditor registra uma **não [conformidade](../../glossario/#compliance-conformidade) maior** na cláusula 9.2: o certificado só sai depois que a auditoria interna for feita e as suas conclusões analisadas pela direção.
+
+</Caixa>
+
+<Caixa tipo="pegadinha">
+
+- **O certificado vale para o escopo**, e não para a «empresa inteira»: leia sempre o escopo e a data da SoA.
+- **Quem audita** é a certificadora (**terceira parte**); a auditoria interna é de **primeira parte** e é um **requisito** para ela.
+- **27001 certifica; 27002 não.** Nem a 27005.
+- **Ciclo de 3 anos** com **vigilâncias anuais**; não é «uma auditoria por ano completa».
+- A transição da edição 2013 para a 2022 terminou em **31 de outubro de 2025**; certificados na edição de 2013 deixaram de valer depois dessa data.
+
+</Caixa>
+
+<Caixa tipo="resumo">
+
+- **Passo a passo da 6.1.3:** opções de tratamento → controles necessários → comparar com o Anexo A → **SoA** → **plano de tratamento** → aprovação e aceitação do **risco residual** pelo **dono do risco**.
+- A **SoA** lista os controles escolhidos, **justifica** as inclusões e as **exclusões** e informa a **situação**.
+- **Certificação:** preparação (com auditoria interna e análise crítica) → **estágio 1** (documentação e prontidão) → **estágio 2** (implementação e eficácia) → decisão → certificado de **3 anos**, com **vigilâncias anuais** e **recertificação**.
+- **Não conformidade maior** impede o certificado; **menor** exige plano de ação.
+
+</Caixa>
+
+## 6. Conceitos relacionados: onde estudar cada um
+
+| Conceito | Onde estudar |
+|---|---|
+| Como é feita a avaliação de riscos | [ISO/IEC 27005: o processo](../iso-27005-processo/) |
+| Os 93 controles do Anexo A | [ISO/IEC 27002: o catálogo](../iso-27002-controles/) |
+| Auditoria interna e análise crítica | [Cláusulas 8 a 10](../iso-27001-clausulas-8-a-10/) |
+| Opções de tratamento de risco | [Tratamento e registro de riscos](../../programa/risco-tratamento-registro/) |
+| Terceira parte, atestado e conformidade | [Auditoria: coleta, escopo e tipos](../../programa/auditoria-coleta-escopo-tipos/) |
+
+## 7. Quiz deste assunto
+
+<QuizLink objetivo="E1" />
+
+<Referencias
+	videos={[
+		{ titulo: 'Código Fonte TV — ISO 27001: o padrão ouro da segurança da informação explicado', url: 'https://www.youtube.com/watch?v=HMqWhI94xao', nota: 'em português' },
+	]}
+	links={[
+		{ titulo: 'ISO — ISO/IEC 27001:2022 (página oficial)', url: 'https://www.iso.org/standard/27001', nota: 'em inglês; o site da ISO pode bloquear acessos automáticos, mas abre no navegador' },
+		{ titulo: 'Advisera — O que é a ISO 27001', url: 'https://advisera.com/27001academy/pt-br/o-que-e-a-iso-27001/', nota: 'em português' },
+		{ titulo: 'WeLiveSecurity (ESET) — ISO 27001:2022: principais mudanças', url: 'https://www.welivesecurity.com/br/2023/02/09/iso-270012022-quais-foram-as-principais-mudancas-na-nova-norma-de-seguranca/', nota: 'em português' },
+	]}
+/>

@@ -1,0 +1,178 @@
+---
+title: "ISO/IEC 27001: cláusulas 4 a 7 (contexto, liderança, planejamento e apoio)"
+description: "Cada subcláusula das quatro primeiras cláusulas da ISO/IEC 27001:2022: entender o contexto e as partes interessadas, definir o escopo, a liderança e a política, a avaliação e o tratamento de riscos, os objetivos, o planejamento de mudanças e o apoio (recursos, competência, comunicação e informação documentada)."
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Video from '../../../components/Video.astro';
+import Referencias from '../../../components/Referencias.astro';
+import QuizLink from '../../../components/QuizLink.astro';
+import DiagramaClausulas4a7 from '../../../components/DiagramaClausulas4a7.astro';
+
+<Foco encaixe="5.5" item="Frameworks and standards" concursos="Cláusulas 4 a 7 da ISO/IEC 27001:2022: contexto, partes interessadas, escopo, liderança, política, papéis, riscos e oportunidades, objetivos, planejamento de mudanças, competência, conscientização, comunicação e informação documentada" />
+
+<Video url="https://www.youtube.com/watch?v=HMqWhI94xao" nota="Vídeo em português (cerca de 18 min) sobre a 27001 e o SGSI; aqui o foco é a estrutura das cláusulas." />
+
+<details class="termos-pagina">
+<summary>Termos usados nesta página e onde estudar cada um</summary>
+
+| Termo | Em uma frase | Onde estudar |
+|---|---|---|
+| **[SGSI](../../glossario/#sgsi)** | Sistema de gestão de segurança da informação | [ISO/IEC 27001: o SGSI](../iso-27001-sgsi/) |
+| **[Partes interessadas](../../glossario/#partes-interessadas)** | Quem afeta ou é afetado pela segurança | [ISO/IEC 27000: conceitos](../iso-27000-conceitos/) |
+| **[Risco](../../glossario/#risco)** | Chance e gravidade de um dano | [Identificação e análise de riscos](../../programa/risco-identificacao-analise/) |
+| **[Tratamento de risco](../../glossario/#tratamento-de-risco)** | Aceitar, transferir, [mitigar](../../glossario/#mitigação) ou evitar | [Tratamento e registro de riscos](../../programa/risco-tratamento-registro/) |
+| **[Política de segurança](../../programa/governanca-politicas/)** | Documento de alto nível aprovado pela direção | [Governança: políticas](../../programa/governanca-politicas/) |
+| **[Segregação de funções](../../glossario/#segregação-de-funções)** | Dividir tarefas críticas entre pessoas | [Menor privilégio](../../fundamentos/menor-privilegio/) |
+
+</details>
+
+## 1. O que é e para que serve
+
+A [ISO/IEC 27001](../../glossario/#isoiec-27000-27001-e-27002) tem **dez cláusulas**. As de **1 a 3** (escopo, referências normativas, termos) não trazem requisitos. As de **4 a 10** são as que a organização precisa **cumprir** e que o auditor **verifica**. Esta página cobre as quatro primeiras: **4 contexto, 5 liderança, 6 planejamento e 7 apoio**, que formam a fase de **planejar** o SGSI. A visão geral está em [ISO/IEC 27001: o SGSI](../iso-27001-sgsi/); as cláusulas 8 a 10 estão na [página seguinte](../iso-27001-clausulas-8-a-10/).
+
+Para que serve estudar cada subcláusula: na **auditoria**, cada uma vira uma pergunta («mostre a evidência de que ...»), e na **prova** cada uma vira uma pegadinha.
+
+A [Figura 1](#fig-clausulas-4a7) resume o que cada cláusula produz.
+
+<DiagramaClausulas4a7 />
+
+## 2. Cláusula 4: contexto da organização
+
+O SGSI só faz sentido se for **feito sob medida** para a organização. Por isso a norma começa pelo contexto.
+
+| Subcláusula | O que exige | Exemplo |
+|---|---|---|
+| **4.1** Entender a organização e o seu contexto | Determinar as **questões internas e externas** que afetam os resultados esperados do SGSI | Interna: cultura, estrutura, [sistemas legados](../../glossario/#sistema-legado). Externa: leis, concorrência, [ameaças](../../glossario/#ameaça) do setor |
+| **4.2** Entender as necessidades e expectativas das partes interessadas | Identificar as **partes interessadas** relevantes e **quais dos seus requisitos** o SGSI vai tratar | Cliente exige certificado; regulador exige notificação de [incidentes](../../glossario/#incidente); empregados esperam privacidade |
+| **4.3** Determinar o escopo do SGSI | Definir **limites e aplicabilidade**, considerando 4.1, 4.2 e as interfaces com outras organizações. O escopo é **informação documentada** | «Processos de pagamento, nos datacenters A e B, com os fornecedores X e Y» |
+| **4.4** Sistema de gestão de segurança da informação | **Estabelecer, implementar, manter e melhorar continuamente** o SGSI, com os processos necessários e as suas interações | O SGSI como um conjunto de processos, e não uma pasta de documentos |
+
+<Caixa tipo="exemplo">
+
+Uma clínica define o escopo do SGSI como «prontuário eletrônico e agendamento». Se o **laboratório terceirizado** recebe exames por uma interface com o prontuário, essa interface precisa constar da análise do escopo (4.3 exige considerar as **interfaces e [dependências](../../glossario/#dependência)** com outras organizações).
+
+</Caixa>
+
+<Caixa tipo="pegadinha">
+
+Na edição **2022**, a subcláusula 4.2 passou a pedir que a organização determine **quais** requisitos das partes interessadas serão tratados **pelo SGSI**: nem todo desejo de um cliente vira requisito do sistema de gestão. E a emenda de **2024** acrescentou a exigência de verificar se a **mudança climática** é uma questão relevante (4.1) e se há partes interessadas com requisitos sobre ela (4.2).
+
+</Caixa>
+
+## 3. Cláusula 5: liderança
+
+A segurança é uma responsabilidade **da direção**, e não do departamento de TI.
+
+| Subcláusula | O que exige | Evidência típica |
+|---|---|---|
+| **5.1** Liderança e comprometimento | A **alta direção** demonstra comprometimento: garante que a política e os objetivos estejam alinhados à estratégia, integra o SGSI aos processos, fornece **recursos**, comunica a importância e apoia as pessoas | Atas, orçamento aprovado, comunicados da direção |
+| **5.2** Política | A direção estabelece uma **política de segurança da informação** adequada ao propósito da organização, com **objetivos** (ou um quadro para defini-los), compromisso de **atender requisitos** e de **melhorar continuamente**. É informação documentada, **comunicada** internamente e **disponível** às partes interessadas, conforme apropriado | A política publicada e aprovada |
+| **5.3** Papéis, responsabilidades e autoridades | A direção **atribui e comunica** quem é responsável por garantir a [conformidade](../../glossario/#compliance-conformidade) do SGSI e por **relatar o desempenho** à direção | Organograma, designação do gestor do SGSI |
+
+<Caixa tipo="analogia">
+
+É como a segurança em uma obra: o engenheiro-chefe (a alta direção) **assina** o plano, **libera** o orçamento dos equipamentos de proteção e **nomeia** o responsável. Se ele só «delega e esquece», o canteiro (a organização) não acredita.
+
+</Caixa>
+
+## 4. Cláusula 6: planejamento
+
+É a cláusula mais densa: é aqui que nascem a **análise de riscos** e a **seleção de controles**.
+
+| Subcláusula | O que exige | Observação |
+|---|---|---|
+| **6.1.1** Generalidades | Planejar ações para tratar **riscos e oportunidades**, considerando 4.1 e 4.2, para garantir que o SGSI alcance os resultados, previna efeitos indesejados e promova a melhoria | A «oportunidade» é parte da cláusula |
+| **6.1.2** Avaliação de riscos | Definir e aplicar um **processo de avaliação de riscos** com **critérios de aceitação** e critérios para realizar avaliações, que produza resultados **consistentes, válidos e comparáveis**; **identificar** riscos e seus donos; **analisar** consequências e probabilidade; **avaliar** contra os critérios | O processo é informação documentada. Ver [ISO/IEC 27005](../iso-27005-processo/) |
+| **6.1.3** Tratamento de riscos | Escolher as **opções de tratamento**; determinar **todos os controles necessários**; **comparar** com o Anexo A para verificar que nenhum necessário foi omitido; produzir a **[Declaração de Aplicabilidade](../../glossario/#declaração-de-aplicabilidade-soa) (SoA)**; formular o **plano de tratamento**; obter a **aprovação do dono do risco** e a **aceitação dos riscos residuais** | Ver [SoA e certificação](../iso-27001-soa-certificacao/) |
+| **6.2** Objetivos e planejamento para alcançá-los | Estabelecer **objetivos mensuráveis** (quando possível), coerentes com a política; planejar **o quê, com quais recursos, quem, quando e como avaliar** | Objetivo sem indicador não passa na auditoria |
+| **6.3** Planejamento de mudanças *(novo em 2022)* | Quando for preciso mudar o SGSI, a mudança deve ser feita **de forma planejada** | Liga-se ao [gerenciamento de mudanças](../../fundamentos/mudancas-visao-geral/) |
+
+<Caixa tipo="pegadinha">
+
+- A norma exige **critérios de [aceitação de risco](../../glossario/#aceitação-transferência-mitigação-e-evasão-de-risco)** definidos **antes** da avaliação: não se decide o que é «aceitável» depois de ver o resultado.
+- O Anexo A é uma **lista de verificação**, e não uma lista obrigatória: o objetivo é garantir que **nenhum controle necessário passe despercebido**. A organização pode usar controles de **outras fontes** ou desenhar os seus.
+- Quem **aceita o risco residual** é o **dono do risco** (alguém com autoridade), e não o analista que o identificou.
+
+</Caixa>
+
+## 5. Cláusula 7: apoio
+
+Sem recursos e sem pessoas preparadas, o planejamento não sai do papel.
+
+| Subcláusula | O que exige | Evidência típica |
+|---|---|---|
+| **7.1** Recursos | Determinar e **prover** os recursos necessários para o SGSI | Orçamento, equipe, ferramentas |
+| **7.2** Competência | Determinar a **competência** necessária das pessoas que afetam o desempenho; garantir que a tenham (formação, treinamento ou experiência); **guardar evidências** | Currículos, certificados, registros de treinamento |
+| **7.3** Conscientização | Quem trabalha sob o controle da organização conhece a **política**, a sua **contribuição** para a eficácia do SGSI e as **consequências** de não cumprir os requisitos | Campanhas, [treinamentos](../../programa/conscientizacao-treinamento/) |
+| **7.4** Comunicação | Definir **o que, quando, com quem, quem comunica e por quais processos** a comunicação interna e externa será feita | Plano de comunicação |
+| **7.5** Informação documentada | Manter a **informação documentada exigida pela norma** e a que a organização julgar necessária; **criar, atualizar e controlar** (identificação, formato, análise e aprovação; [disponibilidade](../../glossario/#disponibilidade), proteção, distribuição, retenção, controle de versões e descarte) | Repositório com [controle de versão](../../glossario/#controle-de-versão) |
+
+### Documentos que a norma exige
+
+| Documento | Cláusula |
+|---|---|
+| Escopo do SGSI | 4.3 |
+| Política de segurança da informação | 5.2 |
+| Processo de avaliação de riscos | 6.1.2 |
+| Processo de tratamento de riscos | 6.1.3 |
+| Declaração de Aplicabilidade (SoA) | 6.1.3 |
+| Objetivos de segurança da informação | 6.2 |
+| Evidência de competência | 7.2 |
+
+Os resultados das demais cláusulas (8 a 10) também exigem registros; eles estão na [página seguinte](../iso-27001-clausulas-8-a-10/).
+
+## 6. Pegadinhas
+
+<Caixa tipo="pegadinha">
+
+- **Cláusulas 1 a 3 não têm requisitos.** Só 4 a 10 são auditáveis.
+- **O escopo é obrigatório e documentado**, e o certificado só vale para ele.
+- **A política vem da alta direção**, e é **comunicada** e **disponibilizada** às partes interessadas.
+- **Critérios de aceitação de risco** vêm **antes** da avaliação.
+- **6.3 (mudanças)** é novo na edição 2022; **mudança climática** em 4.1 e 4.2 vem da emenda de 2024.
+- **Conscientização (7.3) ≠ competência (7.2):** a primeira é saber **o que se espera**; a segunda, saber **fazer** (com evidência).
+
+</Caixa>
+
+<Caixa tipo="prova">
+
+«Quais cláusulas **não** trazem requisitos?» (1 a 3). «Quem aprova a política?» (a alta direção). «Qual documento lista os controles escolhidos e justifica os excluídos?» (a **SoA**, resultado da 6.1.3). «O que vem depois de identificar os riscos?» (analisar e avaliar contra os critérios de aceitação).
+
+</Caixa>
+
+<Caixa tipo="resumo">
+
+- **4 Contexto:** questões internas e externas, partes interessadas, **escopo** e SGSI.
+- **5 Liderança:** comprometimento da direção, **política** e papéis.
+- **6 Planejamento:** riscos e oportunidades, **avaliação (6.1.2)** e **tratamento (6.1.3)** de riscos, **SoA**, objetivos e planejamento de mudanças (novo em 2022).
+- **7 Apoio:** recursos, competência, conscientização, comunicação e **informação documentada**.
+- O **dono do risco** aprova o plano de tratamento e aceita o risco residual.
+
+</Caixa>
+
+## 7. Conceitos relacionados: onde estudar cada um
+
+| Conceito | Onde estudar |
+|---|---|
+| Visão geral da 27001 e a certificação | [ISO/IEC 27001: o SGSI](../iso-27001-sgsi/) |
+| Cláusulas 8 a 10 | [Operação, desempenho e melhoria](../iso-27001-clausulas-8-a-10/) |
+| Como é feita a avaliação de riscos | [ISO/IEC 27005: o processo](../iso-27005-processo/) |
+| Os 93 controles do Anexo A | [ISO/IEC 27002: o catálogo](../iso-27002-controles/) |
+| Política, padrões e procedimentos | [Governança: políticas](../../programa/governanca-politicas/) |
+
+## 8. Quiz deste assunto
+
+<QuizLink objetivo="E1" />
+
+<Referencias
+	videos={[
+		{ titulo: 'Código Fonte TV — ISO 27001: o padrão ouro da segurança da informação explicado', url: 'https://www.youtube.com/watch?v=HMqWhI94xao', nota: 'em português' },
+	]}
+	links={[
+		{ titulo: 'ISO — ISO/IEC 27001:2022 (página oficial)', url: 'https://www.iso.org/standard/27001', nota: 'em inglês; o site da ISO pode bloquear acessos automáticos, mas abre no navegador' },
+		{ titulo: 'Advisera — Estrutura da ISO 27001 (cláusulas)', url: 'https://advisera.com/27001academy/pt-br/o-que-e-a-iso-27001/', nota: 'em português' },
+		{ titulo: 'WeLiveSecurity (ESET) — ISO 27001:2022: principais mudanças', url: 'https://www.welivesecurity.com/br/2023/02/09/iso-270012022-quais-foram-as-principais-mudancas-na-nova-norma-de-seguranca/', nota: 'em português' },
+	]}
+/>

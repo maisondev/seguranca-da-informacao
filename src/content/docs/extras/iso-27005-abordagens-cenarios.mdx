@@ -1,0 +1,183 @@
+---
+title: "ISO/IEC 27005: abordagens, cenários de risco e técnicas de análise"
+description: "As duas abordagens de identificação de riscos da ISO/IEC 27005:2022 (baseada em eventos e baseada em ativos), os cenários de risco, os ativos primários e de suporte, a análise qualitativa, semiquantitativa e quantitativa e como escolher e combinar métodos."
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Video from '../../../components/Video.astro';
+import Referencias from '../../../components/Referencias.astro';
+import QuizLink from '../../../components/QuizLink.astro';
+import DiagramaAbordagens27005 from '../../../components/DiagramaAbordagens27005.astro';
+
+<Foco encaixe="5.2" item="Risk management (identification, assessment, analysis, treatment)" concursos="Abordagem baseada em eventos × baseada em ativos (27005:2022), cenários de risco, ativos primários e de suporte, análise qualitativa, semiquantitativa e quantitativa, nível de risco como função de consequência e probabilidade" />
+
+<Video url="https://www.youtube.com/watch?v=Cw4bsnFkCqs" nota="Aula em português (cerca de 2h40) da TIexames sobre a 27005:2022; veja os capítulos sobre identificação de riscos e anexos." />
+
+<details class="termos-pagina">
+<summary>Termos usados nesta página e onde estudar cada um</summary>
+
+| Termo | Em uma frase | Onde estudar |
+|---|---|---|
+| **[Ativo](../../glossario/#ativo)** | Algo que tem valor para a organização | [Ativos: ciclo de vida](../../operacoes/ativos-ciclo-de-vida/) |
+| **[Análise qualitativa e quantitativa](../../glossario/#risco)** | Estimar [risco](../../glossario/#risco) por faixas ou por números | [Risco: identificação e análise](../../programa/risco-identificacao-analise/) |
+| **[Ameaça](../../glossario/#ameaça)** | Causa potencial de um [incidente](../../glossario/#incidente) | [Ameaças e atores](../../ameacas/atores-de-ameaca/) |
+| **[Vulnerabilidade](../../glossario/#vulnerabilidade)** | Fraqueza que uma ameaça pode explorar | [Vulnerabilidades: pontuação](../../ameacas/vulnerabilidades-pontuacao/) |
+| **[BIA](../../glossario/#análise-de-impacto)** | [Análise de impacto](../../glossario/#análise-de-impacto) nos negócios | [Tratamento e registro de riscos](../../programa/risco-tratamento-registro/) |
+| **[Matriz de risco](../../glossario/#risco)** | Cruza probabilidade e [impacto](../../glossario/#impacto) | [Risco: identificação e análise](../../programa/risco-identificacao-analise/) |
+
+</details>
+
+## 1. O que é e para que serve
+
+A etapa mais difícil do [processo da 27005](../iso-27005-processo/) é **identificar** os riscos: o que **pode** acontecer? A edição de **2022** apresenta **duas abordagens** para isso, e **três modos** de analisar o resultado. Esta página explica **quando usar cada um** e **o que cada um produz**.
+
+Para que serve:
+
+| Problema | Como a página ajuda |
+|---|---|
+| «Por onde começo a levantar riscos?» | Duas portas de entrada: **eventos** (de cima para baixo) e **ativos** (de baixo para cima) |
+| «Quantos riscos são suficientes?» | Cenários com **probabilidade** e **consequência**, em um nível útil à decisão |
+| «Devo calcular em reais ou em escala de cores?» | Análise **qualitativa, semiquantitativa** ou **quantitativa**, conforme o dado disponível |
+
+## 2. Cenários de risco
+
+Na 27005:2022 o centro é o **cenário de risco**: uma história curta que liga **quem ou o que provoca** o problema (**fonte de risco**), **como** (o evento), **o que é afetado** e **com que consequência**.
+
+| Parte do cenário | Pergunta | Exemplo |
+|---|---|---|
+| **Fonte de risco** | Quem ou o que origina? | Grupo de [ransomware](../../glossario/#ransomware); funcionário descuidado; incêndio |
+| **Evento** | O que acontece? | Cifragem dos servidores de arquivos |
+| **Ativo ou objetivo afetado** | O que é prejudicado? | [Disponibilidade](../../glossario/#disponibilidade) do sistema de faturamento |
+| **Consequência** | Com que gravidade? | Cinco dias parados e multa contratual |
+| **Probabilidade** | Quão provável? | Possível (uma vez em alguns anos) |
+
+<Caixa tipo="analogia">
+
+Um cenário de risco é como o **roteiro de um simulado de incêndio**: diz **onde começa**, **como se espalha**, **quem corre perigo** e **quanto estrago causa**. Quanto mais concreto o roteiro, mais fácil decidir **o que fazer antes**.
+
+</Caixa>
+
+## 3. As duas abordagens de identificação
+
+A [Figura 1](#fig-abordagens-27005) compara as duas.
+
+<DiagramaAbordagens27005 />
+
+| | **Baseada em eventos** | **Baseada em ativos** |
+|---|---|---|
+| **Ponto de partida** | **Fontes de risco** e **eventos** que afetam as [partes interessadas](../../glossario/#partes-interessadas) | **Ativos** e as **ameaças e vulnerabilidades** que os cercam |
+| **Nível** | **Alto**, estratégico | **Detalhado**, operacional |
+| **Pergunta-guia** | «O que poderia acontecer que nos prejudicasse?» | «O que pode dar errado com este sistema?» |
+| **Bom para** | Riscos **novos**, **difusos** ou de negócio (ex.: ataque à [cadeia de suprimentos](../../glossario/#ataque-à-cadeia-de-suprimentos)) | **Sistemas e processos conhecidos**, com inventário (ex.: o servidor de banco de dados) |
+| **Vantagem** | Rápida; enxerga o **conjunto** | Profunda; gera tratamento **específico** |
+| **Cuidado** | Pode ficar **genérica** | Pode ser **trabalhosa** e perder riscos que não estão ligados a um ativo |
+
+As abordagens são **complementares**: muitas organizações começam pelos **eventos** (visão estratégica) e **aprofundam** pelos **ativos** nos sistemas críticos.
+
+<Caixa tipo="pegadinha">
+
+- **A abordagem por ativos é a tradicional**; a edição 2022 passou a apresentar **as duas lado a lado**. A organização pode usar **uma, a outra ou as duas**.
+- **Não são «métodos» de análise:** são formas de **identificar** os riscos. A **análise** (medir o nível) vem depois e pode ser qualitativa, semiquantitativa ou quantitativa.
+- **A 27001 não obriga** a identificar riscos **por ativos** (a exigência de listar ativos, ameaças e vulnerabilidades saiu da norma desde a edição de 2013). A organização escolhe a abordagem.
+
+</Caixa>
+
+## 4. Ativos primários e de suporte
+
+Na abordagem por ativos, a norma distingue dois tipos:
+
+| Tipo | O que é | Exemplos |
+|---|---|---|
+| **Primários** | O que **tem valor direto** para o negócio | **Processos** e atividades de negócio; **informação** |
+| **De suporte** | O que **sustenta** os primários | **Hardware**, **software**, **redes**, **pessoas**, **instalações**, estrutura da organização, terceiros |
+
+O raciocínio é: o **dano ao ativo de suporte** (um servidor, uma sala) só importa por causa do **ativo primário** que ele sustenta (o processo de faturamento). Por isso a pergunta de impacto parte do **primário**.
+
+<Caixa tipo="exemplo">
+
+O **processo de pagamentos** (ativo primário) depende de um **servidor** (hardware), de um **sistema** (software), de uma **[VPN](../../glossario/#vpn)** (rede), de **dois analistas** (pessoas) e de um **datacenter** (instalação). Uma ameaça a qualquer um desses suportes é um risco ao pagamento.
+
+</Caixa>
+
+## 5. Análise: qualitativa, semiquantitativa e quantitativa
+
+Depois de identificar o cenário, mede-se o **nível de risco**, em geral como **função da consequência e da probabilidade**.
+
+| Tipo | Como mede | Vantagem | Limitação | Exemplo |
+|---|---|---|---|---|
+| **Qualitativa** | Escalas **descritivas** (baixo, médio, alto) | Simples, rápida, não exige dados numéricos | **Subjetiva**; difícil de comparar em dinheiro | Matriz 5×5 com cores |
+| **Semiquantitativa** | Escalas com **números** (pontos de 1 a 5) que podem ser combinados | Permite **ordenar** e somar, sem dados precisos | Os números **não são valores reais** (um «4» não é o dobro de um «2») | Pontuação por probabilidade × impacto |
+| **Quantitativa** | **Valores reais**: probabilidade em %, perda em dinheiro | Permite **comparar com o custo do controle** | Exige **dados confiáveis**; pode transmitir falsa precisão | Perda anual esperada ([ALE](../../glossario/#ale-sle-e-aro)) |
+
+A edição 2022 **acrescenta** a análise **semiquantitativa** ao par «qualitativa e quantitativa» da edição anterior.
+
+<Caixa tipo="pegadinha">
+
+- **Qualitativa não é «pior».** Com pouco dado, ela é mais **honesta** do que uma conta com números inventados.
+- **Quantitativa não é «exata».** Depende da qualidade das estimativas; precisão aparente não é precisão real.
+- **Semiquantitativa ≠ quantitativa:** os números são **rótulos de escala**, e não medidas.
+- **Probabilidade e consequência** são as duas dimensões: um risco pode ser **raro e devastador** ou **frequente e de pouco dano**; os dois exigem decisões diferentes.
+
+</Caixa>
+
+## 6. Como escolher e combinar
+
+| Situação | Escolha sensata |
+|---|---|
+| Primeira avaliação em uma organização | **Eventos + qualitativa**: rápida, dá o panorama |
+| Sistema crítico com inventário | **Ativos + semiquantitativa** para aprofundar |
+| Decidir se compensa um controle caro | **Quantitativa** (ao menos para os maiores riscos) |
+| Muitos cenários, pouco tempo | **Priorizar** por consequência e aprofundar só os maiores |
+
+O que importa para a [27001](../iso-27001-clausulas-4-a-7/) é que o método seja **definido, documentado** e produza resultados **consistentes, válidos e comparáveis**, com **critérios de aceitação** definidos antes.
+
+## 7. Pegadinhas
+
+<Caixa tipo="pegadinha">
+
+- **Evento × ativo é abordagem de identificação**, e **qualitativa × quantitativa é tipo de análise**: não os misture.
+- **Cenário ≠ ameaça.** O cenário **inclui** a fonte, o evento, o que é afetado e a consequência.
+- **Ativo de suporte não é o que tem valor final:** o valor vem do **ativo primário** que ele sustenta.
+- **Nível de risco** combina **consequência e probabilidade**, e não apenas uma delas.
+
+</Caixa>
+
+<Caixa tipo="prova">
+
+«Qual abordagem parte das **fontes de risco e eventos**, com visão de alto nível?» (**baseada em eventos**). «Qual parte dos **ativos e suas ameaças e vulnerabilidades**?» (**baseada em ativos**). «Quais são os **três** tipos de análise?» (**qualitativa, semiquantitativa e quantitativa**). «Processo de negócio é ativo **primário** ou **de suporte**?» (**primário**).
+
+</Caixa>
+
+<Caixa tipo="resumo">
+
+- **Cenário de risco** = fonte + evento + ativo afetado + consequência (+ probabilidade).
+- **Abordagem baseada em eventos:** alto nível, estratégica. **Baseada em ativos:** detalhada, operacional. São **complementares**.
+- **Ativos primários** (processos, informação) × **de suporte** (hardware, software, redes, pessoas, instalações).
+- Análise: **qualitativa**, **semiquantitativa** (acrescentada em 2022) e **quantitativa**; o nível de risco combina **consequência e probabilidade**.
+
+</Caixa>
+
+## 8. Conceitos relacionados: onde estudar cada um
+
+| Conceito | Onde estudar |
+|---|---|
+| O processo completo da 27005 | [27005: o processo](../iso-27005-processo/) |
+| Análise qualitativa e quantitativa no programa | [Risco: identificação e análise](../../programa/risco-identificacao-analise/) |
+| Opções de tratamento | [Risco: tratamento e registro](../../programa/risco-tratamento-registro/) |
+| Inventário de ativos | [Ativos: ciclo de vida](../../operacoes/ativos-ciclo-de-vida/) |
+| Cláusulas que exigem a avaliação | [Cláusulas 4 a 7](../iso-27001-clausulas-4-a-7/) |
+
+## 9. Quiz deste assunto
+
+<QuizLink objetivo="E1" />
+
+<Referencias
+	videos={[
+		{ titulo: 'TIexames — ISO/IEC 27005:2022 Start: visão geral da norma para gestão de riscos', url: 'https://www.youtube.com/watch?v=Cw4bsnFkCqs', nota: 'em português; aula longa (cerca de 2h40)' },
+	]}
+	links={[
+		{ titulo: 'PECB — ISO/IEC 27005:2022: principais mudanças e implicações', url: 'https://pecb.com/en/article/iso-iec-270052022-main-changes-and-implications', nota: 'em inglês' },
+		{ titulo: 'ANSI Blog — ISO/IEC 27005:2022 security risk management', url: 'https://blog.ansi.org/iso-iec-27005-2022-security-risk-management/', nota: 'em inglês' },
+	]}
+/>

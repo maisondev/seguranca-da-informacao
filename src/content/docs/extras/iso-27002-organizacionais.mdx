@@ -1,0 +1,184 @@
+---
+title: "ISO/IEC 27002: os 37 controles organizacionais (5.1 a 5.37)"
+description: "Os 37 controles organizacionais da ISO/IEC 27002:2022 explicados em sete blocos: governança, contatos e projetos, ativos e informação, identidade e acesso, fornecedores e nuvem, incidentes e continuidade, conformidade e documentação."
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Video from '../../../components/Video.astro';
+import Referencias from '../../../components/Referencias.astro';
+import QuizLink from '../../../components/QuizLink.astro';
+import DiagramaOrganizacionais from '../../../components/DiagramaOrganizacionais.astro';
+
+<Foco encaixe="1.1" item="Security controls (categories and types)" concursos="Os 37 controles organizacionais (5.1 a 5.37) da ISO/IEC 27002:2022; controles novos: inteligência de ameaças (5.7), serviços em nuvem (5.23), prontidão de TIC para continuidade (5.30)" />
+
+<Video url="https://www.youtube.com/watch?v=SBofOVhpQYA" nota="Vídeo em português (cerca de 25 min) sobre a versão 2022 da 27002, com os novos controles e temas." />
+
+<details class="termos-pagina">
+<summary>Termos usados nesta página e onde estudar cada um</summary>
+
+| Termo | Em uma frase | Onde estudar |
+|---|---|---|
+| **[Segregação de funções](../../glossario/#segregação-de-funções)** | Dividir tarefas críticas entre pessoas | [Menor privilégio](../../fundamentos/menor-privilegio/) |
+| **[Classificação de dados](../../glossario/#classificação-da-informação)** | Rotular a informação pela sensibilidade | [Dados: tipos, estados e classificação](../../arquitetura/dados-tipos-estados-classificacao/) |
+| **[Inteligência de ameaças](../../glossario/#inteligência-de-ameaças)** | Informação sobre [ameaças](../../glossario/#ameaça) para decidir defesas | [Ameaças: probabilidade e inteligência](../../ameacas/ameacas-probabilidade-inteligencia/) |
+| **[Continuidade de negócios](../../glossario/#recuperação-de-desastres-dr-e-continuidade-de-negócios-bc)** | Manter o negócio funcionando em uma crise | [Resiliência: testes, DR e BC](../../arquitetura/resiliencia-testes-dr-bc/) |
+| **[Provas digitais](../../glossario/#cadeia-de-custódia)** | Evidência coletada com preservação | [Investigação forense](../../operacoes/investigacao-forense-evidencias/) |
+| **[LGPD](../../glossario/#lgpd)** | Lei de proteção de dados pessoais | [Conformidade e privacidade](../../programa/conformidade-privacidade-legal/) |
+
+</details>
+
+## 1. O que é e para que serve
+
+Os controles **organizacionais** são os mais numerosos do catálogo (**37 dos 93**) e tratam do que **não** é tecnologia nem pessoa nem instalação: **regras, papéis, processos, contratos e decisões de gestão**. Na [ISO/IEC 27002](../iso-27002-controles/) eles vão de **5.1 a 5.37**. Para a 27001, são parte do Anexo A, e a organização escolhe e **justifica** quais usar (veja a [SoA](../iso-27001-soa-certificacao/)).
+
+Para que serve entender o bloco: **sem ele, a tecnologia não tem dono nem regra**. Um [firewall](../../glossario/#firewall) bem configurado, mas sem política, sem responsável e sem contrato com o fornecedor, é frágil.
+
+A [Figura 1](#fig-organizacionais) agrupa os 37 em sete blocos. A norma só os numera; os blocos são um recurso **didático deste site**.
+
+<DiagramaOrganizacionais />
+
+<Caixa tipo="analogia">
+
+Se a segurança da informação é um **prédio**, os controles organizacionais são o **regimento do condomínio, o síndico e os contratos**: não são paredes nem câmeras, mas decidem quem entra, quem responde e o que fazer em um incêndio.
+
+</Caixa>
+
+## 2. Governança (5.1 a 5.4)
+
+| Nº | Controle | O que pede |
+|---|---|---|
+| **5.1** | Políticas de segurança da informação | Definir, aprovar, publicar, comunicar e **revisar** a política e as políticas específicas por tema |
+| **5.2** | Papéis e responsabilidades | Definir e atribuir **quem faz o quê** em segurança |
+| **5.3** | Segregação de funções | Separar tarefas e áreas de responsabilidade **conflitantes** (quem aprova não executa) |
+| **5.4** | Responsabilidades da direção | A direção **exige** que todos cumpram a política e os procedimentos |
+
+## 3. Contatos e projetos (5.5 a 5.8)
+
+| Nº | Controle | O que pede |
+|---|---|---|
+| **5.5** | Contato com autoridades | Saber **quem acionar** (polícia, reguladores, CSIRT) e como |
+| **5.6** | Contato com grupos de interesse especial | Participar de fóruns e associações de segurança |
+| **5.7** | **Inteligência de ameaças** *(novo)* | Coletar e analisar informação sobre ameaças para **agir antes** |
+| **5.8** | Segurança em gestão de projetos | Incluir a segurança **desde o início** de qualquer projeto |
+
+## 4. Ativos e informação (5.9 a 5.14)
+
+| Nº | Controle | O que pede |
+|---|---|---|
+| **5.9** | Inventário de informações e outros [ativos](../../glossario/#ativo) | Manter lista de ativos com **dono** |
+| **5.10** | Uso aceitável | Regras do que se pode e não se pode fazer com os ativos |
+| **5.11** | Devolução de ativos | Recolher os ativos quando o vínculo muda ou termina |
+| **5.12** | [Classificação da informação](../../glossario/#classificação-da-informação) | Classificar por **[confidencialidade](../../glossario/#confidencialidade), [integridade](../../glossario/#integridade) e [disponibilidade](../../glossario/#disponibilidade)** e requisitos legais |
+| **5.13** | Rotulagem da informação | Marcar a informação conforme a classificação |
+| **5.14** | Transferência de informação | Regras para **enviar** informação (interna, externa, mídias, mensagens) |
+
+## 5. Identidade e acesso (5.15 a 5.18)
+
+| Nº | Controle | O que pede |
+|---|---|---|
+| **5.15** | [Controle de acesso](../../glossario/#controle-de-acesso) | Regras de acesso físico e lógico com base em **necessidade do negócio** |
+| **5.16** | Gestão de identidades | Gerenciar o **ciclo de vida** das identidades |
+| **5.17** | Informação de [autenticação](../../glossario/#autenticação) | Gerenciar senhas e outros segredos: criação, entrega, uso e troca |
+| **5.18** | Direitos de acesso | **Conceder, revisar e retirar** os direitos de acesso |
+
+Para entender cada ideia, veja [AAA](../../fundamentos/aaa/), [menor privilégio](../../fundamentos/menor-privilegio/) e [gestão de identidade](../../arquitetura/gestao-identidade/).
+
+## 6. Fornecedores e nuvem (5.19 a 5.23)
+
+| Nº | Controle | O que pede |
+|---|---|---|
+| **5.19** | Segurança nas relações com fornecedores | Processos para gerir **[riscos](../../glossario/#risco) de terceiros** |
+| **5.20** | Segurança nos acordos com fornecedores | Requisitos de segurança **no contrato** |
+| **5.21** | Segurança na cadeia de fornecimento de TIC | Estender os requisitos à **cadeia** (os fornecedores dos fornecedores) |
+| **5.22** | Monitoramento, análise e mudanças dos serviços do fornecedor | **Acompanhar** o desempenho e as mudanças |
+| **5.23** | **Segurança em serviços de nuvem** *(novo)* | Processos de **aquisição, uso, gestão e saída** da nuvem |
+
+Veja [terceiros: seleção e acordos](../../programa/terceiros-selecao-acordos/) e [modelos de nuvem](../../arquitetura/modelos-nuvem/).
+
+## 7. Incidentes e continuidade (5.24 a 5.30)
+
+| Nº | Controle | O que pede |
+|---|---|---|
+| **5.24** | Planejamento e preparação da gestão de [incidentes](../../glossario/#incidente) | Definir processo, papéis e responsabilidades **antes** |
+| **5.25** | Avaliação e decisão sobre eventos | **Triar**: o evento é um incidente? |
+| **5.26** | [Resposta a incidentes](../../glossario/#resposta-a-incidentes) | Responder conforme os procedimentos |
+| **5.27** | Aprendizado com incidentes | Usar o que se aprendeu para **melhorar** os controles |
+| **5.28** | Coleta de evidências | Identificar, coletar e **preservar** evidências |
+| **5.29** | Segurança durante a disrupção | Manter a segurança **mesmo em crise** |
+| **5.30** | **Prontidão de TIC para a [continuidade de negócios](../../glossario/#recuperação-de-desastres-dr-e-continuidade-de-negócios-bc)** *(novo)* | Preparar a tecnologia para atender aos objetivos de continuidade |
+
+Veja [incidentes](../../operacoes/incidentes-preparacao-deteccao/), [forense](../../operacoes/investigacao-forense-evidencias/) e [resiliência](../../arquitetura/resiliencia-testes-dr-bc/).
+
+## 8. Conformidade e documentação (5.31 a 5.37)
+
+| Nº | Controle | O que pede |
+|---|---|---|
+| **5.31** | Requisitos legais, estatutários, regulatórios e contratuais | **Identificar** e cumprir |
+| **5.32** | Direitos de propriedade intelectual | Respeitar licenças e direitos autorais |
+| **5.33** | Proteção de registros | Proteger registros contra perda, destruição e falsificação |
+| **5.34** | Privacidade e proteção de dados pessoais | Atender os requisitos de privacidade e proteção de [dados pessoais](../../glossario/#dados-pessoais-e-pii) |
+| **5.35** | Análise crítica independente | Avaliar a segurança por **alguém independente** |
+| **5.36** | [Conformidade](../../glossario/#compliance-conformidade) com políticas, regras e padrões | A gestão verifica **regularmente** o cumprimento |
+| **5.37** | Procedimentos operacionais documentados | Documentar e **disponibilizar** os procedimentos |
+
+## 9. Os três controles organizacionais novos de 2022
+
+| Controle | Em uma frase |
+|---|---|
+| **5.7** Inteligência de ameaças | Usar informação sobre ameaças para antecipar ataques |
+| **5.23** Serviços em nuvem | Gerir a segurança de todo o ciclo de uso da nuvem |
+| **5.30** Prontidão de TIC para continuidade | Garantir que a tecnologia sustente os planos de continuidade |
+
+Os outros oito controles novos da edição estão nos blocos [físicos](../iso-27002-pessoas-fisicos/) (7.4) e [tecnológicos](../iso-27002-tecnologicos/) (8.9, 8.10, 8.11, 8.12, 8.16, 8.23, 8.28).
+
+## 10. Pegadinhas
+
+<Caixa tipo="pegadinha">
+
+- **Organizacional não é «administrativo sem importância».** É o bloco **maior** do catálogo (37 de 93).
+- **5.3 (segregação de funções) ≠ 5.15 (controle de acesso).** A primeira separa **tarefas conflitantes**; a segunda define **regras de acesso**.
+- **5.25 (avaliar o evento) vem antes de 5.26 (responder).** Nem todo evento é incidente.
+- **5.35 (análise crítica independente) ≠ 5.36 (conformidade).** A 5.35 é por **alguém independente**; a 5.36 é a **verificação regular pela gestão**.
+- **5.17 trata da informação de autenticação** (senhas, segredos), e não da autenticação técnica (que é a 8.5).
+
+</Caixa>
+
+<Caixa tipo="prova">
+
+«Qual controle é **novo** em 2022 e trata de nuvem?» (**5.23**). «Qual separa tarefas conflitantes?» (**5.3**, segregação de funções). «Qual é a **inteligência de ameaças**?» (**5.7**). «Quantos são os organizacionais?» (**37**).
+
+</Caixa>
+
+<Caixa tipo="resumo">
+
+- **37 controles organizacionais** (5.1 a 5.37): regras, papéis, processos e contratos.
+- Blocos didáticos: **[governança](../../glossario/#governança)**, **contatos e projetos**, **ativos e informação**, **identidade e acesso**, **fornecedores e nuvem**, **incidentes e continuidade** e **conformidade e documentação**.
+- **Novos em 2022** neste tema: **5.7**, **5.23** e **5.30**.
+- A organização **escolhe e justifica** quais usar, na SoA.
+
+</Caixa>
+
+## 11. Conceitos relacionados: onde estudar cada um
+
+| Conceito | Onde estudar |
+|---|---|
+| Visão geral dos 93 controles e dos atributos | [ISO/IEC 27002: o catálogo](../iso-27002-controles/) |
+| Controles de pessoas e físicos | [Pessoas e físicos](../iso-27002-pessoas-fisicos/) |
+| Controles tecnológicos | [Tecnológicos](../iso-27002-tecnologicos/) |
+| Governança e políticas | [Governança: políticas](../../programa/governanca-politicas/) |
+| Terceiros | [Terceiros: seleção e acordos](../../programa/terceiros-selecao-acordos/) |
+
+## 12. Quiz deste assunto
+
+<QuizLink objetivo="E1" />
+
+<Referencias
+	videos={[
+		{ titulo: 'Guru De Risco — A nova ISO 27002:2022: entenda de vez', url: 'https://www.youtube.com/watch?v=SBofOVhpQYA', nota: 'em português' },
+	]}
+	links={[
+		{ titulo: 'ISO — ISO/IEC 27002:2022 (página oficial)', url: 'https://www.iso.org/standard/27002', nota: 'em inglês; o site da ISO pode bloquear acessos automáticos, mas abre no navegador' },
+		{ titulo: 'WeLiveSecurity (ESET) — ISO 27001:2022: principais mudanças', url: 'https://www.welivesecurity.com/br/2023/02/09/iso-270012022-quais-foram-as-principais-mudancas-na-nova-norma-de-seguranca/', nota: 'em português' },
+	]}
+/>

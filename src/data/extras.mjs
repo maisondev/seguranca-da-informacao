@@ -8,8 +8,17 @@ export const EXTRAS = [
 		resumo: 'Normas internacionais de gestão da segurança da informação (SGSI), adotadas no Brasil pela ABNT.',
 		itens: [
 			{ t: 'A família ISO/IEC 27000: mapa das normas', p: 'extras/iso-27000-familia' },
+			{ t: 'ISO/IEC 27000: conceitos, termos e fatores de sucesso', p: 'extras/iso-27000-conceitos' },
 			{ t: 'ISO/IEC 27001: o sistema de gestão (SGSI) e a certificação', p: 'extras/iso-27001-sgsi' },
+			{ t: 'ISO/IEC 27001: cláusulas 4 a 7 (contexto, liderança, planejamento e apoio)', p: 'extras/iso-27001-clausulas-4-a-7' },
+			{ t: 'ISO/IEC 27001: cláusulas 8 a 10 (operação, desempenho e melhoria)', p: 'extras/iso-27001-clausulas-8-a-10' },
+			{ t: 'ISO/IEC 27001: SoA, plano de tratamento e certificação passo a passo', p: 'extras/iso-27001-soa-certificacao' },
 			{ t: 'ISO/IEC 27002: o catálogo de 93 controles', p: 'extras/iso-27002-controles' },
+			{ t: 'ISO/IEC 27002: os 37 controles organizacionais', p: 'extras/iso-27002-organizacionais' },
+			{ t: 'ISO/IEC 27002: pessoas (8) e físicos (14)', p: 'extras/iso-27002-pessoas-fisicos' },
+			{ t: 'ISO/IEC 27002: os 34 controles tecnológicos', p: 'extras/iso-27002-tecnologicos' },
+			{ t: 'ISO/IEC 27005: o processo de gestão de riscos', p: 'extras/iso-27005-processo' },
+			{ t: 'ISO/IEC 27005: abordagens, cenários e técnicas de análise', p: 'extras/iso-27005-abordagens-cenarios' },
 		],
 	},
 	{

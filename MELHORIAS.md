@@ -480,3 +480,8 @@ Avaliação franca do que foi construído hoje (domínio 2 completo, player de v
 ### Figuras próprias, 6ª rodada (21/12/2026): +10 diagramas SVG
 - Riscos de uso de IA, portas de entrada (navegador, rede, acesso remoto, endpoint), IdP como ponto único (Golden SAML), mapa sem fio/Bluetooth/NFC/RFID, categorias de sistemas fora de gestão, controle de versão (ramo, mesclagem, reversão), auditorias internas × externas, seis consequências da não conformidade, mapa de políticas (PSI) e componentes das ROE.
 - Com isso **todas as páginas de conteúdo têm ao menos uma figura**.
+
+## Rodada 7: ISO/IEC 27000, 27001, 27002 e 27005 detalhadas
+- 9 páginas novas em Extras (E1): conceitos da 27000, cláusulas 4–7 e 8–10 da 27001, SoA e certificação, 27002 (organizacionais, pessoas e físicos, tecnológicos), 27005 (processo; abordagens e cenários).
+- 9 diagramas próprios; quiz E1 passou de 9 para 25 questões; vídeo da 27005 (TIexames).
+- Pendente: conferir edição vigente da 27000 (2026) e da versão ABNT da 27005.
