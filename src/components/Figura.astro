@@ -1,0 +1,28 @@
+---
+// Figura externa (imagem livre) no padrão de trabalho científico:
+// numeração automática (contador CSS), legenda explicativa e crédito com autor, licença e link da fonte.
+interface Props {
+	id: string;
+	arquivo: string; // caminho em public/figuras/
+	alt: string;
+	legenda: string; // aceita HTML simples
+	autor: string;
+	licenca: string;
+	fonteUrl: string;
+	fonteNome?: string;
+	licencaUrl?: string;
+}
+const { id, arquivo, alt, legenda, autor, licenca, fonteUrl, fonteNome = 'Wikimedia Commons', licencaUrl } = Astro.props;
+const src = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/figuras/${arquivo}`;
+---
+
+<figure class="figura figura-externa" id={id}>
+	<img src={src} alt={alt} loading="lazy" />
+	<figcaption>
+		<Fragment set:html={legenda} />
+		<span class="fonte">
+			Fonte: {autor}, via <a href={fonteUrl} rel="noopener">{fonteNome}</a>, licença
+			{licencaUrl ? <a href={licencaUrl} rel="noopener">{licenca}</a> : licenca}. Rótulos na imagem em inglês, traduzidos na legenda.
+		</span>
+	</figcaption>
+</figure>

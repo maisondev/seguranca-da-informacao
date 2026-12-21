@@ -8,6 +8,7 @@ import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
 import QuizLink from '../../../components/QuizLink.astro';
+import Figura from '../../../components/Figura.astro';
 
 <Foco objetivo="3.2" item="Secure communication/access: VPN, Remote access, Tunneling, User management, User access (Least privilege), End-to-end encrypted messaging, Out-of-band management, File transfer, Security Service Edge (SSE)" concursos="Protocolo certo para o caso (IPsec, TLS, SSH); portas; split × full tunnel; RDP nunca exposto; SFTP × FTPS × SCP × MFT; SSE = SWG + CASB + ZTNA; SSE × SASE" />
 
@@ -39,6 +40,19 @@ Uma **VPN** cria uma conexão segura e **criptografada** por uma rede **não con
 | **O que passa pela VPN** | **Todo** o tráfego do cliente | **Só** o tráfego destinado à empresa |
 | **Vantagem** | Mais seguro em redes hostis | Mais rápido, economiza banda |
 | **[Risco](../../glossario/#risco)** | Mais carga na VPN | Amplia a superfície: o cliente fica **ligado à VPN e a uma rede não confiável ao mesmo tempo** |
+
+A [Figura 1](#fig-vpn-visao-geral) mostra os dois usos clássicos da VPN: a ligação **site a site**, que une filiais à matriz por túneis pela internet, e o acesso de **usuários remotos**, que se conectam individualmente ao mesmo ponto de entrada. Observe que, entre as pontas, os dados cruzam uma rede não confiável (a internet) e só ficam protegidos porque viajam dentro dos túneis.
+
+<Figura
+	id="fig-vpn-visao-geral"
+	arquivo="vpn-visao-geral.svg"
+	alt="Diagrama de uma VPN pela internet: dois escritórios regionais e usuários remotos ligados por túneis ao escritório central"
+	legenda="Visão geral de uma VPN pela internet. <em>Regional Office</em> = filial; <em>Head-office</em> = matriz; <em>Remote/roaming users</em> = usuários remotos ou itinerantes. Cada linha escura é um túnel criptografado entre um equipamento de borda e o ponto de entrada da matriz."
+	autor="Ludovic.ferre"
+	licenca="CC BY-SA 4.0"
+	licencaUrl="https://creativecommons.org/licenses/by-sa/4.0/"
+	fonteUrl="https://commons.wikimedia.org/wiki/File:Virtual_Private_Network_overview.svg"
+/>
 
 ## 2. Acesso remoto
 
