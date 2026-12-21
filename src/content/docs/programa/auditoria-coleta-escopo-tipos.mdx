@@ -19,7 +19,7 @@ import QuizLink from '../../../components/QuizLink.astro';
 | Termo | Em uso | Onde estudar |
 |---|---|---|
 | **Controle** | Medida de segurança que a auditoria verifica | [Categorias e tipos de controles](../../fundamentos/controles/) |
-| **Conformidade** | Cumprir leis, normas e contratos | [Conformidade: monitoramento e consequências](../conformidade-monitoramento-consequencias/) |
+| **[Conformidade](../../glossario/#compliance-conformidade)** | Cumprir leis, normas e contratos | [Conformidade: monitoramento e consequências](../conformidade-monitoramento-consequencias/) |
 | **Atestado** | Declaração assinada de que um controle ou norma é cumprido | [Conformidade: monitoramento e consequências](../conformidade-monitoramento-consequencias/) |
 | **Risco** | Chance e [impacto](../../glossario/#impacto) de um dano | [Risco: identificação e análise](../risco-identificacao-analise/) |
 | **[SIEM](../../glossario/#siem), [EDR](../../glossario/#edr-xdr-e-antivírus) e [MFA](../../glossario/#mfa)** | Ferramentas que geram métricas de comparação | [Monitoramento e alertas](../../operacoes/) |
@@ -48,9 +48,9 @@ Três modelos dão ao setor um **vocabulário comum** sobre o comportamento de a
 
 | Modelo | Estrutura | Para que serve |
 |---|---|---|
-| **MITRE ATT&CK** | **Matriz**: colunas são **táticas** (o porquê) e abaixo ficam **técnicas** e subtécnicas (o como): acesso inicial, execução, persistência, escalada de privilégio, evasão, acesso a credenciais, movimento lateral, exfiltração | Equipes azuis mapeiam a cobertura de detecção; vermelhas planejam testes realistas; analistas descrevem grupos |
+| **MITRE ATT&CK** | **Matriz**: colunas são **táticas** (o porquê) e abaixo ficam **técnicas** e subtécnicas (o como): acesso inicial, execução, persistência, [escalada de privilégio](../../glossario/#escalada-de-privilégios), evasão, acesso a [credenciais](../../glossario/#credencial), movimento lateral, exfiltração | Equipes azuis mapeiam a cobertura de detecção; vermelhas planejam testes realistas; analistas descrevem grupos |
 | **[Cyber Kill Chain](../../glossario/#cyber-kill-chain)** (Lockheed Martin) | **Sete etapas em sequência**: reconhecimento, armamento, entrega, exploração, instalação, comando e controle, ações sobre o objetivo | Interromper em qualquer etapa quebra a cadeia; limite: [ameaças](../../glossario/#ameaça) internas e de nuvem nem sempre seguem a linha reta |
-| **Modelo Diamante** de análise de intrusões | **Quatro vértices**: adversário, capacidade, infraestrutura e vítima | Permite **pivotar** entre os pontos (de um IP malicioso para o *malware* e para o grupo) |
+| **Modelo Diamante** de análise de intrusões | **Quatro vértices**: adversário, capacidade, infraestrutura e vítima | Permite **pivotar** entre os pontos (de um IP malicioso para o *[malware](../../glossario/#malware)* e para o grupo) |
 
 Um SOC moderno usa os três: ATT&CK para descrever as técnicas observadas, Kill Chain para dizer **em que ponto do ciclo** a atividade foi detectada e Diamante para **enriquecer** a investigação.
 

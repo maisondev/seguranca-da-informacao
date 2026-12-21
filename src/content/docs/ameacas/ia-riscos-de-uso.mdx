@@ -18,7 +18,7 @@ import QuizLink from '../../../components/QuizLink.astro';
 | Risco | O que é | Exemplo |
 |---|---|---|
 | **Vazamento de dados** (*data loss*) | Informação sensível **sai da organização por meio da IA** | Funcionário cola código-fonte ou contrato em uma IA pública |
-| **Privacidade** | Como dados pessoais são **coletados, guardados, usados e expostos** pelo sistema | Dados pessoais "embutidos" no modelo por raspagem da internet, que **não podem ser simplesmente apagados** |
+| **Privacidade** | Como [dados pessoais](../../glossario/#dados-pessoais-e-pii) são **coletados, guardados, usados e expostos** pelo sistema | Dados pessoais "embutidos" no modelo por raspagem da internet, que **não podem ser simplesmente apagados** |
 | **Retenção de histórico** | O fornecedor **guarda as conversas**, às vezes para treinar o modelo | Informação confidencial passa a existir fora do seu controle |
 | **Inferência de dados do usuário** | Deduzir informações sobre pessoas ou sobre quem estava no treino (inferência de pertencimento) | Revelar que alguém consta em uma base de saúde |
 
@@ -28,7 +28,7 @@ Defesas: **política de uso aceitável**, **DLP** que reconhece IA, uso de **ins
 
 - **Viés** (*bias*): resultado **injusto ou discriminatório** porque os **dados de treino** eram enviesados ou desbalanceados. Importa por risco legal (discriminação), operacional (decisões erradas) e de reputação.
 - **Explicabilidade** (*explainability*): capacidade de **explicar por que** o modelo deu determinada saída. É fácil em sistemas de regras e muito difícil em redes profundas.
-- **Problema da caixa-preta** (*black box*): você vê a entrada e a saída, mas pouco do que ocorre no meio. Mitigações: documentação do modelo, técnicas de explicabilidade e auditoria.
+- **Problema da caixa-preta** (*black box*): você vê a entrada e a saída, mas pouco do que ocorre no meio. [Mitigações](../../glossario/#mitigação): documentação do modelo, técnicas de explicabilidade e auditoria.
 
 Como lembrar: o **viés é o problema** (saída injusta por dados distorcidos); a **explicabilidade é a ferramenta** para encontrá-lo e defender a decisão.
 
@@ -39,7 +39,7 @@ Uma **alucinação** é uma resposta **plausível, dita com confiança, mas fals
 | Risco de segurança | Exemplo |
 |---|---|
 | **Desinformação** | Conteúdo falso mostrado a muita gente |
-| **Código ou pacote inventado** | Sugere uma biblioteca inexistente, que um atacante pode registrar com código malicioso |
+| **Código ou pacote inventado** | Sugere uma biblioteca inexistente, que um [atacante](../../glossario/#atacante) pode registrar com código malicioso |
 | **Decisão ruim** | Análise de [incidente](../../glossario/#incidente) baseada em fato inventado |
 | **Responsabilidade legal** | Em 2024, o robô de atendimento da Air Canada inventou uma regra de reembolso, e a empresa foi responsabilizada em tribunal |
 
@@ -80,7 +80,7 @@ Uma analista cola, em uma IA pública, o relatório de um incidente com nomes de
 
 ## 6. Como isso se liga
 
-- Os riscos de uso são tratados por **governança** e política, tema do domínio 5 (como a gestão de risco e a conformidade).
+- Os riscos de uso são tratados por **[governança](../../glossario/#governança)** e política, tema do domínio 5 (como a gestão de risco e a [conformidade](../../glossario/#compliance-conformidade)).
 - A perda de dados se liga à [classificação e proteção de dados](../../fundamentos/cia/) e ao [DLP](../../glossario/#dlp).
 - O *deepfake* e a alucinação alimentam a [engenharia social](../ataques-engenharia-social/).
 - Volte aos [ataques ao modelo](../ia-ataques-ao-modelo/).

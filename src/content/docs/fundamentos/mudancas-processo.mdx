@@ -34,7 +34,7 @@ Uma boa análise olha o impacto por **cinco ângulos**:
 | **Técnica** | O que muda em sistemas, redes, aplicações e dados? | Uma nova versão do banco exige outra porta no firewall |
 | **Operacional** | Como o trabalho do dia a dia é afetado? | O atendimento fica sem consultar pedidos durante a janela |
 | **Segurança** | Algum controle fica temporariamente enfraquecido? | Desativar um filtro para migrar um servidor |
-| **Conformidade** | Alguma norma ou lei é afetada? | A mudança toca sistemas sujeitos ao [PCI DSS](../../glossario/#hipaa-gdpr-e-pci-dss) |
+| **[Conformidade](../../glossario/#compliance-conformidade)** | Alguma norma ou lei é afetada? | A mudança toca sistemas sujeitos ao [PCI DSS](../../glossario/#hipaa-gdpr-e-pci-dss) |
 | **Financeira** | Quanto custa mudar, parar e falhar? | Custo da janela, da indisponibilidade e do retorno |
 
 Quanto mais interligado é o ambiente, mais importante é **mapear as [dependências](../../glossario/#dependência)** antes de aprovar, para prever o [raio de impacto](../../glossario/#raio-de-impacto): até onde um erro pode se espalhar.
@@ -153,7 +153,7 @@ Por que isso importa para a segurança: procedimentos padronizados reduzem **err
 
 <Caixa tipo="exemplo">
 
-Uma empresa precisa atualizar o servidor de autenticação.
+Uma empresa precisa atualizar o servidor de [autenticação](../../glossario/#autenticação).
 
 1. **Análise de impacto:** todos os sistemas que dependem desse servidor ficarão sem login durante a atualização.
 2. **Teste:** a atualização foi aplicada em um servidor idêntico de homologação, sem falhas.

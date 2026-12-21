@@ -62,7 +62,7 @@ Criar, alterar e desativar contas em todos os sistemas de que o empregado precis
 | **Mudança de função** | Ajusta as permissões e **remove o que deixou de ser necessário**, evitando o *[privilege creep](../../glossario/#privilege-creep)* |
 | **Desligamento** | Desativa todas as contas, idealmente no mesmo dia |
 
-Ferramentas de **[IGA](../../glossario/#scim-e-iga)** (governança e administração de identidades, como SailPoint, Saviynt e Microsoft Entra ID Governance) executam o trabalho, e o **SCIM** é o protocolo moderno com que o [provedor de identidade](../../glossario/#provedor-de-identidade-idp) empurra as mudanças para os aplicativos, sem integração sob medida para cada um. Detalhes do ciclo em [provisionamento e contas](../iam-provisionamento-contas/); revisões periódicas de acesso em [modelos de acesso e revisão](../iam-modelos-acesso-revisao/).
+Ferramentas de **[IGA](../../glossario/#scim-e-iga)** ([governança](../../glossario/#governança) e administração de identidades, como SailPoint, Saviynt e Microsoft Entra ID Governance) executam o trabalho, e o **SCIM** é o protocolo moderno com que o [provedor de identidade](../../glossario/#provedor-de-identidade-idp) empurra as mudanças para os aplicativos, sem integração sob medida para cada um. Detalhes do ciclo em [provisionamento e contas](../iam-provisionamento-contas/); revisões periódicas de acesso em [modelos de acesso e revisão](../iam-modelos-acesso-revisao/).
 
 ### Provisionamento de recursos
 
@@ -72,12 +72,12 @@ Cuidados de segurança: segredos em um **gerenciador de segredos** (nunca no arq
 
 ### Gerenciamento do estado desejado
 
-Declara-se **como o sistema deve estar** (o *estado desejado*) e a ferramenta o impõe continuamente. Quando o estado real se afasta do desejado, ocorre a **[deriva de configuração](../../glossario/#deriva-de-configuração-drift)** (*configuration drift*), por mudança manual, atualização que falhou ou atacante. Se alguém desativa o antivírus, a próxima execução da ferramenta o reativa.
+Declara-se **como o sistema deve estar** (o *estado desejado*) e a ferramenta o impõe continuamente. Quando o estado real se afasta do desejado, ocorre a **[deriva de configuração](../../glossario/#deriva-de-configuração-drift)** (*configuration drift*), por mudança manual, atualização que falhou ou [atacante](../../glossario/#atacante). Se alguém desativa o antivírus, a próxima execução da ferramenta o reativa.
 
 | Ferramenta | Característica |
 |---|---|
 | **Ansible** | Sem agente; *playbooks* em YAML; conecta por SSH ou WinRM |
-| **Puppet** | Cliente-servidor: agentes buscam um catálogo no servidor; comum em grandes empresas, com relatórios de conformidade |
+| **Puppet** | Cliente-servidor: agentes buscam um catálogo no servidor; comum em grandes empresas, com relatórios de [conformidade](../../glossario/#compliance-conformidade) |
 | **Chef** | Linguagem baseada em Ruby; *recipes* agrupadas em *cookbooks* |
 | **Terraform** | IaC que **cria os recursos de nuvem**; mesma filosofia declarativa |
 
@@ -85,11 +85,11 @@ Como lembrar: **Ansible, Puppet e Chef configuram por dentro dos servidores**; *
 
 ### Detecção de anomalias
 
-Identificar **desvios do comportamento normal** (o [*baseline*](../../glossario/#baseline)): viagem impossível, exfiltração incomum, movimento lateral, escalada de privilégio.
+Identificar **desvios do comportamento normal** (o [*baseline*](../../glossario/#baseline)): viagem impossível, exfiltração incomum, movimento lateral, [escalada de privilégio](../../glossario/#escalada-de-privilégios).
 
 - **Baseada em regras:** o analista escreve o que é anômalo. É precisa e auditável, mas só pega o que alguém previu e pede ajuste constante.
 - **Aprendizado de máquina:** o sistema aprende o normal pelo histórico e sinaliza o que destoa. Acha padrões difíceis de descrever em regra.
-- **[UEBA](../../glossario/#ueba)** (*User and Entity Behavior Analytics*) mantém perfis de comportamento de usuários e dispositivos, pontua o [risco](../../glossario/#risco) e pode agir (exigir nova autenticação, desativar a conta).
+- **[UEBA](../../glossario/#ueba)** (*User and Entity Behavior Analytics*) mantém perfis de comportamento de usuários e dispositivos, pontua o [risco](../../glossario/#risco) e pode agir (exigir nova [autenticação](../../glossario/#autenticação), desativar a conta).
 
 Os dois enfoques se complementam. Cuidado com o equilíbrio entre **falsos positivos e negativos** e com a qualidade do *baseline*: um modelo treinado em ambiente já comprometido trata o ataque como normal. Ver [alertas e ajuste](../monitoramento-atividades/).
 
@@ -100,7 +100,7 @@ Todo alerta e todo *phishing* reportado vira um **chamado** (*ticket*) em sistem
 | Ação | O que faz |
 |---|---|
 | **Criar** | Abre o chamado no ato do evento, com usuário, *host*, indicadores, horário e link do alerta |
-| **Priorizar** | Atribui severidade por regras ou aprendizado: malware em controlador de domínio passa à frente do de um quiosque |
+| **Priorizar** | Atribui severidade por regras ou aprendizado: [malware](../../glossario/#malware) em controlador de domínio passa à frente do de um quiosque |
 | **Atribuir** | Encaminha à equipe certa por categoria, severidade e escala de plantão, equilibrando a carga |
 | **Resolver** | Fecha o rotineiro (bloqueio de conta que se desfaz, falso positivo confirmado) |
 
@@ -191,7 +191,7 @@ A IA pode **alucinar**, errar a classificação ou ser enganada por entradas adv
 
 ## 8. Como isso se liga ao resto
 
-- A automação **consome** o que o [monitoramento](../monitoramento-ferramentas-protocolos/) produz e **executa** os *playbooks* da resposta a incidentes (objetivo 4.7, ainda sem página).
+- A automação **consome** o que o [monitoramento](../monitoramento-ferramentas-protocolos/) produz e **executa** os *playbooks* da [resposta a incidentes](../../glossario/#resposta-a-incidentes) (objetivo 4.7, ainda sem página).
 - O provisionamento automático depende dos [modelos de acesso](../iam-modelos-acesso-revisao/); o estado desejado reforça o [hardening](../controles-acesso-hardening-sandbox/).
 - Toda automação tem de respeitar o [gerenciamento de mudanças](../../fundamentos/mudancas-processo/): fluxo novo é mudança.
 

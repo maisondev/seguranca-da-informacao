@@ -15,12 +15,12 @@ import QuizLink from '../../../components/QuizLink.astro';
 
 ## 1. IoT (Internet das Coisas)
 
-IoT é o nome genérico para dispositivos conectados que **não são computadores tradicionais**. São alvos atraentes porque são **baratos**, raramente atualizados, quase sem monitoramento e muitas vezes saem com **credenciais padrão**.
+IoT é o nome genérico para dispositivos conectados que **não são computadores tradicionais**. São alvos atraentes porque são **baratos**, raramente atualizados, quase sem monitoramento e muitas vezes saem com **[credenciais](../../glossario/#credencial) padrão**.
 
 | Vetor | O que acontece | Caso conhecido | Controle |
 |---|---|---|---|
-| **Câmeras** | Milhões de câmeras IP e gravadores com usuário e senha de fábrica | A botnet **Mirai** (2016) usou câmeras com senha padrão para um ataque [DDoS](../../glossario/#ddos) enorme | Trocar as credenciais; atualizar o firmware |
-| **Sensores** | Falam em protocolos simples (como MQTT e CoAP), muitas vezes sem autenticação nem [criptografia](../../glossario/#criptografia) | Leitura ou falsificação de dados e salto para sistemas sensíveis | Segmentar; usar autenticação e criptografia onde existir |
+| **Câmeras** | Milhões de câmeras IP e gravadores com usuário e senha de fábrica | A [botnet](../../glossario/#botnet) **Mirai** (2016) usou câmeras com senha padrão para um ataque [DDoS](../../glossario/#ddos) enorme | Trocar as credenciais; atualizar o firmware |
+| **Sensores** | Falam em protocolos simples (como MQTT e CoAP), muitas vezes sem [autenticação](../../glossario/#autenticação) nem [criptografia](../../glossario/#criptografia) | Leitura ou falsificação de dados e salto para sistemas sensíveis | Segmentar; usar autenticação e criptografia onde existir |
 | **Impressoras** | Guardam trabalhos em cache, credenciais de "digitalizar para e-mail ou pasta" e têm pilha de rede completa | Muitas ficam acessíveis pela internet | Atualizar, restringir acesso e desligar serviços sem uso |
 
 Um IoT comprometido serve de **ponto de apoio persistente** e de ponto de partida para DDoS, espionagem e coleta de credenciais.
@@ -62,7 +62,7 @@ Todo sistema fica dentro de um prédio, atrás de controles físicos. Uma invas�
 | **Vestíbulo de acesso** (antiga *mantrap*) | Estrutura de duas portas que trava a primeira antes de abrir a segunda, contra o *[tailgating](../../glossario/#tailgating)*. Pode ser burlado por porta lateral ou [engenharia social](../../glossario/#engenharia-social) | Sensores que detectam uma segunda pessoa e ferragens reforçadas |
 | **Cartões de acesso** | Cartões de proximidade antigos são **clonados** em segundos; leitores de longe leem o crachá | Cartões resistentes à clonagem, **cartão + PIN ou [biometria](../../glossario/#biometria)** e revogação imediata de crachás perdidos |
 
-***Tailgating*** é seguir uma pessoa autorizada por uma porta controlada. Uma defesa ampla combina camadas (perímetro, trancas, câmeras, separação de áreas públicas e restritas, escolta de visitantes) com **[controle de acesso](../../glossario/#controle-de-acesso) à rede em cada tomada**, para que um notebook plugado por um invasor não entre automaticamente na rede.
+***Tailgating*** é seguir uma pessoa autorizada por uma porta controlada. Uma defesa ampla combina camadas (perímetro, trancas, câmeras, separação de áreas públicas e restritas, escolta de visitantes) com **[controle de acesso](../../glossario/#controle-de-acesso) à rede em cada tomada**, para que um notebook plugado por um [invasor](../../glossario/#atacante) não entre automaticamente na rede.
 
 ## 4. Sinal
 

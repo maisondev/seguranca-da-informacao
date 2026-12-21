@@ -21,7 +21,7 @@ Durante décadas, a segurança foi pensada como um **castelo com fosso**: forte 
 Esse modelo quebrou por três motivos:
 
 - **Trabalho remoto e nuvem:** os dados e as pessoas estão fora do "castelo".
-- **Invasores que já estão dentro:** ao tomar uma conta ou uma máquina, o atacante passa a ser tratado como confiável e faz [movimentação lateral](../../glossario/#movimentação-lateral).
+- **[Invasores](../../glossario/#atacante) que já estão dentro:** ao tomar uma conta ou uma máquina, o atacante passa a ser tratado como confiável e faz [movimentação lateral](../../glossario/#movimentação-lateral).
 - **[Ameaças](../../glossario/#ameaça) internas:** quem já está dentro pode abusar do acesso.
 
 ## 2. De onde vem o termo
@@ -44,7 +44,7 @@ Uma **festa em um prédio**. No modelo de perímetro, o porteiro confere o convi
 
 - **Assumir violação** (*assume breach*): projete como se o invasor já estivesse dentro.
 - **Verificação contínua:** autenticar e autorizar **a cada acesso**, não só no login.
-- **Menor privilégio:** acesso mínimo, pelo menor tempo.
+- **[Menor privilégio](../../glossario/#menor-privilégio):** acesso mínimo, pelo menor tempo.
 - **Microssegmentação:** dividir a rede em zonas pequenas para conter a [movimentação lateral](../../glossario/#movimentação-lateral).
 - **Contexto:** a decisão considera quem é o usuário, a saúde do dispositivo, o local e o comportamento.
 
@@ -63,7 +63,7 @@ Materiais de preparação para a V8 destacam quatro princípios que dão forma a
 |---|---|---|
 | **Identidade adaptativa** | A decisão pesa **vários sinais** a cada acesso, e não só a senha | Saúde do equipamento, local, horário, comportamento e sensibilidade do recurso |
 | **Redução do escopo da ameaça** | Limitar o quanto um invasor consegue se mover | Microssegmentação, isolamento de cargas de trabalho, permissões estreitas |
-| **Acesso orientado por políticas** | Um motor de políticas avalia **regras em tempo real** para cada pedido | Permitir, negar ou exigir nova autenticação |
+| **Acesso orientado por políticas** | Um motor de políticas avalia **regras em tempo real** para cada pedido | Permitir, negar ou exigir nova [autenticação](../../glossario/#autenticação) |
 | **Zonas seguras** | Áreas isoladas e muito controladas para os dados mais sensíveis | Segmento da rede que guarda dados de clientes, com autenticação mais rígida |
 
 O modelo é formalizado na **NIST SP 800-207** e no **Modelo de Maturidade de Zero Trust da CISA**. Nos Estados Unidos, a Ordem Executiva 14028 (2021) passou a exigir que as agências federais avancem para esse modelo.

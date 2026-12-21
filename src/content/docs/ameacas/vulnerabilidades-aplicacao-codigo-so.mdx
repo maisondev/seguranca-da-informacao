@@ -22,7 +22,7 @@ São fraquezas em **como a aplicação processa dados, lida com operações simu
 
 ### Condição de corrida
 
-Ocorre quando o resultado de uma operação **depende da ordem ou do momento exato** dos eventos. O atacante explora a **janela** entre o momento em que o recurso é **verificado** e o momento em que é **usado**.
+Ocorre quando o resultado de uma operação **depende da ordem ou do momento exato** dos eventos. O [atacante](../../glossario/#atacante) explora a **janela** entre o momento em que o recurso é **verificado** e o momento em que é **usado**.
 
 | Sigla | Em português | O que é | Exemplo |
 |---|---|---|---|
@@ -39,7 +39,7 @@ Prevenção: **sincronização** (*mutex*, semáforos, operações atômicas) qu
 
 ### Atualização maliciosa
 
-O atacante compromete o **canal legítimo de atualização** e entrega o malware a **todos** que instalam a atualização, abusando da confiança que o usuário tem nesse mecanismo. É o ataque à [cadeia de suprimentos](../vetores-cadeia-midia-humano/) em forma de atualização. O caso de referência é o **SolarWinds Orion** (a porta dos fundos *Sunburst*, divulgado em dezembro de 2020).
+O atacante compromete o **canal legítimo de atualização** e entrega o [malware](../../glossario/#malware) a **todos** que instalam a atualização, abusando da confiança que o usuário tem nesse mecanismo. É o ataque à [cadeia de suprimentos](../vetores-cadeia-midia-humano/) em forma de atualização. O caso de referência é o **SolarWinds Orion** (a porta dos fundos *Sunburst*, divulgado em dezembro de 2020).
 
 Defesas: **verificar a [assinatura digital](../../glossario/#assinatura-digital)** de toda atualização, acompanhar o **[SBOM](../../glossario/#sbom)**, usar [EDR](../../glossario/#edr) para observar comportamento estranho depois da atualização e **testar em ambiente de homologação** antes de produção. A assinatura digital está em [assinatura digital](../../fundamentos/cripto-assinatura-digital/).
 
@@ -49,10 +49,10 @@ São falhas **no código-fonte escrito pelos desenvolvedores**. **Não se corrig
 
 ### Segredos fixos no código (*hardcoded secrets*)
 
-É qualquer credencial escrita **direto no código**: senhas, chaves de API, chaves de [criptografia](../../glossario/#criptografia), [tokens](../../glossario/#token) [OAuth](../../glossario/#oauth-oidc-e-ldap), *strings* de conexão, certificados, chaves SSH. O desenvolvedor costuma colocá-las em testes e esquecê-las antes do *commit*.
+É qualquer [credencial](../../glossario/#credencial) escrita **direto no código**: senhas, chaves de API, chaves de [criptografia](../../glossario/#criptografia), [tokens](../../glossario/#token) [OAuth](../../glossario/#oauth-oidc-e-ldap), *strings* de conexão, certificados, chaves SSH. O desenvolvedor costuma colocá-las em testes e esquecê-las antes do *commit*.
 
 - Quem acessa o código lê o segredo; em repositório público, **a internet inteira**.
-- **Mitigação:** gerenciador de segredos (HashiCorp Vault, AWS Secrets Manager, Azure Key Vault), consultado **em tempo de execução**, mais **varredura de segredos** antes do *commit* e na integração contínua.
+- **[Mitigação](../../glossario/#mitigação):** gerenciador de segredos (HashiCorp Vault, AWS Secrets Manager, Azure Key Vault), consultado **em tempo de execução**, mais **varredura de segredos** antes do *commit* e na integração contínua.
 - **Segredo encontrado no código = comprometido**: rotacione na hora.
 
 ### Tratamento inseguro de exceções
@@ -82,7 +82,7 @@ O sistema operacional e o *hypervisor* ficam **na base de tudo**, então uma fal
 | Tipo | O que é | Exemplo |
 |---|---|---|
 | **Falha de kernel** | Erro no núcleo do SO. O kernel roda com o maior privilégio, então executar código ali domina o sistema | PrintNightmare (2021), a falha pwnkit no Linux (2022) |
-| **Caminho de escalada de privilégio** | Sequência para ir de uma conta comum a administrador, SYSTEM ou root, muitas vezes combinando falha do SO com configuração incorreta | Usuário comum que vira administrador |
+| **Caminho de [escalada de privilégio](../../glossario/#escalada-de-privilégios)** | Sequência para ir de uma conta comum a administrador, SYSTEM ou root, muitas vezes combinando falha do SO com configuração incorreta | Usuário comum que vira administrador |
 
 ### Virtualização
 
@@ -103,7 +103,7 @@ Falha de software ou hardware **desconhecida do fabricante**, **sem correção**
 | Uso do termo | Significa |
 |---|---|
 | **Vulnerabilidade de dia zero** | A falha em si |
-| **Exploit de dia zero** | O código ou a técnica que a aproveita |
+| **[Exploit](../../glossario/#exploit) de dia zero** | O código ou a técnica que a aproveita |
 | **Ataque de dia zero** | O [incidente](../../glossario/#incidente) real em que o exploit é usado contra um alvo |
 
 Por que é tão perigoso:
@@ -114,7 +114,7 @@ Por que é tão perigoso:
 
 Dias zero são **caros** de desenvolver, então costumam ser reservados a **alvos de alto valor**. Os grandes compradores são [Estados](../atores-de-ameaca/), grupos avançados de ransomware e fornecedores comerciais de espionagem. Casos conhecidos: **Log4Shell** (dezembro de 2021, [CVSS](../../glossario/#cvss) 10, no Apache Log4j) e falhas exploradas em equipamentos de borda.
 
-Como **não dá para corrigir**, a defesa depende de camadas e de comportamento: [defesa em profundidade](../../fundamentos/defesa-em-profundidade/), EDR e NDR, análise comportamental, lista de permissão, menor privilégio, [segmentação](../../glossario/#segmentação-de-rede) e inteligência de [ameaças](../../glossario/#ameaça).
+Como **não dá para corrigir**, a defesa depende de camadas e de comportamento: [defesa em profundidade](../../fundamentos/defesa-em-profundidade/), EDR e NDR, análise comportamental, lista de permissão, [menor privilégio](../../glossario/#menor-privilégio), [segmentação](../../glossario/#segmentação-de-rede) e inteligência de [ameaças](../../glossario/#ameaça).
 
 ## 5. Pegadinhas
 

@@ -26,12 +26,12 @@ import DiagramaEstadosDados from '../../../components/DiagramaEstadosDados.astro
 
 ### Pela categoria regulada
 
-Cada categoria carrega exigências legais e se liga a normas específicas. Veja a conformidade em [ciclo de vida e conformidade](../dados-ciclo-vida-conformidade/).
+Cada categoria carrega exigências legais e se liga a normas específicas. Veja a [conformidade](../../glossario/#compliance-conformidade) em [ciclo de vida e conformidade](../dados-ciclo-vida-conformidade/).
 
 | Categoria | O que é | Norma típica |
 |---|---|---|
 | **Dados de saúde** (PHI) | Condição médica, tratamentos, receitas, cobrança e seguro, ligados a uma pessoa | [HIPAA](../../glossario/#hipaa-gdpr-e-pci-dss) (EUA) |
-| **Informações pessoais** (PII) | Qualquer dado que **identifique uma pessoa**, isolado ou combinado (nome, documentos, [biometria](../../glossario/#biometria), endereço IP) | GDPR (UE), **[LGPD](../../glossario/#lgpd)** (Brasil) |
+| **Informações pessoais** ([PII](../../glossario/#dados-pessoais-e-pii)) | Qualquer dado que **identifique uma pessoa**, isolado ou combinado (nome, documentos, [biometria](../../glossario/#biometria), endereço IP) | GDPR (UE), **[LGPD](../../glossario/#lgpd)** (Brasil) |
 | **Dados financeiros** | Cartões, contas, informações de instituições financeiras | PCI DSS, GLBA |
 | **Dados de crianças e menores** | Informações de menores | COPPA (EUA, menores de 13 anos); LGPD, art. 14 |
 | **Propriedade intelectual** | Patentes, marcas, direitos autorais, segredos comerciais, código-fonte | Leis de propriedade intelectual e contratos |
@@ -39,17 +39,17 @@ Cada categoria carrega exigências legais e se liga a normas específicas. Veja 
 
 ## 2. Estados dos dados
 
-A [Figura 1](#fig-estados-dados) resume o conteúdo desta seção: Os três estados dos dados e seus controles principais: em repouso (criptografia de armazenamento), em trânsito (TLS, IPsec, SSH) e em uso (enclaves, computação confidencial).
+A [Figura 1](#fig-estados-dados) resume o conteúdo desta seção: Os três estados dos dados e seus controles principais: em repouso (criptografia de armazenamento), em trânsito ([TLS](../../glossario/#tls-e-https), [IPsec](../../glossario/#ipsec), SSH) e em uso (enclaves, computação confidencial).
 
 <DiagramaEstadosDados />
 
 | Estado | Definição | Principal [ameaça](../../glossario/#ameaça) | Controles |
 |---|---|---|---|
-| **Em repouso** (*at rest*) | Armazenado e parado: arquivos, linhas de banco, [backups](../../glossario/#backup), objetos em nuvem. **Alvo valioso**, pois o atacante tem tempo | Roubo e exfiltração | **Criptografia** (disco completo: BitLocker, FileVault; arquivo ou pasta; banco: coluna, tabela, TDE), [controle de acesso](../../glossario/#controle-de-acesso), monitoramento de [integridade](../../glossario/#integridade), segurança física; chaves em KMS (AWS KMS, Azure Key Vault, Google Cloud KMS) |
+| **Em repouso** (*at rest*) | Armazenado e parado: arquivos, linhas de banco, [backups](../../glossario/#backup), objetos em nuvem. **Alvo valioso**, pois o [atacante](../../glossario/#atacante) tem tempo | Roubo e exfiltração | **Criptografia** (disco completo: BitLocker, FileVault; arquivo ou pasta; banco: coluna, tabela, TDE), [controle de acesso](../../glossario/#controle-de-acesso), monitoramento de [integridade](../../glossario/#integridade), segurança física; chaves em KMS (AWS KMS, Azure Key Vault, Google Cloud KMS) |
 | **Em trânsito** (*in transit*) | Movendo-se pela rede, internet ou USB | Interceptação: *[sniffing](../../glossario/#sniffing)*, [on-path](../../ameacas/ataques-fisicos-e-rede/), sequestro de sessão | **TLS** (HTTPS), **IPsec** ([VPN](../../glossario/#vpn)), **SSH**, **SFTP/FTPS**. Veja [comunicação segura](../comunicacao-acesso-seguro/) |
-| **Em uso** (*in use*) | Sendo **processado** ou mantido na memória. **O mais difícil de proteger**, pois precisa estar legível | Leitura da memória, malware | **Ambientes de execução confiáveis** (Intel SGX, AMD SEV, ARM TrustZone), **computação confidencial** (AWS Nitro Enclaves), **criptografia homomórfica** (opera sobre o dado cifrado; ainda lenta e limitada) |
+| **Em uso** (*in use*) | Sendo **processado** ou mantido na memória. **O mais difícil de proteger**, pois precisa estar legível | Leitura da memória, [malware](../../glossario/#malware) | **Ambientes de execução confiáveis** (Intel SGX, AMD SEV, ARM TrustZone), **computação confidencial** (AWS Nitro Enclaves), **criptografia homomórfica** (opera sobre o dado cifrado; ainda lenta e limitada) |
 
-Nenhum controle de um estado basta. É preciso **defesa em profundidade** nos três, pois uma credencial válida roubada transforma o dado cifrado em repouso em dado em uso, decifrado sob demanda para o atacante.
+Nenhum controle de um estado basta. É preciso **[defesa em profundidade](../../glossario/#defesa-em-profundidade)** nos três, pois uma [credencial](../../glossario/#credencial) válida roubada transforma o dado cifrado em repouso em dado em uso, decifrado sob demanda para o atacante.
 
 ## 3. Classificações
 

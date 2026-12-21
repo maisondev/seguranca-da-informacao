@@ -18,12 +18,12 @@ import DiagramaFederacaoSSO from '../../../components/DiagramaFederacaoSSO.astro
 
 ***Federation*** cria uma relação de **confiança entre dois ou mais domínios de identidade**, de modo que usuários de um acessem recursos de outro **sem conta separada**. Uma organização age como **provedor de identidade (IdP)**; outra, como **provedor de serviço (SP)**, que confia no IdP para atestar o usuário.
 
-***Single sign-on*** é o que o usuário **sente**: autentica-se uma vez (de forma forte) e um **[token de sessão](../../glossario/#token-de-sessão)** é repassado aos aplicativos que confiam nele. O SSO costuma ser construído sobre a federação, mas também existe dentro de um único domínio.
+***Single sign-on*** é o que o usuário **sente**: autentica-se uma vez (de forma forte) e um **[token de sessão](../../glossario/#token-de-sessão)** é repassado aos aplicativos que confiam nele. O [SSO](../../glossario/#saml-e-sso) costuma ser construído sobre a federação, mas também existe dentro de um único domínio.
 
 | Benefício | [Risco](../../glossario/#risco) |
 |---|---|
 | Menos senhas para lembrar | O **IdP vira ponto único de falha** e alvo de alto valor ([incidentes](../../glossario/#incidente) de suporte da Okta em 2022 e 2023) |
-| Ponto central para **[MFA](../../glossario/#mfa)**, acesso condicional e desativação de contas | Exige **autenticação fortíssima no IdP** |
+| Ponto central para **[MFA](../../glossario/#mfa)**, acesso condicional e desativação de contas | Exige **[autenticação](../../glossario/#autenticação) fortíssima no IdP** |
 | Desativar a conta no IdP **revoga o acesso a tudo** de uma vez | |
 
 A [Figura 1](#fig-federacao-sso) resume o conteúdo desta seção: Federação e SSO: o usuário se autentica uma vez no provedor de identidade, que emite uma asserção ou [token](../../glossario/#token) aceita por vários provedores de serviço.
@@ -36,7 +36,7 @@ A [Figura 1](#fig-federacao-sso) resume o conteúdo desta seção: Federação e
 |---|---|---|
 | **SAML** (*Security Assertions Markup Language*) | Padrão **XML** de SSO corporativo: o IdP devolve uma **asserção SAML assinada digitalmente** com a identidade e atributos do usuário | Espinha dorsal do SSO empresarial e da ligação corporativo-nuvem |
 | **LDAP** (*Lightweight Directory Access Protocol*) | Protocolo para **consultar e gerenciar diretórios** (Active Directory, OpenLDAP) que guardam contas, grupos e atributos | Use **LDAPS** (cifrado), não LDAP puro |
-| **OAuth** (*Open Authorization*) | *Framework* de **autorização**: dá a um aplicativo **acesso limitado** a recursos do usuário **sem compartilhar a senha** | Com **OpenID Connect (OIDC)**, camada de **autenticação** sobre o OAuth 2.0 |
+| **OAuth** (*Open Authorization*) | *Framework* de **[autorização](../../glossario/#autorização)**: dá a um aplicativo **acesso limitado** a recursos do usuário **sem compartilhar a senha** | Com **OpenID Connect (OIDC)**, camada de **autenticação** sobre o OAuth 2.0 |
 
 Regra prática: **SAML** domina o SSO tradicional/corporativo; **OAuth 2.0 + OIDC** dominam web moderna, mobile e APIs; **LDAP** é o protocolo do diretório de fundo, onde ficam os dados das contas.
 

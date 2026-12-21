@@ -24,12 +24,12 @@ import DiagramaOrdemVolatilidade from '../../../components/DiagramaOrdemVolatili
 | **Ciclo de resposta** | As sete fases; esta página cobre da 3ª à 7ª | [Preparação e identificação](../incidentes-preparacao-deteccao/) |
 | **Evidência** | Qualquer dado que ajude a provar o que ocorreu (disco, memória, log, e-mail) | Esta página |
 | **[Hash](../../glossario/#hash)** | "Impressão digital" de um arquivo; prova que ele não mudou | [Hash, *salting* e ofuscação](../../fundamentos/cripto-hash-salting-ofuscacao/) |
-| **[Ransomware](../../glossario/#ransomware)** | *Malware* que cifra dados e exige pagamento | [Ataques de *malware*](../../ameacas/ataques-malware/) |
+| **[Ransomware](../../glossario/#ransomware)** | *[Malware](../../glossario/#malware)* que cifra dados e exige pagamento | [Ataques de *malware*](../../ameacas/ataques-malware/) |
 | **[Backup](../../glossario/#backup) e [RTO/RPO](../../glossario/#rto-e-rpo)** | Cópia para restaurar e as metas de tempo e de perda aceitável | [Backups](../../arquitetura/resiliencia-backups/), [métricas](../../arquitetura/resiliencia-metricas/) |
 | **[Segmentação de rede](../../glossario/#segmentação-de-rede)** | Dividir a rede em partes para limitar o alcance de um problema | [Segmentação](../../arquitetura/segmentacao/) |
-| **[Movimentação lateral](../../glossario/#movimentação-lateral)** | O invasor saltando de um sistema a outro | [Ataques físicos e de rede](../../ameacas/ataques-fisicos-e-rede/) |
-| **[LGPD](../../glossario/#lgpd) e [GDPR](../../glossario/#hipaa-gdpr-e-pci-dss)** | Leis de proteção de dados pessoais (Brasil e Europa) | [Ciclo de vida e conformidade de dados](../../arquitetura/dados-ciclo-vida-conformidade/) |
-| **Políticas e retenção legal** | Regras internas e ordens que mandam guardar ou apagar dados | Governança, no domínio 5 (ainda sem página) |
+| **[Movimentação lateral](../../glossario/#movimentação-lateral)** | O [invasor](../../glossario/#atacante) saltando de um sistema a outro | [Ataques físicos e de rede](../../ameacas/ataques-fisicos-e-rede/) |
+| **[LGPD](../../glossario/#lgpd) e [GDPR](../../glossario/#hipaa-gdpr-e-pci-dss)** | Leis de proteção de [dados pessoais](../../glossario/#dados-pessoais-e-pii) (Brasil e Europa) | [Ciclo de vida e conformidade de dados](../../arquitetura/dados-ciclo-vida-conformidade/) |
+| **Políticas e retenção legal** | Regras internas e ordens que mandam guardar ou apagar dados | [Governança](../../glossario/#governança), no domínio 5 (ainda sem página) |
 
 </details>
 
@@ -39,8 +39,8 @@ import DiagramaOrdemVolatilidade from '../../../components/DiagramaOrdemVolatili
 
 | Conceito | O que é | Responde a |
 |---|---|---|
-| **Forense digital** | Coleta, análise e relato de evidências digitais de modo **tecnicamente sólido e defensável** | "O que aconteceu, e podemos provar?" |
-| **Cadeia de custódia** | Registro documentado de **quem** teve a evidência, **quando**, o que fez e como a guardou | "Quem teve a evidência e quando?" |
+| **[Forense digital](../../glossario/#forense-digital)** | Coleta, análise e relato de evidências digitais de modo **tecnicamente sólido e defensável** | "O que aconteceu, e podemos provar?" |
+| **[Cadeia de custódia](../../glossario/#cadeia-de-custódia)** | Registro documentado de **quem** teve a evidência, **quando**, o que fez e como a guardou | "Quem teve a evidência e quando?" |
 | **Preservação** | Garantir que a evidência **não seja alterada, sobrescrita nem destruída**, desde o momento em que o [incidente](../../glossario/#incidente) é *suspeitado* | "Como evitamos que ela mude?" |
 | ***E-discovery*** (descoberta eletrônica) | Identificar, coletar e **produzir informação eletrônica** em resposta a um pedido legal; abrange e-mails, conversas, documentos em nuvem | "Como entregamos isso a um tribunal ou órgão?" |
 
@@ -102,7 +102,7 @@ A contenção é uma **negociação entre a segurança e o negócio**: derrubar 
 |---|---|
 | **Malware** | Remover todas as instâncias; o mais seguro em equipamento muito comprometido é **apagar e reconstruir a partir de uma imagem confiável** |
 | **[Vulnerabilidades](../../glossario/#vulnerabilidade)** | Corrigir a falha explorada, aplicar *[patches](../../glossario/#patch)* mais amplos, endurecer configurações e regras de *firewall* e identidade |
-| **Credenciais** | **Trocar tudo o que o invasor pode ter tocado**: senhas de usuários e de contas de serviço, chaves de API, *tokens*, chaves SSH, certificados. Em invasão profunda do Active Directory, até a conta `krbtgt` é trocada |
+| **[Credenciais](../../glossario/#credencial)** | **Trocar tudo o que o invasor pode ter tocado**: senhas de usuários e de contas de serviço, chaves de API, *tokens*, chaves SSH, certificados. Em invasão profunda do Active Directory, até a conta `krbtgt` é trocada |
 
 **Recuperação** é reconstruir a partir de imagens limpas, restaurar dados de *backups* **anteriores à invasão**, validar a [integridade](../../glossario/#integridade), devolver à produção **com monitoramento reforçado** e confirmar que os processos de negócio funcionam de ponta a ponta. Ela depende da qualidade dos *backups*: os **imutáveis, segmentados e testados** a viabilizam; os que estavam na rede do invasor, ou cifrados pelo mesmo *ransomware*, podem inviabilizá-la.
 
@@ -175,7 +175,7 @@ A reunião de lições aprendidas é **sem culpados**: melhora o sistema, não p
 | *Backups* imutáveis e recuperação | [Backups](../../arquitetura/resiliencia-backups/), [métricas (RTO/RPO)](../../arquitetura/resiliencia-metricas/), [testes de DR e BC](../../arquitetura/resiliencia-testes-dr-bc/) |
 | Resposta automatizada | [Automação e orquestração](../automacao-orquestracao/) |
 | Proteção de dados pessoais e prazos legais | [Ciclo de vida e conformidade de dados](../../arquitetura/dados-ciclo-vida-conformidade/) |
-| Política de resposta a incidentes, retenção legal, privacidade | Governança, no domínio 5 (ainda sem página) |
+| Política de [resposta a incidentes](../../glossario/#resposta-a-incidentes), retenção legal, privacidade | Governança, no domínio 5 (ainda sem página) |
 
 <Caixa tipo="resumo">
 

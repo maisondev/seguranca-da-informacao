@@ -17,7 +17,7 @@ import QuizLink from '../../../components/QuizLink.astro';
 
 ## 1. Vulnerabilidade, exploração e superfície de ataque
 
-Uma [vulnerabilidade](../vulnerabilidades-pontuacao/) é uma **fraqueza**, e a **exploração** (*exploit*) é a técnica que a aproveita. Só se vira violação quando um [ator de ameaça](../atores-de-ameaca/) une as duas. A **[superfície de ataque](../../glossario/#superfície-de-ataque)** é o conjunto de todos os pontos expostos que um atacante pode tentar.
+Uma [vulnerabilidade](../vulnerabilidades-pontuacao/) é uma **fraqueza**, e a **exploração** (*[exploit](../../glossario/#exploit)*) é a técnica que a aproveita. Só se vira violação quando um [ator de ameaça](../atores-de-ameaca/) une as duas. A **[superfície de ataque](../../glossario/#superfície-de-ataque)** é o conjunto de todos os pontos expostos que um [atacante](../../glossario/#atacante) pode tentar.
 
 Pode existir vulnerabilidade em hardware, software, configuração, processos, pessoas ou protocolos. Por isso este objetivo organiza os tipos em **categorias**: reconhecer a categoria prevê a defesa.
 
@@ -31,7 +31,7 @@ São dispositivos e programas que **escaparam do ciclo de vida** de TI: velhos d
 | **Sistema sem correção** (*unpatched*) | Ainda tem suporte, mas as **correções disponíveis não foram aplicadas** | **A correção existe**, só não foi instalada | Organizações atacadas por falhas já corrigidas pelo fabricante |
 | **Sistema obsoleto** | **Substituído por alternativas** mais novas, embora ainda funcione | Costuma não rodar as ferramentas e a [criptografia](../../glossario/#criptografia) atuais | Um [sistema legado](../../glossario/#sistema-legado) que não aceita [EDR](../../glossario/#edr) |
 | **Sistema não gerenciado** | Conectado à rede, mas **fora** da gestão de correções, do [EDR](../../glossario/#edr-xdr-e-antivírus) e da varredura | É invisível para a equipe de segurança | Servidor ligado "temporariamente" que ninguém inventariou |
-| **Dispositivo não autorizado** (*rogue*) | Equipamento físico **ligado à rede sem autorização** | Burla a integração (*onboarding*) normal | Um roteador pessoal plugado em uma tomada |
+| **Dispositivo não autorizado** (*rogue*) | Equipamento físico **ligado à rede sem [autorização](../../glossario/#autorização)** | Burla a integração (*onboarding*) normal | Um roteador pessoal plugado em uma tomada |
 | **TI paralela** (*shadow IT*) | Tecnologia, software ou nuvem **usados sem o conhecimento ou a aprovação** da TI | Escapa de [DLP](../../glossario/#dlp), revisão de acessos e desligamento | Funcionários subindo dados de clientes em um serviço pessoal |
 
 <Caixa tipo="pegadinha">
@@ -49,7 +49,7 @@ Vêm de **como o sistema foi montado**, e não de uma falha no código. Em geral
 | Categoria | O que é | Exemplo clássico |
 |---|---|---|
 | **Portas e serviços** | Toda porta aberta e exposta é uma possível entrada | **[RDP](../../glossario/#rdp-e-vnc)** (porta 3389) aberto para a internet |
-| **Configuração incorreta** (*misconfiguration*) | Qualquer ajuste que não esteja otimizado para segurança | Credenciais padrão, compartilhamentos permissivos, criptografia fraca, privilégios de administrador desnecessários, modo de depuração ligado em produção |
+| **Configuração incorreta** (*misconfiguration*) | Qualquer ajuste que não esteja otimizado para segurança | [Credenciais](../../glossario/#credencial) padrão, compartilhamentos permissivos, criptografia fraca, privilégios de administrador desnecessários, modo de depuração ligado em produção |
 | **Repositórios públicos** | Código em repositório aberto (GitHub, GitLab) em que o desenvolvedor **commita segredos** sem querer | Chaves de API, *strings* de conexão e credenciais de nuvem |
 | **Armazenamento de objetos público** | Contêineres de nuvem (S3, Azure Blob, Google Cloud Storage) **abertos ao público** por engano | Dados de clientes acessíveis a qualquer um |
 

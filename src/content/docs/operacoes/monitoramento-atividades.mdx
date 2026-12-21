@@ -20,8 +20,8 @@ Para detectar o anormal é preciso saber como é o **normal**. Há três categor
 | Categoria | Métricas | O que um desvio pode indicar |
 |---|---|---|
 | **Sistemas** (servidores, estações, VMs, instâncias) | **CPU**, **memória**, **disco**, **processos** | CPU alta e constante: *cryptominer*; disco crescendo ou muita escrita: *[ransomware](../../glossario/#ransomware)*; processo filho inesperado: *software* não autorizado |
-| **Aplicações** | **Tempo de resposta**, **erros**, **transações** | Salto de 200 ms para 5 s; onda de erros HTTP 500 (versão ruim ou atacante testando *[endpoints](../../glossario/#endpoint)*); queda de compras concluídas ([indisponibilidade](../../glossario/#downtime) ou DoS) |
-| **Infraestrutura** | Dispositivos de rede (uso de interface, erros, pacotes perdidos, [disponibilidade](../../glossario/#disponibilidade)), servidores (*uptime*, saúde do hardware), **serviços** (DNS, DHCP, Active Directory, provedores de autenticação) | Falha ou degradação de serviço essencial |
+| **Aplicações** | **Tempo de resposta**, **erros**, **transações** | Salto de 200 ms para 5 s; onda de erros HTTP 500 (versão ruim ou [atacante](../../glossario/#atacante) testando *[endpoints](../../glossario/#endpoint)*); queda de compras concluídas ([indisponibilidade](../../glossario/#downtime) ou DoS) |
+| **Infraestrutura** | Dispositivos de rede (uso de interface, erros, pacotes perdidos, [disponibilidade](../../glossario/#disponibilidade)), servidores (*uptime*, saúde do hardware), **serviços** (DNS, DHCP, Active Directory, provedores de [autenticação](../../glossario/#autenticação)) | Falha ou degradação de serviço essencial |
 
 Combinadas, as três formam o ***baseline***: o registro documentado do comportamento normal. Um controlador de domínio que sai de 20% de CPU no expediente para 90% às 3 h da manhã merece **investigação e alerta**. *Ransomware*, *cryptojacking* e técnicas de *[living off the land](../../glossario/#living-off-the-land-lolbins)* deixam rastro nessas métricas.
 
@@ -33,19 +33,19 @@ Ferramentas comuns: Gerenciador de Tarefas, `top`/`htop`, plataformas **[EDR](..
 
 | Fonte de log | O que revela |
 |---|---|
-| Antivírus e *endpoint* | Malware detectado, bloqueado ou em quarentena |
+| Antivírus e *endpoint* | [Malware](../../glossario/#malware) detectado, bloqueado ou em quarentena |
 | **[DLP](../../glossario/#dlp)** | Tentativas de enviar dado sensível para fora ([risco](../../glossario/#risco) interno, exfiltração) |
 | *Scanner* de [vulnerabilidades](../../glossario/#vulnerabilidade) | Quais sistemas têm quais falhas, ao longo do tempo |
 | **Orquestração** ([SOAR](../../glossario/#soar)) | Ações automáticas e execução de *playbooks* |
 | Sistema operacional | *Logins*, elevação de privilégio, mudanças de serviço e arquivo |
 | ***[Firewall](../../glossario/#firewall)*** | Tráfego permitido e negado: varreduras e comando e controle |
 | **[IDS](../../glossario/#ids-e-ips)/IPS** | Alertas por assinatura e comportamento |
-| ***Proxy* web** | Sites visitados e arquivos baixados (cliques em *[phishing](../../glossario/#phishing)*) |
-| [Provedor de identidade](../../glossario/#provedor-de-identidade-idp) | Quem entrou, de onde, com sucesso ou não (*credential stuffing*, viagem impossível) |
+| ***[Proxy](../../glossario/#proxy-e-proxy-reverso)* web** | Sites visitados e arquivos baixados (cliques em *[phishing](../../glossario/#phishing)*) |
+| [Provedor de identidade](../../glossario/#provedor-de-identidade-idp) | Quem entrou, de onde, com sucesso ou não (*[credential stuffing](../../glossario/#credential-stuffing)*, viagem impossível) |
 | **Nuvem** | Cada chamada de API e mudança de recurso (CloudTrail, *Activity Logs*) |
 | Aplicações de negócio | ERP, CRM, prontuários e sistemas próprios |
 
-***Archiving*** é o **armazenamento de longo prazo**, depois que o log sai da camada "quente" de busca do [SIEM](../../glossario/#siem), por três razões: **conformidade**, **forense** e **investigações**.
+***Archiving*** é o **armazenamento de longo prazo**, depois que o log sai da camada "quente" de busca do [SIEM](../../glossario/#siem), por três razões: **[conformidade](../../glossario/#compliance-conformidade)**, **forense** e **investigações**.
 
 - **Conformidade:** o [PCI DSS](../../glossario/#hipaa-gdpr-e-pci-dss) 4.0 exige ao menos **12 meses** de retenção, com os **3 últimos meses** imediatamente disponíveis; a HIPAA exige, na prática, **6 anos** para certos registros.
 - **Forense:** invasões levam semanas ou meses para ser descobertas. Guardar só 30 dias torna impossível reconstruir um ataque iniciado seis meses antes.
@@ -90,7 +90,7 @@ A **varredura** (de vulnerabilidades e de conformidade) é fonte contínua de da
 ## 5. Como isso se liga ao resto
 
 - A coleta e a correlação dependem do [SIEM](../monitoramento-ferramentas-protocolos/); a detecção vem de [IDS/IPS e engano](../controles-ids-firewall-filtro/).
-- Os logs sustentam a [investigação](../../glossario/) e a resposta a incidentes (objetivos 4.7 e 4.8).
+- Os logs sustentam a [investigação](../../glossario/) e a [resposta a incidentes](../../glossario/#resposta-a-incidentes) (objetivos 4.7 e 4.8).
 
 <Caixa tipo="resumo">
 

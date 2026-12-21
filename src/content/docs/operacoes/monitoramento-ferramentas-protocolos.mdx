@@ -29,7 +29,7 @@ Um SOC moderno costuma rodar **SIEM + [SOAR](../../glossario/#soar) + [XDR](../.
 | Plataforma | Observação |
 |---|---|
 | **Splunk** | Líder em SIEM e análise de grandes dados; linguagem própria de busca (SPL); adquirida pela Cisco em 2024 |
-| **IBM QRadar** | Forte correlação e relatórios de conformidade ([HIPAA](../../glossario/#hipaa-gdpr-e-pci-dss), SOX, PCI DSS) |
+| **IBM QRadar** | Forte correlação e relatórios de [conformidade](../../glossario/#compliance-conformidade) ([HIPAA](../../glossario/#hipaa-gdpr-e-pci-dss), SOX, PCI DSS) |
 | **ArcSight** | Veterana, hoje da OpenText |
 | **Elastic Security** | Pilha ELK (Elasticsearch, Logstash, Kibana); opção aberta e comercial |
 | Nuvem | Microsoft Sentinel, Google Security Operations, CrowdStrike Falcon Next-Gen SIEM, Cortex XSIAM |
@@ -45,8 +45,8 @@ A [Figura 1](#fig-pipeline-siem) resume o conteúdo desta seção: Pipeline de u
 | Protocolo | Para quê | Pontos de prova |
 |---|---|---|
 | **NetFlow** (Cisco) | **Metadados de fluxo**: IP e porta de origem/destino, protocolo, pacotes, bytes e horários, **sem o conteúdo** (como um extrato de ligações) | Acha exfiltração, *beaconing* de comando e controle e movimento lateral. **IPFIX** é a versão padronizada; **sFlow** é variante por amostragem |
-| **SNMP** | Monitorar e gerenciar roteadores, *switches*, *[firewalls](../../glossario/#firewall)*, APs e impressoras: a estação **consulta** (*polling*) e o dispositivo envia ***traps*** | v1 e v2c trafegam **em texto claro** (*community strings*); use **SNMPv3** (autenticação e cifragem) |
-| **Syslog** | Enviar mensagens de log a um coletor central (facilidade, severidade 0 a 7, hora, *host*, mensagem); RFC 5424 | Enviar por canal seguro (TLS) para evitar adulteração |
+| **SNMP** | Monitorar e gerenciar roteadores, *switches*, *[firewalls](../../glossario/#firewall)*, APs e impressoras: a estação **consulta** (*polling*) e o dispositivo envia ***traps*** | v1 e v2c trafegam **em texto claro** (*community strings*); use **SNMPv3** ([autenticação](../../glossario/#autenticação) e cifragem) |
+| **Syslog** | Enviar mensagens de log a um coletor central (facilidade, severidade 0 a 7, hora, *host*, mensagem); RFC 5424 | Enviar por canal seguro ([TLS](../../glossario/#tls-e-https)) para evitar adulteração |
 | **SCAP** | Conjunto de padrões abertos do **NIST** para automatizar **gestão de [vulnerabilidades](../../glossario/#vulnerabilidade), avaliação de configuração e conformidade** | Formatos OVAL, XCCDF e ARF; enumerações [CVE](../../glossario/#cve), CPE e CCE; roda *benchmarks* CIS e **STIGs** |
 
 ### Severidades do syslog
@@ -95,7 +95,7 @@ Configura o *switch* para **copiar** o tráfego de portas ou [VLANs](../../gloss
 Cuidados:
 
 - **Largura de banda:** o destino precisa suportar a soma das origens (espelhar oito portas de 1 Gb para uma de 1 Gb perde tráfego no pico).
-- **[Criptografia](../../glossario/#criptografia):** a cópia traz o TLS cifrado; sem decifrar (proxy com inspeção TLS) a ferramenta não vê o conteúdo.
+- **[Criptografia](../../glossario/#criptografia):** a cópia traz o TLS cifrado; sem decifrar ([proxy](../../glossario/#proxy-e-proxy-reverso) com inspeção TLS) a ferramenta não vê o conteúdo.
 - ***Tap* × SPAN:** o ***network tap*** é *hardware* dedicado em linha, com **maior fidelidade** e sem perda de pacotes (alto volume); a SPAN é mais comum e flexível, pois só exige configuração.
 - **[Segmentação](../../glossario/#segmentação-de-rede):** o destino deve ficar numa **rede de monitoramento isolada**.
 

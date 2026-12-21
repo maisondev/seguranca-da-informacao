@@ -56,9 +56,9 @@ Os modelos de serviço dizem **o que** você recebe. Os de implantação dizem *
 | **Pública** | Muitos clientes (*tenants*) compartilham a infraestrutura de um provedor | Baixo custo, grande escalabilidade, pague pelo uso | **Multilocação**: ataques por canal lateral, "vizinho barulhento", falhas do provedor | "pague pelo uso", "clientes não relacionados" |
 | **Privada** | **Uma única organização**, hospedada internamente ou por terceiros, sem hardware compartilhado | Máximo controle e personalização (bancos, defesa, saúde) | Custo total de hardware, licenças e equipe | "uma organização", "controle total" |
 | **Híbrida** | **Privada ou local + uma ou mais nuvens públicas**, conectadas, com carga migrando entre elas | Dados sensíveis ficam no privado; cargas elásticas vão para o público | **Complexidade**: proteger dois ambientes e a conexão entre eles | "misturar local com nuvem" |
-| **Comunitária** | **Várias organizações** com requisitos parecidos (mesmo setor ou mesma norma) | Divide custos e atende à mesma conformidade | Exige **governança forte**: cada membro afeta a segurança de todos | "organizações com a mesma conformidade" |
+| **Comunitária** | **Várias organizações** com requisitos parecidos (mesmo setor ou mesma norma) | Divide custos e atende à mesma [conformidade](../../glossario/#compliance-conformidade) | Exige **[governança](../../glossario/#governança) forte**: cada membro afeta a segurança de todos | "organizações com a mesma conformidade" |
 
-Ferramentas associadas à nuvem privada: VMware vSphere, OpenStack e Azure Stack Hub.
+Ferramentas associadas à [nuvem privada](../../glossario/#nuvem-pública-privada-e-híbrida): VMware vSphere, OpenStack e Azure Stack Hub.
 
 <Caixa tipo="analogia">
 
@@ -68,7 +68,7 @@ A **pública** é um **prédio de apartamentos**: muitos moradores, custos divid
 
 ## 4. Multicloud e on-premises
 
-- **[Multicloud](../../glossario/#multicloud):** usar **dois ou mais provedores** de propósito, como produção na AWS e recuperação de desastres no Azure. Dá **resiliência** contra a falha de um provedor e evita a **[dependência](../../glossario/#dependência) de um fornecedor** (*vendor lock-in*), mas **aumenta a complexidade**: cada plataforma tem controles e sistemas de identidade próprios.
+- **[Multicloud](../../glossario/#multicloud):** usar **dois ou mais provedores** de propósito, como produção na AWS e recuperação de desastres no Azure. Dá **[resiliência](../../glossario/#resiliência)** contra a falha de um provedor e evita a **[dependência](../../glossario/#dependência) de um fornecedor** (*vendor lock-in*), mas **aumenta a complexidade**: cada plataforma tem controles e sistemas de identidade próprios.
 - **On-premises (local):** você é dono e opera o hardware, em seu prédio ou *data center*. Dá **controle total** (às vezes exigido por regulação ou [soberania](../../glossario/#soberania-de-dados)), mas exige **alto investimento inicial**, escala devagar e deixa **toda a pilha** sob sua responsabilidade.
 
 <Caixa tipo="analogia">

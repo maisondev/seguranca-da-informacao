@@ -16,7 +16,7 @@ import DiagramaCadeiaCertificados from '../../../components/DiagramaCadeiaCertif
 
 ## 1. O problema que a PKI resolve
 
-A [criptografia assimétrica](../cripto-fundamentos/) funciona com chaves públicas. Mas, ao receber uma chave pública, como saber **de quem ela é**? Sem resposta, um atacante poderia se passar pelo seu banco.
+A [criptografia assimétrica](../cripto-fundamentos/) funciona com chaves públicas. Mas, ao receber uma chave pública, como saber **de quem ela é**? Sem resposta, um [atacante](../../glossario/#atacante) poderia se passar pelo seu banco.
 
 <Caixa tipo="analogia">
 
@@ -81,7 +81,7 @@ Os certificados seguem o padrão **X.509**. Campos principais:
 | **Curinga** (*wildcard*) | `*.exemplo.com.br` cobre **todos os subdomínios** | Uma chave comprometida expõe **todos** os subdomínios |
 | **SAN** | Vários nomes em um só certificado | Gestão mais complexa |
 | **Assinatura de código** | Assina software para provar origem e integridade | Chave deve ser muito protegida |
-| **De cliente / de servidor** | Autentica usuário / autentica servidor no TLS | — |
+| **De cliente / de servidor** | Autentica usuário / autentica servidor no [TLS](../../glossario/#tls-e-https) | — |
 
 Níveis de validação dos certificados de AC pública:
 

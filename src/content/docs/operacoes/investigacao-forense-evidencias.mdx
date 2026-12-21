@@ -22,8 +22,8 @@ import DiagramaImagemForense from '../../../components/DiagramaImagemForense.ast
 | **[Hash](../../glossario/#hash)** | Resumo de tamanho fixo de um dado; muda por completo se um único bit mudar | [Hash, *salting* e ofuscação](../../fundamentos/cripto-hash-salting-ofuscacao/) |
 | **Assinatura digital** | Hash cifrado com a [chave privada](../../glossario/#chave-pública-e-chave-privada) de quem assina | [Assinatura digital](../../fundamentos/cripto-assinatura-digital/) |
 | **Chave pública e privada** | O par de chaves da [criptografia assimétrica](../../glossario/#criptografia-simétrica-e-assimétrica) | [Algoritmos e tamanho de chave](../../fundamentos/cripto-algoritmos-chaves/) |
-| **Não repúdio** | Impedir que o autor negue o ato | [Não repúdio](../../fundamentos/nao-repudio/) |
-| **Cadeia de custódia, preservação e ordem de volatilidade** | Quem guardou a evidência, como ela foi mantida e o que coletar primeiro | [Investigação e contenção](../incidentes-contencao-recuperacao-pos/) |
+| **[Não repúdio](../../glossario/#não-repúdio)** | Impedir que o autor negue o ato | [Não repúdio](../../fundamentos/nao-repudio/) |
+| **[Cadeia de custódia](../../glossario/#cadeia-de-custódia), preservação e ordem de volatilidade** | Quem guardou a evidência, como ela foi mantida e o que coletar primeiro | [Investigação e contenção](../incidentes-contencao-recuperacao-pos/) |
 | **Máquina virtual e nuvem** | Computador simulado por software e infraestrutura alugada | [Modelos de nuvem](../../arquitetura/modelos-nuvem/) |
 | **Logs e fontes de dados** | O material que a investigação analisa | [Logs, fontes de dados e análise](../investigacao-logs-fontes/) |
 
@@ -37,7 +37,7 @@ import DiagramaImagemForense from '../../../components/DiagramaImagemForense.ast
 |---|---|---|
 | ***Hash* criptográfico** | Gera um resumo de tamanho fixo; **um único bit alterado muda o resultado inteiro** | **Integridade** (e só ela) |
 | **Assinatura digital** | O signatário calcula o hash e o cifra com sua **chave privada**; qualquer um verifica com a pública | **Integridade, [autenticidade](../../glossario/#autenticidade) e não repúdio** |
-| **Monitoramento de integridade** (FIM) | Calcula o hash de arquivos, registros e configurações **em intervalos** e compara com uma linha de base | **Detecta alteração não autorizada**, inclusive um invasor apagando um log |
+| **Monitoramento de integridade** (FIM) | Calcula o hash de arquivos, registros e configurações **em intervalos** e compara com uma linha de base | **Detecta alteração não autorizada**, inclusive um [invasor](../../glossario/#atacante) apagando um log |
 
 Dois algoritmos de *hash* aparecem sempre em forense:
 
@@ -60,7 +60,7 @@ Ao mexer em um sistema ligado, você já o altera. Por isso o analista **congela
 
 | Tipo | O que contém | Ferramentas comuns |
 |---|---|---|
-| **Despejo de memória** (*memory dump*) | A **RAM**: processos, conexões, *malware* só em memória, chaves de cifragem, *[tokens](../../glossario/#token)* de sessão, até senhas digitadas | Captura: FTK Imager, Magnet RAM Capture, WinPmem, LiME (Linux). Análise: **Volatility** |
+| **Despejo de memória** (*memory dump*) | A **RAM**: processos, conexões, *[malware](../../glossario/#malware)* só em memória, chaves de cifragem, *[tokens](../../glossario/#token)* de sessão, até senhas digitadas | Captura: FTK Imager, Magnet RAM Capture, WinPmem, LiME (Linux). Análise: **Volatility** |
 | **Cópia bit a bit** (imagem forense) | **Cada bit** do disco, inclusive arquivos apagados e espaço não alocado, que uma cópia comum ignora | FTK Imager, `dd`, dcfldd, EnCase. Análise: **Autopsy**, FTK, EnCase |
 | ***Snapshot*** | Cópia de um ponto no tempo de uma **máquina virtual** ou volume em nuvem (disco e, às vezes, memória em execução) | VMware, Hyper-V; instantâneos de volume da AWS, Azure e Google Cloud |
 

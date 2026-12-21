@@ -16,7 +16,7 @@ import DiagramaMenorPrivilegio from '../../../components/DiagramaMenorPrivilegio
 
 ## 1. Por que existe
 
-Contas com poder demais são o sonho do invasor: ao tomar uma conta comum, ele herda tudo que ela pode. Se essa conta só acessa o que o trabalho exige, o dano fica **contido**. O mesmo vale para erro humano: quem não tem permissão de apagar não apaga por engano.
+Contas com poder demais são o sonho do [invasor](../../glossario/#atacante): ao tomar uma conta comum, ele herda tudo que ela pode. Se essa conta só acessa o que o trabalho exige, o dano fica **contido**. O mesmo vale para erro humano: quem não tem permissão de apagar não apaga por engano.
 
 Na prática, o princípio traz quatro benefícios:
 
@@ -25,7 +25,7 @@ Na prática, o princípio traz quatro benefícios:
 | **Limita o [raio de impacto](../../glossario/#raio-de-impacto)** | Uma conta invadida só alcança o que ela podia acessar |
 | **Reduz a [ameaça](../../glossario/#ameaça) interna** | Quem está dentro só pode danificar o que já estava autorizado a ver, e anomalias ficam mais fáceis de notar |
 | **Diminui a [superfície de ataque](../../glossario/#superfície-de-ataque)** | Menos permissões concedidas significam menos caminhos para o atacante, como direitos de administrador sem uso e contas esquecidas |
-| **Apoia a conformidade** | Normas como a NIST SP 800-53, a ISO/IEC 27001 e o [PCI DSS](../../glossario/#hipaa-gdpr-e-pci-dss) exigem aplicar o princípio |
+| **Apoia a [conformidade](../../glossario/#compliance-conformidade)** | Normas como a NIST SP 800-53, a ISO/IEC 27001 e o [PCI DSS](../../glossario/#hipaa-gdpr-e-pci-dss) exigem aplicar o princípio |
 
 <Caixa tipo="analogia">
 
@@ -79,7 +79,7 @@ Como lembrar: menor privilégio limita **o quanto**, necessidade de conhecer lim
 <Caixa tipo="pegadinha">
 
 - **Menor privilégio não é "negar tudo para sempre".** É dar o necessário.
-- **Não confunda com [defesa em profundidade](../defesa-em-profundidade/).** Menor privilégio restringe **o acesso de cada conta**; defesa em profundidade usa **várias camadas** de controles.
+- **Não confunda com [defesa em profundidade](../defesa-em-profundidade/).** Menor privilégio restringe **o acesso de cada conta**; [defesa em profundidade](../../glossario/#defesa-em-profundidade) usa **várias camadas** de controles.
 - **O administrador também segue a regra.** Ter uma conta com poderes totais o tempo todo viola o princípio.
 
 </Caixa>
@@ -93,7 +93,7 @@ Como lembrar: menor privilégio limita **o quanto**, necessidade de conhecer lim
 <Caixa tipo="resumo">
 
 - **Menor privilégio** (*least privilege*): cada usuário, processo ou sistema recebe **somente** o acesso de que precisa para a tarefa, e **só pelo tempo necessário**.
-- É a regra de ouro da etapa de **autorização** do [AAA](../aaa/).
+- É a regra de ouro da etapa de **[autorização](../../glossario/#autorização)** do [AAA](../aaa/).
 - Reduz o estrago quando uma conta é invadida, e é a base do [Zero Trust](../zero-trust/).
 
 </Caixa>

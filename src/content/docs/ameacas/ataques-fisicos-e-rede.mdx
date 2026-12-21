@@ -25,13 +25,13 @@ import QuizLink from '../../../components/QuizLink.astro';
 
 <Caixa tipo="pegadinha">
 
-**Tailgating ≠ piggybacking.** No *tailgating* o atacante **segue sem ser percebido**. No *piggybacking* o funcionário **sabe e deixa entrar**, convencido pelo atacante. Os dois derrotam controles de porta.
+**Tailgating ≠ piggybacking.** No *tailgating* o [atacante](../../glossario/#atacante) **segue sem ser percebido**. No *piggybacking* o funcionário **sabe e deixa entrar**, convencido pelo atacante. Os dois derrotam controles de porta.
 
 </Caixa>
 
 ## 2. DDoS (negação de serviço distribuída)
 
-O **DoS** ataca a **disponibilidade**, a terceira perna da [tríade CID](../../fundamentos/cia/). No **DDoS**, o tráfego vem de **muitas fontes ao mesmo tempo**, em geral uma **botnet** (rede de dispositivos comprometidos, os *bots* ou "zumbis", comandados por um servidor de **comando e controle**).
+O **DoS** ataca a **disponibilidade**, a terceira perna da [tríade CID](../../fundamentos/cia/). No **DDoS**, o tráfego vem de **muitas fontes ao mesmo tempo**, em geral uma **[botnet](../../glossario/#botnet)** (rede de dispositivos comprometidos, os *bots* ou "zumbis", comandados por um servidor de **comando e controle**).
 
 | Categoria | Alvo | Como funciona | Medida típica |
 |---|---|---|---|
@@ -41,13 +41,13 @@ O **DoS** ataca a **disponibilidade**, a terceira perna da [tríade CID](../../f
 
 - **Reflexão e amplificação:** o atacante **falsifica o IP da vítima** como origem e envia pedidos pequenos a servidores de terceiros, que respondem com algo **muito maior** para a vítima. Exemplos: resolvedores DNS abertos e servidores *memcached*.
 - **Defesa em camadas:** serviço de **limpeza de tráfego** na origem (*scrubbing*), limitação de taxa, [WAF](../../glossario/#waf), filtragem na borda e um **plano testado**.
-- Para não virar parte de uma botnet: corrigir os dispositivos, usar [EDR](../../glossario/#edr), bloquear endereços de C2, [segmentar o IoT](../vetores-iot-ot-fisico-sinal/) e trocar credenciais padrão.
+- Para não virar parte de uma botnet: corrigir os dispositivos, usar [EDR](../../glossario/#edr), bloquear endereços de C2, [segmentar o IoT](../vetores-iot-ot-fisico-sinal/) e trocar [credenciais](../../glossario/#credencial) padrão.
 
 ## 3. Sniffing, spoofing e on-path
 
 | Ataque | O que é | Pistas e defesas |
 |---|---|---|
-| ***Sniffing*** | **Capturar e ler** tráfego da rede. Em rede comutada é mais difícil, pois o *switch* só entrega ao destinatário | Ferramentas: **Wireshark** (gráfica) e **tcpdump** (linha de comando). Protocolos sem [criptografia](../../glossario/#criptografia) (HTTP, FTP, Telnet) vazam tudo. **Defesa: criptografar em trânsito** (TLS, SSH, IPsec, [VPN](../../glossario/#vpn)) |
+| ***Sniffing*** | **Capturar e ler** tráfego da rede. Em rede comutada é mais difícil, pois o *switch* só entrega ao destinatário | Ferramentas: **Wireshark** (gráfica) e **tcpdump** (linha de comando). Protocolos sem [criptografia](../../glossario/#criptografia) (HTTP, FTP, Telnet) vazam tudo. **Defesa: criptografar em trânsito** ([TLS](../../glossario/#tls-e-https), SSH, [IPsec](../../glossario/#ipsec), [VPN](../../glossario/#vpn)) |
 | ***Spoofing*** | **Forjar identidade** (a origem) para o tráfego ou a mensagem parecer legítima | Veja abaixo os tipos. **Defesa geral: autenticar a origem** |
 | **On-path** | O atacante se **posiciona entre duas partes**, lê e às vezes altera a comunicação. É o **novo nome** do *[man-in-the-middle](../../glossario/#man-in-the-middle-mitm)* | Defesa: criptografia ponta a ponta, validação rigorosa de certificados |
 
@@ -57,9 +57,9 @@ Tipos de *spoofing*:
 |---|---|---|
 | **IP** | O endereço de origem no cabeçalho do pacote | Base dos ataques de reflexão |
 | **MAC** | O endereço físico da interface | Contorna filtros por MAC |
-| **E-mail** | O remetente (campo "De") | O SMTP nasceu sem autenticação do remetente. Defesa: **[SPF](../../glossario/#spf-dkim-dmarc-e-bimi)** (quem pode enviar pelo domínio), **DKIM** (assinatura) e **DMARC** (política que une os dois) |
+| **E-mail** | O remetente (campo "De") | O SMTP nasceu sem [autenticação](../../glossario/#autenticação) do remetente. Defesa: **[SPF](../../glossario/#spf-dkim-dmarc-e-bimi)** (quem pode enviar pelo domínio), **DKIM** (assinatura) e **DMARC** (política que une os dois) |
 
-Como funciona um ataque **on-path** em uma rede local: o ***ARP poisoning*** (envenenamento de ARP) faz a vítima associar o IP do gateway ao MAC do atacante. Outras técnicas relacionadas: ***SSL stripping*** (mantém a conexão em HTTP simples; defesa: **HSTS**) e **sequestro de sessão** (roubo do cookie ou token válido). Kits modernos de [phishing](../../glossario/#phishing) atuam como **proxies on-path** para capturar sessões e contornar o [MFA](../../glossario/#mfa).
+Como funciona um ataque **on-path** em uma rede local: o ***ARP poisoning*** (envenenamento de ARP) faz a vítima associar o IP do gateway ao MAC do atacante. Outras técnicas relacionadas: ***SSL stripping*** (mantém a conexão em HTTP simples; defesa: **HSTS**) e **sequestro de sessão** (roubo do cookie ou token válido). Kits modernos de [phishing](../../glossario/#phishing) atuam como **[proxies](../../glossario/#proxy-e-proxy-reverso) on-path** para capturar sessões e contornar o [MFA](../../glossario/#mfa).
 
 <Caixa tipo="analogia">
 

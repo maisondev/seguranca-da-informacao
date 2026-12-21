@@ -20,7 +20,7 @@ import DiagramaAssinatura from '../../../components/DiagramaAssinatura.astro';
 |---|---|---|
 | **Autenticidade** | O documento veio de quem diz ter assinado | Só a chave privada do signatário produz aquela assinatura |
 | **Integridade** | O documento não foi alterado depois | Qualquer mudança altera o hash e a verificação falha |
-| **Não repúdio** | O signatário não pode negar a autoria | A chave privada é só dele |
+| **[Não repúdio](../../glossario/#não-repúdio)** | O signatário não pode negar a autoria | A chave privada é só dele |
 
 <Caixa tipo="analogia">
 
@@ -73,7 +73,7 @@ A solução é o **[certificado digital](../cripto-pki-certificados/)**: uma [au
 | **RSA** | O mais difundido para assinaturas |
 | **DSA** | Padrão do governo dos EUA (parte do *Digital Signature Standard*) |
 | **ECDSA** | Versão com curvas elípticas: chaves menores, bom para celulares e cartões |
-| **EdDSA** (Ed25519) | Mais recente, rápido e usado em SSH e no TLS 1.3 |
+| **EdDSA** (Ed25519) | Mais recente, rápido e usado em SSH e no [TLS](../../glossario/#tls-e-https) 1.3 |
 
 ## 5. Assinatura digital × assinatura eletrônica
 

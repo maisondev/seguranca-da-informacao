@@ -61,7 +61,7 @@ Fontes de inteligência são o conjunto **maior** do que os feeds:
 | **OSINT** (*open-source intelligence*) | Informação **pública**, de acesso livre | Sites, redes sociais, registros de domínio, notícias, repositórios |
 | **Fechada ou proprietária** | Dados de fornecedores pagos, não públicos | Relatórios e plataformas comerciais |
 | **ISAC** (*Information Sharing and Analysis Center*) | Compartilhamento **dentro de um setor** | Bancos trocando indicadores entre si |
-| **Dark web** | Monitoramento de fóruns e mercados ilícitos | Credenciais da empresa à venda |
+| **Dark web** | Monitoramento de fóruns e mercados ilícitos | [Credenciais](../../glossario/#credencial) da empresa à venda |
 | **Governo** | Alertas e boletins oficiais | CISA, CTIR Gov |
 
 ### Os três níveis da inteligência
@@ -76,7 +76,7 @@ Como lembrar: **estratégico = quem e por quê; operacional = como; tático = o 
 
 ## 5. Ciclo de vida do ataque
 
-O modelo mais conhecido é a **Cyber Kill Chain**, criada pela Lockheed Martin. Ele descreve o caminho do atacante do primeiro interesse até o objetivo.
+O modelo mais conhecido é a **Cyber Kill Chain**, criada pela Lockheed Martin. Ele descreve o caminho do [atacante](../../glossario/#atacante) do primeiro interesse até o objetivo.
 
 A [Figura 1](#fig-kill-chain) resume o conteúdo desta seção: Ciclo de vida de um ataque em sete etapas: reconhecimento, armamento, entrega, exploração, instalação, comando e controle e ações sobre o objetivo. A entrega é destacada como a primeira etapa em que o defensor consegue detectar com realismo.
 
@@ -85,7 +85,7 @@ A [Figura 1](#fig-kill-chain) resume o conteúdo desta seção: Ciclo de vida de
 | Etapa | O que o atacante faz | Onde a defesa pode agir |
 |---|---|---|
 | **1. Reconhecimento** | Coleta informações sobre o alvo: passivamente (redes sociais, DNS) ou ativamente (varredura de portas) | Reduzir informação exposta; monitorar varreduras |
-| **2. Armamento** (*weaponization*) | Combina um exploit com uma carga maliciosa | **Nada visível**: ocorre do lado do atacante |
+| **2. Armamento** (*weaponization*) | Combina um [exploit](../../glossario/#exploit) com uma carga maliciosa | **Nada visível**: ocorre do lado do atacante |
 | **3. Entrega** | Leva a carga até a vítima: phishing, site malicioso, USB | **Primeira etapa realmente detectável**: filtro de e-mail, treinamento |
 | **4. Exploração** | A carga explora uma falha e executa código | Correções, [EDR](../../glossario/#edr), bloqueio de execução |
 | **5. Instalação** | Instala persistência (porta dos fundos) | [EDR](../../glossario/#edr-xdr-e-antivírus), controle de aplicativos |

@@ -21,7 +21,7 @@ Como o sinal atravessa o ar, **quem está no alcance, com a antena certa, pode i
 
 | Tecnologia | Alcance e uso | [Vulnerabilidades](../../glossario/#vulnerabilidade) | Defesa |
 |---|---|---|---|
-| **Wi-Fi** | Redes locais | [Criptografia](../../glossario/#criptografia) fraca, ***rogue access point*** (AP não autorizado na rede) e ***[evil twin](../../glossario/#evil-twin)*** (AP que imita uma rede legítima para roubar credenciais). **WEP** é quebrado em minutos; **WPA2** teve o ataque **KRACK** (2017); até o **WPA3** teve falhas (*Dragonblood*, 2019) | **WPA3**, autenticação corporativa **[802.1X](../../glossario/#8021x-e-nac)** e prevenção de intrusão sem fio |
+| **Wi-Fi** | Redes locais | [Criptografia](../../glossario/#criptografia) fraca, ***rogue access point*** (AP não autorizado na rede) e ***[evil twin](../../glossario/#evil-twin)*** (AP que imita uma rede legítima para roubar [credenciais](../../glossario/#credencial)). **WEP** é quebrado em minutos; **WPA2** teve o ataque **KRACK** (2017); até o **WPA3** teve falhas (*Dragonblood*, 2019) | **WPA3**, [autenticação](../../glossario/#autenticação) corporativa **[802.1X](../../glossario/#8021x-e-nac)** e prevenção de intrusão sem fio |
 | **Bluetooth** | Curto alcance (fones, teclados, fechaduras) | Pareamento inseguro e escuta. Ataques nomeados: ***bluejacking*** (mensagens não solicitadas), ***bluesnarfing*** (roubo de dados), ***bluebugging*** (controle do aparelho), **BlueBorne** | Manter desligado quando não usa, modo **não detectável**, parear só com dispositivos confiáveis e em locais seguros |
 | **Zigbee e Z-Wave** | Malhas de baixa potência para automação residencial e [IoT](../../glossario/#iot) | Falhas na troca de chaves e na proteção contra repetição no Zigbee; o **Z-Wave** antigo usa o framework **S0**, fraco (o novo usa **S2**) | Dispositivos modernos com criptografia forte, **segmentar** o IoT, atualizar o firmware |
 | **NFC** | **Poucos centímetros** (pagamento por aproximação, cartões de identificação) | *Skimming* e **ataques de retransmissão** | Capas blindadas e **[tokenização](../../glossario/#tokenização)** (como na carteira móvel, que não envia o número do cartão) |
@@ -41,8 +41,8 @@ O celular concentra e-mail, avisos de [MFA](../../glossario/#mfa), documentos e 
 
 | Vulnerabilidade | O que é | Defesa |
 |---|---|---|
-| **BYOD** (*Bring Your Own Device*) | O funcionário usa o aparelho **pessoal** para o trabalho. A organização não controla totalmente o dispositivo, e é difícil remover os dados da empresa no desligamento | **MDM** (gestão do dispositivo) **+ MAM** (gestão de aplicativos), criando um **contêiner de trabalho** que pode ser apagado sem tocar nos dados pessoais |
-| **Malware móvel** | [Trojans](../../glossario/#trojan-rat-e-backdoor) bancários, programas espiões (*spyware*), adware e [ransomware](../../glossario/#ransomware). Pode capturar SMS de MFA, registrar teclas, extrair arquivos e ligar câmera e microfone | Defesa contra [ameaças](../../glossario/#ameaça) móveis e uso só de lojas oficiais |
+| **BYOD** (*Bring Your Own Device*) | O funcionário usa o aparelho **pessoal** para o trabalho. A organização não controla totalmente o dispositivo, e é difícil remover os dados da empresa no desligamento | **MDM** (gestão do dispositivo) **+ MAM** (gestão de aplicativos), criando um **contêiner de trabalho** que pode ser apagado sem tocar nos [dados pessoais](../../glossario/#dados-pessoais-e-pii) |
+| **[Malware](../../glossario/#malware) móvel** | [Trojans](../../glossario/#trojan-rat-e-backdoor) bancários, programas espiões (*[spyware](../../glossario/#spyware-e-keylogger)*), adware e [ransomware](../../glossario/#ransomware). Pode capturar SMS de MFA, registrar teclas, extrair arquivos e ligar câmera e microfone | Defesa contra [ameaças](../../glossario/#ameaça) móveis e uso só de lojas oficiais |
 | ***Jailbreak*** (iOS) e ***root*** (Android) | Contornam as restrições de segurança do fabricante para obter acesso administrativo | **Bloquear** esses aparelhos no acesso corporativo, pois o MDM os detecta |
 | ***Sideloading*** | Instalar aplicativos **fora da loja oficial**, sem a revisão dela | Desabilitar por MDM; treinar o usuário; golpes por SMS fingindo entregas ou alertas do banco incentivam essa instalação |
 
@@ -61,15 +61,15 @@ Os **grandes modelos de linguagem** são os sistemas por trás de assistentes e 
 | Conceito | O que é | Exemplo |
 |---|---|---|
 | **Exposição de dados de treinamento** | O modelo aprendeu com dados que podem incluir informação sensível, e fragmentos podem ser extraídos por instruções específicas | Modelo ajustado com dados confidenciais, sem [controle de acesso](../../glossario/#controle-de-acesso) |
-| **Injeção de prompt** (*prompt injection*) | O atacante insere **instruções maliciosas** na entrada para **sobrepor o comportamento** do modelo. Pode ser **direta** (do usuário) ou **indireta** (em conteúdo que o modelo lê, como uma página ou e-mail) | Texto escondido em uma página que manda o assistente revelar dados |
+| **Injeção de prompt** (*prompt injection*) | O [atacante](../../glossario/#atacante) insere **instruções maliciosas** na entrada para **sobrepor o comportamento** do modelo. Pode ser **direta** (do usuário) ou **indireta** (em conteúdo que o modelo lê, como uma página ou e-mail) | Texto escondido em uma página que manda o assistente revelar dados |
 | **Alucinação** | O modelo gera, com confiança, informação **falsa ou inventada**. Atacantes registram nomes de pacotes que os modelos "inventam", num risco chamado ***slopsquatting*** | Desenvolvedor instala um pacote que não existia e agora contém malware |
 | **Vazamento de dados** | Informação sensível sai por causa **da forma de integrar** o modelo | Funcionário cola código ou dados confidenciais em um chatbot público |
 
-Mitigações: tratar toda **entrada do LLM como não confiável**, manter os **privilégios do LLM os mais restritos possível**, filtrar e higienizar entradas e saídas, monitorar padrões anômalos, orientar sobre o que não colar em ferramentas públicas e escolher ofertas corporativas com proteção contratual contra o uso dos seus dados no treinamento.
+[Mitigações](../../glossario/#mitigação): tratar toda **entrada do LLM como não confiável**, manter os **privilégios do LLM os mais restritos possível**, filtrar e higienizar entradas e saídas, monitorar padrões anômalos, orientar sobre o que não colar em ferramentas públicas e escolher ofertas corporativas com proteção contratual contra o uso dos seus dados no treinamento.
 
 <Caixa tipo="analogia">
 
-A injeção de prompt para LLMs é o que a **[injeção de SQL](../../glossario/#injeção-de-sql)** é para bancos de dados: a entrada que deveria ser **dado** é tratada como **instrução**. E, como em SQL, a defesa passa por **não confiar na entrada** e dar **o menor privilégio**.
+A injeção de prompt para LLMs é o que a **[injeção de SQL](../../glossario/#injeção-de-sql)** é para bancos de dados: a entrada que deveria ser **dado** é tratada como **instrução**. E, como em SQL, a defesa passa por **não confiar na entrada** e dar **o [menor privilégio](../../glossario/#menor-privilégio)**.
 
 </Caixa>
 

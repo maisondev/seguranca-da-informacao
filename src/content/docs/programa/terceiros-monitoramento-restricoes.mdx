@@ -18,12 +18,12 @@ import QuizLink from '../../../components/QuizLink.astro';
 
 | Termo | Em uma frase | Onde estudar |
 |---|---|---|
-| **SLA e SLO** | O acordo de nível de serviço e suas metas | [Terceiros: seleção e acordos](../terceiros-selecao-acordos/) |
+| **[SLA](../../glossario/#sla) e SLO** | O acordo de nível de serviço e suas metas | [Terceiros: seleção e acordos](../terceiros-selecao-acordos/) |
 | **MSA, NDA e SOW** | Contrato-mestre, sigilo e projeto | [Terceiros: seleção e acordos](../terceiros-selecao-acordos/) |
 | **Teste de intrusão** | Simulação autorizada de um ataque para validar defesas | [Auditoria: testes de intrusão e referenciais](../auditoria-pentest-frameworks/) |
 | **SOC 2 e ISO 27001** | Relatório de auditoria de controles e norma de gestão de segurança | [Auditoria: testes de intrusão e referenciais](../auditoria-pentest-frameworks/) |
 | **[Engenharia social](../../glossario/#engenharia-social) e DoS** | Enganar pessoas e derrubar serviços | [Engenharia social](../../ameacas/ataques-engenharia-social/), [ataques de rede](../../ameacas/ataques-fisicos-e-rede/) |
-| **[LGPD](../../glossario/#lgpd), [GDPR](../../glossario/#hipaa-gdpr-e-pci-dss) e HIPAA** | Leis sobre dados pessoais e de saúde | [Ciclo de vida e conformidade de dados](../../arquitetura/dados-ciclo-vida-conformidade/) |
+| **[LGPD](../../glossario/#lgpd), [GDPR](../../glossario/#hipaa-gdpr-e-pci-dss) e HIPAA** | Leis sobre [dados pessoais](../../glossario/#dados-pessoais-e-pii) e de saúde | [Ciclo de vida e conformidade de dados](../../arquitetura/dados-ciclo-vida-conformidade/) |
 
 </details>
 
@@ -37,7 +37,7 @@ O que se contrata muda com o tempo: o fornecedor é adquirido, corta equipe, adi
 | **Monitoramento de nível de serviço** | Medição **independente** do desempenho contra os SLOs, reconciliada com os relatórios do fornecedor | Para pedir créditos de serviço e cobrar metas descumpridas; sem isso o fornecedor "corrige a própria prova" |
 | **Cadastro de fornecedores** (*vendor registry*) | **Inventário central** de todos os terceiros: responsável interno, dados e sistemas acessados, normas aplicáveis, vencimentos, última avaliação e nota de [risco](../../glossario/#risco) | Não se defende o que não se sabe que existe |
 | **Avaliação de fornecedores** | **Reavaliação periódica** da postura de segurança, com questionários (SIG, CAIQ) | Fornecedores de alto risco são avaliados com mais frequência |
-| **Atestado de conformidade** | Declaração formal **assinada** por um diretor ou auditor independente de que o fornecedor cumpre uma norma (SOC 2 Tipo 2, ISO 27001, PCI DSS, HIPAA, FedRAMP) | Prova **de terceiro** de que os controles existem |
+| **Atestado de [conformidade](../../glossario/#compliance-conformidade)** | Declaração formal **assinada** por um diretor ou auditor independente de que o fornecedor cumpre uma norma (SOC 2 Tipo 2, ISO 27001, PCI DSS, HIPAA, FedRAMP) | Prova **de terceiro** de que os controles existem |
 | **Teste de intrusão** | Ataque autorizado para provar, **adversarialmente**, que os controles resistem | Confirma na prática o que o papel promete |
 
 <Caixa tipo="prova">
@@ -72,7 +72,7 @@ As **regras de engajamento** (*rules of engagement*) são o conjunto **escrito**
 | **Metodologias** | Como o trabalho é feito: padrões (PTES, OWASP WSTG, NIST SP 800-115) e tipo de teste (ambiente conhecido, parcial ou desconhecido; anunciado ou não) | Define técnicas e ferramentas |
 | **Requisitos de relatório** | Quando e a quem comunicar: cadência, canais, formato do relatório final, escalonamento de achados graves e tratamento seguro dos dados | Falha crítica: **parar e avisar na hora**, sem esperar o relatório |
 
-Uma boa ROE também indica **contatos** dos dois lados, **início e fim**, tratamento e destruição dos dados e referência ao NDA e ao MSA. Exige a **carta de autorização** assinada por um executivo, a "carta do livra-te-da-cadeia" (*get-out-of-jail-free*): é ela que permite legalmente o teste e protege o testador.
+Uma boa ROE também indica **contatos** dos dois lados, **início e fim**, tratamento e destruição dos dados e referência ao NDA e ao MSA. Exige a **carta de [autorização](../../glossario/#autorização)** assinada por um executivo, a "carta do livra-te-da-cadeia" (*get-out-of-jail-free*): é ela que permite legalmente o teste e protege o testador.
 
 <Caixa tipo="pegadinha">
 

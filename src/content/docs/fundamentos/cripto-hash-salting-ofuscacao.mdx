@@ -79,7 +79,7 @@ O **HMAC** não é um algoritmo novo. É uma **construção** que mistura um has
 
 ## 3. Por que guardar senhas só com hash não basta
 
-Se o banco de dados vazar, o atacante não vê as senhas, apenas os hashes. Mas:
+Se o banco de dados vazar, o [atacante](../../glossario/#atacante) não vê as senhas, apenas os hashes. Mas:
 
 - Duas pessoas com a **mesma senha** têm o **mesmo hash**.
 - O atacante pode **calcular antes** os hashes de milhões de senhas comuns e montar uma tabela de consulta, a **rainbow table**. Descobrir a senha vira uma simples busca.
@@ -150,7 +150,7 @@ A forma mais comum esconde dados nos **bits menos significativos** dos pixels de
 | **Inserir código inútil** | Acrescenta trechos sem função para confundir quem lê |
 | **Antidepuração** | Detecta o depurador e se comporta de outra forma |
 
-Os dois lados usam as mesmas técnicas. Desenvolvedores protegem propriedade intelectual e verificações de licença com ferramentas como ProGuard e R8. Criadores de malware usam *packers* e *crypters* para escapar de antivírus e de analistas. Em ambos os casos, quem tiver tempo consegue desfazer: a ofuscação **atrasa**, não impede.
+Os dois lados usam as mesmas técnicas. Desenvolvedores protegem propriedade intelectual e verificações de licença com ferramentas como ProGuard e R8. Criadores de [malware](../../glossario/#malware) usam *packers* e *crypters* para escapar de antivírus e de analistas. Em ambos os casos, quem tiver tempo consegue desfazer: a ofuscação **atrasa**, não impede.
 
 ## 5. Pegadinhas
 
@@ -167,14 +167,14 @@ Os dois lados usam as mesmas técnicas. Desenvolvedores protegem propriedade int
 
 <Caixa tipo="prova">
 
-Pergunta sobre **integridade** de arquivo ou mensagem: **hash**. Se a questão fala em **proteger senhas contra rainbow tables**: **salt**. Se fala em **dificultar força bruta**: **bcrypt, Argon2, PBKDF2 ou scrypt**. Se pede **integridade e autenticidade com chave**: **HMAC**. Se há um dado escondido dentro de uma imagem: **esteganografia**.
+Pergunta sobre **integridade** de arquivo ou mensagem: **hash**. Se a questão fala em **proteger senhas contra rainbow tables**: **salt**. Se fala em **dificultar [força bruta](../../glossario/#força-bruta)**: **bcrypt, Argon2, PBKDF2 ou scrypt**. Se pede **integridade e autenticidade com chave**: **HMAC**. Se há um dado escondido dentro de uma imagem: **esteganografia**.
 
 </Caixa>
 
 ## 6. Como isso se liga
 
 - O hash é metade da [assinatura digital](../cripto-assinatura-digital/): assina-se o resumo, e não o documento.
-- O hash sustenta a [integridade](../cia/) da tríade CID. A [criptografia](../cripto-fundamentos/) cuida do sigilo.
+- O hash sustenta a [integridade](../cia/) da [tríade CID](../../glossario/#tríade-cid-cia). A [criptografia](../cripto-fundamentos/) cuida do sigilo.
 - A [autenticação](../aaa/) por senha depende de como o hash é guardado.
 
 <Caixa tipo="resumo">

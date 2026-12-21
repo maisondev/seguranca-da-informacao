@@ -22,17 +22,17 @@ import DiagramaCorrelacaoLogs from '../../../components/DiagramaCorrelacaoLogs.a
 | **[Log](../../glossario/#log)** | Registro cronológico do que aconteceu em um sistema | [Recursos, logs e alertas](../monitoramento-atividades/) |
 | **[SIEM](../../glossario/#siem)** | Reúne logs de várias fontes e correlaciona os eventos | [SIEM, protocolos e ferramentas](../monitoramento-ferramentas-protocolos/) |
 | **[EDR](../../glossario/#edr-xdr-e-antivírus)** | Ferramenta que registra o que ocorre em cada equipamento | [Endpoints, MDM e NAC](../controles-endpoint-nac-mdm/) |
-| **AAA** (autenticação, autorização e contabilização) | Quem é, o que pode e o que fez | [AAA](../../fundamentos/aaa/) |
+| **[AAA](../../glossario/#aaa)** ([autenticação](../../glossario/#autenticação), [autorização](../../glossario/#autorização) e contabilização) | Quem é, o que pode e o que fez | [AAA](../../fundamentos/aaa/) |
 | **[NetFlow, SNMP e syslog](../../glossario/#netflow-snmp-e-syslog)** | Protocolos que levam dados de rede e logs até a central | [SIEM, protocolos e ferramentas](../monitoramento-ferramentas-protocolos/) |
 | **[Incidente](../../glossario/#incidente) e investigação** | O evento a tratar e a fase que descobre o que houve | [Preparação e identificação](../incidentes-preparacao-deteccao/), [investigação e contenção](../incidentes-contencao-recuperacao-pos/) |
 | **[Vulnerabilidade](../../glossario/#vulnerabilidade)** | Fraqueza que pode ser explorada | [Identificação e priorização](../vulnerabilidades-identificacao-priorizacao/) |
-| **Evidência, [hash](../../glossario/#hash) e cadeia de custódia** | Dados que provam o ocorrido, sua "impressão digital" e o registro de quem os guardou | [Evidências e forense](../investigacao-forense-evidencias/) |
+| **Evidência, [hash](../../glossario/#hash) e [cadeia de custódia](../../glossario/#cadeia-de-custódia)** | Dados que provam o ocorrido, sua "impressão digital" e o registro de quem os guardou | [Evidências e forense](../investigacao-forense-evidencias/) |
 
 </details>
 
 ## 1. O que é e para que serve
 
-Quem investiga não vê o ataque acontecer: vê o que ele **deixou**. Sem registros, não há como saber como o invasor entrou, o que levou, quantos sistemas atingiu e se ainda está lá. Por isso o objetivo 4.8 trata de **que dados existem, onde estão e como lê-los**.
+Quem investiga não vê o ataque acontecer: vê o que ele **deixou**. Sem registros, não há como saber como o [invasor](../../glossario/#atacante) entrou, o que levou, quantos sistemas atingiu e se ainda está lá. Por isso o objetivo 4.8 trata de **que dados existem, onde estão e como lê-los**.
 
 | Para que serve | Exemplo |
 |---|---|
@@ -55,11 +55,11 @@ A [Figura 1](#fig-correlacao-logs) resume o conteúdo desta seção: Quatro font
 | **Acesso** | Quem tentou acessar um recurso e se foi **permitido ou negado** | Abrir uma pasta de rede, consultar um banco de dados |
 | **Contabilização** (*accounting*) | O que o usuário **fez** depois do acesso, por quanto tempo e quais recursos usou | Duração da sessão, volume transferido |
 | **Autenticação** | **Cada tentativa de provar a identidade**: logins certos e errados, trocas de senha, pedidos de [MFA](../../glossario/#mfa), elevação de privilégio | Eventos 4624 (logon com sucesso), 4625 (falha) e 4672 (privilégios especiais) no Windows; `/var/log/auth.log` ou `/var/log/secure` no Linux; registros de entrada do [provedor de identidade](../../glossario/#provedor-de-identidade-idp) em nuvem |
-| **Auditoria** | **Ações sensíveis ou privilegiadas** que afetam segurança ou conformidade: criar conta, exportar dados em massa, alterar regra de [firewall](../../glossario/#firewall) | Trilha exigida por normas como SOX, [HIPAA](../../glossario/#hipaa-gdpr-e-pci-dss) e PCI DSS; é propositalmente "barulhenta" |
+| **Auditoria** | **Ações sensíveis ou privilegiadas** que afetam segurança ou [conformidade](../../glossario/#compliance-conformidade): criar conta, exportar dados em massa, alterar regra de [firewall](../../glossario/#firewall) | Trilha exigida por normas como SOX, [HIPAA](../../glossario/#hipaa-gdpr-e-pci-dss) e PCI DSS; é propositalmente "barulhenta" |
 
 Os registros de **acesso e contabilização** têm duas faces: **lógica** (sistemas digitais) e **física** (crachá no data center, leitor biométrico). Cruzar os dois revela contas comprometidas: um login lógico a partir de outro país enquanto o crachá do dono entrou no escritório é **viagem impossível**.
 
-Numa investigação de roubo de credenciais, comece pela **autenticação** (quem entrou, quando, de onde), depois o **acesso** (o que tocou), a **contabilização** (quanto tempo e quais recursos) e a **auditoria** (ações privilegiadas).
+Numa investigação de roubo de [credenciais](../../glossario/#credencial), comece pela **autenticação** (quem entrou, quando, de onde), depois o **acesso** (o que tocou), a **contabilização** (quanto tempo e quais recursos) e a **auditoria** (ações privilegiadas).
 
 ### Logs de sistema
 
@@ -98,7 +98,7 @@ Os **metadados** são poderosos porque **sobrevivem** mesmo quando o conteúdo �
 | **Relatórios automatizados** | Resumos agendados (endpoint, conformidade, SIEM) | Fotografias de um momento; comparadas, revelam **[deriva](../../glossario/#deriva-de-configuração-drift)** e mudanças suspeitas |
 | **NetFlow / IPFIX** | **Metadados** das conversas de rede (origem, destino, portas, protocolo, bytes e horários) | **Barato** de guardar por dias; **IPFIX** é a versão padronizada do NetFlow (da Cisco) |
 | **Imagens de vigilância** | Vídeo das câmeras | Retenção curta (30 a 90 dias): **peça retenção** das câmeras ao declarar o incidente |
-| **Ferramentas de segurança** | Alertas de EDR, antivírus, *proxy*, gateway de e-mail, [DLP](../../glossario/#dlp), [CASB](../../glossario/#sse-sase-swg-e-casb) | Nem tudo chega ao SIEM; às vezes é preciso abrir cada console |
+| **Ferramentas de segurança** | Alertas de EDR, antivírus, *[proxy](../../glossario/#proxy-e-proxy-reverso)*, gateway de e-mail, [DLP](../../glossario/#dlp), [CASB](../../glossario/#sse-sase-swg-e-casb) | Nem tudo chega ao SIEM; às vezes é preciso abrir cada console |
 | **Painéis** (*dashboards*) | A visão agregada que a equipe tinha no momento | Úteis para mostrar o que era visível durante o incidente |
 | **Captura de pacotes** (*pcap*) | **Todos os quadros**, com o conteúdo (Wireshark, tcpdump) | A fonte mais **detalhada** e a mais **cara** de guardar; use em segmentos críticos ou sob demanda |
 

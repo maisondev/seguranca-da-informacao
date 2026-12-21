@@ -31,7 +31,7 @@ import DiagramaHierarquiaGovernanca from '../../../components/DiagramaHierarquia
 
 ## 1. O que é e para que serve
 
-Sem regras escritas, cada pessoa decide por conta própria como proteger a informação: uns usam senhas fortes, outros não; uns guardam *backup*, outros esquecem. A **governança** transforma intenção em **regras claras, com responsáveis**, e a **conformidade** verifica se foram seguidas.
+Sem regras escritas, cada pessoa decide por conta própria como proteger a informação: uns usam senhas fortes, outros não; uns guardam *backup*, outros esquecem. A **[governança](../../glossario/#governança)** transforma intenção em **regras claras, com responsáveis**, e a **[conformidade](../../glossario/#compliance-conformidade)** verifica se foram seguidas.
 
 | Para que serve | Como |
 |---|---|
@@ -71,7 +71,7 @@ A [Figura 1](#fig-hierarquia-governanca) resume o conteúdo desta seção: Hiera
 | **Linhas de base** (*baselines*) | Configuração **mínima** aceitável de um sistema | Todo servidor sai do inventário com [firewall](../../glossario/#firewall) ativo e contas padrão removidas |
 | **Senhas** | Tamanho, complexidade, histórico, validade, reutilização | O NIST SP 800-63B desencoraja trocas periódicas forçadas e recomenda senhas longas (frases) e checagem contra vazamentos |
 | **Segurança física** | Controles de acesso e vigilância | Leitores de crachá, vestíbulos de segurança (*mantraps*), câmeras, cercas, escolta de visitantes |
-| **RFC** (*Request for Comments*) | Padrões técnicos da IETF que definem protocolos | TLS, HTTP, DNS |
+| **RFC** (*Request for Comments*) | Padrões técnicos da IETF que definem protocolos | [TLS](../../glossario/#tls-e-https), HTTP, DNS |
 | **Criptografia** | Algoritmos, tamanhos de chave e modos exigidos | AES-256 em repouso, TLS 1.2 ou superior em trânsito, SHA-256 ou mais forte para [hash](../../glossario/#hash) |
 
 <Caixa tipo="prova">
@@ -109,7 +109,7 @@ Um **plano** é um documento estratégico de **como a organização responde** a
 | Conformidade e auditoria | [Conformidade: monitoramento e consequências](../conformidade-monitoramento-consequencias/), [auditoria](../auditoria-coleta-escopo-tipos/) |
 | *Benchmarks* e verificação automática (CIS, SCAP) | [SIEM, protocolos e ferramentas](../../operacoes/monitoramento-ferramentas-protocolos/) |
 | Backups, RTO e RPO | [Backups](../../arquitetura/resiliencia-backups/), [métricas](../../arquitetura/resiliencia-metricas/) |
-| Resposta a incidentes | [Preparação e identificação](../../operacoes/incidentes-preparacao-deteccao/) |
+| [Resposta a incidentes](../../glossario/#resposta-a-incidentes) | [Preparação e identificação](../../operacoes/incidentes-preparacao-deteccao/) |
 | Documentação e mudanças | [Documentação e controle de versão](../../fundamentos/mudancas-documentacao/) |
 
 <Caixa tipo="resumo">

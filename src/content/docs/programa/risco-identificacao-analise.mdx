@@ -24,7 +24,7 @@ import DiagramaMapaCalor from '../../../components/DiagramaMapaCalor.astro';
 | **[Impacto](../../glossario/#impacto)** | A consequência (financeira, legal, operacional ou de reputação) se o risco ocorrer | Esta página |
 | **Controle** | Medida que previne, detecta ou corrige | [Categorias e tipos de controles](../../fundamentos/controles/) |
 | **[CVSS](../../glossario/#cvss)** | Nota de gravidade técnica de uma vulnerabilidade | [Pontuação de vulnerabilidades](../../ameacas/vulnerabilidades-pontuacao/) |
-| **Governança** | Como a direção conduz a segurança | [Diretrizes, padrões, procedimentos e planos](../governanca-diretrizes-padroes-planos/) |
+| **[Governança](../../glossario/#governança)** | Como a direção conduz a segurança | [Diretrizes, padrões, procedimentos e planos](../governanca-diretrizes-padroes-planos/) |
 
 </details>
 
@@ -77,9 +77,9 @@ A pontuação pode ser **qualitativa** (baixo, médio, alto), **quantitativa** (
 | **Operacional** | Quedas, implantações que falham, má configuração | Diretor de operações |
 | **Financeiro** | Fraude, resgate de *[ransomware](../../glossario/#ransomware)*, multas, processos | Diretor financeiro |
 | **Estratégico** | Concorrente disruptivo, fusão que falha, perda de fornecedor | Alta direção |
-| **Conformidade e regulatório** | [LGPD](../../glossario/#lgpd), [PCI DSS](../../glossario/#hipaa-gdpr-e-pci-dss), HIPAA, divulgação à SEC | Responsável por conformidade |
+| **[Conformidade](../../glossario/#compliance-conformidade) e regulatório** | [LGPD](../../glossario/#lgpd), [PCI DSS](../../glossario/#hipaa-gdpr-e-pci-dss), HIPAA, divulgação à SEC | Responsável por conformidade |
 | **Reputação** | Vazamentos, incidentes em redes sociais | Comunicação e direção |
-| **Técnico e cibernético** | *Malware*, falhas sem *[patch](../../glossario/#patch)*, nuvem exposta | CISO |
+| **Técnico e cibernético** | *[Malware](../../glossario/#malware)*, falhas sem *[patch](../../glossario/#patch)*, nuvem exposta | CISO |
 
 ## 4. Análise de riscos
 
@@ -90,7 +90,7 @@ A análise **aprofunda** cada risco para decidir como tratá-lo. Quatro elemento
 | **Impacto** | O tamanho do dano se o risco ocorrer: financeiro, operacional e de reputação |
 | **Probabilidade** (*likelihood*) | A chance de ocorrer em um período, em geral um ano |
 | **Responsável** (*owner*) | Quem responde por gerenciá-lo |
-| **Mitigações atuais** | Controles que **já existem** e reduzem o impacto, a probabilidade ou os dois; mostram quanto tratamento ainda falta |
+| **[Mitigações](../../glossario/#mitigação) atuais** | Controles que **já existem** e reduzem o impacto, a probabilidade ou os dois; mostram quanto tratamento ainda falta |
 
 | | Qualitativa | Quantitativa |
 |---|---|---|
@@ -108,7 +108,7 @@ Transforma o risco em **dinheiro**, para comparar o custo do risco com o custo d
 |---|---|---|---|
 | **VA** (AV) | Valor do ativo | | Quanto vale o ativo |
 | **FE** (EF) | Fator de exposição | | % do valor perdido em **uma** ocorrência (0% a 100%) |
-| **SLE** | Expectativa de perda singular | **SLE = VA × FE** | Perda em **uma** ocorrência |
+| **[SLE](../../glossario/#ale-sle-e-aro)** | Expectativa de perda singular | **SLE = VA × FE** | Perda em **uma** ocorrência |
 | **ARO** | Taxa anualizada de ocorrência | **ARO = 1 ÷ anos entre eventos** | Quantas vezes por ano o evento ocorre (uma enchente a cada 10 anos: 0,1) |
 | **ALE** | Expectativa de perda anualizada | **ALE = SLE × ARO** | Perda esperada **por ano** |
 
@@ -132,7 +132,7 @@ Um servidor de **R$ 50.000** perde **40%** do valor em uma sobrecarga elétrica,
 | [RTO](../../glossario/#rto-e-rpo), RPO, [MTTR](../../glossario/#mttr-e-mtbf) e MTBF | [Métricas de resiliência](../../arquitetura/resiliencia-metricas/) |
 | Ativos e responsáveis | [Ciclo de vida dos ativos](../../operacoes/ativos-ciclo-de-vida/) |
 | Priorização técnica de vulnerabilidades | [Identificação e priorização](../../operacoes/vulnerabilidades-identificacao-priorizacao/), [pontuação](../../ameacas/vulnerabilidades-pontuacao/) |
-| Probabilidade e inteligência de ameaças | [Probabilidade e inteligência de ameaças](../../ameacas/ameacas-probabilidade-inteligencia/) |
+| Probabilidade e [inteligência de ameaças](../../glossario/#inteligência-de-ameaças) | [Probabilidade e inteligência de ameaças](../../ameacas/ameacas-probabilidade-inteligencia/) |
 | Risco de terceiros | [Terceiros: seleção e acordos](../terceiros-selecao-acordos/) |
 | Documentos de governança | [Diretrizes, padrões, procedimentos e planos](../governanca-diretrizes-padroes-planos/) |
 

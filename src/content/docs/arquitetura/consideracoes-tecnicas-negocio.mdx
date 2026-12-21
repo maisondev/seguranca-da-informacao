@@ -17,9 +17,9 @@ import QuizLink from '../../../components/QuizLink.astro';
 
 | Fator | O que avaliar | Como aparece na prova |
 |---|---|---|
-| **Disponibilidade** | Percentual de tempo em que o sistema está no ar, em geral definido no **acordo de nível de serviço** (SLA) | "99,99% de uptime" |
-| **Resiliência** | Capacidade de **absorver falhas e continuar operando**, mesmo degradado: [redundância](../../glossario/#redundância), várias zonas de disponibilidade, *[failover](../../glossario/#failover)* automático, degradação controlada | "continuar funcionando após a falha de um componente" |
-| **Proprietário × código aberto** | **Proprietário:** um fornecedor controla código, correções e licença; há suporte, mas você não verifica o código. **Aberto:** você inspeciona e corrige, mas depende da comunidade, e a governança da [cadeia de suprimentos](../../ameacas/vetores-cadeia-midia-humano/) continua necessária | "auditar o código" × "suporte do fornecedor" |
+| **Disponibilidade** | Percentual de tempo em que o sistema está no ar, em geral definido no **acordo de nível de serviço** ([SLA](../../glossario/#sla)) | "99,99% de uptime" |
+| **[Resiliência](../../glossario/#resiliência)** | Capacidade de **absorver falhas e continuar operando**, mesmo degradado: [redundância](../../glossario/#redundância), várias zonas de disponibilidade, *[failover](../../glossario/#failover)* automático, degradação controlada | "continuar funcionando após a falha de um componente" |
+| **Proprietário × código aberto** | **Proprietário:** um fornecedor controla código, correções e licença; há suporte, mas você não verifica o código. **Aberto:** você inspeciona e corrige, mas depende da comunidade, e a [governança](../../glossario/#governança) da [cadeia de suprimentos](../../ameacas/vetores-cadeia-midia-humano/) continua necessária | "auditar o código" × "suporte do fornecedor" |
 | **Usabilidade** | Um controle doloroso leva o usuário ao ***[shadow IT](../../glossario/#shadow-it)***; o projeto mais seguro que ninguém usa é pior que um projeto um pouco menos seguro usado corretamente | "usuários contornam o controle" |
 | **Responsabilidade** | Muda com a arquitetura: no local você cuida de tudo; no [SaaS](../../glossario/#iaas-paas-e-saas), quase tudo (menos dados e identidades) é do provedor. Veja [modelos de nuvem](../modelos-nuvem/) | "quem aplica o [patch](../../glossario/#patch)?" |
 | **Computação** (*compute*) | Capacidade de processamento (CPU, memória, GPU). Cargas como treino de IA pedem GPU ou clusters de alto desempenho | "carga intensiva" |
@@ -49,7 +49,7 @@ Mesmo com um SLA excelente, **planeje a falha rara do provedor**.
 | **Propriedade** | Quem é dono **dos dados, da infraestrutura e das configurações**. No SaaS, o provedor é dono da plataforma e você, dos dados; na comunitária, é compartilhada; no privado local, tudo é seu. Define **quem faz backup, resposta a [incidentes](../../glossario/#incidente) e responde legalmente** | "quem é o dono?" |
 | **Ambiente** | O **ambiente físico** (temperatura, umidade, poeira, vibração pode exigir equipamento reforçado) e o **[impacto](../../glossario/#impacto) ambiental** (energia e emissões, hoje objeto de divulgação regulatória) | "chão de fábrica", "calor", "carbono" |
 | **Escalabilidade** | Capacidade de crescer com a demanda. **Vertical:** aumentar um sistema (mais CPU e RAM). **Horizontal:** adicionar mais sistemas atrás de um balanceador | "pico", "sazonal", "crescimento" |
-| **Risco** | Cada escolha muda o perfil de risco: a nuvem pública acrescenta **queda do provedor** e **multilocação**; o local, **dano físico** e correção mais lenta; o híbrido, **risco na fronteira**. Vale o risco residual que o negócio aceita (NIST 800-37 e ISO 31000 pedem avaliação explícita) | "apetite a risco" |
+| **Risco** | Cada escolha muda o perfil de risco: a [nuvem pública](../../glossario/#nuvem-pública-privada-e-híbrida) acrescenta **queda do provedor** e **multilocação**; o local, **dano físico** e correção mais lenta; o híbrido, **risco na fronteira**. Vale o risco residual que o negócio aceita (NIST 800-37 e ISO 31000 pedem avaliação explícita) | "[apetite a risco](../../glossario/#apetite-e-tolerância-ao-risco)" |
 
 <Caixa tipo="analogia">
 

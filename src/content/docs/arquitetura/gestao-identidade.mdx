@@ -37,13 +37,13 @@ A **gMSA** (*Group Managed Service Account*) é um tipo especial de conta do **A
 
 ## 3. *Privilege creep*
 
-É o **acúmulo lento e silencioso de permissões** em uma conta, quase sempre porque a pessoa **muda de função sem que as permissões antigas sejam removidas**. Depois de anos de mudanças, uma única conta pode acessar quase tudo, o que a torna um alvo valiosíssimo. Aparece com frequência em relatórios de auditoria e investigações: muitas vezes o atacante só precisa de **uma conta com privilégio demais**, não de uma falha de [dia zero](../../glossario/#dia-zero-zero-day).
+É o **acúmulo lento e silencioso de permissões** em uma conta, quase sempre porque a pessoa **muda de função sem que as permissões antigas sejam removidas**. Depois de anos de mudanças, uma única conta pode acessar quase tudo, o que a torna um alvo valiosíssimo. Aparece com frequência em relatórios de auditoria e investigações: muitas vezes o [atacante](../../glossario/#atacante) só precisa de **uma conta com privilégio demais**, não de uma falha de [dia zero](../../glossario/#dia-zero-zero-day).
 
 **Como combater:**
 
 1. **Revisões periódicas de acesso** (campanhas de recertificação): gestores e donos de recursos **aprovam cada permissão** em intervalos definidos.
 2. **RBAC:** permissões ligadas ao papel.
-3. **Governança de identidades automatizada** (SailPoint, Saviynt, Microsoft Entra ID Governance): detecta anomalias, impõe **separação de funções** e remove acessos desnecessários.
+3. **[Governança](../../glossario/#governança) de identidades automatizada** (SailPoint, Saviynt, Microsoft Entra ID Governance): detecta anomalias, impõe **separação de funções** e remove acessos desnecessários.
 
 <Caixa tipo="analogia">
 
@@ -79,13 +79,13 @@ Marta entrou no financeiro, passou a RH, depois à auditoria. Em cada mudança g
 
 - É o [menor privilégio](../../fundamentos/menor-privilegio/) aplicado a contas; o [AAA](../../fundamentos/aaa/) é a base.
 - Alimenta o [Zero Trust](../zero-trust-arquitetura/) e o [acesso remoto seguro](../comunicacao-acesso-seguro/).
-- A escalada de privilégio em [ataques a aplicações e credenciais](../../ameacas/ataques-aplicacao-credenciais/) é o que essa gestão limita; o IAM completo é o objetivo 4.5.
+- A [escalada de privilégio](../../glossario/#escalada-de-privilégios) em [ataques a aplicações e credenciais](../../ameacas/ataques-aplicacao-credenciais/) é o que essa gestão limita; o IAM completo é o objetivo 4.5.
 
 <Caixa tipo="resumo">
 
 - **Gestão de identidade** decide **quem ou o quê** pode se autenticar e **o que pode fazer** depois. Identidades modernas incluem **serviços, scripts, tarefas agendadas, contêineres, robôs e APIs**, não só pessoas.
 - **[gMSA](../../glossario/#gmsa):** conta de serviço do Active Directory cuja **senha é gerada e trocada automaticamente**, sem que nenhum humano a conheça.
-- **Conta de menor privilégio:** só as permissões necessárias ([RBAC](../../glossario/#rbac), elevação *[just-in-time](../../glossario/#acesso-just-in-time-jit)*, [PAM](../../glossario/#pam)).
+- **Conta de [menor privilégio](../../glossario/#menor-privilégio):** só as permissões necessárias ([RBAC](../../glossario/#rbac), elevação *[just-in-time](../../glossario/#acesso-just-in-time-jit)*, [PAM](../../glossario/#pam)).
 - ***[Privilege creep](../../glossario/#privilege-creep)*:** acúmulo silencioso de permissões ao longo do tempo.
 
 </Caixa>

@@ -21,8 +21,8 @@ import DiagramaTiposTreinamento from '../../../components/DiagramaTiposTreinamen
 |---|---|---|
 | **[Phishing](../../glossario/#phishing) e suas variantes** (*spear*, *[whaling](../../glossario/#spear-phishing-e-whaling)*, *[vishing](../../glossario/#smishing-vishing-e-quishing)*, *smishing*) | Fraudes por e-mail, voz e mensagem para enganar a vítima | [Engenharia social](../../ameacas/ataques-engenharia-social/), [vetores por mensagem](../../ameacas/vetores-mensagem-imagem-anexo/) |
 | **[Engenharia social](../../glossario/#engenharia-social)** | Manipular pessoas para obter acesso | [Engenharia social](../../ameacas/ataques-engenharia-social/) |
-| **[SPF](../../glossario/#spf-dkim-dmarc-e-bimi), DKIM e DMARC** | Autenticação de e-mail contra falsificação | [Segurança de e-mail](../../operacoes/) |
-| **[MFA](../../glossario/#mfa) e gerenciador de senhas** | Segundo fator e cofre de credenciais | [Gestão de identidade](../../arquitetura/gestao-identidade/) |
+| **[SPF](../../glossario/#spf-dkim-dmarc-e-bimi), DKIM e DMARC** | [Autenticação](../../glossario/#autenticação) de e-mail contra falsificação | [Segurança de e-mail](../../operacoes/) |
+| **[MFA](../../glossario/#mfa) e gerenciador de senhas** | Segundo fator e cofre de [credenciais](../../glossario/#credencial) | [Gestão de identidade](../../arquitetura/gestao-identidade/) |
 | **BYOD e MDM** | Dispositivo pessoal no trabalho e sua gestão | [MDM e MAM](../../glossario/#mdm-e-mam) |
 | **[Ameaça](../../glossario/#ameaça) interna** | [Risco](../../glossario/#risco) que vem de dentro (mal-intencionada ou por descuido) | [Atores de ameaça](../../ameacas/atores-de-ameaca/) |
 | **Política de uso aceitável (AUP)** | Regras de uso dos recursos da empresa | [Governança: políticas](../governanca-politicas/) |
@@ -63,7 +63,7 @@ A [Figura 1](#fig-tipos-treinamento) resume o conteúdo desta seção: Quatro ti
 
 | Meio | O que é | Quando usar |
 |---|---|---|
-| **LMS** (sistema de gestão de aprendizagem) | Plataforma que **entrega, acompanha e reporta**: atribui cursos, envia lembretes, registra conclusão e notas | Treinamento **obrigatório e rastreado**; gera **evidência de conformidade** para auditorias |
+| **LMS** (sistema de gestão de aprendizagem) | Plataforma que **entrega, acompanha e reporta**: atribui cursos, envia lembretes, registra conclusão e notas | Treinamento **obrigatório e rastreado**; gera **evidência de [conformidade](../../glossario/#compliance-conformidade)** para auditorias |
 | **Portal de autoatendimento** | Site, intranet ou base de conhecimento que o funcionário consulta **quando precisa** | Aprendizado "na hora certa", não obrigatório |
 | **Um a um** | Profissional, gestor ou mentor orienta uma pessoa | O mais caro, mas o mais pessoal: executivos, administradores e conversas corretivas |
 | **Um para muitos** | Um apresentador para uma plateia: reuniões gerais, *webinars*, palestras | Alcança muita gente rápido com mensagem única; **mais difícil confirmar atenção** |
@@ -78,10 +78,10 @@ Programas maduros misturam os quatro. Se o cenário pede **prova documentada** d
 | **Tópicos emergentes** | IA generativa, injeção de *prompt*, fraudes com *deepfake*, [cadeia de suprimentos](../../glossario/#ataque-à-cadeia-de-suprimentos), fadiga de MFA (bombardeio de notificações) |
 | **Senhas e credenciais** | Senhas longas, fortes e únicas em um gerenciador, MFA, reconhecer páginas falsas de login, *[passkeys](../../glossario/#passkey-e-autenticação-sem-senha)* |
 | **Trabalho remoto e híbrido** | [VPN](../../glossario/#vpn) ou acesso de confiança zero, Wi-Fi doméstico seguro, filtro de privacidade, bloqueio do dispositivo |
-| **BYOD** | Agente de MDM, atualizações, separação entre dados pessoais e corporativos, avisar sobre perda ou roubo para apagamento remoto |
+| **BYOD** | Agente de MDM, atualizações, separação entre [dados pessoais](../../glossario/#dados-pessoais-e-pii) e corporativos, avisar sobre perda ou roubo para apagamento remoto |
 | **Mídia removível e cabos** | ***Baiting*** (*pen drives* deixados de isca), **cabos maliciosos** (como o O.MG, com rádio e injeção de teclas) e ***juice jacking*** (carregadores públicos adulterados) |
 | **Consciência situacional** | Atenção ao ambiente: *shoulder surfing*, *tailgating* em áreas restritas, pedidos apressados ou emocionais |
-| **Segurança operacional (OPSEC)** | Proteger pequenas informações que o atacante junta: excesso de exposição em redes sociais, conversas sensíveis em público, bloquear a tela, triturar papéis |
+| **Segurança operacional (OPSEC)** | Proteger pequenas informações que o [atacante](../../glossario/#atacante) junta: excesso de exposição em redes sociais, conversas sensíveis em público, bloquear a tela, triturar papéis |
 
 ## 5. Fraude por e-mail corporativo (BEC)
 
@@ -101,7 +101,7 @@ Ataques atuais somam **clonagem de voz** e vídeo falso: em 2024, um funcionári
 
 ## 6. Campanhas antiphishing
 
-São exercícios de ***phishing* simulado** mais **reforço de treinamento**, feitos pela equipe de segurança (com plataformas como KnowBe4, Proofpoint ou Mimecast), para construir resiliência mensurável, **não para constranger**. Simular em condições reais é a única forma de treinar e medir o **comportamento**, e não só o conhecimento.
+São exercícios de ***phishing* simulado** mais **reforço de treinamento**, feitos pela equipe de segurança (com plataformas como KnowBe4, Proofpoint ou Mimecast), para construir [resiliência](../../glossario/#resiliência) mensurável, **não para constranger**. Simular em condições reais é a única forma de treinar e medir o **comportamento**, e não só o conhecimento.
 
 | Etapa ou métrica | O que é |
 |---|---|
@@ -143,7 +143,7 @@ As métricas viram **relatórios gerenciais** sob medida: painel executivo (perc
 | Mídia removível, cabos e *juice jacking* | [Vetores: cadeia de suprimentos, mídia e pessoas](../../ameacas/vetores-cadeia-midia-humano/) |
 | Políticas (AUP, trabalho remoto, BYOD) | [Governança: políticas](../governanca-politicas/) |
 | Resposta a e-mails denunciados | [Preparação e detecção de incidentes](../../operacoes/incidentes-preparacao-deteccao/) |
-| Ameaças internas | [Atores de ameaça](../../ameacas/atores-de-ameaca/) |
+| [Ameaças internas](../../glossario/#ameaça-interna) | [Atores de ameaça](../../ameacas/atores-de-ameaca/) |
 
 <Caixa tipo="resumo">
 

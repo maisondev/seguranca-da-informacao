@@ -17,10 +17,10 @@ import QuizLink from '../../../components/QuizLink.astro';
 
 | Ataque | O que é | Defesa-chave |
 |---|---|---|
-| **Injeção** | O atacante insere **instruções** em um campo de entrada, e a aplicação as executa como se fossem código | **Validar e sanear** a entrada; **consultas parametrizadas**; menor privilégio |
+| **Injeção** | O [atacante](../../glossario/#atacante) insere **instruções** em um campo de entrada, e a aplicação as executa como se fossem código | **Validar e sanear** a entrada; **consultas parametrizadas**; [menor privilégio](../../glossario/#menor-privilégio) |
 | **Estouro de buffer** | Escrever mais dados do que a área de memória comporta, **sobrescrevendo** memória vizinha e podendo executar código | Validar o tamanho, linguagens com memória segura, ASLR e proteções do compilador |
-| **Replay** | **Capturar** uma mensagem válida (por exemplo, uma autenticação) e **reenviá-la** depois | [Tokens](../../glossario/#token) de uso único, **marca de tempo** e números de sequência, [criptografia](../../glossario/#criptografia) |
-| **Escalada de privilégio** | Obter **mais permissões** que as concedidas | Menor privilégio, correções e [hardening](../../glossario/#hardening) |
+| **Replay** | **Capturar** uma mensagem válida (por exemplo, uma [autenticação](../../glossario/#autenticação)) e **reenviá-la** depois | [Tokens](../../glossario/#token) de uso único, **marca de tempo** e números de sequência, [criptografia](../../glossario/#criptografia) |
+| **[Escalada de privilégio](../../glossario/#escalada-de-privilégios)** | Obter **mais permissões** que as concedidas | Menor privilégio, correções e [hardening](../../glossario/#hardening) |
 | **Falsificação** (*forgery*) | Fazer o servidor ou o navegador **realizar uma ação em nome da vítima** | Tokens anti-CSRF; validar as URLs que o servidor consulta |
 | ***Directory traversal*** | Usar sequências como `../` para **sair da pasta permitida** e ler arquivos do servidor | Validar caminhos, restringir o acesso a arquivos |
 
@@ -30,7 +30,7 @@ import QuizLink from '../../../components/QuizLink.astro';
 |---|---|---|
 | **SQL** | Campos usados em **consultas ao banco de dados** | Ler, alterar ou apagar dados; contornar o login |
 | **Comando** (*command*) e **código** | Entradas que chegam ao **sistema operacional** ou ao interpretador da aplicação | Executar comandos no servidor |
-| **XSS** (*cross-site scripting*) | Páginas web que exibem a entrada sem tratamento | Executa **script no navegador de outro usuário** (roubo de sessão, redirecionamento) |
+| **[XSS](../../glossario/#xss-cross-site-scripting)** (*cross-site scripting*) | Páginas web que exibem a entrada sem tratamento | Executa **script no navegador de outro usuário** (roubo de sessão, redirecionamento) |
 
 <Caixa tipo="analogia">
 
@@ -49,16 +49,16 @@ A injeção é como **entregar um bilhete a um atendente que lê qualquer texto 
 
 | Tipo | O que faz |
 |---|---|
-| **CSRF** (*cross-site request forgery*) | Induz o **navegador** da vítima, já autenticada, a enviar uma requisição indesejada ao site |
+| **[CSRF](../../glossario/#csrf-e-ssrf)** (*cross-site request forgery*) | Induz o **navegador** da vítima, já autenticada, a enviar uma requisição indesejada ao site |
 | **SSRF** (*server-side request forgery*) | Induz o **servidor** a fazer requisições a destinos internos ou arbitrários |
 
 ## 2. Ataques a credenciais
 
 | Ataque | Como funciona | Sinal | Defesa |
 |---|---|---|---|
-| **Força bruta** | **Muitas senhas** contra **uma conta** (ou tentativas de todas as combinações) | Muitas falhas de uma só conta, **bloqueios** | Bloqueio por tentativas, atraso progressivo, MFA, senhas longas |
+| **[Força bruta](../../glossario/#força-bruta)** | **Muitas senhas** contra **uma conta** (ou tentativas de todas as combinações) | Muitas falhas de uma só conta, **bloqueios** | Bloqueio por tentativas, atraso progressivo, MFA, senhas longas |
 | ***Password spraying*** | **Uma senha comum** (ou poucas) contra **muitas contas**, para não disparar o bloqueio | Falhas distribuídas em **muitas contas**, no mesmo intervalo | Detecção por origem, MFA, proibir senhas comuns |
-| ***Credential stuffing*** | Usa pares **usuário e senha vazados** em outros serviços | Logins vindos de botnets, com credenciais válidas de outro vazamento | MFA, não reutilizar senhas, verificar vazamentos |
+| ***[Credential stuffing](../../glossario/#credential-stuffing)*** | Usa pares **usuário e senha vazados** em outros serviços | Logins vindos de [botnets](../../glossario/#botnet), com [credenciais](../../glossario/#credencial) válidas de outro vazamento | MFA, não reutilizar senhas, verificar vazamentos |
 | **Enumeração de usuários** | Descobrir **quais contas existem** por diferenças nas respostas (mensagens, tempos, páginas de recuperação) | "Usuário não encontrado" × "senha incorreta" | **Mensagens genéricas** e iguais para qualquer caso |
 | **Replay** | Reenviar credenciais ou **hashes/tokens capturados** | Mesma credencial reaparecendo | Tokens de uso único, expiração curta, criptografia |
 | **Contorno de MFA** | Burlar o segundo fator | Veja abaixo | MFA **resistente a [phishing](../../glossario/#phishing)** |
@@ -74,7 +74,7 @@ A injeção é como **entregar um bilhete a um atendente que lê qualquer texto 
 | Técnica | Como funciona |
 |---|---|
 | **Fadiga de MFA** (*MFA fatigue* ou *push bombing*) | Enviar **notificações em excesso** até a vítima aprovar para parar o incômodo |
-| **Proxy [on-path](../../glossario/#on-path)** (kits como Evilginx) | O site falso repassa o login real e **captura a sessão** já autenticada. Veja [ataques on-path](../ataques-fisicos-e-rede/) |
+| **[Proxy](../../glossario/#proxy-e-proxy-reverso) [on-path](../../glossario/#on-path)** (kits como Evilginx) | O site falso repassa o login real e **captura a sessão** já autenticada. Veja [ataques on-path](../ataques-fisicos-e-rede/) |
 | **Roubo de cookie ou [token de sessão](../../glossario/#token-de-sessão)** | Reutiliza a sessão sem passar pelo MFA. Veja [vetores de navegador](../vetores-navegador-rede-acesso-endpoint/) |
 | **Troca de SIM** (*SIM swapping*) | Transfere o número da vítima para capturar o SMS |
 | **[Engenharia social](../../glossario/#engenharia-social)** | Convence a pessoa (ou o suporte) a entregar ou redefinir o código |

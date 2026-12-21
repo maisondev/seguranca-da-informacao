@@ -25,15 +25,15 @@ O navegador é o aplicativo mais usado: e-mail, banco, sistemas internos e [SaaS
 
 | Vetor | Como é explorado | Controle |
 |---|---|---|
-| **Extensões** | Pedem permissão para "ler e alterar todos os sites" e podem roubar credenciais, sequestrar sessões ou minerar criptomoeda. Extensões legítimas também podem ser **sequestradas** pelo canal de atualização | Lista de extensões permitidas por gestão corporativa do navegador |
-| **JavaScript** | Downloads automáticos (*drive-by*), *cross-site scripting* e **web skimming**, que injeta código na página de pagamento para roubar cartões | Revisar scripts de terceiros; **CSP** (*Content Security Policy*) e **SRI** (*Subresource Integrity*) |
+| **Extensões** | Pedem permissão para "ler e alterar todos os sites" e podem roubar [credenciais](../../glossario/#credencial), sequestrar sessões ou minerar criptomoeda. Extensões legítimas também podem ser **sequestradas** pelo canal de atualização | Lista de extensões permitidas por gestão corporativa do navegador |
+| **JavaScript** | Downloads automáticos (*drive-by*), *[cross-site scripting](../../glossario/#xss-cross-site-scripting)* e **web skimming**, que injeta código na página de pagamento para roubar cartões | Revisar scripts de terceiros; **CSP** (*Content Security Policy*) e **SRI** (*Subresource Integrity*) |
 | **Gerenciadores de senha** | Comprometer um cofre rende **todas** as credenciais; programas de roubo de informação (*infostealers*) despejam as senhas salvas no navegador | Gerenciador corporativo, senha-mestra forte e detecção de vazamento |
-| **Cookies** | Guardam o estado de autenticação. **Cookie roubado vale tanto quanto a senha** e permite contornar o MFA | Vida curta, atributos `HttpOnly` e `Secure` |
-| **[Tokens](../../glossario/#token) de sessão** | Credenciais emitidas ao usuário autenticado ([OAuth](../../glossario/#oauth-oidc-e-ldap), OpenID Connect, SAML) | Vincular o token ao dispositivo e avaliar o acesso continuamente |
+| **Cookies** | Guardam o estado de [autenticação](../../glossario/#autenticação). **Cookie roubado vale tanto quanto a senha** e permite contornar o MFA | Vida curta, atributos `HttpOnly` e `Secure` |
+| **[Tokens](../../glossario/#token) de sessão** | Credenciais emitidas ao usuário autenticado ([OAuth](../../glossario/#oauth-oidc-e-ldap), OpenID Connect, [SAML](../../glossario/#saml-e-sso)) | Vincular o token ao dispositivo e avaliar o acesso continuamente |
 
 <Caixa tipo="pegadinha">
 
-**Roubar o cookie ou o token de sessão contorna o MFA**, porque o atacante **reaproveita uma sessão já autenticada** em vez de fazer um novo login. É por isso que o MFA sozinho não basta.
+**Roubar o cookie ou o token de sessão contorna o MFA**, porque o [atacante](../../glossario/#atacante) **reaproveita uma sessão já autenticada** em vez de fazer um novo login. É por isso que o MFA sozinho não basta.
 
 </Caixa>
 
@@ -45,7 +45,7 @@ O ataque mira a infraestrutura: comprometer **um** roteador ou *firewall* pode d
 |---|---|---|---|
 | **Dispositivos de infraestrutura** | Roteadores, *switches*, *firewalls*, balanceadores, controladoras de Wi-Fi, concentradores de VPN | Firmware desatualizado ou sem suporte, e sem proteção de [EDR](../../glossario/#edr) | Rede de administração dedicada, MFA, correção rápida dos equipamentos de borda |
 | **Dispositivos virtualizados** | Máquinas virtuais, *switches* e *firewalls* virtuais, *hypervisors*, *hosts* de contêineres | Falha no *hypervisor* afeta todas as máquinas; VMs ilícitas escapam do [EDR](../../glossario/#edr-xdr-e-antivírus) | Atualizar o *hypervisor*, isolar a rede de gerenciamento, alertar para VMs novas |
-| **Chaves de sessão** | A chave criada para **cifrar uma conversa** (TLS, IPsec, SSH, Kerberos) | Quem a obtém **decifra** o tráfego | [HSM](../../glossario/#hsm), rotação de chaves valiosas e detecção de uso anormal |
+| **Chaves de sessão** | A chave criada para **cifrar uma conversa** ([TLS](../../glossario/#tls-e-https), [IPsec](../../glossario/#ipsec), SSH, [Kerberos](../../glossario/#kerberos)) | Quem a obtém **decifra** o tráfego | [HSM](../../glossario/#hsm), rotação de chaves valiosas e detecção de uso anormal |
 
 Dois exemplos clássicos de ataque a chaves: a extração da chave do Kerberos para forjar tíquetes (***Golden Ticket***) e o roubo de chaves de assinatura SAML para forjar tokens federados.
 
@@ -57,7 +57,7 @@ São tecnologias que dão a quem está fora uma **entrada na rede corporativa**.
 
 | Vetor | O que é | Como é atacado | Controle |
 |---|---|---|---|
-| **RDP** (*Remote Desktop*) | Sessão gráfica remota do Windows | Entrada inicial muito comum de [ransomware](../../glossario/#ransomware); achado por buscadores de dispositivos expostos e atacado com *credential stuffing*; falhas como a **BlueKeep** (CVE-2019-0708) permitiam execução remota sem autenticação | **Nunca expor à internet**, MFA, gateway de área de trabalho remota, restrição por IP |
+| **RDP** (*Remote Desktop*) | Sessão gráfica remota do Windows | Entrada inicial muito comum de [ransomware](../../glossario/#ransomware); achado por buscadores de dispositivos expostos e atacado com *[credential stuffing](../../glossario/#credential-stuffing)*; falhas como a **BlueKeep** (CVE-2019-0708) permitiam execução remota sem autenticação | **Nunca expor à internet**, MFA, gateway de área de trabalho remota, restrição por IP |
 | **VNC** | Área de trabalho remota multiplataforma | Versões antigas com autenticação fraca ou ausente; há instâncias expostas **[sem senha](../../glossario/#passkey-e-autenticação-sem-senha)**, inclusive industriais | Senha forte, túnel de VPN, não expor |
 | **VPN** | Cifra o tráfego entre o equipamento remoto e a rede corporativa | Falhas nos próprios equipamentos de VPN, exploradas em escala, às vezes antes de existir correção | MFA, correção rápida, monitorar logins anormais |
 
@@ -91,7 +91,7 @@ Um analista clica em um link e a estação é comprometida (**endpoint**). O ata
 
 - **Cookie ou token roubado contorna o MFA.** Não é preciso quebrar a senha.
 - **RDP exposto à internet** é o erro clássico; a resposta é **não expor**, e não "trocar a porta".
-- **Living off the land não usa malware novo**, e sim ferramentas legítimas do sistema. Por isso, o antivírus por assinatura falha e o **EDR com análise de comportamento** funciona melhor.
+- **Living off the land não usa [malware](../../glossario/#malware) novo**, e sim ferramentas legítimas do sistema. Por isso, o antivírus por assinatura falha e o **EDR com análise de comportamento** funciona melhor.
 - **Chave de sessão ≠ chave da [criptografia](../../glossario/#criptografia) de arquivo.** É a chave efêmera que cifra a **conversa** (TLS, SSH, Kerberos).
 - **VPN não é "segura por definição"**: o próprio equipamento de VPN é alvo de ataques.
 - **Dispositivo confiável** é um mecanismo de conveniência que o atacante pode abusar se conseguir registrar o aparelho dele.

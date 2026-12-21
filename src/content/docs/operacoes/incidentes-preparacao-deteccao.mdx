@@ -27,16 +27,16 @@ import DiagramaTabletopSimulacao from '../../../components/DiagramaTabletopSimul
 | **[EDR](../../glossario/#edr-xdr-e-antivírus)** | Ferramenta que registra e bloqueia atividade nos equipamentos | [Endpoints, MDM e NAC](../controles-endpoint-nac-mdm/) |
 | **[SOAR](../../glossario/#soar)** | Plataforma que executa *playbooks* de forma automática | [Automação e orquestração](../automacao-orquestracao/) |
 | **[Indicador de comprometimento](../../glossario/#indicador-de-comprometimento-ioc)** | Evidência de que houve ou há um ataque (um *[hash](../../glossario/#hash)*, um IP, um processo suspeito) | [Indicadores de comprometimento](../../ameacas/ataques-indicadores-comprometimento/) |
-| **Inteligência de ameaças** | Conhecimento sobre quem ataca, com quais táticas e técnicas | [Probabilidade e inteligência de ameaças](../../ameacas/ameacas-probabilidade-inteligencia/) |
+| **[Inteligência de ameaças](../../glossario/#inteligência-de-ameaças)** | Conhecimento sobre quem ataca, com quais táticas e técnicas | [Probabilidade e inteligência de ameaças](../../ameacas/ameacas-probabilidade-inteligencia/) |
 | **[Ator de ameaça](../../glossario/#ator-de-ameaça)** | Quem executa o ataque | [Atores de ameaça](../../ameacas/atores-de-ameaca/) |
 
 </details>
 
 ## 1. O que é e para que serve
 
-Todo ambiente conectado será, cedo ou tarde, atingido: um *malware*, um [phishing](../../glossario/#phishing) bem-sucedido, um notebook roubado, uma conta de nuvem sequestrada. A pergunta não é *se*, e sim **como a organização reage**. Sem um processo, cada incidente é improvisado: ninguém sabe quem decide, as evidências são apagadas sem querer e a empresa demora a voltar.
+Todo ambiente conectado será, cedo ou tarde, atingido: um *[malware](../../glossario/#malware)*, um [phishing](../../glossario/#phishing) bem-sucedido, um notebook roubado, uma conta de nuvem sequestrada. A pergunta não é *se*, e sim **como a organização reage**. Sem um processo, cada incidente é improvisado: ninguém sabe quem decide, as evidências são apagadas sem querer e a empresa demora a voltar.
 
-A resposta a incidentes serve para **detectar rápido, limitar o dano, restabelecer a operação e aprender** com o ocorrido.
+A [resposta a incidentes](../../glossario/#resposta-a-incidentes) serve para **detectar rápido, limitar o dano, restabelecer a operação e aprender** com o ocorrido.
 
 | Benefício | Como a resposta estruturada entrega |
 |---|---|
@@ -81,7 +81,7 @@ A [Figura 2](#fig-tabletop-simulacao) resume o conteúdo desta seção: Compara�
 
 ### Playbooks, runbooks e procedimentos
 
-Um ***playbook*** diz **o que fazer e quem decide** diante de um tipo de incidente; costuma trazer gatilho, classificação de gravidade, passos de contenção, contatos e critérios de encerramento. O *runbook* detalha **como executar** um passo técnico específico (por exemplo, isolar um equipamento no EDR) e o **[procedimento operacional padrão](../../glossario/#pop-e-sop)** (POP, ou *SOP*) descreve a rotina de forma geral. Com a [automação e orquestração](../automacao-orquestracao/), muitos *playbooks* viram fluxos de **SOAR** que rodam sozinhos, com aprovação humana nas ações de alto [impacto](../../glossario/#impacto). Esses documentos fazem parte da governança, tratada no domínio 5 (ainda sem página).
+Um ***playbook*** diz **o que fazer e quem decide** diante de um tipo de incidente; costuma trazer gatilho, classificação de gravidade, passos de contenção, contatos e critérios de encerramento. O *runbook* detalha **como executar** um passo técnico específico (por exemplo, isolar um equipamento no EDR) e o **[procedimento operacional padrão](../../glossario/#pop-e-sop)** (POP, ou *SOP*) descreve a rotina de forma geral. Com a [automação e orquestração](../automacao-orquestracao/), muitos *playbooks* viram fluxos de **SOAR** que rodam sozinhos, com aprovação humana nas ações de alto [impacto](../../glossario/#impacto). Esses documentos fazem parte da [governança](../../glossario/#governança), tratada no domínio 5 (ainda sem página).
 
 ### Papéis
 
@@ -111,7 +111,7 @@ Depois do gatilho, três perguntas rápidas orientam o resto:
 
 | Pergunta | Nome | Para que serve |
 |---|---|---|
-| **De que tipo é?** | **Categorização** | Escolhe o *playbook* certo (*malware*, conta comprometida, negação de serviço, vazamento, ameaça interna) |
+| **De que tipo é?** | **Categorização** | Escolhe o *playbook* certo (*malware*, conta comprometida, negação de serviço, vazamento, [ameaça interna](../../glossario/#ameaça-interna)) |
 | **Qual o tamanho?** | **Escopo** | Quantos sistemas, usuários e dados estão envolvidos |
 | **Quão urgente?** | **Gravidade** | Define se espera o horário comercial ou se aciona a diretoria às 3h da manhã |
 
@@ -119,7 +119,7 @@ Nem todo alerta vira incidente. Fechar um **falso positivo** com uma decisão **
 
 ## 4. Caça a ameaças (*threat hunting*)
 
-É a **busca proativa** por atividade maliciosa que passou pelas defesas automáticas: o caçador **parte do princípio de que já há um invasor dentro** e vai procurá-lo, em vez de esperar um alerta. Ela acontece na fase de identificação.
+É a **busca proativa** por atividade maliciosa que passou pelas defesas automáticas: o caçador **parte do princípio de que já há um [invasor](../../glossario/#atacante) dentro** e vai procurá-lo, em vez de esperar um alerta. Ela acontece na fase de identificação.
 
 | | SOC tradicional | Caça a ameaças |
 |---|---|---|
@@ -127,7 +127,7 @@ Nem todo alerta vira incidente. Fechar um **falso positivo** com uma decisão **
 | **Ponto de partida** | Um alerta | Uma **hipótese** |
 | **Resultado** | Incidente tratado ou alerta descartado | Um **novo incidente** ou **detecções melhores** |
 
-**Para que serve:** invasores modernos ficam quietos, usando ferramentas legítimas do próprio sistema (*[living off the land](../../glossario/#living-off-the-land-lolbins)*, como PowerShell, PsExec e WMI) e credenciais válidas roubadas, o que escapa de assinaturas. A caça **reduz o tempo em que o invasor permanece escondido** (*dwell time*).
+**Para que serve:** invasores modernos ficam quietos, usando ferramentas legítimas do próprio sistema (*[living off the land](../../glossario/#living-off-the-land-lolbins)*, como PowerShell, PsExec e WMI) e [credenciais](../../glossario/#credencial) válidas roubadas, o que escapa de assinaturas. A caça **reduz o tempo em que o invasor permanece escondido** (*dwell time*).
 
 Ela se apoia em dois pilares:
 

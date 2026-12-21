@@ -32,8 +32,8 @@ Ferramentas comuns: **Terraform**, **AWS CloudFormation**, modelos do **Azure Re
 
 | Risco | O que acontece | Defesa |
 |---|---|---|
-| **Segurança do modelo** (*template*) | Se o atacante altera o modelo, pode incluir uma **porta dos fundos** (uma regra abrindo a porta 22, um papel administrativo) e o *pipeline* a implanta sozinho | **Revisão de código**, assinatura e aprovação por *pull request* |
-| **Gestão de segredos** | Credenciais e chaves **escritas dentro do modelo** e enviadas a repositórios públicos. Já foram encontrados milhares de arquivos de estado do Terraform expostos com chaves e senhas | **Cofre de segredos** (HashiCorp Vault, AWS Secrets Manager, Azure Key Vault) injetado na implantação; veja [gestão de chaves](../../fundamentos/cripto-gestao-chaves/) |
+| **Segurança do modelo** (*template*) | Se o [atacante](../../glossario/#atacante) altera o modelo, pode incluir uma **porta dos fundos** (uma regra abrindo a porta 22, um papel administrativo) e o *pipeline* a implanta sozinho | **Revisão de código**, assinatura e aprovação por *pull request* |
+| **Gestão de segredos** | [Credenciais](../../glossario/#credencial) e chaves **escritas dentro do modelo** e enviadas a repositórios públicos. Já foram encontrados milhares de arquivos de estado do Terraform expostos com chaves e senhas | **Cofre de segredos** (HashiCorp Vault, AWS Secrets Manager, Azure Key Vault) injetado na implantação; veja [gestão de chaves](../../fundamentos/cripto-gestao-chaves/) |
 | **Deriva** (*drift*) | O ambiente real muda, mas o código não: por exemplo, alguém abre um grupo de segurança durante uma queda. A próxima execução pode desfazer a correção ou **esconder uma mudança maliciosa** | Detecção de deriva (Terraform Cloud, AWS Config, driftctl) |
 
 Conceitos de apoio: **idempotência** (rodar o mesmo código várias vezes dá o mesmo resultado que rodar uma), **módulos reutilizáveis** e **política como código** (Open Policy Agent, HashiCorp Sentinel), que **bloqueia configurações perigosas** (como um *bucket* sem [criptografia](../../glossario/#criptografia)) antes da implantação.
@@ -48,16 +48,16 @@ Em uma nuvem, o **pipeline de IaC é a chave do reino**: quem controla o código
 
 | | **Monolítica** | **Microsserviços** |
 |---|---|---|
-| **Estrutura** | Interface, regras de negócio e acesso a dados em **uma única unidade** implantável | **Vários serviços pequenos e independentes**, cada um com uma capacidade (autenticação, carrinho, pagamento) |
+| **Estrutura** | Interface, regras de negócio e acesso a dados em **uma única unidade** implantável | **Vários serviços pequenos e independentes**, cada um com uma capacidade ([autenticação](../../glossario/#autenticação), carrinho, pagamento) |
 | **Dados** | Banco único | Cada serviço **tem seus próprios dados** |
 | **Comunicação** | Chamadas internas | Pela rede, com **APIs leves** (REST, gRPC) |
 | **Mudança** | Atualizar uma função exige **reimplantar tudo**; uma falha pode derrubar tudo | Cada equipe implanta o seu serviço várias vezes ao dia |
-| **Vantagens** | Simples de começar | **Escala independente**, liberdade de tecnologia, **resiliência** (uma falha não para o resto), implantação rápida |
+| **Vantagens** | Simples de começar | **Escala independente**, liberdade de tecnologia, **[resiliência](../../glossario/#resiliência)** (uma falha não para o resto), implantação rápida |
 
 ### Cinco desafios de segurança dos microsserviços
 
 1. **Superfície de ataque maior:** centenas de APIs internas em vez de uma ou duas portas.
-2. **Autenticação e autorização entre serviços:** cada chamada entre serviços deve ser autenticada (em geral com **TLS mútuo** ou [tokens](../../glossario/#token) de curta duração) e autorizada. Sem isso, um serviço comprometido permite ao atacante **avançar lateralmente**.
+2. **Autenticação e [autorização](../../glossario/#autorização) entre serviços:** cada chamada entre serviços deve ser autenticada (em geral com **[TLS](../../glossario/#tls-e-https) mútuo** ou [tokens](../../glossario/#token) de curta duração) e autorizada. Sem isso, um serviço comprometido permite ao atacante **avançar lateralmente**.
 3. **Monitoramento e [logs](../../glossario/#log) mais complexos:** é preciso **rastreamento distribuído** (OpenTelemetry, Jaeger, AWS X-Ray) para seguir uma transação entre serviços.
 4. **Risco de contêineres e orquestração:** imagem vulnerável, papel mal configurado no Kubernetes ou API do Kubernetes exposta comprometem a plataforma.
 5. **Consistência de dados:** com um banco por serviço, padrões mal projetados vazam dados sensíveis entre as fronteiras.

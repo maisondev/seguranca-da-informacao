@@ -44,18 +44,18 @@ Por que isso é uma mudança de segurança: **alterar a lista altera o que está
 
 ## 2. Atividades restritas
 
-Algumas operações são **sensíveis demais** para serem tratadas como rotina, pelo efeito que podem ter na **disponibilidade, na segurança ou na conformidade** (o cumprimento de normas e leis). As [atividades restritas](../../glossario/#atividades-restritas) exigem **aprovações extras, avisos ou salvaguardas** além do processo normal de mudança.
+Algumas operações são **sensíveis demais** para serem tratadas como rotina, pelo efeito que podem ter na **disponibilidade, na segurança ou na [conformidade](../../glossario/#compliance-conformidade)** (o cumprimento de normas e leis). As [atividades restritas](../../glossario/#atividades-restritas) exigem **aprovações extras, avisos ou salvaguardas** além do processo normal de mudança.
 
 | Atividade restrita (exemplo) | Por que é sensível | Cuidado extra |
 |---|---|---|
 | Tirar do ar o **controlador de domínio** (servidor que centraliza o login dos usuários) | Ninguém consegue se autenticar enquanto ele estiver fora | Aprovação reforçada, janela própria e aviso a todos |
 | Reiniciar um **banco de dados crítico** | Derruba todas as aplicações que dependem dele | Aviso às [partes interessadas](../../glossario/#partes-interessadas) e [plano de retorno](../../glossario/#plano-de-retorno-backout) testado |
 | Alterar uma regra de **firewall em produção** | Pode abrir uma brecha ou bloquear um serviço | Revisão de segurança antes da aprovação |
-| Mexer em sistemas sujeitos a norma (por exemplo, dados de cartão sob o **[PCI DSS](../../glossario/#hipaa-gdpr-e-pci-dss)** ou dados pessoais sob a [LGPD](../../glossario/#lgpd)) | Pode gerar **não conformidade** | Aprovação da área de conformidade |
+| Mexer em sistemas sujeitos a norma (por exemplo, dados de cartão sob o **[PCI DSS](../../glossario/#hipaa-gdpr-e-pci-dss)** ou [dados pessoais](../../glossario/#dados-pessoais-e-pii) sob a [LGPD](../../glossario/#lgpd)) | Pode gerar **não conformidade** | Aprovação da área de conformidade |
 
 <Caixa tipo="analogia">
 
-Em um hospital, **trocar o gerador de energia** não é tarefa de qualquer plantonista. Exige autorização, horário combinado e um plano caso a luz falhe. Já trocar uma lâmpada, não.
+Em um hospital, **trocar o gerador de energia** não é tarefa de qualquer plantonista. Exige [autorização](../../glossario/#autorização), horário combinado e um plano caso a luz falhe. Já trocar uma lâmpada, não.
 
 </Caixa>
 

@@ -17,8 +17,8 @@ import QuizLink from '../../../components/QuizLink.astro';
 
 | IoC | O que é | Uso e limite |
 |---|---|---|
-| **Hash** | "Impressão digital" criptográfica de um arquivo (MD5 tem 32 caracteres hexadecimais; SHA-256, 64) | Pesquisadores publicam o hash de uma amostra de malware, e você procura o mesmo hash no ambiente. **Limite:** malware **polimórfico** muda a cada infecção, e o hash deixa de servir. O hash também valida a **[integridade](../../glossario/#integridade)** de um arquivo legítimo |
-| **Endereço IP** | Endereços de servidores de **comando e controle**, de distribuição de malware ou de exfiltração | **Vida curta**: atacantes trocam de IP. Procure em logs de [firewall](../../glossario/#firewall), proxy, DNS e [NetFlow](../../glossario/#netflow-snmp-e-syslog) |
+| **Hash** | "Impressão digital" criptográfica de um arquivo (MD5 tem 32 caracteres hexadecimais; SHA-256, 64) | Pesquisadores publicam o hash de uma amostra de [malware](../../glossario/#malware), e você procura o mesmo hash no ambiente. **Limite:** malware **polimórfico** muda a cada infecção, e o hash deixa de servir. O hash também valida a **[integridade](../../glossario/#integridade)** de um arquivo legítimo |
+| **Endereço IP** | Endereços de servidores de **comando e controle**, de distribuição de malware ou de exfiltração | **Vida curta**: [atacantes](../../glossario/#atacante) trocam de IP. Procure em logs de [firewall](../../glossario/#firewall), [proxy](../../glossario/#proxy-e-proxy-reverso), DNS e [NetFlow](../../glossario/#netflow-snmp-e-syslog) |
 | **Domínio** | Nomes usados na infraestrutura do ataque (incluindo domínios parecidos com os legítimos) | Também rotativo. Consultas a domínios recém-registrados ou suspeitos são sinal de alerta |
 
 <Caixa tipo="pegadinha">
@@ -35,7 +35,7 @@ import QuizLink from '../../../components/QuizLink.astro';
 | **Artefatos no sistema de arquivos** | Arquivos ou pastas que **não deveriam existir**, arquivos de sistema **modificados** (o hash não bate mais) e **caminhos suspeitos** | `update.exe` em uma pasta temporária; uso de pastas graváveis (Public, ProgramData, Temp, AppData). Ferramentas como SFC, Tripwire e AIDE comparam com uma linha de base |
 | **Timestamp** | Datas de criação e modificação **incoerentes**, resultado de ***timestomping*** (manipulação para esconder a atividade) | Arquivo "criado" anos antes do sistema existir |
 | **Manipulação de logs** | **Lacunas** sem eventos, **eventos apagados** e **registro desativado**. É um dos indicadores de **maior confiança**, porque adulterar logs é, por si só, suspeito | Limpar o log de segurança do Windows; parar o serviço de log |
-| **Strings em texto claro** | Texto legível em binários, dumps de memória ou capturas de rede | URL de C2, carteira de criptomoeda, portal de resgate, credenciais expostas |
+| **Strings em texto claro** | Texto legível em binários, dumps de memória ou capturas de rede | URL de C2, carteira de criptomoeda, portal de resgate, [credenciais](../../glossario/#credencial) expostas |
 | **Consumo excessivo de recursos** | **CPU**, **rede**, **memória** ou **disco** muito acima do normal | Pico de CPU: **cryptojacking**. Pico de **saída de rede**: **exfiltração**. Memória alta: [malware sem arquivo](../../glossario/#malware-sem-arquivo-fileless) ou dados guardados antes da fuga |
 
 Dois pontos para lembrar:
@@ -81,7 +81,7 @@ Um IoC raramente basta. A força está em **combinar**:
 
 <Caixa tipo="prova">
 
-**Word abrindo PowerShell**: **processo malicioso**. **Arquivo de sistema com hash diferente do original**: **artefato** (modificação). **Logs com lacuna**: **manipulação de logs** (defesa: **SIEM** fora da máquina). **Muito tráfego de saída**: **consumo excessivo de rede** (exfiltração). **Logins em dois países em minutos**: **viagem impossível**. **Muitos bloqueios de conta**: força bruta ou *spraying*. **URL de C2 em um binário**: **strings em texto claro**.
+**Word abrindo PowerShell**: **processo malicioso**. **Arquivo de sistema com hash diferente do original**: **artefato** (modificação). **Logs com lacuna**: **manipulação de logs** (defesa: **SIEM** fora da máquina). **Muito tráfego de saída**: **consumo excessivo de rede** (exfiltração). **Logins em dois países em minutos**: **viagem impossível**. **Muitos bloqueios de conta**: [força bruta](../../glossario/#força-bruta) ou *spraying*. **URL de C2 em um binário**: **strings em texto claro**.
 
 </Caixa>
 

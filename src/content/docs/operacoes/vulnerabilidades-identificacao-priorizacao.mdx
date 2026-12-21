@@ -35,7 +35,7 @@ O *scanner* envia sondas a cada alvo, compara as respostas com uma base de falha
 
 | Tipo | Como é | Resultado |
 |---|---|---|
-| **Sem credencial** (*unauthenticated*) | Vê o que um atacante **externo** vê: portas, serviços, *banners* | Perde falhas internas e gera **mais falsos positivos** |
+| **Sem [credencial](../../glossario/#credencial)** (*unauthenticated*) | Vê o que um [atacante](../../glossario/#atacante) **externo** vê: portas, serviços, *banners* | Perde falhas internas e gera **mais falsos positivos** |
 | **Autenticada** (*credentialed*) | Entra no alvo com credenciais e inspeciona arquivos, registro, *[patches](../../glossario/#patch)*, configurações e *software* | **Mais achados e bem menos falsos positivos** |
 | **Ativa** | Envia tráfego ao alvo (Nessus, Nmap) | Pode derrubar dispositivo frágil |
 | **Passiva** | Só **escuta** o tráfego e infere o que existe | Preferida em **sistemas industriais** e sensíveis |
@@ -69,7 +69,7 @@ Acha o que o *scanner* de rede não acha, como uma injeção SQL embutida pelos 
 | Técnica | Também chamada | Como | Acha |
 |---|---|---|---|
 | **[SAST](../../glossario/#sast-dast-e-sca)** | Caixa-branca | Lê o código **sem executar** | Padrões inseguros, senhas fixas, criptografia ultrapassada, cedo e barato |
-| **DAST** | Caixa-preta | Testa a aplicação **em execução**, de fora, como atacante (OWASP ZAP, Burp Suite) | XSS, autenticação quebrada, injeção em tempo de execução |
+| **DAST** | Caixa-preta | Testa a aplicação **em execução**, de fora, como atacante (OWASP ZAP, Burp Suite) | [XSS](../../glossario/#xss-cross-site-scripting), [autenticação](../../glossario/#autenticação) quebrada, injeção em tempo de execução |
 | **IAST** | Híbrida | Combina as duas visões | Contexto |
 | **SCA** | Composição | Examina **bibliotecas de terceiros** e alerta ao surgir um [CVE](../../glossario/#cve) | Falhas em [dependências](../../glossario/#dependência) (Log4Shell) |
 | **Revisão por pares** | *Peer review* | Outro desenvolvedor inspeciona o *pull request* | Falhas de **lógica de negócio** e de projeto |
@@ -100,9 +100,9 @@ O CVSS mede a **gravidade técnica**, não o **[risco](../../glossario/#risco) p
 
 ### Relatório de teste de invasão
 
-Testadores costumam **encadear** achados individualmente baixos ou médios até uma invasão completa. Por isso o **relatório de *pentest*** entra na priorização e pode **subir** a prioridade de falhas que, isoladas, pareciam pequenas.
+Testadores costumam **encadear** achados individualmente baixos ou médios até uma invasão completa. Por isso o **relatório de *[pentest](../../glossario/#teste-de-penetração-pentest)*** entra na priorização e pode **subir** a prioridade de falhas que, isoladas, pareciam pequenas.
 
-Um processo robusto: nota CVSS do NVD → ajuste por exposição e sensibilidade → aumento por KEV ou *exploit* público → somar achados do *pentest* → definir prazos (por exemplo, crítico em 7 dias, alto em 30, médio em 60, baixo em 90; esses prazos são **exemplo do guia**, cada organização define os seus).
+Um processo robusto: nota CVSS do NVD → ajuste por exposição e sensibilidade → aumento por KEV ou *[exploit](../../glossario/#exploit)* público → somar achados do *pentest* → definir prazos (por exemplo, crítico em 7 dias, alto em 30, médio em 60, baixo em 90; esses prazos são **exemplo do guia**, cada organização define os seus).
 
 <Caixa tipo="pegadinha">
 

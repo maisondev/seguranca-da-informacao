@@ -20,7 +20,7 @@ O [ator de ameaça](../atores-de-ameaca/) precisa de um **caminho** até o alvo.
 
 Agrupar os vetores ajuda porque **cada categoria tem seus indicadores e seus controles**. Reconhecer a categoria permite prever a defesa adequada.
 
-A [Figura 1](#fig-vetores) resume o conteúdo desta seção: Os 14 vetores de ameaça agrupados em quatro famílias: canais digitais (mensagem, imagem, anexo, navegador); infraestrutura e acesso (rede, acesso remoto, [endpoint](../../glossario/#endpoint)); terceiros e pessoas (cadeia de suprimentos, humano, mídia externa); mundo físico e sem fio ([IoT](../../glossario/#iot), OT, físico, sinal).
+A [Figura 1](#fig-vetores) resume o conteúdo desta seção: Os 14 [vetores de ameaça](../../glossario/#vetor-de-ameaça) agrupados em quatro famílias: canais digitais (mensagem, imagem, anexo, navegador); infraestrutura e acesso (rede, acesso remoto, [endpoint](../../glossario/#endpoint)); terceiros e pessoas (cadeia de suprimentos, humano, mídia externa); mundo físico e sem fio ([IoT](../../glossario/#iot), OT, físico, sinal).
 
 <DiagramaVetores />
 
@@ -30,7 +30,7 @@ A [Figura 1](#fig-vetores) resume o conteúdo desta seção: Os 14 vetores de am
 | Escaneou um QR code ou abriu uma imagem? | Imagem |
 | Abriu um arquivo anexado ou baixado? | Anexo |
 | O problema veio de um plug-in, script ou cookie? | Navegador |
-| O invasor entrou pela rede ou por acesso remoto? | Rede ou acesso remoto |
+| O [invasor](../../glossario/#atacante) entrou pela rede ou por acesso remoto? | Rede ou acesso remoto |
 | Um fornecedor foi o ponto de entrada? | [Cadeia de suprimentos](../../glossario/#ataque-à-cadeia-de-suprimentos) |
 | Um objeto físico, cartão ou sinal sem fio? | Físico, mídia externa ou sinal |
 
@@ -50,7 +50,7 @@ As demais categorias estão nas próximas páginas deste objetivo.
 
 Controles por canal:
 
-- **E-mail:** autenticação do remetente com **[SPF](../../glossario/#spf-dkim-dmarc-e-bimi)**, **DKIM** e **DMARC**; gateway de e-mail seguro e análise de anexos em *[sandbox](../../glossario/#sandboxing)*.
+- **E-mail:** [autenticação](../../glossario/#autenticação) do remetente com **[SPF](../../glossario/#spf-dkim-dmarc-e-bimi)**, **DKIM** e **DMARC**; gateway de e-mail seguro e análise de anexos em *[sandbox](../../glossario/#sandboxing)*.
 - **SMS e RCS:** treinamento do usuário e filtros da operadora.
 - **Mensageiros e colaboração:** restringir quem de fora da organização pode enviar mensagens e arquivos, e oferecer botão de denúncia.
 
@@ -67,7 +67,7 @@ Imagens passam por controles pensados para texto. Um QR code impresso em um cart
 | Vetor | O que é | Como funciona |
 |---|---|---|
 | **QR code** | Código de barras 2D que guarda um endereço | O golpe é o ***quishing***: o link está na imagem, o filtro não o enxerga e o escaneamento costuma ocorrer no celular **pessoal**, sem proteção corporativa |
-| **Conteúdo embutido** | Código escondido nos pixels (esteganografia) ou falha da biblioteca que desenha a imagem | Algumas falhas permitem executar código só de **visualizar** a imagem, sem clique |
+| **Conteúdo embutido** | Código escondido nos pixels ([esteganografia](../../glossario/#esteganografia)) ou falha da biblioteca que desenha a imagem | Algumas falhas permitem executar código só de **visualizar** a imagem, sem clique |
 | **CAPTCHA falso** | Página que simula um teste de "sou humano" | Na técnica **ClickFix**, a página manda o usuário apertar atalhos de teclado que colam e executam um comando que ela mesma copiou |
 
 Controles:

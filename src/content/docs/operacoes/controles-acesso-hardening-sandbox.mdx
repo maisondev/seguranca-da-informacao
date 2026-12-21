@@ -15,7 +15,7 @@ import QuizLink from '../../../components/QuizLink.astro';
 
 ## 1. Segmentação como controle de mitigação
 
-A segmentação já foi explicada na arquitetura ([segmentação de rede](../../arquitetura/segmentacao/)). Aqui ela aparece como **controle de mitigação**: depois que o atacante entra, a rede dividida em zonas o prende numa área pequena.
+A segmentação já foi explicada na arquitetura ([segmentação de rede](../../arquitetura/segmentacao/)). Aqui ela aparece como **controle de [mitigação](../../glossario/#mitigação)**: depois que o [atacante](../../glossario/#atacante) entra, a rede dividida em zonas o prende numa área pequena.
 
 | Mecanismo | Camada | Ideia |
 |---|---|---|
@@ -25,7 +25,7 @@ A segmentação já foi explicada na arquitetura ([segmentação de rede](../../
 | **Grupos de segurança** | nuvem | *Firewall* com estado ligado à instância (VM, contêiner, banco) |
 | **[Microssegmentação](../../glossario/#microssegmentação)** | carga de trabalho | Cada aplicação só fala com o que precisa, na porta necessária |
 
-Segmentar também **facilita a conformidade** (isolar os dados de cartão para reduzir o escopo do [PCI DSS](../../glossario/#hipaa-gdpr-e-pci-dss)) e a **detecção**, pois tráfego entre zonas que nunca conversam é suspeito. Caso clássico: na violação da Target (2013), o ataque partiu de um fornecedor de climatização e chegou aos sistemas de pagamento por falta de separação.
+Segmentar também **facilita a [conformidade](../../glossario/#compliance-conformidade)** (isolar os dados de cartão para reduzir o escopo do [PCI DSS](../../glossario/#hipaa-gdpr-e-pci-dss)) e a **detecção**, pois tráfego entre zonas que nunca conversam é suspeito. Caso clássico: na violação da Target (2013), o ataque partiu de um fornecedor de climatização e chegou aos sistemas de pagamento por falta de separação.
 
 ## 2. Controles de acesso
 
@@ -38,7 +38,7 @@ Segmentar também **facilita a conformidade** (isolar os dados de cartão para r
 
 <Caixa tipo="pegadinha">
 
-Controle de acesso **não é só senha**. A autenticação diz **quem você é**; o controle de acesso diz **o que você pode fazer** depois disso (autorização).
+Controle de acesso **não é só senha**. A [autenticação](../../glossario/#autenticação) diz **quem você é**; o controle de acesso diz **o que você pode fazer** depois disso ([autorização](../../glossario/#autorização)).
 
 </Caixa>
 
@@ -80,7 +80,7 @@ Em produção, o SELinux deve estar em modo ***enforcing***. A **Política de Gr
 
 *Sandboxing* executa um programa, código ou arquivo suspeito em um **ambiente isolado**, de modo que sua atividade não afete o restante do sistema. A *sandbox* registra tudo: arquivos criados, chaves de registro alteradas, processos iniciados e conexões tentadas.
 
-- **Por que funciona:** mesmo que o malware se ofusque para escapar de assinaturas, ao ser executado na *sandbox* **o comportamento aparece**.
+- **Por que funciona:** mesmo que o [malware](../../glossario/#malware) se ofusque para escapar de assinaturas, ao ser executado na *sandbox* **o comportamento aparece**.
 - **Onde é usada:** *gateways* de e-mail (detonam anexos antes da entrega), *firewalls* de nova geração e *gateways* web seguros, analistas de malware e navegadores (cada aba isolada).
 - **Tecnologias:** máquinas virtuais, isolamento por contêiner, *Windows Sandbox* (Windows 11 Pro/Enterprise) e o isolamento por aplicativo do iOS e do Android. Plataformas de análise: Joe Sandbox, ANY.RUN, Cuckoo (código aberto) e Hybrid Analysis.
 - **Limite:** malware sofisticado **percebe a sandbox** (pouca memória, nenhuma atividade de usuário, ferramentas de análise) e fica quieto. As sandboxes modernas simulam atividade humana e rodam por mais tempo.

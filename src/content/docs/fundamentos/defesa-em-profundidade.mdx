@@ -27,9 +27,9 @@ Esta é a primeira página do site e já usa alguns termos-base. Cada um é expl
 |---|---|---|
 | **Ativo** | O que tem valor e precisa de proteção (dado, sistema, pessoa) | [O que é segurança da informação](../o-que-e-seguranca-da-informacao/) |
 | **[Ameaça](../../glossario/#ameaça), [vulnerabilidade](../../glossario/#vulnerabilidade) e risco** | O que pode causar dano, a fraqueza que permite e a chance de o dano ocorrer | [O que é segurança da informação](../o-que-e-seguranca-da-informacao/) |
-| **Atacante** ([ator de ameaça](../../glossario/#ator-de-ameaça)) | Quem tenta violar a segurança: criminosos, hacktivistas, Estados, funcionários descontentes | [Atores de ameaça](../../ameacas/atores-de-ameaca/) e [motivações](../../ameacas/motivacoes/) |
+| **[Atacante](../../glossario/#atacante)** ([ator de ameaça](../../glossario/#ator-de-ameaça)) | Quem tenta violar a segurança: criminosos, [hacktivistas](../../glossario/#hacktivista), Estados, funcionários descontentes | [Atores de ameaça](../../ameacas/atores-de-ameaca/) e [motivações](../../ameacas/motivacoes/) |
 | **Controle** | Medida que previne, detecta ou corrige um problema de segurança | [Categorias e tipos de controles](../controles/) |
-| **CID** ([confidencialidade](../../glossario/#confidencialidade), [integridade](../../glossario/#integridade), [disponibilidade](../../glossario/#disponibilidade)) | O que as camadas, no fim, protegem | [Tríade CID](../cia/) |
+| **[CID](../../glossario/#tríade-cid-cia)** ([confidencialidade](../../glossario/#confidencialidade), [integridade](../../glossario/#integridade), [disponibilidade](../../glossario/#disponibilidade)) | O que as camadas, no fim, protegem | [Tríade CID](../cia/) |
 
 </details>
 
@@ -87,7 +87,7 @@ Se a questão perguntar **por que** adotar a defesa em profundidade, a resposta 
 | **Física e pessoas** | Instalações e comportamento | Catracas, câmeras, [treinamento de conscientização](../controles/) |
 | **Rede e perímetro** | O tráfego entre ambientes | [Firewall](../../glossario/#firewall), [IDS e IPS](../../glossario/#ids-e-ips), [microssegmentação](../../glossario/#microssegmentação) |
 | **Host** | Cada equipamento | Antivírus, [patches](../../glossario/#patch), configuração segura |
-| **Aplicação** | O software | Validação de entradas, autenticação, testes de segurança |
+| **Aplicação** | O software | Validação de entradas, [autenticação](../../glossario/#autenticação), testes de segurança |
 | **Dados** | A informação em si | [Criptografia](../../glossario/#criptografia), [classificação](../../glossario/#classificação-da-informação), [backup](../../glossario/#backup) |
 
 ### Outra forma de contar: sete camadas
@@ -116,7 +116,7 @@ Camadas só ajudam se **falharem de formas diferentes**. Colocar dois controles 
 
 <Caixa tipo="exemplo">
 
-Um e-mail de *[phishing](../../ameacas/ataques-engenharia-social/)* tenta roubar credenciais:
+Um e-mail de *[phishing](../../ameacas/ataques-engenharia-social/)* tenta roubar [credenciais](../../glossario/#credencial):
 
 1. O **filtro de e-mail** barra a maioria (rede).
 2. Um funcionário **treinado** desconfia e denuncia (pessoas).
@@ -134,7 +134,7 @@ Cinco camadas: cada uma cobre a falha da anterior.
 
 - **Mais camadas do mesmo controle não é profundidade.** Dois firewalls idênticos falham pelo mesmo motivo.
 - **Defesa em profundidade não elimina o [risco](../../glossario/#risco).** Ela o reduz e ganha tempo para detectar e responder.
-- **Não é sinônimo de menor privilégio.** O primeiro trata de **camadas**; o segundo, do **nível de acesso**.
+- **Não é sinônimo de [menor privilégio](../../glossario/#menor-privilégio).** O primeiro trata de **camadas**; o segundo, do **nível de acesso**.
 
 </Caixa>
 
@@ -150,9 +150,9 @@ A defesa em profundidade é a **visão geral**. Cada camada tem páginas própri
 
 | Camada ou conceito | O que você vai encontrar | Onde estudar |
 |---|---|---|
-| **Fundamentos que ela organiza** | CID, AAA, não repúdio, [Zero Trust](../../glossario/#zero-trust) e menor privilégio | [CID](../cia/), [AAA](../aaa/), [não repúdio](../nao-repudio/), [Zero Trust](../zero-trust/), [menor privilégio](../menor-privilegio/) |
+| **Fundamentos que ela organiza** | CID, [AAA](../../glossario/#aaa), [não repúdio](../../glossario/#não-repúdio), [Zero Trust](../../glossario/#zero-trust) e menor privilégio | [CID](../cia/), [AAA](../aaa/), [não repúdio](../nao-repudio/), [Zero Trust](../zero-trust/), [menor privilégio](../menor-privilegio/) |
 | **Como classificar cada controle** | Categorias (técnico, administrativo, físico, operacional) e tipos (preventivo, detectivo, corretivo...) | [Categorias e tipos de controles](../controles/) |
-| **Quem ataca e por quê** | Atores, motivações e vetores de ameaça | [Atores](../../ameacas/atores-de-ameaca/), [motivações](../../ameacas/motivacoes/), [engenharia social](../../ameacas/ataques-engenharia-social/), [malware](../../ameacas/ataques-malware/) |
+| **Quem ataca e por quê** | Atores, motivações e [vetores de ameaça](../../glossario/#vetor-de-ameaça) | [Atores](../../ameacas/atores-de-ameaca/), [motivações](../../ameacas/motivacoes/), [engenharia social](../../ameacas/ataques-engenharia-social/), [malware](../../ameacas/ataques-malware/) |
 | **Física e pessoas** | Controles físicos e treinamento de conscientização | [Categorias e tipos de controles](../controles/); o treinamento de conscientização é tratado no domínio 5, ainda sem página |
 | **Rede e perímetro** | Firewalls, IDS/IPS, filtros, segmentação e zonas | [IDS/IPS, firewalls e DLP](../../operacoes/controles-ids-firewall-filtro/), [segmentação](../../arquitetura/segmentacao/), [zonas de segurança](../../arquitetura/infraestrutura-zonas/) |
 | **Host** | Antivírus, [EDR](../../glossario/#edr-xdr-e-antivírus), [NAC](../../glossario/#8021x-e-nac), [MDM](../../glossario/#mdm-e-mam), [hardening](../../glossario/#hardening), patches | [Endpoints, MDM e NAC](../../operacoes/controles-endpoint-nac-mdm/), [acesso, hardening e sandbox](../../operacoes/controles-acesso-hardening-sandbox/), [remediação](../../operacoes/vulnerabilidades-remediacao-relatorio/) |

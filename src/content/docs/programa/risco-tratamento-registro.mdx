@@ -19,11 +19,11 @@ import QuizLink from '../../../components/QuizLink.astro';
 | Termo | Em uma frase | Onde estudar |
 |---|---|---|
 | **Identificação, avaliação e análise de riscos** | As etapas anteriores do ciclo | [Risco: identificação, avaliação, análise e cálculo](../risco-identificacao-analise/) |
-| **SLE, ARO e ALE** | As perdas esperadas em dinheiro | [Risco: identificação, avaliação, análise e cálculo](../risco-identificacao-analise/) |
+| **[SLE](../../glossario/#ale-sle-e-aro), ARO e ALE** | As perdas esperadas em dinheiro | [Risco: identificação, avaliação, análise e cálculo](../risco-identificacao-analise/) |
 | **[RTO](../../glossario/#rto-e-rpo) e RPO** | Tempo máximo parado e perda máxima de dados | [Métricas de resiliência](../../arquitetura/resiliencia-metricas/) |
 | **BCP e DRP** | Planos de continuidade e de recuperação | [Diretrizes, padrões, procedimentos e planos](../governanca-diretrizes-padroes-planos/) |
 | **Controle** | Medida que reduz um risco | [Categorias e tipos de controles](../../fundamentos/controles/) |
-| **SLA** | Acordo de nível de serviço com um fornecedor | [Terceiros: seleção e acordos](../terceiros-selecao-acordos/) |
+| **[SLA](../../glossario/#sla)** | Acordo de nível de serviço com um fornecedor | [Terceiros: seleção e acordos](../terceiros-selecao-acordos/) |
 
 </details>
 
@@ -37,7 +37,7 @@ O **registro de riscos** (*risk register*, ou *risk [log](../../glossario/#log)*
 | **Categoria** | Agrupar e atribuir responsável |
 | **Impacto e probabilidade** | Base da pontuação |
 | **Risco inerente** | Gravidade **antes** de qualquer controle |
-| **Mitigações atuais** | O que já reduz o risco |
+| **[Mitigações](../../glossario/#mitigação) atuais** | O que já reduz o risco |
 | **Risco residual** | Gravidade **depois** das mitigações |
 | **Plano de tratamento** e **responsável** | O que será feito e por quem |
 | **Data de revisão** e **situação** | Aberto, em mitigação, aceito, transferido ou encerrado |
@@ -52,7 +52,7 @@ Depois de identificar, avaliar, analisar e calcular, decide-se **o que fazer**. 
 
 | Estratégia | O que é | Exemplo |
 |---|---|---|
-| **Transferir** | Passa o **impacto financeiro** a um terceiro | Seguro cibernético, cláusula de indenização, terceirizar a um fornecedor em conformidade com o PCI |
+| **Transferir** | Passa o **impacto financeiro** a um terceiro | Seguro cibernético, cláusula de indenização, terceirizar a um fornecedor em [conformidade](../../glossario/#compliance-conformidade) com o PCI |
 | **Aceitar** | Reconhece o risco e **decide não agir**, com documentação e assinatura do responsável | Custo do controle maior que a perda esperada |
 | **Evitar** | Muda ou elimina a atividade, e o risco deixa de existir | Deixar de guardar números de cartão |
 | **Mitigar** | Age para **reduzir a probabilidade, o impacto ou ambos** | [EDR](../../glossario/#edr-xdr-e-antivírus), [MFA](../../glossario/#mfa), [segmentação](../../glossario/#segmentação-de-rede), *[backups](../../glossario/#backup)* imutáveis |
@@ -83,7 +83,7 @@ A BIA gera as **métricas de recuperação**: **RTO** (tempo máximo parado), **
 
 | Conceito | O que é |
 |---|---|
-| **Apetite a risco** | Quanto e que tipo de risco a organização **aceita** para atingir seus objetivos: a declaração **estratégica** e ampla |
+| **[Apetite a risco](../../glossario/#apetite-e-tolerância-ao-risco)** | Quanto e que tipo de risco a organização **aceita** para atingir seus objetivos: a declaração **estratégica** e ampla |
 | **Tolerância a risco** | O **limite operacional** específico a partir do qual o risco exige ação |
 
 O apetite pode ser **expansionista** (aceita mais risco por mais retorno), **conservador** (mantém o risco baixo mesmo crescendo mais devagar) ou **neutro**/equilibrado.

@@ -21,9 +21,9 @@ Remediar é o trabalho de **corrigir** o que foi identificado e priorizado ([pá
 | Forma | Quando | Exemplo |
 |---|---|---|
 | ***Patch*** | Há correção do fabricante e ela é suportada | Testar em laboratório, implantar em ondas (Intune, Ansible, Jamf); processo de emergência para *zero-days* e [KEV](../../glossario/#kev) |
-| **Mudança de configuração** | A falha é **configuração insegura**, não *bug* | Desativar TLS 1.0, colocar o banco exposto atrás de *[firewall](../../glossario/#firewall)*, tornar privado um *bucket* público (muitas vezes por [IaC](../../glossario/#infraestrutura-como-código-iac): Terraform, Ansible, CloudFormation) |
+| **Mudança de configuração** | A falha é **configuração insegura**, não *bug* | Desativar [TLS](../../glossario/#tls-e-https) 1.0, colocar o banco exposto atrás de *[firewall](../../glossario/#firewall)*, tornar privado um *bucket* público (muitas vezes por [IaC](../../glossario/#infraestrutura-como-código-iac): Terraform, Ansible, CloudFormation) |
 | **Controle compensatório** | **Não dá** para corrigir (sistema fim de vida, legado industrial, *patch* quebra aplicação crítica) | [WAF](../../glossario/#waf), [VLAN](../../glossario/#vlan) isolada, assinaturas de [IDS](../../glossario/#ids-e-ips), [MFA](../../glossario/#mfa), monitoramento extra. A falha **continua**, mas fica bem mais difícil de alcançar |
-| **Aceitação de risco** | O custo de corrigir **supera o risco** | Decisão formal do **dono do risco**, registrada no **registro de riscos**, com **data de reavaliação** |
+| **[Aceitação de risco](../../glossario/#aceitação-transferência-mitigação-e-evasão-de-risco)** | O custo de corrigir **supera o risco** | Decisão formal do **dono do risco**, registrada no **registro de riscos**, com **data de reavaliação** |
 
 <Caixa tipo="pegadinha">
 
@@ -43,9 +43,9 @@ Um *patch* pode falhar, faltar um reinício, a configuração ser revertida ou a
 
 | Atividade | Pergunta | Como |
 |---|---|---|
-| ***Rescan*** | A falha **sumiu**? | Mesma ferramenta, mesmo perfil e idealmente as mesmas credenciais; Nessus e Qualys têm *rescan* diferencial. Achado que persiste = *patch* falhou ou versão errada |
+| ***Rescan*** | A falha **sumiu**? | Mesma ferramenta, mesmo perfil e idealmente as mesmas [credenciais](../../glossario/#credencial); Nessus e Qualys têm *rescan* diferencial. Achado que persiste = *patch* falhou ou versão errada |
 | **Teste de regressão** | **Nada quebrou**? | Percorrer fluxos críticos, suítes automatizadas, *health checks* e transações sintéticas |
-| **Validação** | O resultado de segurança foi **atingido**? | Tentativa manual de exploração, *pentest* dirigido, revisão de [logs](../../glossario/#log); em ambientes regulados, auditor externo |
+| **Validação** | O resultado de segurança foi **atingido**? | Tentativa manual de exploração, *[pentest](../../glossario/#teste-de-penetração-pentest)* dirigido, revisão de [logs](../../glossario/#log); em ambientes regulados, auditor externo |
 
 Fluxo: aplicar o *patch* → reiniciar se preciso → **rescan** → **regressão** → **validar** e atualizar o chamado. Só então a falha passa de **aberta** a **fechada**. Registre quem aplicou, quando e qual teste comprovou: é a trilha que sustenta as métricas.
 
@@ -53,7 +53,7 @@ Fluxo: aplicar o *patch* → reiniciar se preciso → **rescan** → **regressã
 
 Comunicam achados, progresso e tendências para as pessoas certas, com três ferramentas:
 
-- **Painéis (*dashboards*):** visão rápida, **adaptada ao público**: administrador (host e [CVE](../../glossario/#cve)), analista (cobertura e fila de triagem), executivo (risco e conformidade).
+- **Painéis (*dashboards*):** visão rápida, **adaptada ao público**: administrador (host e [CVE](../../glossario/#cve)), analista (cobertura e fila de triagem), executivo (risco e [conformidade](../../glossario/#compliance-conformidade)).
 - **Métricas:** **MTTD** (tempo médio de detecção), **[MTTR](../../glossario/#mttr-e-mtbf)** (tempo médio de remediação), número de críticos abertos, **cobertura de varredura**, **conformidade de patches**, [CVSS](../../glossario/#cvss) médio dos abertos.
 - **Análise de tendência:** mostra se o programa **melhora, estagna ou piora**. Queda de críticos/altos = correção mais rápida que as descobertas. Picos aparecem após o *Patch Tuesday* e divulgações como Log4Shell e MOVEit.
 

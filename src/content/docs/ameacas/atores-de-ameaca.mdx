@@ -16,7 +16,7 @@ import DiagramaAtores from '../../../components/DiagramaAtores.astro';
 
 ## 1. Por que classificar quem ataca
 
-Defender tudo contra todos é impossível. Saber **quem** provavelmente ataca ajuda a decidir **onde gastar o esforço**. Um atacante sem habilidade é barrado por atualizações e senhas fortes. Um Estado exige monitoramento contínuo, [segmentação](../../glossario/#segmentação-de-rede) e resposta a [incidentes](../../glossario/#incidente) preparada.
+Defender tudo contra todos é impossível. Saber **quem** provavelmente ataca ajuda a decidir **onde gastar o esforço**. Um [atacante](../../glossario/#atacante) sem habilidade é barrado por atualizações e senhas fortes. Um Estado exige monitoramento contínuo, [segmentação](../../glossario/#segmentação-de-rede) e resposta a [incidentes](../../glossario/#incidente) preparada.
 
 Um **ator de [ameaça](../../glossario/#ameaça)** é definido pelo **potencial de causar dano**, e não só pela intenção. Por isso o funcionário que expõe dados sem querer **também** entra na lista.
 
@@ -36,7 +36,7 @@ Pense em quem tenta **invadir uma casa**. O **interno** já tem a chave. O **ext
 
 </Caixa>
 
-A [Figura 1](#fig-atores) resume o conteúdo desta seção: Mapa dos atores de ameaça: recursos no eixo horizontal e sofisticação no eixo vertical. Atacante sem habilidade e acidental ficam com poucos recursos; hacktivista e concorrente no meio; crime organizado alto; Estado no extremo superior direito. Agente interno e terrorista aparecem como faixas de variação.
+A [Figura 1](#fig-atores) resume o conteúdo desta seção: Mapa dos atores de ameaça: recursos no eixo horizontal e sofisticação no eixo vertical. Atacante sem habilidade e acidental ficam com poucos recursos; [hacktivista](../../glossario/#hacktivista) e concorrente no meio; crime organizado alto; Estado no extremo superior direito. Agente interno e terrorista aparecem como faixas de variação.
 
 <DiagramaAtores />
 
@@ -59,7 +59,7 @@ A [Figura 1](#fig-atores) resume o conteúdo desta seção: Mapa dos atores de a
 
 Conhecido como ***script kiddie***, **roda ferramentas e scripts prontos** sem saber como funcionam nem por que funcionam. As ferramentas gratuitas reduzem a barreira de entrada a quase zero.
 
-- Ataques típicos: negação de serviço (**[DDoS](../../glossario/#ddos)**) com ferramentas públicas ou serviços pagos de "teste de estresse" (*booter*/*stresser*), pichação de sites e malware pronto.
+- Ataques típicos: negação de serviço (**[DDoS](../../glossario/#ddos)**) com ferramentas públicas ou serviços pagos de "teste de estresse" (*booter*/*stresser*), pichação de sites e [malware](../../glossario/#malware) pronto.
 - Age de forma **oportunista**: varre a internet atrás do alvo fácil. Atinge escolas, pequenas empresas e pessoas sem equipe de segurança.
 - Motivação comum: **reconhecimento, curiosidade ou diversão**.
 - Defesa: atualizações, senhas fortes, [MFA](../../glossario/#mfa), [firewall](../../glossario/#firewall) e monitoramento básicos.
@@ -72,7 +72,7 @@ Mistura de *hacking* e *ativismo*: usa técnica para **promover uma causa polít
 |---|---|
 | **Pichação de site** (*defacement*) | Troca a página inicial por uma mensagem, para constranger e atrair a imprensa |
 | **DDoS** | Derruba o serviço em um momento escolhido, de forma visível |
-| **Doxing** | Publica dados pessoais da vítima (endereço, telefone) para expô-la |
+| **Doxing** | Publica [dados pessoais](../../glossario/#dados-pessoais-e-pii) da vítima (endereço, telefone) para expô-la |
 | **Vazamento de dados** | Divulga informação roubada para denunciar algo |
 
 A capacidade varia do iniciante ao operador avançado, e de indivíduos a coletivos informais. O exemplo clássico é o coletivo **Anonymous**.
@@ -91,7 +91,7 @@ Grupo estruturado que atua no crime digital por **dinheiro**. Funciona como empr
 Grupo ou pessoa **patrocinado por um governo** para operar contra outras nações, organizações ou indivíduos. Costuma ser parte de serviços de inteligência ou das forças armadas, mas pode se apresentar como "empresa terceirizada" para dar ao governo **negação plausível**.
 
 - Está no topo da **sofisticação** e dos **recursos**: código malicioso sob medida, acúmulo de falhas de dia zero e operações que duram anos.
-- Opera como **APT** (*advanced persistent threat*, ameaça persistente avançada): entra, fica **escondido por muito tempo** e rouba ou monitora em silêncio, sem causar dano imediato.
+- Opera como **[APT](../../glossario/#apt-ameaça-persistente-avançada)** (*advanced persistent threat*, ameaça persistente avançada): entra, fica **escondido por muito tempo** e rouba ou monitora em silêncio, sem causar dano imediato.
 - Objetivos estratégicos de longo prazo: espionagem (diplomática, militar, comercial), interrupção de infraestrutura crítica, influência política e guerra cibernética.
 - **Bandeira falsa** (*false flag*): o atacante imita o estilo ou a infraestrutura de outro grupo para **enganar a investigação**. É um dos motivos pelos quais atribuir um ataque é tão difícil.
 - Marcos conhecidos: o **Stuxnet** (c. 2010), amplamente atribuído a Estados Unidos e Israel, mostrou que um malware pode causar **dano físico**, mesmo em [rede isolada](../../glossario/#air-gap). O comprometimento da **SolarWinds** (divulgado no fim de 2020) é o caso clássico de ataque à [cadeia de suprimentos](../../glossario/#ataque-à-cadeia-de-suprimentos) com alta sofisticação.
@@ -106,7 +106,7 @@ Ameaça que vem **de dentro**: funcionário atual ou antigo, prestador, forneced
 
 - Pode ser **malicioso** (roubo de dados, sabotagem, venda de segredos, vingança) ou **descuidado**.
 - A capacidade depende do **nível de acesso** e do **nível de habilidade**. Mesmo sem habilidade, quem tem muito acesso consegue copiar arquivos que já pode ver.
-- Formas comuns: roubo de dados, sabotagem, **uso indevido do acesso** (como consultar prontuários por curiosidade) e **facilitar um ataque externo** (compartilhar credenciais, abrir uma porta dos fundos).
+- Formas comuns: roubo de dados, sabotagem, **uso indevido do acesso** (como consultar prontuários por curiosidade) e **facilitar um ataque externo** (compartilhar [credenciais](../../glossario/#credencial), abrir uma porta dos fundos).
 - Defesas: [menor privilégio](../../fundamentos/menor-privilegio/), [segregação de funções](../../glossario/#segregação-de-funções), revisões de acesso, [Zero Trust](../../fundamentos/zero-trust/) e análise de comportamento de usuários ([UEBA](../../glossario/#ueba)).
 - Caso conhecido: Edward Snowden (2013), prestador que usou acesso legítimo para copiar e vazar documentos sigilosos.
 
@@ -124,7 +124,7 @@ Pessoa bem-intencionada cujo **erro** causa um incidente. É a categoria que mai
 
 | Forma | Exemplo |
 |---|---|
-| **Configuração incorreta** | Armazenamento em nuvem aberto ao público; banco de dados sem autenticação |
+| **Configuração incorreta** | Armazenamento em nuvem aberto ao público; banco de dados sem [autenticação](../../glossario/#autenticação) |
 | **Dispositivo perdido ou roubado** | Notebook sem [criptografia](../../glossario/#criptografia) |
 | **[TI paralela](../../glossario/#shadow-it)** (*shadow IT*) | Subir dados de clientes em um serviço pessoal, sem aval da área de TI |
 | **Cair em phishing** | Clicar em um link ou fazer uma transferência a pedido de um golpista |

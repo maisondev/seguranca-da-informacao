@@ -21,7 +21,7 @@ import DiagramaModelosAcesso from '../../../components/DiagramaModelosAcesso.ast
 | **Por regras** (*rule-based*) | Regras definidas pelo administrador, iguais para todos, em geral **condicionais** (horário, local, postura do dispositivo) | O **acesso condicional** moderno é uma versão avançada | "regras condicionais para todos" |
 | **Por papéis** (**RBAC**) | Permissões ligadas a **papéis por função**; usuários entram nos papéis | **Mais comum** em empresas: escala e audita bem (entrou em Vendas → ganha o acesso certo; saiu → perde) | "função / cargo" |
 | **Por tempo** (*time-based*) | Acesso limitado por **hora do dia, dia da semana** etc. | Reduz a superfície quando nenhuma atividade legítima deveria ocorrer | "horário" |
-| **Obrigatório** (**MAC**) | **Rótulos de segurança** e política **central** que o usuário **não pode alterar**: a autorização (*clearance*) do sujeito deve dominar a classificação do objeto | Militar e inteligência; implementado pelo SELinux e pelo Windows Mandatory Integrity Control | "classificação e *clearance*" |
+| **Obrigatório** (**MAC**) | **Rótulos de segurança** e política **central** que o usuário **não pode alterar**: a [autorização](../../glossario/#autorização) (*clearance*) do sujeito deve dominar a classificação do objeto | Militar e inteligência; implementado pelo SELinux e pelo Windows Mandatory Integrity Control | "classificação e *clearance*" |
 | **Discricionário** (**DAC**) | O **dono do recurso** decide quem mais acessa | Flexível e padrão em sistemas de arquivos; mais difícil de governar | "o dono decide" |
 | ***Just-in-time*** (**JIT**) | Permissão elevada **só quando necessária e por tempo limitado**, com pedido, aprovação e **revogação automática** | Reduz o **privilégio permanente**; componente central do [PAM](../../glossario/#pam) | "temporário, sob demanda" |
 
@@ -43,12 +43,12 @@ A [Figura 1](#fig-modelos-acesso) resume o conteúdo desta seção: Seis modelos
 
 É a disciplina diária de garantir **a pessoa certa, com o acesso certo, na hora certa**, em tudo que acontece **entre o provisionamento e o desprovisionamento** ([ciclo de contas](../iam-provisionamento-contas/)). Tem três blocos:
 
-1. **Autenticação adequada ao risco:** senha simples para baixo risco em dispositivo gerenciado; **[MFA](../../glossario/#mfa)** (de preferência FIDO2) para acesso sensível ou de dispositivo não gerenciado, ajustado por **acesso condicional** ([MFA e senhas](../iam-autenticacao-mfa-senhas/)).
+1. **[Autenticação](../../glossario/#autenticação) adequada ao risco:** senha simples para baixo risco em dispositivo gerenciado; **[MFA](../../glossario/#mfa)** (de preferência FIDO2) para acesso sensível ou de dispositivo não gerenciado, ajustado por **acesso condicional** ([MFA e senhas](../iam-autenticacao-mfa-senhas/)).
 2. **Políticas**, em duas camadas que devem ficar alinhadas:
 
 | Camada | O que é | Exemplos |
 |---|---|---|
-| **Lógicas e técnicas** | Controles **impostos pela tecnologia** | Complexidade de senha, tempo de sessão, regras de acesso condicional, MFA obrigatório, grupos, menor privilégio |
+| **Lógicas e técnicas** | Controles **impostos pela tecnologia** | Complexidade de senha, tempo de sessão, regras de acesso condicional, MFA obrigatório, grupos, [menor privilégio](../../glossario/#menor-privilégio) |
 | **Administrativas e de negócio** | **Regras escritas**, legíveis por pessoas | Política de controle de acesso, processo *joiner-mover-leaver*, política de acesso privilegiado e de terceiros, regras de emergência |
 
 3. **Revisão de acesso.**
@@ -63,7 +63,7 @@ A [Figura 1](#fig-modelos-acesso) resume o conteúdo desta seção: Seis modelos
 | **[Contas órfãs](../../glossario/#contas-órfãs)** | Contas ativas sem vínculo com funcionário ou necessidade atual |
 | **Violações de política** | Acesso que existe na tecnologia, mas contraria a política escrita, como alguém nos grupos **aprovador** e **auditor** financeiro ao mesmo tempo, o que fere a **[segregação de funções](../../glossario/#segregação-de-funções)** |
 
-Fluxo típico: a plataforma de governança **lista quem acessa o quê**, gestores ou donos dos dados **certificam** cada acesso e o que não for certificado é **marcado para revogação**. Normas como SOX, [HIPAA](../../glossario/#hipaa-gdpr-e-pci-dss), PCI DSS e ISO 27001 exigem revisões regulares: em geral **trimestrais** para sistemas sensíveis e **ao menos anuais** nos demais (frequência exata varia por norma e organização).
+Fluxo típico: a plataforma de [governança](../../glossario/#governança) **lista quem acessa o quê**, gestores ou donos dos dados **certificam** cada acesso e o que não for certificado é **marcado para revogação**. Normas como SOX, [HIPAA](../../glossario/#hipaa-gdpr-e-pci-dss), PCI DSS e ISO 27001 exigem revisões regulares: em geral **trimestrais** para sistemas sensíveis e **ao menos anuais** nos demais (frequência exata varia por norma e organização).
 
 ## 4. Como isso se liga ao resto
 

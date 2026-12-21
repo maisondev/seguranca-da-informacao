@@ -28,7 +28,7 @@ Como lembrar: o IDS **detecta**; o IPS **detecta e previne**.
 
 - **NIDS/NIPS (rede):** ficam num ponto de passagem e inspecionam todo o tráfego. Exemplos de código aberto: Snort, Suricata (multithread, mesmo formato de regras do Snort) e Zeek (análise de protocolos).
 - **HIDS/HIPS (host):** agente em **uma** máquina; vigia [integridade](../../glossario/#integridade) de arquivos, registro, processos, [logs](../../glossario/#log) e conexões locais. Exemplos: OSSEC e Wazuh; plataformas [EDR](../../glossario/#edr-xdr-e-antivírus) trazem funções de HIPS.
-- **WIPS (sem fio):** monitora o **espectro de rádio** (2,4, 5 e 6 GHz), porque o sinal Wi-Fi ultrapassa as paredes. Detecta ***rogue* APs**, ***evil twins***, ataques de **desautenticação**, clientes não autorizados e redes *ad hoc*; pode até **desconectar** o invasor. O WPA3 e o 802.11w (quadros de gerência protegidos) mitigam em grande parte a desautenticação.
+- **WIPS (sem fio):** monitora o **espectro de rádio** (2,4, 5 e 6 GHz), porque o sinal Wi-Fi ultrapassa as paredes. Detecta ***rogue* APs**, ***evil twins***, ataques de **desautenticação**, clientes não autorizados e redes *ad hoc*; pode até **desconectar** o [invasor](../../glossario/#atacante). O WPA3 e o 802.11w (quadros de gerência protegidos) mitigam em grande parte a desautenticação.
 
 A rede dá **visão ampla** (inclusive de dispositivos não gerenciados); o agente no host vê **o que a rede não vê** (atividade dentro de sessão cifrada, comportamento de processos). O melhor é usar **os dois**.
 
@@ -46,7 +46,7 @@ Boa prática: implantar o sensor primeiro em **modo IDS**, ajustar as regras e s
 
 </Caixa>
 
-A [Figura 1](#fig-posicao-controles) resume o conteúdo desta seção: Posição dos controles de rede: a internet chega ao firewall de borda, depois ao WAF e ao proxy, e o IPS inspeciona em linha enquanto o IDS observa uma cópia do tráfego; o DLP vigia a saída de dados.
+A [Figura 1](#fig-posicao-controles) resume o conteúdo desta seção: Posição dos controles de rede: a internet chega ao firewall de borda, depois ao WAF e ao [proxy](../../glossario/#proxy-e-proxy-reverso), e o IPS inspeciona em linha enquanto o IDS observa uma cópia do tráfego; o DLP vigia a saída de dados.
 
 <DiagramaPosicaoControles />
 
@@ -57,32 +57,32 @@ A [Figura 1](#fig-posicao-controles) resume o conteúdo desta seção: Posição
 - **Sem estado (filtro de pacotes):** olha cada pacote isolado (IP, porta, protocolo). Rápido, mas não sabe se o pacote faz parte de uma conversa legítima.
 - **Com estado (*stateful*):** guarda uma **tabela de conexões** e libera automaticamente o tráfego de retorno. É o padrão moderno.
 - **Baseado em regras:** cada regra tem origem, destino, porta/serviço e ação (permitir, negar, registrar). São avaliadas **de cima para baixo** e terminam com um **nega por padrão**. Excesso de regras (*rule sprawl*) cria caminhos inesperados.
-- **Camada 4 × camada 7:** o de **camada 4** decide só por IP e porta TCP/UDP, então não distingue um banco de um canal de comando e controle na porta 443. O de **camada 7** (*next-generation firewall*, NGFW) inspeciona a **carga da aplicação**, identifica aplicativos e soma inspeção TLS, IPS, *[sandbox](../../glossario/#sandboxing)* e regras por identidade.
+- **Camada 4 × camada 7:** o de **camada 4** decide só por IP e porta TCP/UDP, então não distingue um banco de um canal de comando e controle na porta 443. O de **camada 7** (*next-generation firewall*, NGFW) inspeciona a **carga da aplicação**, identifica aplicativos e soma inspeção [TLS](../../glossario/#tls-e-https), IPS, *[sandbox](../../glossario/#sandboxing)* e regras por identidade.
 - **UTM** (*unified threat management*): um só equipamento com *firewall*, IPS, antivírus, filtro web, [VPN](../../glossario/#vpn) e filtro de e-mail. Comum em pequenas e médias empresas; é **ponto único de falha** e escala pior que equipamentos dedicados.
-- **Limitação de taxa** (*rate limiting*): limita o número de requisições por origem, contendo força bruta, *credential stuffing*, raspagem e DoS na aplicação.
+- **Limitação de taxa** (*rate limiting*): limita o número de requisições por origem, contendo [força bruta](../../glossario/#força-bruta), *[credential stuffing](../../glossario/#credential-stuffing)*, raspagem e DoS na aplicação.
 
 ### WAF (*web application firewall*)
 
-O WAF fica na frente da aplicação web (camada 7) e analisa cada requisição HTTP/HTTPS (URL, cabeçalhos, *cookies*, corpo). É necessário porque a maioria dos ataques da OWASP Top 10 (injeção, [controle de acesso](../../glossario/#controle-de-acesso) quebrado, XSS, SSRF) viaja em conexões HTTPS perfeitamente válidas que um *firewall* de camada 4 não enxerga.
+O WAF fica na frente da aplicação web (camada 7) e analisa cada requisição HTTP/HTTPS (URL, cabeçalhos, *cookies*, corpo). É necessário porque a maioria dos ataques da OWASP Top 10 (injeção, [controle de acesso](../../glossario/#controle-de-acesso) quebrado, [XSS](../../glossario/#xss-cross-site-scripting), [SSRF](../../glossario/#csrf-e-ssrf)) viaja em conexões HTTPS perfeitamente válidas que um *firewall* de camada 4 não enxerga.
 
 - **Capacidades:** regras por assinatura (ex.: OWASP Core Rule Set), detecção por anomalia, **limitação de taxa**, gestão de *bots* e proteção [DDoS](../../glossario/#ddos), e ***virtual patching*** (regra no WAF que bloqueia a exploração enquanto os desenvolvedores corrigem o código).
 - **Implantação:** proxy reverso, em linha como ponte transparente ou serviço em nuvem (Cloudflare, Akamai, AWS WAF, Imperva).
 
 <Caixa tipo="pegadinha">
 
-WAF **não substitui código seguro**. Invasores contornam regras com truques de codificação; a aplicação ainda precisa de validação de entrada, consultas parametrizadas e boa autenticação.
+WAF **não substitui código seguro**. Invasores contornam regras com truques de codificação; a aplicação ainda precisa de validação de entrada, consultas parametrizadas e boa [autenticação](../../glossario/#autenticação).
 
 </Caixa>
 
 ## 3. Filtro de conteúdo e DLP
 
-**Filtro de conteúdo** é a categoria ampla que examina páginas, arquivos, e-mails e mensagens para bloquear malware, impor uso aceitável, cumprir normas ou manter dados dentro da empresa (filtro web, filtro DNS, filtro de e-mail).
+**Filtro de conteúdo** é a categoria ampla que examina páginas, arquivos, e-mails e mensagens para bloquear [malware](../../glossario/#malware), impor uso aceitável, cumprir normas ou manter dados dentro da empresa (filtro web, filtro DNS, filtro de e-mail).
 
 **DLP** (*data loss prevention*) detecta e impede que **dados sensíveis saiam**, por acidente ou de propósito. Inspeciona os **três estados** dos dados: **em repouso**, **em trânsito** e **em uso** (copiar para USB, colar em e-mail pessoal). Funciona **classificando** os dados e aplicando política por padrões exatos (CPF, cartão com verificação de Luhn), impressão digital de documentos e aprendizado de máquina.
 
 | Abordagem | Como é | Ponto forte |
 |---|---|---|
-| **Baseada em agente** | Software em cada *[endpoint](../../glossario/#endpoint)* | Funciona fora da rede e vê **dados em uso** (área de transferência, USB, captura de tela) |
+| **Baseada em agente** | Software em cada *[endpoint](../../glossario/#endpoint)* | Funciona fora da rede e vê **[dados em uso](../../glossario/#dados-em-repouso-em-trânsito-e-em-uso)** (área de transferência, USB, captura de tela) |
 | **Proxy centralizado** | Todo o tráfego passa por um ponto de inspeção ([SWG](../../glossario/#sse-sase-swg-e-casb), CASB em nuvem) que decifra TLS | Inspeção ampla, inclusive de dispositivos não gerenciados |
 
 Organizações maduras usam **as duas**, empacotadas no **SSE** (*Secure Service Edge*), a metade de segurança do SASE (ver [comunicação segura](../../arquitetura/comunicacao-acesso-seguro/)). DLP e filtros ajudam a provar controle sobre dados exigido por [LGPD](../../glossario/#lgpd), [HIPAA](../../glossario/#hipaa-gdpr-e-pci-dss), PCI DSS e GDPR.

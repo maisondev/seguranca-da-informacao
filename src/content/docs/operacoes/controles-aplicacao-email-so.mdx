@@ -15,9 +15,9 @@ import QuizLink from '../../../components/QuizLink.astro';
 
 ## 1. Segurança de aplicações (em execução)
 
-Quase todo grande ataque web começa por **entrada controlada pelo atacante**.
+Quase todo grande ataque web começa por **entrada controlada pelo [atacante](../../glossario/#atacante)**.
 
-**Validação de entrada** verifica, higieniza e restringe dados externos, barrando [injeção de SQL](../../glossario/#injeção-de-sql), XSS e injeção de comandos antes de chegarem ao banco, ao navegador ou ao SO. Boas práticas:
+**Validação de entrada** verifica, higieniza e restringe dados externos, barrando [injeção de SQL](../../glossario/#injeção-de-sql), [XSS](../../glossario/#xss-cross-site-scripting) e injeção de comandos antes de chegarem ao banco, ao navegador ou ao SO. Boas práticas:
 
 - usar **[lista de permissão](../../glossario/#lista-de-permissão-e-lista-de-negação)** (definir o que é válido e rejeitar o resto);
 - validar **no servidor** (a validação no cliente é contornável, por exemplo com Burp Suite);
@@ -27,9 +27,9 @@ Quase todo grande ataque web começa por **entrada controlada pelo atacante**.
 
 | Atributo | Protege contra | Como |
 |---|---|---|
-| **Secure** | **Interceptação** em trânsito | Só envia por HTTPS |
+| **Secure** | **Interceptação** em trânsito | Só envia por [HTTPS](../../glossario/#tls-e-https) |
 | **HttpOnly** | **Roubo por XSS** | JavaScript não lê o *cookie* |
-| **SameSite** (Strict, Lax, None) | **CSRF** | Não envia em requisições entre sites |
+| **SameSite** (Strict, Lax, None) | **[CSRF](../../glossario/#csrf-e-ssrf)** | Não envia em requisições entre sites |
 
 <Caixa tipo="prova">
 
@@ -41,9 +41,9 @@ Associe cada atributo ao ataque: **Secure** → [sniffing](../../glossario/#snif
 
 Corrigir uma falha em produção pode custar muito mais do que durante o desenvolvimento; por isso se "desloca a segurança para a esquerda" (*shift left*).
 
-- **Análise estática ([SAST](../../glossario/#sast-dast-e-sca)):** examina o **código-fonte sem executar**, achando injeção, XSS, credenciais fixas no código, [criptografia](../../glossario/#criptografia) fraca e desserialização insegura. Ferramentas: SonarQube, Checkmarx, Snyk Code, GitHub Advanced Security, Veracode, integradas à IDE e ao pipeline.
+- **Análise estática ([SAST](../../glossario/#sast-dast-e-sca)):** examina o **código-fonte sem executar**, achando injeção, XSS, [credenciais](../../glossario/#credencial) fixas no código, [criptografia](../../glossario/#criptografia) fraca e desserialização insegura. Ferramentas: SonarQube, Checkmarx, Snyk Code, GitHub Advanced Security, Veracode, integradas à IDE e ao pipeline.
 - **DAST:** testa a aplicação **em execução**, enviando requisições. **SCA** varre [dependências](../../glossario/#dependência) de terceiros atrás de falhas conhecidas (importante após o Log4Shell, 2021).
-- **Assinatura de código:** assina o *software* com [chave privada](../../glossario/#chave-pública-e-chave-privada), provando **[autenticidade](../../glossario/#autenticidade)** (veio do fabricante) e **[integridade](../../glossario/#integridade)** (não foi alterado), com certificado de uma AC confiável. Só vale se a **chave privada** for protegida: no ataque à [cadeia de suprimentos](../../glossario/#ataque-à-cadeia-de-suprimentos) da 3CX (2023), o malware entrou no instalador oficial assinado. Proteja a chave em **[HSM](../../glossario/#hsm)**, com ambiente de *build* endurecido, [MFA](../../glossario/#mfa) e registro de auditoria imutável.
+- **Assinatura de código:** assina o *software* com [chave privada](../../glossario/#chave-pública-e-chave-privada), provando **[autenticidade](../../glossario/#autenticidade)** (veio do fabricante) e **[integridade](../../glossario/#integridade)** (não foi alterado), com certificado de uma AC confiável. Só vale se a **chave privada** for protegida: no ataque à [cadeia de suprimentos](../../glossario/#ataque-à-cadeia-de-suprimentos) da 3CX (2023), o [malware](../../glossario/#malware) entrou no instalador oficial assinado. Proteja a chave em **[HSM](../../glossario/#hsm)**, com ambiente de *build* endurecido, [MFA](../../glossario/#mfa) e registro de auditoria imutável.
 
 ## 3. Repositórios e varredura de segredos
 

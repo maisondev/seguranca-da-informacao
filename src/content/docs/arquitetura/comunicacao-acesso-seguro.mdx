@@ -20,8 +20,8 @@ Uma **VPN** cria uma conexão segura e **criptografada** por uma rede **não con
 
 | Protocolo | Camada e porta | Para que serve | Detalhes que caem |
 |---|---|---|---|
-| **IPsec** | **Rede** | VPN **site a site** permanente e muitas VPNs corporativas de cliente | **[Confidencialidade](../../glossario/#confidencialidade), [integridade](../../glossario/#integridade), autenticação e anti-replay**. **AH**: integridade e autenticação, **sem criptografia**. **ESP**: confidencialidade + integridade + autenticação (o mais usado). **Modo transporte**: criptografa só a **carga** (cliente-a-site). **Modo túnel**: criptografa o **pacote inteiro** em um novo cabeçalho IP (site-a-site) |
-| **SSL/TLS** | Camadas superiores, **TCP 443** | Força de trabalho remota de qualquer lugar; **acesso sem cliente** pelo navegador | A porta 443 está aberta quase em toda parte (hotel, cafeteria) |
+| **[IPsec](../../glossario/#ipsec)** | **Rede** | VPN **site a site** permanente e muitas VPNs corporativas de cliente | **[Confidencialidade](../../glossario/#confidencialidade), [integridade](../../glossario/#integridade), [autenticação](../../glossario/#autenticação) e anti-replay**. **AH**: integridade e autenticação, **sem criptografia**. **ESP**: confidencialidade + integridade + autenticação (o mais usado). **Modo transporte**: criptografa só a **carga** (cliente-a-site). **Modo túnel**: criptografa o **pacote inteiro** em um novo cabeçalho IP (site-a-site) |
+| **SSL/[TLS](../../glossario/#tls-e-https)** | Camadas superiores, **TCP 443** | Força de trabalho remota de qualquer lugar; **acesso sem cliente** pelo navegador | A porta 443 está aberta quase em toda parte (hotel, cafeteria) |
 | **SSH** | Aplicação, **TCP 22** | **Administração** de servidores e encaminhamento de portas | Substituto criptografado do Telnet; autenticação por senha ou, de preferência, **[chave pública](../../glossario/#chave-pública-e-chave-privada)**; **encaminhamento de porta** por um *bastion host* (servidor de salto) |
 
 ### Túnel completo × dividido
@@ -53,11 +53,11 @@ A [Figura 1](#fig-vpn-visao-geral) mostra os dois usos clássicos da VPN: a liga
 |---|---|---|---|
 | **RDP** | **TCP 3389** | Protocolo gráfico [proprietário](../../glossario/#proprietário-owner) da Microsoft: área de trabalho Windows completa | **Nunca exposto à internet** (principal vetor de entrada de [ransomware](../../glossario/#ransomware)). Exigir **[MFA](../../glossario/#mfa)**, colocá-lo atrás de **VPN ou ZTNA** e usar *Remote Desktop Gateway* com TLS forte |
 | **VNC** | **TCP 5900** | Protocolo gráfico **multiplataforma** (Remote Frame Buffer) | Muitas implementações têm criptografia fraca ou nula: **tunelar dentro de SSH ou VPN** e usar autenticação forte |
-| **SSH** | **TCP 22** | Administração em **linha de comando** (Linux, Unix, macOS, equipamentos de rede) | Preferir **chave pública** (o servidor guarda a chave pública; só quem tem a privada entra, e a força bruta de senha perde sentido) |
+| **SSH** | **TCP 22** | Administração em **linha de comando** (Linux, Unix, macOS, equipamentos de rede) | Preferir **chave pública** (o servidor guarda a chave pública; só quem tem a privada entra, e a [força bruta](../../glossario/#força-bruta) de senha perde sentido) |
 
 ### Gestão de usuários e acesso
 
-- Conta **nomeada e única** com o **menor privilégio** na admissão;
+- Conta **nomeada e única** com o **[menor privilégio](../../glossario/#menor-privilégio)** na admissão;
 - atualizar o acesso **a cada mudança de função** e **desativar no dia da saída**;
 - **eliminar contas administrativas compartilhadas** (destroem a responsabilização);
 - inventariar e **rotacionar contas de serviço**;
@@ -79,7 +79,7 @@ Na **E2EE**, a mensagem é cifrada **no dispositivo do remetente**, trafega cifr
 
 <Caixa tipo="pegadinha">
 
-**A E2EE não protege um [endpoint](../../glossario/#endpoint) comprometido** (um *spyware* lê a mensagem na tela) e, por padrão, **não protege metadados nem backups em nuvem**. Cifrar o trânsito não ajuda contra spyware no aparelho.
+**A E2EE não protege um [endpoint](../../glossario/#endpoint) comprometido** (um *[spyware](../../glossario/#spyware-e-keylogger)* lê a mensagem na tela) e, por padrão, **não protege metadados nem backups em nuvem**. Cifrar o trânsito não ajuda contra spyware no aparelho.
 
 </Caixa>
 
@@ -87,7 +87,7 @@ Na **E2EE**, a mensagem é cifrada **no dispositivo do remetente**, trafega cifr
 
 **Fora de banda (OOB)** é administrar equipamentos por uma **rede ou canal dedicado, totalmente separado da rede de produção**. A **gestão em banda** usa a própria rede de produção: é cômoda, mas **falha quando a produção cai, congestiona ou é comprometida**, justamente quando mais se precisa dela.
 
-Benefícios: **acesso confiável durante quedas** (reverter uma mudança errada), **isolamento** do atacante que entrou na produção e um **canal limpo e auditável** ([PCI DSS](../../glossario/#hipaa-gdpr-e-pci-dss), HIPAA).
+Benefícios: **acesso confiável durante quedas** (reverter uma mudança errada), **isolamento** do [atacante](../../glossario/#atacante) que entrou na produção e um **canal limpo e auditável** ([PCI DSS](../../glossario/#hipaa-gdpr-e-pci-dss), HIPAA).
 
 | Padrão | Como é |
 |---|---|
@@ -106,9 +106,9 @@ O **FTP puro** transmite usuário, senha e arquivo **em texto claro** (TCP 21): 
 | **SFTP** | **Subsistema do SSH** (não é FTP): herda criptografia, integridade e chave pública | **TCP 22** | Padrão em Linux/Unix, uploads e *scripts* |
 | **FTPS** | FTP envolvido em TLS. **Implícito**: TLS imediato. **Explícito**: comando AUTH TLS | **990** (implícito); **21** (explícito) | Parceiros antigos que já usam; difícil com [firewalls](../../glossario/#firewall) (canais separados) |
 | **SCP** | Copia um arquivo de A para B sobre SSH, sem gestão interativa | **TCP 22** | Cópias rápidas; está sendo **descontinuado** no OpenSSH em favor do SFTP |
-| **MFT** | **Categoria de produtos** (SFTP, FTPS, HTTPS, AS2) com fluxos automáticos, cifragem ponta a ponta, [RBAC](../../glossario/#rbac), **cadeia de custódia**, integração com [DLP](../../glossario/#dlp) e relatórios de conformidade | — | Governança, automação e auditoria em escala empresarial |
+| **MFT** | **Categoria de produtos** (SFTP, FTPS, HTTPS, AS2) com fluxos automáticos, cifragem ponta a ponta, [RBAC](../../glossario/#rbac), **[cadeia de custódia](../../glossario/#cadeia-de-custódia)**, integração com [DLP](../../glossario/#dlp) e relatórios de [conformidade](../../glossario/#compliance-conformidade) | — | [Governança](../../glossario/#governança), automação e auditoria em escala empresarial |
 
-Princípios comuns: credenciais fortes (de preferência chaves), contas de transferência com **menor privilégio** em diretório isolado (*chroot*), registro em **SIEM** e correção rápida do servidor exposto.
+Princípios comuns: [credenciais](../../glossario/#credencial) fortes (de preferência chaves), contas de transferência com **menor privilégio** em diretório isolado (*chroot*), registro em **SIEM** e correção rápida do servidor exposto.
 
 ## 6. SSE (*Security Service Edge*)
 
@@ -116,7 +116,7 @@ O **SSE** é uma categoria (definida pelo Gartner) de plataforma de segurança *
 
 | Componente | O que faz |
 |---|---|
-| **SWG** (*secure web gateway*) | Versão em nuvem do proxy de filtragem web: filtro de URL, inspeção de malware, descriptografia TLS, política por identidade, onde quer que o usuário esteja |
+| **SWG** (*secure web gateway*) | Versão em nuvem do [proxy](../../glossario/#proxy-e-proxy-reverso) de filtragem web: filtro de URL, inspeção de [malware](../../glossario/#malware), descriptografia TLS, política por identidade, onde quer que o usuário esteja |
 | **CASB** (*cloud access security broker*) | Fica entre usuários e aplicações em nuvem para dar **visibilidade e controle**. **Em linha:** inspeciona e bloqueia em tempo real. **Por API:** conecta-se à nuvem e varre dados sensíveis e compartilhamentos arriscados. Descobre o ***[shadow IT](../../glossario/#shadow-it)*** |
 | **ZTNA** | Substitui a VPN: conecta o usuário **apenas às aplicações autorizadas**, por um túnel intermediado. Veja [Zero Trust](../zero-trust-arquitetura/) |
 

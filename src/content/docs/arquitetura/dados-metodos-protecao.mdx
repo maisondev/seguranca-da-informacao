@@ -37,7 +37,7 @@ A tokenização **reduz o escopo do [PCI DSS](../../glossario/#hipaa-gdpr-e-pci-
 | **Natureza** | **Reversível**: texto claro → texto cifrado, com algoritmo e **chave** | **Unidirecional**: entrada de qualquer tamanho → resumo de tamanho fixo; **não há chave** para reverter |
 | **Protege** | **Confidencialidade** | **Integridade** |
 | **Algoritmos** | **Simétrica** (mesma chave nos dois lados; **AES**; rápida, para grandes volumes, como um disco inteiro). **Assimétrica** (duas chaves relacionadas; **RSA, ECC**; mais lenta, resolve como duas partes criam um canal seguro sem segredo prévio) | **SHA-2** (SHA-256) e **SHA-3** são seguros. **MD5 e SHA-1** são fracos: não usar para segurança |
-| **Exemplos** | BitLocker, FileVault, TLS, Signal/WhatsApp | Verificar se um arquivo foi alterado; **armazenar senhas** (hash com sal) |
+| **Exemplos** | BitLocker, FileVault, [TLS](../../glossario/#tls-e-https), Signal/WhatsApp | Verificar se um arquivo foi alterado; **armazenar senhas** (hash com sal) |
 
 Alterar **um único bit** muda o hash por completo. Os sistemas guardam o **hash com sal** da senha, e no login calculam o hash do que foi digitado e comparam.
 
@@ -51,7 +51,7 @@ Retiram a identificação de um conjunto de dados para que ele continue **útil*
 |---|---|---|---|
 | **Filtragem** | **Remove campos, colunas ou registros** antes do uso ou do compartilhamento | Retirar a coluna de CPF antes de exportar para marketing | Só funciona se você sabe **antecipadamente** quais campos são sensíveis e não precisa deles |
 | **Desidentificação** | **Remove ou transforma identificadores** para que o conjunto não seja ligado a um indivíduo, muitas vezes combinando técnicas | O método *Safe Harbor* da HIPAA lista **18 identificadores** a remover | Dado desidentificado pode ficar fora do escopo de algumas leis |
-| **Ofuscação** | Torna o dado **pouco claro ou ininteligível** (substituição de caracteres, codificação, embaralhamento, **ruído estatístico**, como a privacidade diferencial) | Embaralhar valores de uma coluna | **Não equivale à criptografia** em proteção |
+| **[Ofuscação](../../glossario/#ofuscação)** | Torna o dado **pouco claro ou ininteligível** (substituição de caracteres, codificação, embaralhamento, **ruído estatístico**, como a privacidade diferencial) | Embaralhar valores de uma coluna | **Não equivale à criptografia** em proteção |
 | **Transposição de dados** (*data transpose*) | **Reorganiza** os dados, mudando a relação entre campos e registros (trocar linhas e colunas, embaralhar atributos) | Preservar a distribuição estatística sem preservar registros individuais | Mais útil para análise **agregada** |
 
 Técnicas dentro da **desidentificação**:

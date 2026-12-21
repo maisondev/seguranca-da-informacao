@@ -16,7 +16,7 @@ import DiagramaCicloConta from '../../../components/DiagramaCicloConta.astro';
 
 ## 1. Comprovação de identidade (*identity proofing*)
 
-É verificar que a pessoa **realmente é quem diz ser** **antes** de criar a conta. Não é autenticação: a **autenticação** pergunta se você é **a mesma pessoa que se cadastrou**; a **comprovação** pergunta se você é **quem diz ser** logo de início. Acontece no cadastro ou *onboarding*.
+É verificar que a pessoa **realmente é quem diz ser** **antes** de criar a conta. Não é [autenticação](../../glossario/#autenticação): a **autenticação** pergunta se você é **a mesma pessoa que se cadastrou**; a **comprovação** pergunta se você é **quem diz ser** logo de início. Acontece no cadastro ou *onboarding*.
 
 | Técnica | Como | Observação |
 |---|---|---|
@@ -28,14 +28,14 @@ A **NIST SP 800-63A** define **três níveis de garantia de identidade**; quanto
 
 ## 2. Provisionamento e desprovisionamento
 
-***Provisioning*** é criar contas, atribuir permissões e conceder acesso. ***Deprovisioning*** é o inverso: remover acesso, desativar ou apagar contas e recuperar recursos quando a pessoa não precisa mais. Em empresas maiores, plataformas de **governança e administração de identidades** integram-se ao **RH**: contratar dispara a criação; desligar dispara a revogação em todos os sistemas.
+***Provisioning*** é criar contas, atribuir permissões e conceder acesso. ***Deprovisioning*** é o inverso: remover acesso, desativar ou apagar contas e recuperar recursos quando a pessoa não precisa mais. Em empresas maiores, plataformas de **[governança](../../glossario/#governança) e administração de identidades** integram-se ao **RH**: contratar dispara a criação; desligar dispara a revogação em todos os sistemas.
 
 Quatro estágios:
 
 1. **Provisionamento:** criar a conta com **só o acesso necessário** ([menor privilégio](../../fundamentos/menor-privilegio/)).
 2. **Atribuição de permissões:** por **atribuição direta** a um usuário ou, de preferência, **por grupo ou papel**, que escala e se audita melhor.
 3. **Mudanças no ciclo:** ao mudar de função, **acrescentar** o novo acesso e, igualmente importante, **remover o antigo**.
-4. **Desprovisionamento:** desativar toda conta, participação em grupo e credencial, **a tempo**, quando a pessoa sai.
+4. **Desprovisionamento:** desativar toda conta, participação em grupo e [credencial](../../glossario/#credencial), **a tempo**, quando a pessoa sai.
 
 Falhar em cada etapa gera um problema com nome:
 
@@ -43,7 +43,7 @@ Falhar em cada etapa gera um problema com nome:
 |---|---|
 | Dar acesso demais na contratação | Privilégio excessivo desde o primeiro dia |
 | Não remover o antigo na mudança de função | ***[Privilege creep](../../glossario/#privilege-creep)***: acúmulo de acessos além do necessário (ver também [identidade na arquitetura](../../arquitetura/gestao-identidade/)) |
-| Não desprovisionar a tempo | **[Contas órfãs](../../glossario/#contas-órfãs)**: ativas, sem dono. O invasor as adora, pois ninguém vigia; ex-funcionários são fonte constante de [ameaça](../../glossario/#ameaça) interna |
+| Não desprovisionar a tempo | **[Contas órfãs](../../glossario/#contas-órfãs)**: ativas, sem dono. O [invasor](../../glossario/#atacante) as adora, pois ninguém vigia; ex-funcionários são fonte constante de [ameaça](../../glossario/#ameaça) interna |
 
 Boa prática: processos automatizados de ***joiner-mover-leaver***, revisões de acesso, acesso *[just-in-time](../../glossario/#acesso-just-in-time-jit)* e [trilha de auditoria](../../glossario/#trilha-de-auditoria). Em empresas, **atribuir por grupo ou papel** é quase sempre a melhor resposta; a atribuição direta vira uma bagunça inauditável.
 
@@ -61,11 +61,11 @@ A [Figura 1](#fig-ciclo-conta) resume o conteúdo desta seção: Ciclo de vida d
 
 | Tipo | Para quem | Controle característico |
 |---|---|---|
-| **Usuário** | Colaborador ou terceirizado, no dia a dia | Menor privilégio, senha forte, **[MFA](../../glossario/#mfa)**; a mais numerosa e a mais comum porta de entrada |
+| **Usuário** | Colaborador ou terceirizado, no dia a dia | [Menor privilégio](../../glossario/#menor-privilégio), senha forte, **[MFA](../../glossario/#mfa)**; a mais numerosa e a mais comum porta de entrada |
 | **Privilegiada** | Ações administrativas | **[PAM](../../glossario/#pam)** (cofre de senhas, gravação de sessão, acesso *just-in-time*, MFA forte); separada da conta cotidiana do administrador |
 | **Serviço** | **Não humana**: aplicação, *script* ou serviço que autentica em outro sistema | Credenciais fortes e únicas ou, melhor, **identidades gerenciadas** sem credencial estática; **nunca** para *login* interativo |
 | **Terceiro** | Fornecedores, auditores, parceiros (fora do fluxo de RH) | **Patrocinador** interno, **data de expiração**, acesso restrito, MFA e monitoramento (a violação da Target, 2013, veio de credenciais de um fornecedor de climatização) |
-| **Emergência** (*break-glass*) | Quando o acesso normal falha (queda do SSO, bloqueio) | Só na nuvem, isenta de políticas que possam trancá-la, autenticação fortíssima (chave FIDO2), guardada com segurança e **alerta de alta prioridade a cada uso** |
+| **Emergência** (*break-glass*) | Quando o acesso normal falha (queda do [SSO](../../glossario/#saml-e-sso), bloqueio) | Só na nuvem, isenta de políticas que possam trancá-la, autenticação fortíssima (chave FIDO2), guardada com segurança e **alerta de alta prioridade a cada uso** |
 
 ### Privilegiada: global × local
 
@@ -81,7 +81,7 @@ A [Figura 1](#fig-ciclo-conta) resume o conteúdo desta seção: Ciclo de vida d
 ## 4. Como isso se liga ao resto
 
 - O que cada conta pode fazer é decidido pelos [modelos de acesso](../iam-modelos-acesso-revisao/); a prova do usuário, por [autenticação e MFA](../iam-autenticacao-mfa-senhas/); a confiança entre domínios, por [federação e SSO](../iam-federacao-sso/).
-- O ciclo fecha o triângulo [AAA](../../fundamentos/aaa/) (autenticação, autorização, auditoria).
+- O ciclo fecha o triângulo [AAA](../../fundamentos/aaa/) (autenticação, [autorização](../../glossario/#autorização), auditoria).
 
 <Caixa tipo="resumo">
 

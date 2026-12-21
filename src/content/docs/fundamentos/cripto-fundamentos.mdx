@@ -23,14 +23,14 @@ A [tríade CID](../cia/) pede [confidencialidade](../../glossario/#confidenciali
 | **Confidencialidade** | Só quem tem a chave lê o conteúdo | Cifragem (simétrica e assimétrica) |
 | **[Integridade](../../glossario/#integridade)** | Detecta se o conteúdo foi alterado | [Hash](../cripto-hash-salting-ofuscacao/) |
 | **[Autenticidade](../../glossario/#autenticidade)** | Confirma quem enviou | [Assinatura digital](../cripto-assinatura-digital/) e [certificados](../cripto-pki-certificados/) |
-| **Não repúdio** | Impede que o autor negue | [Assinatura digital](../cripto-assinatura-digital/) |
+| **[Não repúdio](../../glossario/#não-repúdio)** | Impede que o autor negue | [Assinatura digital](../cripto-assinatura-digital/) |
 
 Ela protege a informação nos **três estados** em que ela existe:
 
 | Estado | Onde está | Exemplo de proteção |
 |---|---|---|
 | **Em repouso** (*at rest*) | Gravada em disco, banco de dados ou nuvem | Cifragem de disco e de banco de dados |
-| **Em trânsito** (*in transit*) | Viajando pela rede | TLS (o "cadeado" do navegador), [VPN](../../glossario/#vpn) |
+| **Em trânsito** (*in transit*) | Viajando pela rede | [TLS](../../glossario/#tls-e-https) (o "cadeado" do navegador), [VPN](../../glossario/#vpn) |
 | **Em uso** (*in use*) | Sendo processada na memória | Ambientes isolados no processador |
 
 Os dois primeiros estados têm página própria: veja [níveis e transporte](../cripto-niveis-transporte/).

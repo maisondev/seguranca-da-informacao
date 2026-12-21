@@ -18,8 +18,8 @@ import QuizLink from '../../../components/QuizLink.astro';
 | Fase | Também chamada | O que acontece | Controles |
 |---|---|---|---|
 | **1. Criação** | Coleta | O dado **entra** na organização. **A fase mais importante** | **Classificar, rotular, criptografar** se necessário, ligar a um **dono**; se vier de uma pessoa, base legal e aviso de privacidade |
-| **2. Gestão** | Uso ou manutenção | O dado é **usado ativamente** | Menor privilégio, registro de acessos, [criptografia](../../glossario/#criptografia), controles de [integridade](../../glossario/#integridade), detecção de anomalias |
-| **3. Distribuição** | Compartilhamento | O dado **sai do local principal**, cruzando fronteiras de confiança: **uma das fases mais perigosas** | Criptografia em trânsito (TLS, IPsec), transferência segura (SFTP, FTPS), regras de [DLP](../../glossario/#dlp), **contratos** (acordos de tratamento e NDAs) |
+| **2. Gestão** | Uso ou manutenção | O dado é **usado ativamente** | [Menor privilégio](../../glossario/#menor-privilégio), registro de acessos, [criptografia](../../glossario/#criptografia), controles de [integridade](../../glossario/#integridade), detecção de anomalias |
+| **3. Distribuição** | Compartilhamento | O dado **sai do local principal**, cruzando fronteiras de confiança: **uma das fases mais perigosas** | Criptografia em trânsito ([TLS](../../glossario/#tls-e-https), [IPsec](../../glossario/#ipsec)), transferência segura (SFTP, FTPS), regras de [DLP](../../glossario/#dlp), **contratos** (acordos de tratamento e NDAs) |
 | **4. Retenção** | Arquivamento | O dado é **mantido por um período definido** após o uso ativo e antes da destruição, por **exigência legal ou necessidade operacional** | **Política de retenção escrita**, que liga cada tipo de dado a um prazo e a um gatilho de destruição |
 | **5. Descarte** | Destruição ou exclusão | O dado é **destruído de forma permanente** quando não é mais necessário | Registro auditável: **o que**, **quando**, **por quem** e **como** foi destruído, incluindo [backups](../../glossario/#backup) e réplicas |
 
@@ -48,7 +48,7 @@ Cada norma é ligada a **um tipo de informação**, tem sua **autoridade fiscali
 | Norma | O que protege | Pontos que caem em prova |
 |---|---|---|
 | **HIPAA** (1996; ampliada pela HITECH, 2009) | **Informações de saúde protegidas** (EUA); aplica-se a entidades cobertas e parceiros de negócio | Fiscalizada pelo Departamento de Saúde (OCR); multas de até **US$ 1,5 milhão** por categoria de violação por ano |
-| **GDPR** (em vigor desde maio de 2018) | **Dados pessoais de pessoas na UE**, **onde quer que a organização esteja** | Define **controlador** e **operador**; exige **base legal**; direitos de acesso, correção, **exclusão** e portabilidade; **notificação de violação em 72 horas**; multas de até **€ 20 milhões ou 4% do faturamento global**, o que for maior |
+| **GDPR** (em vigor desde maio de 2018) | **[Dados pessoais](../../glossario/#dados-pessoais-e-pii) de pessoas na UE**, **onde quer que a organização esteja** | Define **controlador** e **operador**; exige **base legal**; direitos de acesso, correção, **exclusão** e portabilidade; **notificação de violação em 72 horas**; multas de até **€ 20 milhões ou 4% do faturamento global**, o que for maior |
 | **PCI DSS** | **Dados de cartões de pagamento** | **Padrão contratual** das bandeiras (não é lei): 12 requisitos de alto nível; a versão 4.0 plenamente exigida desde março de 2025. **[Tokenização](../../glossario/#tokenização)** e criptografia ponta a ponta reduzem o escopo |
 | **GLBA** (1999) | **Informações pessoais não públicas** de instituições financeiras (EUA) | *Financial Privacy Rule* (avisos e *opt-out*), *Safeguards Rule* (programa escrito de segurança, avaliação de [risco](../../glossario/#risco)) e proibição de **pretexting** |
 | **COPPA** (1998) | Coleta online de dados de **menores de 13 anos** (EUA) | Exige **consentimento parental verificável**, aviso claro e direito dos pais de revisar e excluir; fiscalizada pela FTC |
@@ -74,7 +74,7 @@ Cada norma é ligada a **um tipo de informação**, tem sua **autoridade fiscali
 
 <Caixa tipo="exemplo">
 
-Uma loja virtual brasileira vende a clientes da União Europeia e aceita cartões. **Conformidade:** a **LGPD** (clientes no Brasil), a **GDPR** (clientes da UE, mesmo a empresa sendo brasileira) e o **PCI DSS** (cartões, reduzido pela **tokenização**). A política de **retenção** define por quanto tempo guardar pedidos e **registros**, e o **descarte** ao fim do prazo é feito com **apagamento criptográfico** e registrado.
+Uma loja virtual brasileira vende a clientes da União Europeia e aceita cartões. **[Conformidade](../../glossario/#compliance-conformidade):** a **LGPD** (clientes no Brasil), a **GDPR** (clientes da UE, mesmo a empresa sendo brasileira) e o **PCI DSS** (cartões, reduzido pela **tokenização**). A política de **retenção** define por quanto tempo guardar pedidos e **registros**, e o **descarte** ao fim do prazo é feito com **apagamento criptográfico** e registrado.
 
 </Caixa>
 
@@ -101,7 +101,7 @@ Uma loja virtual brasileira vende a clientes da União Europeia e aceita cartõe
 
 - Cada fase usa os [métodos de proteção](../dados-metodos-protecao/) e respeita a [classificação](../dados-tipos-estados-classificacao/).
 - Os [papéis](../dados-papeis-manuseio/) respondem por cada fase; a retenção afeta os [backups](../resiliencia-backups/).
-- A conformidade e a privacidade são aprofundadas no domínio 5 (governança, risco e conformidade); o descarte de dispositivos aparece em operações.
+- A conformidade e a privacidade são aprofundadas no domínio 5 ([governança](../../glossario/#governança), risco e conformidade); o descarte de dispositivos aparece em operações.
 
 <Caixa tipo="resumo">
 

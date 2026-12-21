@@ -17,7 +17,7 @@ import QuizLink from '../../../components/QuizLink.astro';
 
 | Ferramenta | O que faz | Limite |
 |---|---|---|
-| **Antivírus** (antimalware) | Varre arquivos, processos e memória atrás de **assinaturas**; põe em quarentena ou apaga; versões modernas somam heurística e comportamento | Malware **novo ou modificado** escapa da assinatura |
+| **Antivírus** (antimalware) | Varre arquivos, processos e memória atrás de **assinaturas**; põe em quarentena ou apaga; versões modernas somam heurística e comportamento | [Malware](../../glossario/#malware) **novo ou modificado** escapa da assinatura |
 | **[EDR](../../glossario/#edr)** (*endpoint detection and response*) | Grava **telemetria detalhada** (processos, linhas de comando, registro, conexões) e usa análise de comportamento e inteligência de [ameaças](../../glossario/#ameaça); o analista pode **isolar o host, matar processos e desfazer alterações** | Foca no endpoint |
 | **XDR** (*extended detection and response*) | **Correlaciona** telemetria de endpoints, e-mail, nuvem, identidade e rede em **[incidentes](../../glossario/#incidente) unificados**, em vez de alertas soltos | Depende da integração das fontes |
 
@@ -35,7 +35,7 @@ Define **quais programas podem rodar**, por caminho, assinatura do fabricante ou
 | Manutenção | Trabalhosa | Fácil |
 | Uso típico | Servidores, PDV e sistemas industriais | Notebooks de usuários, com EDR e antivírus |
 
-No Windows, usa-se **AppLocker** (via Política de Grupo) ou **WDAC**; no Linux, SELinux, AppArmor ou fapolicyd. Os invasores contornam com ***[living off the land](../../glossario/#living-off-the-land-lolbins)*** (abusar de ferramentas legítimas e assinadas, como PowerShell, `certutil`, `rundll32`) e com ***DLL sideloading***. Por isso o controle de aplicações se combina a EDR, restrição de *scripts* e [macros](../../glossario/#macro) e bons registros.
+No Windows, usa-se **AppLocker** (via Política de Grupo) ou **WDAC**; no Linux, SELinux, AppArmor ou fapolicyd. Os [invasores](../../glossario/#atacante) contornam com ***[living off the land](../../glossario/#living-off-the-land-lolbins)*** (abusar de ferramentas legítimas e assinadas, como PowerShell, `certutil`, `rundll32`) e com ***DLL sideloading***. Por isso o controle de aplicações se combina a EDR, restrição de *scripts* e [macros](../../glossario/#macro) e bons registros.
 
 <Caixa tipo="pegadinha">
 
@@ -62,14 +62,14 @@ O NAC verifica **antes** de dar um IP utilizável: **quem é você** (autenticad
 | Mecanismo | Como funciona | Quando |
 |---|---|---|
 | **Portal cativo** | Página web (Wi-Fi de hotel, aeroporto) em que o usuário aceita termos ou faz *login* | **Convidados**; fraco sozinho |
-| **802.1X** | Padrão IEEE de controle **por porta**: a porta fica fechada até autenticar. **Suplicante** (dispositivo), **autenticador** (*switch*/AP) e **servidor de autenticação** (RADIUS); métodos EAP como **EAP-TLS** (certificado) e **PEAP** (usuário e senha). Igual em rede cabeada e sem fio | Padrão-ouro corporativo |
-| **Postura/conformidade** | Checa SO atualizado, disco cifrado, antivírus ativo, *[firewall](../../glossario/#firewall)* ligado, dispositivo no domínio ou no MDM; quem falha vai a uma [VLAN](../../glossario/#vlan) de remediação | Impor a linha de base |
+| **802.1X** | Padrão IEEE de controle **por porta**: a porta fica fechada até autenticar. **Suplicante** (dispositivo), **autenticador** (*switch*/AP) e **servidor de [autenticação](../../glossario/#autenticação)** ([RADIUS](../../glossario/#radius-e-tacacs)); métodos EAP como **EAP-TLS** (certificado) e **PEAP** (usuário e senha). Igual em rede cabeada e sem fio | Padrão-ouro corporativo |
+| **Postura/[conformidade](../../glossario/#compliance-conformidade)** | Checa SO atualizado, disco cifrado, antivírus ativo, *[firewall](../../glossario/#firewall)* ligado, dispositivo no domínio ou no MDM; quem falha vai a uma [VLAN](../../glossario/#vlan) de remediação | Impor a linha de base |
 
 Produtos: Cisco ISE, Aruba ClearPass, Forescout. O NAC também é bloco do [Zero Trust](../../fundamentos/zero-trust/): inscrição inicial, verificação contínua e segmentação dinâmica. Ele mesmo precisa de *[patches](../../glossario/#patch)* (houve falhas no Cisco ISE em 2023).
 
 ## 5. Como isso se liga ao resto
 
-- O **EDR/XDR** alimenta o [SIEM](../../glossario/#siem) e a resposta a incidentes (objetivos 4.4 e 4.7).
+- O **EDR/XDR** alimenta o [SIEM](../../glossario/#siem) e a [resposta a incidentes](../../glossario/#resposta-a-incidentes) (objetivos 4.4 e 4.7).
 - A postura do NAC usa a **linha de base** do [hardening](../controles-acesso-hardening-sandbox/).
 - O MDM aplica *geofencing* e criptografia vistos em [proteção de dados](../../arquitetura/dados-papeis-manuseio/).
 

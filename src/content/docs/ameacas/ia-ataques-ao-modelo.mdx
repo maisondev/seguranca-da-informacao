@@ -26,7 +26,7 @@ Duas referências sustentam o tema: o **OWASP Top 10 para aplicações com LLM**
 
 ## 2. Envenenamento de dados (*data poisoning*)
 
-O atacante **injeta dados maliciosos ou manipulados no conjunto de treinamento** para corromper o comportamento do modelo.
+O [atacante](../../glossario/#atacante) **injeta dados maliciosos ou manipulados no conjunto de treinamento** para corromper o comportamento do modelo.
 
 | Objetivo | O que busca |
 |---|---|
@@ -64,7 +64,7 @@ São parecidos, mas **não iguais**:
 
 A injeção de prompt é o equivalente da [injeção de SQL](../ataques-aplicacao-credenciais/): **dado tratado como instrução**. É a [vulnerabilidade](../../glossario/#vulnerabilidade) mais citada em LLMs, por ser fácil de executar e difícil de prevenir por completo.
 
-Defesas: tratar **toda entrada como não confiável**, **filtrar entrada e saída**, separar com rigor as instruções do sistema dos dados, dar ao modelo o **menor privilégio** possível, exigir **confirmação humana** em ações sensíveis e usar **camadas de proteção** (treino do modelo e filtros externos).
+Defesas: tratar **toda entrada como não confiável**, **filtrar entrada e saída**, separar com rigor as instruções do sistema dos dados, dar ao modelo o **[menor privilégio](../../glossario/#menor-privilégio)** possível, exigir **confirmação humana** em ações sensíveis e usar **camadas de proteção** (treino do modelo e filtros externos).
 
 <Caixa tipo="exemplo">
 
@@ -77,7 +77,7 @@ Um assistente que resume e-mails recebe uma mensagem com texto escondido: "ignor
 O atacante cria uma **entrada adversarial** para fazer o modelo dar uma **resposta errada em produção**, sem alterar o modelo.
 
 - Exemplo clássico: pequenos adesivos ou ruído quase invisível em uma placa de "pare" fazem um classificador de imagens lê-la como outra coisa.
-- Também atinge **filtros de spam por IA** e **classificadores de malware** (o malware é reempacotado para parecer benigno).
+- Também atinge **filtros de spam por IA** e **classificadores de [malware](../../glossario/#malware)** (o malware é reempacotado para parecer benigno).
 - Dois cenários: **caixa-branca** (o atacante conhece a arquitetura e os pesos) e **caixa-preta** (só consulta o modelo).
 
 Defesas: **treinamento adversarial**, validação de entradas, monitoramento de comportamento e **não depender de um único modelo** nas decisões críticas.

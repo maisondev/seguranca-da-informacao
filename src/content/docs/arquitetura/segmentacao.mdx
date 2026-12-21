@@ -16,7 +16,7 @@ import DiagramaSegmentacao from '../../../components/DiagramaSegmentacao.astro';
 
 ## 1. Por que segmentar
 
-Em uma **rede plana**, comprometer **um único dispositivo** permite ao atacante **circular livremente** por todos os outros sistemas. Foi assim que, na violação da Target em 2013, o ataque partiu de um fornecedor de climatização e alcançou os sistemas de ponto de venda.
+Em uma **rede plana**, comprometer **um único dispositivo** permite ao [atacante](../../glossario/#atacante) **circular livremente** por todos os outros sistemas. Foi assim que, na violação da Target em 2013, o ataque partiu de um fornecedor de climatização e alcançou os sistemas de ponto de venda.
 
 A [segmentação](../../glossario/#segmentação-de-rede) é um dos controles que mais reduzem o dano de uma violação, pois seu objetivo é **retardar ou impedir o movimento lateral**: o atacante que entra fica preso em uma caixa pequena.
 
@@ -62,7 +62,7 @@ Os melhores projetos **combinam as duas**, conforme a **sensibilidade dos dados*
 
 <Caixa tipo="exemplo">
 
-Uma clínica separa em **VLANs** a recepção, o Wi-Fi de visitantes e os equipamentos médicos, e usa um **firewall** entre elas. O servidor de prontuários, mais sensível, fica em uma **sub-rede própria**, acessível só pelos aplicativos autorizados. Os equipamentos médicos antigos, que não aceitam [patch](../../glossario/#patch), ficam **isolados**. Se um visitante infectar o celular, o malware **não chega** ao prontuário.
+Uma clínica separa em **VLANs** a recepção, o Wi-Fi de visitantes e os equipamentos médicos, e usa um **firewall** entre elas. O servidor de prontuários, mais sensível, fica em uma **sub-rede própria**, acessível só pelos aplicativos autorizados. Os equipamentos médicos antigos, que não aceitam [patch](../../glossario/#patch), ficam **isolados**. Se um visitante infectar o celular, o [malware](../../glossario/#malware) **não chega** ao prontuário.
 
 </Caixa>
 
@@ -71,7 +71,7 @@ Uma clínica separa em **VLANs** a recepção, o Wi-Fi de visitantes e os equipa
 <Caixa tipo="pegadinha">
 
 - **Conter violação e movimento lateral = segmentação.**
-- **Lógica depende de configuração;** física **não pode ser cruzada por um exploit de software**.
+- **Lógica depende de configuração;** física **não pode ser cruzada por um [exploit](../../glossario/#exploit) de software**.
 - **VLAN não é firewall:** só separa difusão; é preciso um roteador ou firewall controlando a passagem.
 - **Microssegmentação ≠ VLAN:** é por **carga de trabalho**, não por grupo de máquinas.
 - **Air gap = segmentação física extrema**, mas a mídia removível a atravessa.

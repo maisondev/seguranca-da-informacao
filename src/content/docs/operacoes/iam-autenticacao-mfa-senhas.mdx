@@ -24,7 +24,7 @@ import DiagramaFatoresMFA from '../../../components/DiagramaFatoresMFA.astro';
 | **Algum lugar onde você está** | Localização | GPS, geolocalização por IP, rede conhecida |
 | **Algo que você faz** | Comportamento | Ritmo de digitação, movimento do mouse |
 
-Um fator só é **autenticação de fator único**. **MFA** combina **dois ou mais fatores de categorias diferentes**: senha + código do celular é MFA (sabe + tem); usuário + senha, **não** (ambos são "sabe"). **Senha + pergunta de segurança continua sendo fator único.** O MFA funciona porque obriga o atacante a comprometer **mais de uma coisa independente**.
+Um fator só é **[autenticação](../../glossario/#autenticação) de fator único**. **MFA** combina **dois ou mais fatores de categorias diferentes**: senha + código do celular é MFA (sabe + tem); usuário + senha, **não** (ambos são "sabe"). **Senha + pergunta de segurança continua sendo fator único.** O MFA funciona porque obriga o [atacante](../../glossario/#atacante) a comprometer **mais de uma coisa independente**.
 
 A [Figura 1](#fig-fatores-mfa) resume o conteúdo desta seção: Cinco fatores de autenticação: algo que você sabe, tem, é, onde está e faz. MFA combina fatores de categorias diferentes.
 
@@ -52,7 +52,7 @@ O **SIM swapping** engana a operadora para transferir o número da vítima a um 
 
 | Conceito | O que é | Por que ajuda |
 |---|---|---|
-| **Passkey** | Credencial criptográfica **no lugar da senha**, baseada em **FIDO2/WebAuthn**: par de chaves em que a **pública** fica no serviço e a **privada nunca sai do dispositivo**; liberada por PIN ou biometria local | Única por site (sem reuso), **nunca trafega** (não vaza do servidor) e é **atrelada à origem** do site (resistente a *phishing*) |
+| **Passkey** | [Credencial](../../glossario/#credencial) criptográfica **no lugar da senha**, baseada em **FIDO2/WebAuthn**: par de chaves em que a **pública** fica no serviço e a **privada nunca sai do dispositivo**; liberada por PIN ou biometria local | Única por site (sem reuso), **nunca trafega** (não vaza do servidor) e é **atrelada à origem** do site (resistente a *phishing*) |
 | **Gerenciador de senhas** | Gera, guarda e preenche senhas fortes e únicas atrás de uma senha mestra ou biometria; preenche **pela URL real** e recusa em domínio falso | Torna o problema **gerenciável**; a senha mestra e o cofre viram alvo valioso, então precisam de senha forte e **MFA** (vazamento do LastPass, 2022) |
 | **Sem senha** (*passwordless*) | Categoria ampla em que **ninguém digita senha**: *passkeys*, chaves FIDO2, certificado, biometria em dispositivo confiável, *magic links* | Não há segredo compartilhado a pescar, *[hash](../../glossario/#hash)* a roubar nem senha a reutilizar (ex.: Windows Hello for Business com [TPM](../../glossario/#tpm)) |
 
@@ -64,7 +64,7 @@ Como lembrar: **passkey** = **uma** credencial criptográfica atrelada ao dispos
 |---|---|
 | **Comprimento** | O mais importante (cada caractere amplia exponencialmente o espaço). NIST: mínimo de **8** e permitir **ao menos 64**; na prática, **12 a 15 ou mais**, com *passphrases* |
 | **Complexidade** | A NIST **abandonou regras arbitrárias** (levam a padrões previsíveis); em vez disso, **barrar senhas** fracas, comuns ou vazadas com **lista de bloqueio** |
-| **Reutilização** | **Proibir**: o *credential stuffing* depende dela; gerenciadores facilitam senhas únicas |
+| **Reutilização** | **Proibir**: o *[credential stuffing](../../glossario/#credential-stuffing)* depende dela; gerenciadores facilitam senhas únicas |
 | **Expiração** | A NIST **recomenda contra a troca periódica arbitrária** (gera "senha1, senha2"); trocar **só com evidência de comprometimento** |
 | **Idade** | **Mínima** (por exemplo, 1 dia, para impedir ciclar o histórico) e **máxima** (ainda usada em contas de serviço e privilegiadas) |
 | **Monitoramento de credenciais comprometidas** | Confere credenciais contra dados de vazamentos e da *dark web*; pode **forçar a troca** automaticamente |
@@ -84,7 +84,7 @@ A prova antiga dizia "troque a senha a cada 90 dias e exija símbolos". A orient
 
 <Caixa tipo="resumo">
 
-- **Autenticação** vem depois da identificação (dizer quem é) e antes da autorização (o que pode fazer).
+- **Autenticação** vem depois da identificação (dizer quem é) e antes da [autorização](../../glossario/#autorização) (o que pode fazer).
 - **[MFA](../../glossario/#mfa)** combina fatores de **categorias diferentes**. Mais forte: **chave FIDO2**. Mais fraco: **OTP por SMS**.
 - **Senhas modernas:** comprimento > complexidade, **sem expiração arbitrária**, **sem reutilização**, lista de bloqueio, monitoramento de credenciais vazadas; **[passkeys](../../glossario/#passkey-e-autenticação-sem-senha)** e **sem senha** eliminam o segredo digitado.
 
