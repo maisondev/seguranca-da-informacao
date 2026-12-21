@@ -5,6 +5,7 @@ description: "Como escolher uma arquitetura: disponibilidade, resiliência, prop
 
 import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
+import DiagramaNines from '../../../components/DiagramaNines.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
 import QuizLink from '../../../components/QuizLink.astro';
@@ -38,6 +39,10 @@ A [indisponibilidade](../../glossario/#downtime) anual permitida por um SLA é s
 | **99,999%** ("cinco noves") | cerca de **5,26 minutos** |
 
 Mesmo com um SLA excelente, **planeje a falha rara do provedor**.
+
+A [Figura 1](#fig-nines) compara o tempo parado por ano em cada nível.
+
+<DiagramaNines />
 
 ## 2. Considerações de negócio
 

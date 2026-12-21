@@ -5,6 +5,7 @@ description: "As cinco fases do ciclo de vida dos dados (criação, gestão, dis
 
 import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
+import DiagramaCicloDados from '../../../components/DiagramaCicloDados.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
 import QuizLink from '../../../components/QuizLink.astro';
@@ -24,6 +25,10 @@ import QuizLink from '../../../components/QuizLink.astro';
 | **5. Descarte** | Destruição ou exclusão | O dado é **destruído de forma permanente** quando não é mais necessário | Registro auditável: **o que**, **quando**, **por quem** e **como** foi destruído, incluindo [backups](../../glossario/#backup) e réplicas |
 
 Exemplos de prazos de retenção (do guia, para os EUA): registros fiscais por pelo menos três anos; certas documentações da HIPAA por seis anos. No Brasil, o **Marco Civil da Internet** (Lei 12.965/2014) manda guardar os **registros de conexão por 1 ano** e os **de acesso a aplicações por 6 meses**.
+
+A [Figura 1](#fig-ciclo-dados) resume as cinco fases e o controle central de cada uma.
+
+<DiagramaCicloDados />
 
 ### Descarte seguro
 

@@ -5,6 +5,7 @@ description: Dado, informação e ativo; ameaça, vulnerabilidade, risco, impact
 
 import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
+import DiagramaCadeiaRisco from '../../../components/DiagramaCadeiaRisco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
 import QuizLink from '../../../components/QuizLink.astro';
@@ -69,6 +70,10 @@ Cinco termos aparecem em quase todas as questões de segurança. A melhor forma 
 | **Incidente** | O que de fato aconteceu? | Dados cifrados e sistema fora do ar |
 | **Impacto** | Qual foi a consequência? | Três dias parado e multa por vazamento |
 | **Controle** | O que reduz o risco? | Aplicar o patch, manter [backup](../../glossario/#backup) |
+
+A [Figura 1](#fig-cadeia-risco) liga esses termos em uma cadeia, do ativo ao impacto.
+
+<DiagramaCadeiaRisco />
 
 ### Superfície de ataque
 

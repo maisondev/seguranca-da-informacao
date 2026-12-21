@@ -5,6 +5,7 @@ description: "Dono, custodiante, steward, operador, controlador e suboperador do
 
 import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
+import DiagramaCadeiaOperadores from '../../../components/DiagramaCadeiaOperadores.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
 import QuizLink from '../../../components/QuizLink.astro';
@@ -25,6 +26,10 @@ As leis de privacidade dizem **quem é responsável** pelos dados. Alguns papéi
 | **Operador** (*data operator*) | Executa **operações específicas** sobre os dados, **sob a direção do controlador** | O "braço" que faz o dado fluir |
 | **Controlador** (*data controller*) | A **entidade que decide por que e como** os [dados pessoais](../../glossario/#dados-pessoais-e-pii) são tratados (definida pela GDPR). Obtém o **consentimento**, atende aos **pedidos dos titulares**, publica avisos de privacidade e **comunica violações** | A responsabilidade legal **não se delega** |
 | **Suboperador** (*subprocessor*) | **Quarta parte** contratada pelo operador para ajudar no tratamento (ex.: a nuvem usada por um CRM em [SaaS](../../glossario/#iaas-paas-e-saas)) | O controlador precisa ser **informado** (às vezes, aprovar) e as obrigações **descem por contrato** (acordo de tratamento de dados) |
+
+A [Figura 1](#fig-cadeia-operadores) mostra a relação entre controlador, operador e suboperador.
+
+<DiagramaCadeiaOperadores />
 
 ### Correspondência com a LGPD
 

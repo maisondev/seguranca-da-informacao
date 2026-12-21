@@ -5,6 +5,7 @@ description: "Os três pilares do Zero Trust na prática: autenticação do usu�
 
 import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
+import DiagramaDecisaoZeroTrust from '../../../components/DiagramaDecisaoZeroTrust.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
 import QuizLink from '../../../components/QuizLink.astro';
@@ -36,6 +37,10 @@ Verifica o **dispositivo**, além do usuário. Dois elementos:
 - A política é aplicada **por aplicação**, combinando **identidade, postura do dispositivo e contexto**.
 - Em vez de colocar o usuário **na rede**, conecta-o **apenas às aplicações de que precisa**.
 - O **ZTNA** (*Zero Trust Network Access*) cria **túneis intermediados** entre um usuário e um dispositivo verificados e **uma única aplicação**. É uma **[microssegmentação](../../glossario/#microssegmentação) na camada de identidade**, que reduz o raio de dano se uma conta for comprometida.
+
+A [Figura 1](#fig-decisao-zero-trust) junta os três pilares em uma única decisão de acesso.
+
+<DiagramaDecisaoZeroTrust />
 
 ## 2. Do modelo antigo ao Zero Trust
 

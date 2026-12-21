@@ -5,6 +5,7 @@ description: Listas de permissão e negação, atividades restritas, indisponibi
 
 import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
+import DiagramaPermissaoNegacao from '../../../components/DiagramaPermissaoNegacao.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
 import QuizLink from '../../../components/QuizLink.astro';
@@ -41,6 +42,10 @@ Por que isso é uma mudança de segurança: **alterar a lista altera o que está
 - **Uma lista de negação mal atualizada pode bloquear um serviço de que os usuários dependem.**
 
 </Caixa>
+
+A [Figura 1](#fig-permissao-negacao) compara as duas listas com os mesmos itens.
+
+<DiagramaPermissaoNegacao />
 
 ## 2. Atividades restritas
 

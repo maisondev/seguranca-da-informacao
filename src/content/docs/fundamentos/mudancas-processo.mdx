@@ -5,6 +5,7 @@ description: Análise de impacto, resultados de teste, plano de retorno, fail fo
 
 import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
+import DiagramaAmbientes from '../../../components/DiagramaAmbientes.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
 import QuizLink from '../../../components/QuizLink.astro';
@@ -53,6 +54,10 @@ Em organizações maiores, a mudança avança por etapas, e cada uma filtra um t
 | **Garantia de qualidade (QA)** | Onde se verifica sistematicamente se a mudança funciona |
 | **Homologação** (*staging*) | Cópia o mais fiel possível da produção, para o ensaio final |
 | **Produção** | O ambiente real, usado pelos usuários |
+
+A [Figura 1](#fig-ambientes) mostra o caminho da mudança pelos ambientes.
+
+<DiagramaAmbientes />
 
 ### Os tipos de teste
 
