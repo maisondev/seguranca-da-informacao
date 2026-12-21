@@ -45,7 +45,20 @@ const dados = { base, temas, questoes: QUESTOES };
 		return r;
 	};
 
+	// O tema escolhido sobe para o título da página (e some o texto introdutório).
+	const h1 = document.getElementById('_top');
+	const tituloOriginal = h1?.textContent ?? 'Quiz por tema';
+	const tituloDocOriginal = document.title;
+	function cabecalho(cod: string | null) {
+		const intro = document.querySelector('.quiz-intro-pagina') as HTMLElement | null;
+		if (intro) intro.hidden = cod !== null;
+		const txt = cod ? `Quiz ${cod}: ${tituloDe(cod).replace(/\.$/, '')}` : tituloOriginal;
+		if (h1) h1.textContent = txt;
+		document.title = cod ? tituloDocOriginal.replace(tituloOriginal, txt) : tituloDocOriginal;
+	}
+
 	function temas() {
+		cabecalho(null);
 		let html = '<p class="quiz__intro">Escolha um tema (os mesmos objetivos do sumário). Cada tema tem questões de <strong>4 alternativas</strong>, da mais fácil para a mais difícil. As alternativas são embaralhadas a cada tentativa.</p>';
 		for (const d of dados.temas) {
 			html += `<h2 class="quiz__dominio">Domínio ${d.n}: ${esc(d.nome)}</h2><ul class="quiz__lista">`;
@@ -72,6 +85,7 @@ const dados = { base, temas, questoes: QUESTOES };
 
 	function iniciar(cod: string) {
 		const qs = dados.questoes[cod];
+		cabecalho(cod);
 		const erradas: { q: Q; marcada: string }[] = [];
 		let i = 0, acertos = 0;
 
@@ -82,7 +96,6 @@ const dados = { base, temas, questoes: QUESTOES };
 			const opcoes = embaralhar(q.alternativas);
 			raiz.innerHTML = `
 				<button type="button" class="quiz__voltar">&larr; Temas</button>
-				<p class="quiz__topo"><strong>${cod}</strong> ${esc(tituloDe(cod))}</p>
 				<div class="quiz__barra"><span style="width:${(i / qs.length) * 100}%"></span></div>
 				<p class="quiz__estado">Questão ${i + 1} de ${qs.length} <span class="quiz__nivel quiz__nivel--${q.nivel}">${NIVEIS[q.nivel]}</span></p>
 				<p class="quiz__enunciado">${fmt(q.enunciado)}</p>
@@ -117,7 +130,6 @@ const dados = { base, temas, questoes: QUESTOES };
 			salvar(cod, acertos, qs.length);
 			const pct = Math.round((acertos / qs.length) * 100);
 			raiz.innerHTML = `
-				<p class="quiz__topo"><strong>${cod}</strong> ${esc(tituloDe(cod))}</p>
 				<h2 class="quiz__resultado">${acertos} de ${qs.length} (${pct}%)</h2>
 				${erradas.length ? `<h3>Para revisar</h3><ul class="quiz__revisar">${erradas.map(({ q, marcada }) => `<li><strong>${fmt(q.enunciado)}</strong><br>Você marcou: ${fmt(marcada)}<br>Correta: ${fmt(q.alternativas[0])}<br><a href="${dados.base}/${q.revisar}/">Revisar este assunto</a></li>`).join('')}</ul>` : '<p>Sem erros neste tema.</p>'}
 				<p class="quiz__acoes"><button type="button" class="quiz__prox" id="q-refazer">Refazer</button> <button type="button" class="quiz__voltar" id="q-temas">Escolher outro tema</button></p>`;
