@@ -37,6 +37,10 @@ Ações que ficam proibidas ou limitadas por causa de mudanças ou do momento do
 
 Tudo que tem valor para a organização: informação, sistemas, equipamentos, pessoas, instalações e reputação. Veja [o que é segurança da informação](../fundamentos/o-que-e-seguranca-da-informacao/).
 
+## Ator de ameaça
+
+Pessoa ou grupo (ou até um erro humano) com potencial de causar dano, **com ou sem intenção**. Os tipos são sem habilidade, hacktivista, crime organizado, Estado, terrorista, agente interno, concorrente e acidental. Veja [atores de ameaça](../ameacas/atores-de-ameaca/).
+
 ## Autenticidade
 
 Garantia de que a informação, ou quem a enviou, é genuína e vem de quem diz vir. Veja [tríade CID](../fundamentos/cia/) e [AAA](../fundamentos/aaa/).
@@ -105,6 +109,18 @@ Mecanismos de **revogação** de certificados. A **CRL** é uma lista assinada d
 
 *Certificate Signing Request*. Pedido de [certificado](#certificado-digital) enviado à AC, com a **[chave pública](#chave-pública-e-chave-privada)** e a identificação do solicitante. A chave privada não vai junto. Veja [PKI e certificados](../fundamentos/cripto-pki-certificados/).
 
+## CVE
+
+*Common Vulnerabilities and Exposures*. Identificador único e público de uma [vulnerabilidade](#vulnerabilidade), no formato CVE-ano-número, mantido pela MITRE. Só dá o nome: a nota vem do [CVSS](#cvss). Veja [vulnerabilidades](../ameacas/vulnerabilidades-pontuacao/).
+
+## CVSS
+
+*Common Vulnerability Scoring System*. Nota de **0 a 10** da gravidade técnica de uma [vulnerabilidade](#vulnerabilidade): 0,1–3,9 baixa, 4,0–6,9 média, 7,0–8,9 alta e 9,0–10,0 crítica. Não mede o [risco](#risco) para a organização. Veja [vulnerabilidades](../ameacas/vulnerabilidades-pontuacao/).
+
+## Cyber Kill Chain
+
+Modelo da Lockheed Martin que descreve o ataque em etapas: reconhecimento, armamento, entrega, exploração, instalação, comando e controle e ação no objetivo. A **entrega** é a primeira etapa realmente detectável. Veja [ameaças](../ameacas/ameacas-probabilidade-inteligencia/).
+
 ## DAC
 
 *Discretionary Access Control* ([controle de acesso](#controle-de-acesso) discricionário). Modelo de autorização em que o **dono** do recurso decide quem mais pode acessá-lo. Veja [AAA](../fundamentos/aaa/).
@@ -116,6 +132,10 @@ Ataque de negação de serviço **distribuído**: muitos dispositivos enviam req
 ## Dependência
 
 Sistema, serviço ou componente de que outro precisa para funcionar. Mudar um pode quebrar o outro, e por isso a ordem das mudanças importa. Veja [implicações técnicas](../fundamentos/mudancas-implicacoes-tecnicas/).
+
+## Dia zero (zero-day)
+
+[Vulnerabilidade](#vulnerabilidade) **desconhecida do fabricante**, sem correção disponível quando começa a ser explorada. Pede controles compensatórios. Veja [vulnerabilidades](../ameacas/vulnerabilidades-pontuacao/).
 
 ## Disponibilidade
 
@@ -144,6 +164,10 @@ Em vez de desfazer uma mudança que deu errado, **corrigir o problema e seguir e
 ## Failover
 
 Troca automática para um componente ou sistema reserva quando o principal falha. Apoia a **[disponibilidade](#disponibilidade)**.
+
+## Feed de ameaças
+
+Fluxo contínuo de [indicadores de comprometimento](#ioc) (IPs, domínios, *hashes*, URLs) consumido pelas ferramentas de segurança. É matéria-prima, e não inteligência por si só. Veja [ameaças](../ameacas/ameacas-probabilidade-inteligencia/).
 
 ## Firewall
 
@@ -177,9 +201,21 @@ Prática de descrever servidores, redes e configurações em **arquivos**, guard
 
 Garantia de que a informação é exata e só muda por quem tem autorização. Segundo pilar da [tríade CID](../fundamentos/cia/).
 
+## IOC
+
+*Indicator of Compromise* (indicador de comprometimento). Sinal observável de que há ou houve um ataque, como um IP malicioso, um *[hash](#hash)* de arquivo ou um domínio. Veja [ameaças](../ameacas/ameacas-probabilidade-inteligencia/).
+
+## ISAC
+
+*Information Sharing and Analysis Center*. Organização que compartilha inteligência de [ameaças](#ameaça) **entre os membros de um mesmo setor** (por exemplo, o financeiro). Veja [ameaças](../ameacas/ameacas-probabilidade-inteligencia/).
+
 ## Janela de manutenção
 
 Período previamente combinado, geralmente de baixo uso, para executar mudanças com o menor [impacto](#impacto) possível. Veja [o processo de mudança](../fundamentos/mudancas-processo/).
+
+## KEV
+
+*Known Exploited Vulnerabilities*. Catálogo da CISA com as [vulnerabilidades](#vulnerabilidade) **comprovadamente exploradas**. Estar nele indica corrigir já, independentemente da nota [CVSS](#cvss). Veja [vulnerabilidades](../ameacas/vulnerabilidades-pontuacao/).
 
 ## Key escrow (custódia de chaves)
 
@@ -197,9 +233,9 @@ Registro cronológico de eventos (quem fez o quê e quando). Sustenta a contabil
 
 *Mandatory Access Control* ([controle de acesso](#controle-de-acesso) obrigatório). Modelo de autorização em que o **sistema** decide, comparando o rótulo de classificação do dado com a habilitação da pessoa. Veja [AAA](../fundamentos/aaa/).
 
-## Man-in-the-middle
+## Man-in-the-middle (MITM)
 
-Ataque em que o invasor se posiciona entre duas partes, escuta e, às vezes, altera a comunicação. Pode comprometer [confidencialidade](#confidencialidade) e [integridade](#integridade).
+*Man-in-the-middle*, também chamado de **MITM**, **ataque no meio** ou *on-path attack* (termo usado pela CompTIA na V8 em lugar de *man-in-the-middle*). Ataque em que o invasor se posiciona entre duas partes, escuta e, às vezes, altera a comunicação. Pode comprometer [confidencialidade](#confidencialidade) e [integridade](#integridade).
 
 ## MFA
 
@@ -220,6 +256,14 @@ Qualquer alteração em um sistema, configuração, processo ou documento. Veja 
 ## Necessidade de conhecer
 
 *Need to know*. Acesso apenas à informação indispensável para a tarefa, mesmo que o nível de autorização permitisse mais. Veja [menor privilégio](../fundamentos/menor-privilegio/).
+
+## NVD
+
+*National Vulnerability Database*. Base do NIST que **enriquece** cada [CVE](#cve) com nota [CVSS](#cvss), produtos afetados e referências. Veja [vulnerabilidades](../ameacas/vulnerabilidades-pontuacao/).
+
+## OSINT
+
+*Open-Source Intelligence*. Inteligência obtida de **fontes públicas** (sites, redes sociais, registros de domínio). Usada por defensores e também por atacantes no reconhecimento. Veja [ameaças](../ameacas/ameacas-probabilidade-inteligencia/).
 
 ## Partes interessadas
 

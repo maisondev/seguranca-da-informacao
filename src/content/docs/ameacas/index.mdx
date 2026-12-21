@@ -1,0 +1,40 @@
+---
+title: Ameaças, Vulnerabilidades e Ataques
+description: Visão geral e trilha de estudo do Domínio 2 da Security+ SY0-801 (V8).
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import { LinkCard, CardGrid } from '@astrojs/starlight/components';
+
+<Caixa tipo="resumo">
+
+- **Domínio 2** da Security+ V8, com peso de **24%** do exame.
+- Tem seis objetivos: **2.1** características de [ameaças](../glossario/#ameaça) e [vulnerabilidades](../glossario/#vulnerabilidade), **2.2** atores e motivações, **2.3** vetores de ameaça, **2.4** tipos de vulnerabilidade, **2.5** ataques e indicadores, **2.6** ameaças da inteligência artificial.
+- Hoje estão disponíveis **2 temas do 2.1** e **2 temas do 2.2**. Os demais objetivos entram na sequência, e o [sumário da página inicial](../) mostra o andamento de cada item.
+
+</Caixa>
+
+## A lógica do domínio
+
+O domínio responde a uma cadeia de perguntas: **quem** ataca (atores), **por quê** (motivações), **por onde** entra (vetores), **que falha** explora (vulnerabilidades) e **o que se observa** (ataques e indicadores). A ordem de estudo recomendada parte de quem ataca e termina no que se observa.
+
+| Pergunta | Conceito | Página |
+|---|---|---|
+| Quem ataca e com que capacidade? | Atores e seus atributos | [Atores de ameaça](atores-de-ameaca/) |
+| Por que ataca? | Motivações | [Motivações](motivacoes/) |
+| Como medir e priorizar o que importa? | Probabilidade, [impacto](../glossario/#impacto), inteligência, ciclo de vida | [Ameaças](ameacas-probabilidade-inteligencia/) |
+| Que fraqueza é explorada e quão grave é? | [CVE](../glossario/#cve), [CVSS](../glossario/#cvss), priorização | [Vulnerabilidades](vulnerabilidades-pontuacao/) |
+
+## Trilha do objetivo 2.2: Atores e motivações
+
+<CardGrid>
+  <LinkCard title="1. Atores de ameaça e atributos" description="Os oito atores e os três atributos que os diferenciam." href="atores-de-ameaca/" />
+  <LinkCard title="2. Motivações" description="As doze motivações e como ligá-las ao cenário." href="motivacoes/" />
+</CardGrid>
+
+## Trilha do objetivo 2.1: Ameaças e vulnerabilidades
+
+<CardGrid>
+  <LinkCard title="1. Ameaças: risco, inteligência e ciclo de vida" description="Probabilidade, impacto, feeds, OSINT, ISAC e a cadeia de ataque." href="ameacas-probabilidade-inteligencia/" />
+  <LinkCard title="2. Vulnerabilidades: CVE, CVSS e priorização" description="Identificar, pontuar e priorizar vulnerabilidades." href="vulnerabilidades-pontuacao/" />
+</CardGrid>

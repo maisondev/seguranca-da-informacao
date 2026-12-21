@@ -62,6 +62,25 @@ export default defineConfig({
 						},
 					],
 				},
+				{
+					label: '2. Ameaças, Vulnerabilidades e Ataques',
+					items: [
+						{
+							label: '2.1 Ameaças e vulnerabilidades',
+							items: [
+								{ label: '1. Ameaças: risco, inteligência e ciclo de vida', slug: 'ameacas/ameacas-probabilidade-inteligencia' },
+								{ label: '2. Vulnerabilidades: CVE, CVSS e priorização', slug: 'ameacas/vulnerabilidades-pontuacao' },
+							],
+						},
+						{
+							label: '2.2 Atores e motivações',
+							items: [
+								{ label: '1. Atores de ameaça e atributos', slug: 'ameacas/atores-de-ameaca' },
+								{ label: '2. Motivações', slug: 'ameacas/motivacoes' },
+							],
+						},
+					],
+				},
 				{ label: 'Como estudar e fazer a prova', slug: 'como-estudar' },
 				{ label: 'Autores e fontes de referência', slug: 'autores' },
 				{ label: 'Glossário', slug: 'glossario' },

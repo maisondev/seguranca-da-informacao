@@ -1,0 +1,165 @@
+---
+title: Motivações dos atores de ameaça
+description: "Por que atacam: financeira, influência, propriedade intelectual, notoriedade, espionagem, medo e caos, extorsão, curiosidade, vingança e razões ideológicas, políticas e éticas."
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Referencias from '../../../components/Referencias.astro';
+import Teste from '../../../components/Teste.astro';
+import Sim from '../../../components/Sim.astro';
+import Nao from '../../../components/Nao.astro';
+
+<Foco objetivo="2.2" item="Motivations: Financial, Influence, Intellectual property, Notoriety, Espionage, Fear/chaos, Extortion, General curiosity, Revenge, Ideological, Political, Ethical" concursos="Ligar o gatilho do cenário à motivação (resgate em bitcoin, vazamento, pichação); diferenciar ideológica de política" />
+
+<Caixa tipo="resumo">
+
+- **Motivação** é o **porquê** do ataque. Ela ajuda a prever **quem ataca, o que leva e o que faz com isso**.
+- São **12** no objetivo: financeira, influência, propriedade intelectual, notoriedade, espionagem, medo e caos, extorsão, curiosidade geral, vingança, ideológica, política e ética.
+- A mais comum no crime digital é a **financeira**.
+- No exame, procure o **gatilho** do cenário: resgate, vazamento, propaganda, acesso silencioso.
+
+</Caixa>
+
+## 1. Por que a motivação importa
+
+Dois ataques podem usar a mesma técnica e ter objetivos opostos. Um quer **dinheiro** e vai cifrar os dados e cobrar. Outro quer **informação** e vai ficar quieto o máximo possível. A resposta correta, em prova ou na vida real, depende de entender o **porquê**.
+
+A motivação completa o que você viu sobre [os atores e seus atributos](../atores-de-ameaca/): os atributos dizem **o que** o ator consegue fazer, e a motivação diz **por que** ele escolhe fazer.
+
+## 2. As 12 motivações
+
+| Motivação | O que busca | Gatilho comum no cenário |
+|---|---|---|
+| **Financeira** | Dinheiro | Pedido de pagamento em criptomoeda, fraude, roubo de cartões |
+| **Influência** | Moldar a opinião pública ou o resultado de eleições | Desinformação, propaganda, perfis falsos |
+| **Propriedade intelectual** | Projetos, código-fonte, pesquisas | Cópia silenciosa de arquivos de engenharia ou de P&D |
+| **Notoriedade** | Reconhecimento, "ficar famoso" | Ataque anunciado em fóruns; típico de quem tem pouca habilidade |
+| **Espionagem** | Informação para vantagem estratégica | Acesso discreto por meses ou anos, sem causar estrago visível |
+| **Medo e caos** | Provocar pânico e interrupção | Ataque destrutivo, sem pedido de resgate real |
+| **Extorsão** | Pagamento em troca de **não** causar ou **parar** um dano | [Ameaça](../../glossario/#ameaça) de divulgar dados ou de manter os sistemas parados |
+| **Curiosidade geral** | Explorar por diversão | Ferramenta pública usada "para ver o que acontece" |
+| **Vingança** | Retaliar quem causou mal | Funcionário demitido que apaga registros ou deixa uma bomba lógica |
+| **Ideológica** | Defender uma crença ou visão de mundo | Pichação ou vazamento "em nome de uma causa" |
+| **Política** | Atingir um governo, partido ou política pública específica | Ataque a um órgão público ligado a uma decisão |
+| **Ética** | Justificar o ataque como moralmente correto | Invasão "para expor" uma falha, sem autorização |
+
+### Extorsão: do simples ao triplo
+
+A extorsão evoluiu em estágios, e vale conhecer cada um:
+
+| Estágio | O que o atacante faz |
+|---|---|
+| **Extorsão simples** | Cifra os dados e cobra para devolver a chave |
+| **Dupla extorsão** | **Rouba os dados antes**, cifra os sistemas e ameaça publicar se não houver pagamento |
+| **Tripla extorsão** | Soma uma terceira pressão, como atacar os **clientes** da vítima ou fazer um [DDoS](../../glossario/#ddos) |
+
+<Caixa tipo="analogia">
+
+Um sequestrador que, além de manter a vítima presa, **ameaça divulgar segredos dela** e depois **liga para os familiares**. Cada passo aumenta a pressão para o pagamento.
+
+</Caixa>
+
+### Medo e caos: o disfarce de ransomware
+
+Alguns ataques parecem [ransomware](../../glossario/#ransomware), mas o objetivo é **destruir**. O caso clássico é o **NotPetya** (2017): parecia um sequestro de dados, mas era um programa **destrutivo** (*wiper*), e o "resgate" não permitia recuperar nada. Quando o enunciado descreve um ataque que apaga dados sem uma cobrança real, pense em **medo e caos**, e não em motivação financeira.
+
+### Ideológica × política × ética
+
+São as que mais se confundem:
+
+| Motivação | Foco | Exemplo |
+|---|---|---|
+| **Ideológica** | Uma **crença** em geral (ambiental, religiosa, social) | Ataque a uma empresa por questões ambientais |
+| **Política** | Um **governo, partido ou política** específica | Ataque a um órgão por uma decisão governamental |
+| **Ética** | Justificar o ato como **moralmente certo** | Invasão sem permissão "para o bem" |
+
+Como lembrar: **ideológica é a crença, política é o alvo governamental, ética é a justificativa moral**.
+
+## 3. Motivações × atores
+
+Cada ator tende a ter motivações típicas. A tabela mostra os padrões mais comuns, e não regras absolutas.
+
+| Motivação | Sem habilidade | Hacktivista | Crime organizado | Estado | Terrorista | Interno | Concorrente |
+|---|---|---|---|---|---|---|---|
+| **Financeira** | <Nao /> | <Nao /> | <Sim /> | <Nao /> | <Nao /> | <Sim /> | <Sim /> |
+| **Notoriedade** | <Sim /> | <Sim /> | <Nao /> | <Nao /> | <Nao /> | <Nao /> | <Nao /> |
+| **Curiosidade** | <Sim /> | <Nao /> | <Nao /> | <Nao /> | <Nao /> | <Sim /> | <Nao /> |
+| **Ideológica e política** | <Nao /> | <Sim /> | <Nao /> | <Sim /> | <Sim /> | <Nao /> | <Nao /> |
+| **Espionagem** | <Nao /> | <Nao /> | <Nao /> | <Sim /> | <Nao /> | <Sim /> | <Sim /> |
+| **Propriedade intelectual** | <Nao /> | <Nao /> | <Nao /> | <Sim /> | <Nao /> | <Sim /> | <Sim /> |
+| **Influência** | <Nao /> | <Sim /> | <Nao /> | <Sim /> | <Sim /> | <Nao /> | <Nao /> |
+| **Vingança** | <Nao /> | <Nao /> | <Nao /> | <Nao /> | <Nao /> | <Sim /> | <Nao /> |
+| **Medo e caos** | <Nao /> | <Nao /> | <Nao /> | <Sim /> | <Sim /> | <Nao /> | <Nao /> |
+| **Extorsão** | <Nao /> | <Nao /> | <Sim /> | <Nao /> | <Nao /> | <Nao /> | <Nao /> |
+
+<Caixa tipo="exemplo">
+
+Uma empresa descobre que um ex-administrador, demitido há duas semanas, ainda tinha uma conta ativa e apagou os registros de clientes. **Ator:** agente interno (ex-funcionário). **Motivação:** vingança. **Controle que faltou:** desprovisionamento imediato de contas no desligamento.
+
+</Caixa>
+
+## 4. Pegadinhas
+
+<Caixa tipo="pegadinha">
+
+- **Ideológica ≠ política.** A primeira é uma crença geral, a segunda mira um governo ou política específica.
+- **Ransomware nem sempre é financeiro.** Se o "resgate" é falso e o dano é a meta, é **medo e caos**.
+- **Espionagem é silenciosa.** Quanto mais discreto e longo o acesso, mais perto de espionagem do que de crime comum.
+- **Concorrente é, em essência, financeiro**, pois busca vantagem de mercado.
+- **Curiosidade e notoriedade** costumam aparecer em atacantes sem habilidade.
+- **Pagamento em criptomoeda** aponta para motivação financeira, mas não prova que o atacante seja do crime organizado.
+
+</Caixa>
+
+<Caixa tipo="prova">
+
+**Gatilho → motivação.** Resgate em bitcoin: **financeira**. Ameaça de publicar dados: **extorsão** (dupla ou tripla). Acesso discreto por longo prazo: **espionagem**. Propaganda e eleições: **influência** ou **política**. Cópia de projetos: **propriedade intelectual**. Ex-funcionário que apaga dados: **vingança**. Programa que parece ransomware, mas destrói: **medo e caos**.
+
+</Caixa>
+
+## 5. Como isso se liga
+
+- Ver os [atores e seus atributos](../atores-de-ameaca/): a motivação explica por que cada ator escolhe os alvos que escolhe.
+- A motivação influencia o **[risco](../ameacas-probabilidade-inteligencia/)**: quem tem interesse nos seus dados aumenta a **probabilidade** de ataque.
+- A extorsão se liga ao **ransomware** (malware) e à [criptografia](../../fundamentos/cripto-fundamentos/) usada para sequestrar os dados.
+
+## 6. Teste rápido
+
+<Teste pergunta="Certo ou errado: todo ataque que parece ransomware tem motivação financeira.">
+
+**Errado.** Há ataques que imitam o ransomware, mas servem para **destruir dados** (medo e caos), como o NotPetya.
+
+</Teste>
+
+<Teste pergunta="Qual é a diferença entre dupla e tripla extorsão?">
+
+Na **dupla**, o atacante rouba os dados e também cifra os sistemas, ameaçando publicá-los. Na **tripla**, ainda soma uma terceira pressão, como atacar os clientes da vítima ou fazer um DDoS.
+
+</Teste>
+
+<Teste pergunta="Um ex-funcionário apaga registros após ser demitido. Qual é a motivação?">
+
+**Vingança.** O ator é um agente interno, e o controle que faltou foi o desligamento imediato das contas.
+
+</Teste>
+
+<Teste pergunta="Como diferenciar motivação ideológica de política?">
+
+A **ideológica** é guiada por uma crença geral (ambiental, social, religiosa). A **política** mira um governo, partido ou política pública específica.
+
+</Teste>
+
+<Referencias
+	videos={[
+		{
+			titulo: 'Professor Messer — Threat Actors (SY0-701, objetivo 2.1)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/threat-actors-sy0-701/',
+			nota: 'em inglês; vídeo do SY0-701, teoria equivalente (também trata das motivações)',
+		},
+	]}
+	links={[
+		{ titulo: 'MITRE ATT&CK — Grupos de ameaça', url: 'https://attack.mitre.org/groups/' },
+		{ titulo: 'CISA — Mitigação de ameaças internas', url: 'https://www.cisa.gov/topics/physical-security/insider-threat-mitigation' },
+	]}
+/>

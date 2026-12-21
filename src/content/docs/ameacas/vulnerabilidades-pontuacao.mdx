@@ -1,0 +1,178 @@
+---
+title: Vulnerabilidades — CVE, CVSS e priorização
+description: "O que é uma vulnerabilidade, como ela é identificada (CVE), pontuada (CVSS, NVD) e priorizada (KEV, exposição, impacto), e os grandes tipos que o objetivo 2.4 detalha."
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Referencias from '../../../components/Referencias.astro';
+import Teste from '../../../components/Teste.astro';
+
+<Foco objetivo="2.1" item="Vulnerabilities: Scoring (Common Vulnerability Scoring System [CVSS]), Prioritization, Vulnerability types, Common Vulnerabilities and Exposures (CVE)" concursos="Faixas do CVSS; diferença entre CVE, NVD e CVSS; priorizar além da nota; saber que CVSS mede gravidade técnica, não risco" />
+
+<Caixa tipo="resumo">
+
+- **Vulnerabilidade** é uma **fraqueza** que uma ameaça pode explorar.
+- **[CVE](../../glossario/#cve)** é o **identificador único** (CVE-ano-número). **[NVD](../../glossario/#nvd)** é a base que **enriquece** cada CVE. **[CVSS](../../glossario/#cvss)** é a **nota de 0 a 10**.
+- Faixas do CVSS: **0** nenhuma · **0,1–3,9** baixa · **4,0–6,9** média · **7,0–8,9** alta · **9,0–10,0** crítica.
+- A nota diz a **gravidade técnica**, não o risco para a sua empresa. A **priorização** soma exposição, valor do ativo e se há exploração ativa (**[KEV](../../glossario/#kev)**).
+
+</Caixa>
+
+## 1. Vulnerabilidade, ameaça e risco
+
+| Termo | Pergunta que responde | Exemplo |
+|---|---|---|
+| **[Vulnerabilidade](../../glossario/#vulnerabilidade)** | Qual é a **fraqueza**? | Servidor sem a correção de segurança |
+| **[Ameaça](../../glossario/#ameaça)** | **Quem ou o que** pode explorá-la? | Um grupo de [ransomware](../../glossario/#ransomware) |
+| **[Risco](../../glossario/#risco)** | Qual a **chance e o dano** de isso acontecer? | Probabilidade × [impacto](../../glossario/#impacto) sobre o ativo |
+
+<Caixa tipo="analogia">
+
+A vulnerabilidade é a **janela destrancada**. A ameaça é o **ladrão** que anda pela rua. O risco é a chance de ele entrar e o que ele pode levar.
+
+</Caixa>
+
+## 2. Tipos de vulnerabilidade (visão geral)
+
+O objetivo 2.4 detalha cada tipo. Aqui, o mapa geral para saber onde cada fraqueza se encaixa:
+
+| Grupo | O que costuma ser | Exemplo |
+|---|---|---|
+| **Software e aplicações** | Falhas de código | Injeção de SQL, estouro de memória |
+| **Sistema operacional e firmware** | Falhas ou falta de correção | Sistema desatualizado |
+| **Configuração** | Ajustes inseguros | Senha padrão, porta aberta, armazenamento público |
+| **Hardware e dispositivos** | Fraquezas físicas ou de projeto | Dispositivo sem suporte, IoT |
+| **Pessoas e processos** | Falta de treinamento ou de controle | Cair em phishing |
+| **Terceiros e cadeia de suprimentos** | Fraqueza herdada de fornecedor | Biblioteca comprometida |
+| **[Dia zero](../../glossario/#dia-zero-zero-day)** (*zero-day*) | Falha **desconhecida** do fabricante | Ainda sem correção disponível |
+
+## 3. CVE: o nome único
+
+**CVE** (*Common Vulnerabilities and Exposures*) é o sistema de **nomes padronizados** para vulnerabilidades públicas, mantido pela **MITRE**. O formato é **CVE-ano-número**, por exemplo `CVE-2021-44228`. Serve para que todos (fornecedores, scanners e equipes) falem da mesma falha pelo mesmo identificador.
+
+## 4. NVD: a base enriquecida
+
+A **NVD** (*National Vulnerability Database*) é a base do governo dos EUA, mantida pelo **NIST**. Ela parte do CVE e acrescenta a **nota CVSS**, os **produtos afetados**, as referências e os links para correções.
+
+| Recurso | Quem mantém | Função | Como lembrar |
+|---|---|---|---|
+| **CVE** | MITRE | Dá o **nome** (identificador) | "Quem é a falha?" |
+| **NVD** | NIST | **Enriquece** com nota e produtos | "O que sabemos sobre ela?" |
+| **CVSS** | FIRST | Dá a **nota** de gravidade | "Quão grave é?" |
+
+## 5. CVSS: a nota de gravidade
+
+O **CVSS** (*Common Vulnerability Scoring System*) calcula um número de **0 a 10** a partir de métricas como:
+
+- **Vetor de ataque**: de onde dá para atacar (rede, adjacente, local, físico).
+- **Complexidade do ataque**: se é simples ou exige condições especiais.
+- **Privilégios necessários**: se o atacante precisa de conta.
+- **Interação do usuário**: se alguém precisa clicar ou abrir algo.
+- **Impacto** sobre a **[confidencialidade](../../glossario/#confidencialidade)**, a **[integridade](../../glossario/#integridade)** e a **[disponibilidade](../../glossario/#disponibilidade)**.
+
+### Faixas de severidade
+
+| Nota | Severidade | Leitura |
+|---|---|---|
+| **0** | Nenhuma | Sem ameaça real |
+| **0,1 a 3,9** | Baixa | Pouco urgente |
+| **4,0 a 6,9** | Média | Planejar a correção |
+| **7,0 a 8,9** | Alta | Corrigir rapidamente |
+| **9,0 a 10,0** | **Crítica** | Corrigir com urgência (por exemplo, **9,8**) |
+
+A versão **3.1** é a mais difundida, e a **4.0** (lançada em 2023) acrescenta métricas como requisitos do ataque, automação e impacto de segurança em sistemas operacionais industriais. As duas convivem.
+
+## 6. Priorização: a nota não basta
+
+O CVSS mede a **gravidade técnica**, mas **não** o risco para a **sua** organização. Uma falha 9,8 em um servidor isolado pode ser menos urgente do que uma 7,5 em um servidor exposto à internet com dados sensíveis.
+
+| Fator | Pergunta |
+|---|---|
+| **Exposição** | O ativo está acessível pela internet? |
+| **Valor do ativo** | Que dados e serviços dependem dele? |
+| **Exploração conhecida** | Existe um código de ataque público? |
+| **Exploração ativa** | Está no catálogo **KEV** da CISA? |
+| **Controles compensatórios** | Há outra camada que reduz o risco? |
+| **Relatórios de teste de intrusão** | Falhas "médias" podem ser **encadeadas** até um comprometimento total |
+
+O catálogo **KEV** (*Known Exploited Vulnerabilities*) da CISA lista falhas **comprovadamente exploradas** na prática. Estar nele indica **corrigir já**, independentemente da nota.
+
+Como complemento, o **EPSS**, do FIRST, estima a **probabilidade** de exploração nos próximos dias, ajudando a ordenar longas listas.
+
+<Caixa tipo="exemplo">
+
+Um *scan* retorna 500 falhas. Fluxo de priorização: (1) parte da nota CVSS da NVD; (2) sobe a prioridade de [ativos](../../glossario/#ativo) expostos e com dados sensíveis; (3) coloca no topo o que está no **KEV** ou tem exploração pública; (4) soma o que o teste de intrusão encadeou; (5) define prazos. Um exemplo comum de política: críticas em até 7 dias, altas em 30, médias em 60 e baixas em 90. **Esses prazos são um exemplo, e cada organização define os seus.**
+
+</Caixa>
+
+O tratamento da falha depois de priorizada (correção, mudança de configuração, controles compensatórios, aceite e validação) está no objetivo 4.3.
+
+## 7. Pegadinhas
+
+<Caixa tipo="pegadinha">
+
+- **CVSS não é risco.** É a gravidade técnica genérica, e o risco depende do contexto.
+- **CVE não tem nota.** O CVE só identifica; a nota vem do CVSS, normalmente listada na NVD.
+- **NVD ≠ CVE.** A NVD usa os CVEs e os enriquece.
+- **Nota alta não significa "já foi explorada".** Quem diz isso é o **KEV**.
+- **Dia zero** não tem correção do fabricante, então os controles compensatórios ganham importância.
+- **Falha encadeada**: várias "médias" juntas podem formar um ataque crítico.
+
+</Caixa>
+
+<Caixa tipo="prova">
+
+**CVE = identificador** (MITRE). **NVD = base enriquecida** (NIST). **CVSS = nota 0–10** (9,0 a 10,0 é **crítica**). **KEV** na lista: corrigir já, independentemente da nota. Em cenários, escolha a resposta que **combina nota, exposição e exploração ativa**, e não só a nota.
+
+</Caixa>
+
+## 8. Como isso se liga
+
+- **[Ameaças e inteligência](../ameacas-probabilidade-inteligencia/)**: feeds de ameaça e o KEV ajudam a saber o que está sendo explorado agora.
+- **[Atores de ameaça](../atores-de-ameaca/)**: quem tem capacidade para explorar cada tipo de falha.
+- Os **tipos de vulnerabilidade** (2.4) e a **varredura e remediação** (4.3) aprofundam o que aqui é visão geral.
+- A priorização usa a mesma lógica de **probabilidade × impacto** da análise de risco.
+
+## 9. Teste rápido
+
+<Teste pergunta="Certo ou errado: o CVSS indica o risco real da vulnerabilidade para a organização.">
+
+**Errado.** O CVSS mede a **gravidade técnica**. O risco depende de exposição, valor do ativo e exploração ativa.
+
+</Teste>
+
+<Teste pergunta="Qual é a diferença entre CVE, NVD e CVSS?">
+
+**CVE** é o identificador (MITRE), **NVD** é a base que enriquece cada CVE (NIST) e **CVSS** é a nota de 0 a 10.
+
+</Teste>
+
+<Teste pergunta="Uma falha com nota 9,8 recebe qual classificação?">
+
+**Crítica**, pois a faixa de 9,0 a 10,0 é crítica.
+
+</Teste>
+
+<Teste pergunta="Uma falha de nota 6,5 está no catálogo KEV da CISA. Qual a conduta?">
+
+Priorizar a correção **imediata**. Estar no KEV indica exploração ativa, e isso pesa mais do que a nota.
+
+</Teste>
+
+<Referencias
+	videos={[
+		{
+			titulo: 'Professor Messer — Vulnerability Scanning (SY0-701)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/vulnerability-scanning-sy0-701/',
+			nota: 'em inglês; vídeo do SY0-701, tema relacionado (varredura e pontuação)',
+		},
+	]}
+	links={[
+		{ titulo: 'FIRST — CVSS', url: 'https://www.first.org/cvss/' },
+		{ titulo: 'NIST — NVD', url: 'https://nvd.nist.gov/' },
+		{ titulo: 'CVE Program', url: 'https://www.cve.org/' },
+		{ titulo: 'CISA — Catálogo KEV', url: 'https://www.cisa.gov/known-exploited-vulnerabilities-catalog' },
+		{ titulo: 'FIRST — EPSS', url: 'https://www.first.org/epss/' },
+	]}
+/>

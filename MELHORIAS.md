@@ -275,9 +275,19 @@ Fonte: Exam Objectives 2.0 (máx. 90 questões, múltipla escolha e **baseadas e
 
 ---
 
+## Domínio 2: pendências (21/12/2026)
+
+- [x] 2.1 e 2.2 escritos (4 páginas + índice do domínio).
+- [ ] Reescrever em "Cai em prova" as Exam Tips do guia para 2.1/2.2 e conferir a prática do ciclo de vida (7 × 5 etapas) no texto oficial da V8.
+- [ ] Confirmar o termo **on-path** (V8) × MITM nas páginas de ataques de rede do 2.5 (glossário já cobre ambos).
+- [ ] Citar casos reais (SolarWinds, NotPetya, Stuxnet) só com fonte primária; hoje estão sem link.
+- [ ] Próximas páginas: 2.3 (vetores), 2.4 (vulnerabilidades), 2.5 (ataques), 2.6 (IA).
+
 ## Granularidade das páginas (21/12/2026)
 
 - [x] Plano de páginas do domínio 2 em `PLANO-PAGINAS.md` (15 páginas).
+- [x] **Temas transversais** (assunto repetido no sumário = mais detalhe, com página-mãe): lista curada de 28 temas no `PLANO-PAGINAS.md`.
+- [ ] Mostrar no sumário uma marca "aparece também em …" nos itens transversais.
 - [ ] Planejar os domínios 3, 4 e 5 ao abrir cada um.
 - [ ] Avaliar dividir **PKI e certificados** em três páginas (autoridades, tipos e CSR, revogação e ciclo de vida).
 - [ ] Ligar cada item do sumário a uma **seção** da página (âncora), e não só à página, para o leitor achar o item exato.

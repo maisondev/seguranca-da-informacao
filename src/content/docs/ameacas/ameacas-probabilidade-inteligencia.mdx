@@ -1,0 +1,171 @@
+---
+title: Ameaças — probabilidade, impacto, inteligência e ciclo de vida
+description: "Como caracterizar uma ameaça: feeds, probabilidade, impacto, fontes de inteligência (OSINT, ISAC, dark web) e ciclo de vida do ataque (Cyber Kill Chain)."
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Referencias from '../../../components/Referencias.astro';
+import Teste from '../../../components/Teste.astro';
+import DiagramaKillChain from '../../../components/DiagramaKillChain.astro';
+
+<Foco objetivo="2.1" item="Threats: Threat feeds, Likelihood, Impact, Intelligence sources, Life cycle" concursos="Probabilidade × impacto para priorizar; tipos de inteligência (estratégica, operacional, tática); ordem das etapas do ataque" />
+
+<Caixa tipo="resumo">
+
+- Uma [ameaça](../../glossario/#ameaça) é caracterizada por **probabilidade** (quão provável) e **[impacto](../../glossario/#impacto)** (quão grave). Combinadas, orientam o [risco](../../glossario/#risco) e a prioridade de defesa.
+- **[Feeds de ameaças](../../glossario/#feed-de-ameaças)** entregam indicadores (IPs, domínios, *hashes*) de forma contínua. **Fontes de inteligência** são o conjunto maior: [OSINT](../../glossario/#osint), fontes fechadas, [ISACs](../../glossario/#isac), dark web e governos.
+- A inteligência tem três níveis: **estratégico**, **operacional** e **tático**.
+- O **ciclo de vida** do ataque (*[Cyber Kill Chain](../../glossario/#cyber-kill-chain)*) mostra em que etapa a defesa pode agir.
+
+</Caixa>
+
+## 1. Por que caracterizar as ameaças
+
+Nenhuma organização consegue se proteger de tudo. Caracterizar uma ameaça é responder a quatro perguntas: **quem** ataca e como (veja os [atores](../atores-de-ameaca/)), **quão provável** é, **quão grave** seria e **em que ponto** dá para interromper. As respostas dizem onde investir primeiro.
+
+## 2. Probabilidade e impacto
+
+| Dimensão | Pergunta | O que a influencia |
+|---|---|---|
+| **Probabilidade** (*likelihood*) | Qual a chance de a ameaça se concretizar **contra nós**? | Setor, país, porte, visibilidade, tipo de dado, existência de falhas conhecidas |
+| **Impacto** | Qual o tamanho do dano se acontecer? | Valor do [ativo](../../glossario/#ativo), dados envolvidos, interrupção, multa, reputação |
+
+As duas se combinam em uma **matriz de risco**, que orienta a decisão:
+
+| | Impacto baixo | Impacto alto |
+|---|---|---|
+| **Probabilidade alta** | Tratar com controles simples e automáticos | **Prioridade máxima** |
+| **Probabilidade baixa** | Aceitar o risco | Reduzir impacto, transferir (seguro) ou preparar a resposta |
+
+<Caixa tipo="analogia">
+
+É a lógica do **guarda-chuva e do seguro da casa**. Chover é provável e o dano é pequeno: leve o guarda-chuva. Incêndio é raro e devastador: você contrata seguro e instala detector. Cada risco recebe uma resposta proporcional.
+
+</Caixa>
+
+O aprofundamento da análise de risco (quantitativa e qualitativa, formas de tratamento) está no objetivo 5.2.
+
+## 3. Feeds de ameaças
+
+Um **feed de ameaças** (*threat feed*) é um fluxo **contínuo** de **indicadores de comprometimento** ([IOCs](../../glossario/#ioc)): endereços IP maliciosos, domínios, *hashes* de arquivos, URLs, assuntos de e-mail de golpe. As ferramentas de segurança os consomem para bloquear ou alertar de forma automática.
+
+| Tipo de feed | Exemplo de origem | Ponto de atenção |
+|---|---|---|
+| **Comercial** | Fornecedores de segurança | Pago, em geral mais curado |
+| **Código aberto** | Comunidades como AlienVault OTX e abuse.ch | Gratuito; a qualidade varia |
+| **Governamental** | CISA, e no Brasil o CTIR Gov | Confiável; cobertura focada no setor público |
+
+Um feed sozinho **não é inteligência**: é matéria-prima. Sem contexto (esse IP é relevante para o meu ambiente?), gera ruído e falsos positivos. A padronização do formato (como **STIX**) e do transporte (**TAXII**) permite que ferramentas diferentes troquem indicadores.
+
+## 4. Fontes de inteligência
+
+Fontes de inteligência são o conjunto **maior** do que os feeds:
+
+| Fonte | O que é | Exemplo |
+|---|---|---|
+| **OSINT** (*open-source intelligence*) | Informação **pública**, de acesso livre | Sites, redes sociais, registros de domínio, notícias, repositórios |
+| **Fechada ou proprietária** | Dados de fornecedores pagos, não públicos | Relatórios e plataformas comerciais |
+| **ISAC** (*Information Sharing and Analysis Center*) | Compartilhamento **dentro de um setor** | Bancos trocando indicadores entre si |
+| **Dark web** | Monitoramento de fóruns e mercados ilícitos | Credenciais da empresa à venda |
+| **Governo** | Alertas e boletins oficiais | CISA, CTIR Gov |
+
+### Os três níveis da inteligência
+
+| Nível | Para quem | Responde a | Exemplo |
+|---|---|---|---|
+| **Estratégico** | Diretoria | **Quem** são os principais atores e o que querem? | Relatório sobre [ransomware](../../glossario/#ransomware) no setor financeiro |
+| **Operacional** | Equipe de defesa e resposta | Quais **campanhas** estão ativas e como operam? | Táticas de uma campanha de phishing em curso |
+| **Tático** | Ferramentas e analistas | Quais **indicadores** bloquear agora? | Lista de IPs e *hashes* (os IOCs dos feeds) |
+
+Como lembrar: **estratégico = quem e por quê; operacional = como; tático = o quê bloquear**.
+
+## 5. Ciclo de vida do ataque
+
+O modelo mais conhecido é a **Cyber Kill Chain**, criada pela Lockheed Martin. Ele descreve o caminho do atacante do primeiro interesse até o objetivo.
+
+<DiagramaKillChain />
+
+| Etapa | O que o atacante faz | Onde a defesa pode agir |
+|---|---|---|
+| **1. Reconhecimento** | Coleta informações sobre o alvo: passivamente (redes sociais, DNS) ou ativamente (varredura de portas) | Reduzir informação exposta; monitorar varreduras |
+| **2. Armamento** (*weaponization*) | Combina um exploit com uma carga maliciosa | **Nada visível**: ocorre do lado do atacante |
+| **3. Entrega** | Leva a carga até a vítima: phishing, site malicioso, USB | **Primeira etapa realmente detectável**: filtro de e-mail, treinamento |
+| **4. Exploração** | A carga explora uma falha e executa código | Correções, [EDR](../../glossario/#edr), bloqueio de execução |
+| **5. Instalação** | Instala persistência (porta dos fundos) | EDR, controle de aplicativos |
+| **6. Comando e controle** | Abre um canal de controle remoto | Filtro de saída (*egress*), análise de tráfego |
+| **7. Ações no objetivo** | Rouba dados, cifra sistemas, sabota | DLP, segmentação, monitoramento, resposta a [incidentes](../../glossario/#incidente) |
+
+<Caixa tipo="exemplo">
+
+Um e-mail com anexo falso chega ao financeiro (**entrega**). A pessoa abre, e o anexo explora uma falha do leitor de documentos (**exploração**). Ele instala um programa que se conecta a um servidor externo (**instalação** e **comando e controle**). Dias depois, os dados são copiados (**ação no objetivo**). Se o filtro de e-mail tivesse barrado a entrega, a cadeia terminava na etapa 3.
+
+</Caixa>
+
+Algumas fontes resumem a cadeia em **cinco** etapas: reconhecimento, armamento, entrega, exploração e ação no objetivo (juntando instalação e comando e controle às vizinhas). Em prova, o que importa é a **ordem** e saber que a **entrega** é a primeira etapa em que a defesa consegue agir. Outros modelos de apoio, como o **MITRE ATT&CK**, descrevem táticas e técnicas com mais detalhe e entram nos objetivos de operações.
+
+## 6. Pegadinhas
+
+<Caixa tipo="pegadinha">
+
+- **Feed ≠ inteligência.** O feed é lista de indicadores; a inteligência é o que se **conclui** com contexto.
+- **OSINT não é ilegal nem é invasão.** Usa fontes públicas, e por isso é usado também por atacantes na fase de reconhecimento.
+- **ISAC é por setor**, não por país nem por fornecedor.
+- **Probabilidade e impacto são independentes**: um evento raro pode ser devastador.
+- **O armamento não é visível** para o defensor, pois acontece no ambiente do atacante.
+- **Dark web não é ilegal por si só**: o monitoramento dela é uma fonte de inteligência.
+
+</Caixa>
+
+<Caixa tipo="prova">
+
+**Ordem da cadeia de ataque** (reconhecimento, armamento, entrega, exploração, instalação, comando e controle, ação no objetivo). **Entrega** é a primeira etapa detectável. **Risco = probabilidade × impacto**. **Estratégico/operacional/tático**: diretoria, campanhas, indicadores. **ISAC** compartilha inteligência **dentro de um setor**. **IOC** é o indicador entregue por feeds.
+
+</Caixa>
+
+## 7. Como isso se liga
+
+- Os **[atores e suas motivações](../atores-de-ameaca/)** alimentam a **probabilidade**: quem tem interesse e capacidade contra você?
+- As **[vulnerabilidades](../vulnerabilidades-pontuacao/)** definem o quão fácil é o ataque. Ameaça (quem) + [vulnerabilidade](../../glossario/#vulnerabilidade) (falha) + ativo (valor) = risco.
+- A cadeia de ataque conecta-se aos **vetores** (como a carga chega) e aos **indicadores** de comprometimento (o que se observa).
+
+## 8. Teste rápido
+
+<Teste pergunta="Certo ou errado: um feed de ameaças e a inteligência de ameaças são a mesma coisa.">
+
+**Errado.** O feed é um fluxo de indicadores brutos. A inteligência é o resultado da análise desses dados no contexto da organização.
+
+</Teste>
+
+<Teste pergunta="Qual nível de inteligência fornece listas de IPs e hashes para bloquear nas ferramentas?">
+
+O **tático**. O estratégico apoia decisões da diretoria e o operacional descreve campanhas.
+
+</Teste>
+
+<Teste pergunta="Por que a entrega é a primeira etapa em que o defensor consegue agir?">
+
+Porque o reconhecimento é passivo ou difícil de ver e o armamento ocorre do lado do atacante. Na entrega a carga chega ao ambiente da vítima, onde filtros e treinamento podem barrá-la.
+
+</Teste>
+
+<Teste pergunta="Certo ou errado: uma ameaça de baixa probabilidade e alto impacto deve sempre ser ignorada.">
+
+**Errado.** Ela pode ser **transferida** (seguro), ter o impacto reduzido ou ser preparada com planos de resposta. A decisão considera as duas dimensões.
+
+</Teste>
+
+<Referencias
+	videos={[
+		{
+			titulo: 'Professor Messer — Threat Intelligence (SY0-701)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/threat-intelligence-sy0-701/',
+			nota: 'em inglês; vídeo do SY0-701, teoria equivalente',
+		},
+	]}
+	links={[
+		{ titulo: 'Lockheed Martin — Cyber Kill Chain', url: 'https://www.lockheedmartin.com/en-us/capabilities/cyber/cyber-kill-chain.html' },
+		{ titulo: 'OASIS — Documentação de STIX e TAXII', url: 'https://oasis-open.github.io/cti-documentation/' },
+		{ titulo: 'MITRE ATT&CK — Grupos de ameaça', url: 'https://attack.mitre.org/groups/' },
+	]}
+/>

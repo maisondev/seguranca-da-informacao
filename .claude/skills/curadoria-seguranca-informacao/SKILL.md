@@ -51,6 +51,7 @@ Temas de uma mesma seção seguem uma **ordem pedagógica** (do mais básico ao 
 ### Granularidade (regra do usuário)
 
 - **Todo item oficial do PDF é mencionado** em alguma página; os **assuntos grandes têm página própria**, e os pequenos podem ser agrupados (como a página de controles).
+- **Tema repetido no sumário ganha mais detalhe**: se o assunto aparece em mais de uma parte, ele tem uma **página-mãe detalhada** e os outros pontos ligam a ela (ver "Temas transversais" em `PLANO-PAGINAS.md`).
 - Antes de escrever um objetivo, consulte e atualize o `PLANO-PAGINAS.md`. Ao concluir a página, ligue os itens em `src/data/objetivos.mjs` (campo `p`).
 
 ## 4. Links internos obrigatórios

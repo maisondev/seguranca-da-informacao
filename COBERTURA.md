@@ -103,3 +103,17 @@ Tópicos da Dion sem item oficial próprio, tratados como complemento: ciclo de 
 ## Domínios 2 a 5
 
 Pendentes de cruzamento. O índice `indice-topicos-dion.tsv` (fora do repositório) lista 299 tópicos, com destaque para 2.5 (50 tópicos) e 4.1 (19 tópicos).
+
+## Domínio 2 (em andamento)
+
+Conferência dupla: bullets do PDF oficial e seção do guia da Dion (atores de ameaça, ciclo de vida, CVE/NVD/CVSS).
+
+| Objetivo | Item oficial | Página | Status |
+|---|---|---|---|
+| 2.1 | Threats: feeds, likelihood, impact, intelligence sources, life cycle | `ameacas/ameacas-probabilidade-inteligencia` | ✅ |
+| 2.1 | Vulnerabilities: scoring (CVSS), prioritization, types (visão geral), CVE | `ameacas/vulnerabilidades-pontuacao` | ✅ (tipos detalhados no 2.4) |
+| 2.2 | Threat actors (8) e Attributes of actors (3) | `ameacas/atores-de-ameaca` | ✅ |
+| 2.2 | Motivations (12) | `ameacas/motivacoes` | ✅ |
+| 2.3 a 2.6 | Vetores, vulnerabilidades, ataques e IA | — | ⏳ |
+
+Divergências a registrar: o guia numera os atores como 2.1 e o PDF os coloca no 2.2 (vale o PDF); a Cyber Kill Chain original tem 7 etapas e o guia a resume em 5.

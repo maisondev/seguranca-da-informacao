@@ -9,6 +9,17 @@ const GLOSSARIO = join(RAIZ, 'glossario.mdx');
 
 // Variantes de escrita de cada termo. cs = diferencia maiúsculas de minúsculas (siglas).
 const ALIASES = {
+	cve: { cs: true, v: ['CVEs', 'CVE'] },
+	cvss: { cs: true, v: ['CVSS'] },
+	'cyber-kill-chain': { v: ['Cyber Kill Chain', 'kill chain'] },
+	'dia-zero-zero-day': { v: ['dia zero', 'zero-day'] },
+	'feed-de-ameaças': { v: ['feeds de ameaças', 'feed de ameaças', 'threat feeds', 'threat feed'] },
+	ioc: { cs: true, v: ['IOCs', 'IOC'] },
+	isac: { cs: true, v: ['ISACs', 'ISAC'] },
+	kev: { cs: true, v: ['KEV'] },
+	nvd: { cs: true, v: ['NVD'] },
+	osint: { cs: true, v: ['OSINT'] },
+	'ator-de-ameaça': { v: ['atores de ameaça', 'ator de ameaça'] },
 	'autoridade-certificadora-ac': { v: ['autoridades certificadoras', 'autoridade certificadora'] },
 	'certificado-digital': { v: ['certificados digitais', 'certificado digital'] },
 	'criptografia-simétrica-e-assimétrica': { v: ['criptografia simétrica', 'criptografia assimétrica'] },
@@ -64,7 +75,7 @@ const ALIASES = {
 	'janela-de-manutenção': { v: ['janela de manutenção'] },
 	'lista-de-permissão-e-lista-de-negação': { v: ['lista de permissão', 'lista de negação', 'allow list', 'deny list'] },
 	log: { v: ['logs', 'log'] },
-	'man-in-the-middle': { v: ['man-in-the-middle'] },
+	'man-in-the-middle-mitm': { cs: false, v: ['man-in-the-middle', 'MITM', 'on-path attack', 'ataque no meio'] },
 	mfa: { cs: true, v: ['MFA'] },
 	microssegmentação: { v: ['microssegmentação'] },
 	'movimentação-lateral': { v: ['movimentação lateral'] },

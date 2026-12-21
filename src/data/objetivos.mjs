@@ -439,25 +439,31 @@ export const DOMINIOS = [
       "f": [
        {
         "t": "Feeds de ameaças (threat feeds)",
-        "en": "Threat feeds"
+        "en": "Threat feeds",
+        "p": "ameacas/ameacas-probabilidade-inteligencia"
        },
        {
         "t": "Probabilidade",
-        "en": "Likelihood"
+        "en": "Likelihood",
+        "p": "ameacas/ameacas-probabilidade-inteligencia"
        },
        {
         "t": "Impacto",
-        "en": "Impact"
+        "en": "Impact",
+        "p": "ameacas/ameacas-probabilidade-inteligencia"
        },
        {
         "t": "Fontes de inteligência",
-        "en": "Intelligence sources"
+        "en": "Intelligence sources",
+        "p": "ameacas/ameacas-probabilidade-inteligencia"
        },
        {
         "t": "Ciclo de vida",
-        "en": "Life cycle"
+        "en": "Life cycle",
+        "p": "ameacas/ameacas-probabilidade-inteligencia"
        }
-      ]
+      ],
+      "p": "ameacas/ameacas-probabilidade-inteligencia"
      },
      {
       "t": "Vulnerabilidades",
@@ -469,23 +475,29 @@ export const DOMINIOS = [
         "f": [
          {
           "t": "Sistema comum de pontuação de vulnerabilidades (CVSS)",
-          "en": "Common Vulnerability Scoring System (CVSS)"
+          "en": "Common Vulnerability Scoring System (CVSS)",
+          "p": "ameacas/vulnerabilidades-pontuacao"
          }
-        ]
+        ],
+        "p": "ameacas/vulnerabilidades-pontuacao"
        },
        {
         "t": "Priorização",
-        "en": "Prioritization"
+        "en": "Prioritization",
+        "p": "ameacas/vulnerabilidades-pontuacao"
        },
        {
         "t": "Tipos de vulnerabilidades",
-        "en": "Vulnerability types"
+        "en": "Vulnerability types",
+        "p": "ameacas/vulnerabilidades-pontuacao"
        },
        {
         "t": "Vulnerabilidades e exposições comuns (CVE)",
-        "en": "Common Vulnerabilities and Exposures (CVE)"
+        "en": "Common Vulnerabilities and Exposures (CVE)",
+        "p": "ameacas/vulnerabilidades-pontuacao"
        }
-      ]
+      ],
+      "p": "ameacas/vulnerabilidades-pontuacao"
      }
     ]
    },
@@ -500,37 +512,46 @@ export const DOMINIOS = [
       "f": [
        {
         "t": "Sindicato do crime / crime organizado",
-        "en": "Crime syndicate/organized crime"
+        "en": "Crime syndicate/organized crime",
+        "p": "ameacas/atores-de-ameaca"
        },
        {
         "t": "Terrorista",
-        "en": "Terrorist"
+        "en": "Terrorist",
+        "p": "ameacas/atores-de-ameaca"
        },
        {
         "t": "Atacante sem habilidade (script kiddie)",
-        "en": "Unskilled attacker"
+        "en": "Unskilled attacker",
+        "p": "ameacas/atores-de-ameaca"
        },
        {
         "t": "Hacktivista",
-        "en": "Hacktivist"
+        "en": "Hacktivist",
+        "p": "ameacas/atores-de-ameaca"
        },
        {
         "t": "Agente interno (insider)",
-        "en": "Insider"
+        "en": "Insider",
+        "p": "ameacas/atores-de-ameaca"
        },
        {
         "t": "Acidental/não intencional",
-        "en": "Accidental/unintentional"
+        "en": "Accidental/unintentional",
+        "p": "ameacas/atores-de-ameaca"
        },
        {
         "t": "Concorrente",
-        "en": "Competitor"
+        "en": "Competitor",
+        "p": "ameacas/atores-de-ameaca"
        },
        {
         "t": "Patrocinado por Estado",
-        "en": "State-sponsored"
+        "en": "State-sponsored",
+        "p": "ameacas/atores-de-ameaca"
        }
-      ]
+      ],
+      "p": "ameacas/atores-de-ameaca"
      },
      {
       "t": "Motivações",
@@ -538,53 +559,66 @@ export const DOMINIOS = [
       "f": [
        {
         "t": "Financeira",
-        "en": "Financial"
+        "en": "Financial",
+        "p": "ameacas/motivacoes"
        },
        {
         "t": "Influência",
-        "en": "Influence"
+        "en": "Influence",
+        "p": "ameacas/motivacoes"
        },
        {
         "t": "Propriedade intelectual",
-        "en": "Intellectual property"
+        "en": "Intellectual property",
+        "p": "ameacas/motivacoes"
        },
        {
         "t": "Notoriedade",
-        "en": "Notoriety"
+        "en": "Notoriety",
+        "p": "ameacas/motivacoes"
        },
        {
         "t": "Espionagem",
-        "en": "Espionage"
+        "en": "Espionage",
+        "p": "ameacas/motivacoes"
        },
        {
         "t": "Medo/caos",
-        "en": "Fear/chaos"
+        "en": "Fear/chaos",
+        "p": "ameacas/motivacoes"
        },
        {
         "t": "Extorsão",
-        "en": "Extortion"
+        "en": "Extortion",
+        "p": "ameacas/motivacoes"
        },
        {
         "t": "Curiosidade geral",
-        "en": "General curiosity"
+        "en": "General curiosity",
+        "p": "ameacas/motivacoes"
        },
        {
         "t": "Vingança",
-        "en": "Revenge"
+        "en": "Revenge",
+        "p": "ameacas/motivacoes"
        },
        {
         "t": "Ideológica",
-        "en": "Ideological"
+        "en": "Ideological",
+        "p": "ameacas/motivacoes"
        },
        {
         "t": "Política",
-        "en": "Political"
+        "en": "Political",
+        "p": "ameacas/motivacoes"
        },
        {
         "t": "Ética",
-        "en": "Ethical"
+        "en": "Ethical",
+        "p": "ameacas/motivacoes"
        }
-      ]
+      ],
+      "p": "ameacas/motivacoes"
      },
      {
       "t": "Atributos dos atores",
@@ -592,17 +626,21 @@ export const DOMINIOS = [
       "f": [
        {
         "t": "Interno/externo",
-        "en": "Internal/external"
+        "en": "Internal/external",
+        "p": "ameacas/atores-de-ameaca"
        },
        {
         "t": "Recursos/financiamento",
-        "en": "Resources/funding"
+        "en": "Resources/funding",
+        "p": "ameacas/atores-de-ameaca"
        },
        {
         "t": "Nível de sofisticação e capacidade",
-        "en": "Level of sophistication/capability"
+        "en": "Level of sophistication/capability",
+        "p": "ameacas/atores-de-ameaca"
        }
-      ]
+      ],
+      "p": "ameacas/atores-de-ameaca"
      }
     ]
    },

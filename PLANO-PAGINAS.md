@@ -6,6 +6,43 @@ Critério para "grande": tem muitos subitens, é cobrado com frequência em prov
 
 Os objetivos dos domínios 3, 4 e 5 serão planejados quando forem abertos. Domínio 1 já escrito: ver `COBERTURA.md`.
 
+## Temas transversais: aparecem em mais de um ponto, então ganham mais detalhe
+
+Regra do usuário: **se um assunto se repete em mais de uma parte do sumário, aumentar o nível de detalhamento.** Cada tema abaixo tem uma **página-mãe detalhada** (a mais adequada ao tema), e os outros pontos do sumário **ligam a ela** e acrescentam só o ângulo próprio do objetivo.
+
+| Tema | Onde aparece | Página-mãe (detalhada) |
+|---|---|---|
+| **Zero Trust** | 1.1 (princípios), 3.2 (arquitetura) | Já existe (1.1); aprofundar no 3.2 com plano de controle e de dados |
+| **Menor privilégio** | 1.1, 2.5 (escalada), 3.2 (contas e acúmulo de privilégios), 4.5 (just-in-time) | Já existe (1.1); aprofundar no 4.5 |
+| **Hash** | 1.3, 2.5 (indicador), 3.3, 4.8 (integridade de arquivos) | Já existe (1.3); os demais ligam a ela |
+| **Criptografia, ofuscação, mascaramento e tokenização** | 1.3, 3.3 (métodos de proteger dados), 5.1 (padrão de criptografia) | 1.3 já escrito; 3.3 compara os métodos |
+| **VPN e acesso remoto** | 2.3, 3.2, 4.x | Página própria no 3.2 |
+| **Phishing e engenharia social** | 2.2 (atores), 2.3 (vetores por mensagem), 2.5 (ataques), 5.6 (treinamento) | Página própria no 2.5, com todas as variações |
+| **Personificação (*impersonation*)** | 2.3, 2.5 | Dentro da página de engenharia social |
+| **Pontuação e priorização de vulnerabilidades** | 2.1, 4.3 | Página própria no 2.1; o 4.3 liga a ela |
+| **Risco: probabilidade e impacto** | 2.1, 5.2 | Página própria no 5.2; o 2.1 já a antecipa |
+| **DLP** | 3.3, 4.1, 4.4 | Página própria no 4.1 |
+| **Antivírus, EDR e XDR** | 4.1, 4.4 | Página própria no 4.1 |
+| **SIEM e logs** | 4.4, 4.8 | Página própria no 4.4 |
+| **Teste de intrusão** | 4.3, 5.3, 5.5 | Página própria no 5.5 |
+| **Backup, recuperação de desastres e continuidade** | 3.4, 5.1 (planos) | Página própria no 3.4 |
+| **Autenticação multifator** | 2.5 (contorno), 4.5 | Página própria no 4.5 |
+| **Credenciais e senhas** | 2.4, 2.5, 4.5 | Página própria no 4.5 |
+| **Dispositivos móveis** | 2.3, 2.4, 4.1 (MDM) | Página própria no 4.1 |
+| **Virtualização** | 2.4, 3.4 | Página própria no 3.4 |
+| **TI paralela (*shadow IT*)** | 2.2 (ator acidental), 2.4 | Dentro da página de vulnerabilidades do 2.4 |
+| **Risco de terceiros e cadeia de suprimentos** | 2.3, 5.3 | Página própria no 5.3 |
+| **Infraestrutura como código** | 1.2, 3.1, 4.6 | Já tratada no 1.2; aprofundar no 3.1 |
+| **Segmentação** | 3.1, 3.2 (zonas), 4.1 | Página própria no 3.1 |
+| **Classificação de dados** | 3.1, 3.3, 5.1 | Página própria no 3.3 |
+| **Retenção de dados** | 3.3, 3.4, 5.1, 5.4 | Dentro da página de ciclo de vida dos dados (3.3) |
+| **Playbooks, runbooks e POPs** | 1.2, 4.6, 4.7, 5.1 | Página própria no 4.7 |
+| **Produtos legados e sem suporte** | 1.2, 2.4 | Já tratado no 1.2; aprofundar no 2.4 |
+| **Listas de permissão e de bloqueio** | 1.2, 4.1 | Já tratadas no 1.2; aprofundar no 4.1 |
+| **Privacidade** | 2.6, 5.1, 5.4 | Página própria no 5.4 |
+
+Ao escrever a página-mãe, **cubra a profundidade completa** (definição, funcionamento, comparação, pegadinhas, teste). Nos demais pontos, use uma seção curta com o ângulo do objetivo e um link para a página-mãe. No `src/data/objetivos.mjs`, todos os itens repetidos apontam para a mesma página.
+
 ## Domínio 1 (escrito): pontos a rever
 
 - **PKI e certificados** é a página mais densa do 1.3 (10 itens oficiais). Candidata a dividir em: (a) PKI e autoridades certificadoras, (b) tipos de certificado e CSR, (c) revogação (CRL e OCSP) e ciclo de vida.
@@ -26,7 +63,7 @@ Os objetivos dos domínios 3, 4 e 5 serão planejados quando forem abertos. Dom�
 | | 9. Vulnerabilidades de credenciais, dispositivos, TI paralela, configuração e exposição pública | grupos restantes |
 | **2.5** | 10. Ataques de malware | 10 itens |
 | | 11. Ataques físicos e de rede | 4 + 8 itens |
-| | 12. Engenharia social | 8 itens |
+| | 12. Engenharia social, phishing e suas variações (página-mãe do tema) | 8 itens |
 | | 13. Indicadores de comprometimento | 12 itens |
 | | 14. Ataques a aplicações e a credenciais | 6 + 5 itens |
 | **2.6** | 15. Ameaças e vulnerabilidades da inteligência artificial | 13 itens |

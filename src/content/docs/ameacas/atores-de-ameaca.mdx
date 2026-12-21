@@ -1,0 +1,206 @@
+---
+title: Atores de ameaça e seus atributos
+description: "Quem ataca: atacante sem habilidade, hacktivista, crime organizado, Estado, terrorista, agente interno, concorrente e ator acidental, e os três atributos que os diferenciam."
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Referencias from '../../../components/Referencias.astro';
+import Teste from '../../../components/Teste.astro';
+import DiagramaAtores from '../../../components/DiagramaAtores.astro';
+
+<Foco objetivo="2.2" item="Threat actors: Crime syndicate/organized crime, Terrorist, Unskilled attacker, Hacktivist, Insider, Accidental/unintentional, Competitor, State-sponsored; Attributes of actors: Internal/external, Resources/funding, Level of sophistication/capability" concursos="Identificar o ator pelo cenário; diferenciar interno de externo; saber que o acidental também é um ator de ameaça" />
+
+<Caixa tipo="resumo">
+
+- **[Ator de ameaça](../../glossario/#ator-de-ameaça)** é quem (ou o que) pode causar dano à segurança, **com ou sem intenção**.
+- São **8 tipos**: sem habilidade, hacktivista, crime organizado, Estado, terrorista, agente interno, concorrente e acidental.
+- Três **atributos** diferenciam os atores: **interno ou externo**, **recursos e financiamento** e **sofisticação e capacidade**.
+- A **motivação** diz *por que* atacam (próxima página). Os atributos dizem *o que conseguem fazer*.
+
+</Caixa>
+
+## 1. Por que classificar quem ataca
+
+Defender tudo contra todos é impossível. Saber **quem** provavelmente ataca ajuda a decidir **onde gastar o esforço**. Um atacante sem habilidade é barrado por atualizações e senhas fortes. Um Estado exige monitoramento contínuo, segmentação e resposta a [incidentes](../../glossario/#incidente) preparada.
+
+Um **ator de [ameaça](../../glossario/#ameaça)** é definido pelo **potencial de causar dano**, e não só pela intenção. Por isso o funcionário que expõe dados sem querer **também** entra na lista.
+
+## 2. Os três atributos
+
+Os atributos descrevem **o que o ator é e o que consegue fazer**. A motivação, por outro lado, explica *por que* ele ataca.
+
+| Atributo | Pergunta que responde | Valores típicos |
+|---|---|---|
+| **Interno ou externo** | De onde ele age e que acesso já tem? | Interno: já tem conta ou crachá. Externo: precisa entrar |
+| **Recursos e financiamento** | Quanto dinheiro, pessoas, tempo e infraestrutura ele tem? | De quase nenhum até orçamentos de Estado |
+| **Sofisticação e capacidade** | Quão avançadas são as técnicas e o que ele consegue de fato fazer? | Reutiliza ferramentas públicas, encadeia falhas ou cria as próprias |
+
+<Caixa tipo="analogia">
+
+Pense em quem tenta **invadir uma casa**. O **interno** já tem a chave. O **externo** precisa arrombar. Os **recursos** são o que ele leva: um pé de cabra ou uma equipe com plano e ferramentas sob medida. A **sofisticação** é a técnica: forçar a porta ou abrir a fechadura sem deixar marcas.
+
+</Caixa>
+
+<DiagramaAtores />
+
+## 3. Os atores, lado a lado
+
+| Ator | Interno ou externo | Recursos | Sofisticação | Alvo típico | Como lembrar |
+|---|---|---|---|---|---|
+| **Sem habilidade** (*script kiddie*) | Externo | Mínimos | Baixa | Quem estiver exposto e sem atualização | Roda o script **sem entender** |
+| **Hacktivista** | Externo | Variam muito | De baixa a alta | Governos e empresas ligados à causa | **Causa**, não lucro |
+| **Crime organizado** | Externo | Altos | Alta | Qualquer um que pague | **Dinheiro**, com estrutura de empresa |
+| **Estado** (*state-sponsored*) | Externo | Quase ilimitados | Muito alta | Governos, infraestrutura crítica, empresas | **Longo prazo** e estratégia |
+| **Terrorista** | Externo | Limitados | Em geral básica | Propaganda e recrutamento | **Medo** e ideologia |
+| **Agente interno** (*insider*) | Interno | Variam | Variam | Dados e sistemas que já acessa | Já tem a **chave** |
+| **Concorrente** | Externo (ou por interno recrutado) | De médios a altos | Média a alta | Segredos comerciais e propriedade intelectual | **Vantagem de mercado** |
+| **Acidental** | Interno | Mínimos | Variável | Sem alvo: erra | **Sem intenção**, mas causa dano |
+
+## 4. Um por um
+
+### Atacante sem habilidade
+
+Conhecido como ***script kiddie***, **roda ferramentas e scripts prontos** sem saber como funcionam nem por que funcionam. As ferramentas gratuitas reduzem a barreira de entrada a quase zero.
+
+- Ataques típicos: negação de serviço (**[DDoS](../../glossario/#ddos)**) com ferramentas públicas ou serviços pagos de "teste de estresse" (*booter*/*stresser*), pichação de sites e malware pronto.
+- Age de forma **oportunista**: varre a internet atrás do alvo fácil. Atinge escolas, pequenas empresas e pessoas sem equipe de segurança.
+- Motivação comum: **reconhecimento, curiosidade ou diversão**.
+- Defesa: atualizações, senhas fortes, [MFA](../../glossario/#mfa), [firewall](../../glossario/#firewall) e monitoramento básicos.
+
+### Hacktivista
+
+Mistura de *hacking* e *ativismo*: usa técnica para **promover uma causa política, social ou ideológica**, e não para lucrar. Os métodos mais comuns são:
+
+| Método | O que faz |
+|---|---|
+| **Pichação de site** (*defacement*) | Troca a página inicial por uma mensagem, para constranger e atrair a imprensa |
+| **DDoS** | Derruba o serviço em um momento escolhido, de forma visível |
+| **Doxing** | Publica dados pessoais da vítima (endereço, telefone) para expô-la |
+| **Vazamento de dados** | Divulga informação roubada para denunciar algo |
+
+A capacidade varia do iniciante ao operador avançado, e de indivíduos a coletivos informais. O exemplo clássico é o coletivo **Anonymous**.
+
+### Crime organizado
+
+Grupo estruturado que atua no crime digital por **dinheiro**. Funciona como empresa, com papéis especializados: quem desenvolve o malware, quem negocia o resgate, quem mantém a infraestrutura.
+
+- Costuma atuar **entre países** para dificultar a ação policial.
+- Tem **capacidade alta** e recursos relevantes: [ransomware](../../glossario/#ransomware) próprio, compra de falhas de [dia zero](../../glossario/#dia-zero-zero-day), phishing elaborado e pagamentos em criptomoeda.
+- O modelo ***ransomware como serviço*** (*RaaS*) é a marca registrada: o grupo desenvolve o código e **afiliados** executam os ataques, dividindo o lucro.
+- Evolução das táticas: da fraude de cartão ao golpe do e-mail corporativo (BEC) e ao ransomware com **dupla extorsão** (rouba os dados, cifra os sistemas e ameaça publicar).
+
+### Estado (*state-sponsored*)
+
+Grupo ou pessoa **patrocinado por um governo** para operar contra outras nações, organizações ou indivíduos. Costuma ser parte de serviços de inteligência ou das forças armadas, mas pode se apresentar como "empresa terceirizada" para dar ao governo **negação plausível**.
+
+- Está no topo da **sofisticação** e dos **recursos**: código malicioso sob medida, acúmulo de falhas de dia zero e operações que duram anos.
+- Opera como **APT** (*advanced persistent threat*, ameaça persistente avançada): entra, fica **escondido por muito tempo** e rouba ou monitora em silêncio, sem causar dano imediato.
+- Objetivos estratégicos de longo prazo: espionagem (diplomática, militar, comercial), interrupção de infraestrutura crítica, influência política e guerra cibernética.
+- **Bandeira falsa** (*false flag*): o atacante imita o estilo ou a infraestrutura de outro grupo para **enganar a investigação**. É um dos motivos pelos quais atribuir um ataque é tão difícil.
+- Marcos conhecidos: o **Stuxnet** (c. 2010), amplamente atribuído a Estados Unidos e Israel, mostrou que um malware pode causar **dano físico**, mesmo em rede isolada. O comprometimento da **SolarWinds** (divulgado no fim de 2020) é o caso clássico de ataque à cadeia de suprimentos com alta sofisticação.
+
+### Terrorista
+
+Costuma ser agrupado com os Estados por motivações como ideologia, medo e política. Mas, em geral, **ainda não alcança a capacidade cibernética de um Estado**. Usa a internet principalmente para **recrutamento, propaganda e comunicação**, com ataques básicos, como pichação de sites e vazamentos.
+
+### Agente interno (*insider*)
+
+Ameaça que vem **de dentro**: funcionário atual ou antigo, prestador, fornecedor ou parceiro com **acesso legítimo**. Já conhece a rede, os processos e os pontos cegos, e as ferramentas de segurança costumam olhar mais para o perímetro do que para dentro.
+
+- Pode ser **malicioso** (roubo de dados, sabotagem, venda de segredos, vingança) ou **descuidado**.
+- A capacidade depende do **nível de acesso** e do **nível de habilidade**. Mesmo sem habilidade, quem tem muito acesso consegue copiar arquivos que já pode ver.
+- Formas comuns: roubo de dados, sabotagem, **uso indevido do acesso** (como consultar prontuários por curiosidade) e **facilitar um ataque externo** (compartilhar credenciais, abrir uma porta dos fundos).
+- Defesas: [menor privilégio](../../fundamentos/menor-privilegio/), [segregação de funções](../../glossario/#segregação-de-funções), revisões de acesso, [Zero Trust](../../fundamentos/zero-trust/) e análise de comportamento de usuários (UEBA).
+- Caso conhecido: Edward Snowden (2013), prestador que usou acesso legítimo para copiar e vazar documentos sigilosos.
+
+### Concorrente
+
+Empresa do mesmo setor que pratica **espionagem industrial** para ganhar vantagem: roubar segredos comerciais, propriedade intelectual, código-fonte, listas de clientes e estratégia de preços. A prática é anterior à internet; o ambiente digital a tornou mais fácil, mais rápida e mais difícil de atribuir.
+
+- A motivação é, em essência, **financeira** (vantagem competitiva).
+- Muitos contratam terceiros (**hack-for-hire**) ou recrutam um **agente interno**, em vez de fazer o trabalho técnico.
+- Quando há empresas estatais ou apoio de serviços de inteligência, o caso vira **espionagem econômica**.
+
+### Ator acidental (não intencional)
+
+Pessoa bem-intencionada cujo **erro** causa um incidente. É a categoria que mais surpreende: em muitos anos, **erros de usuários geram mais incidentes que atacantes maliciosos**.
+
+| Forma | Exemplo |
+|---|---|
+| **Configuração incorreta** | Armazenamento em nuvem aberto ao público; banco de dados sem autenticação |
+| **Dispositivo perdido ou roubado** | Notebook sem [criptografia](../../glossario/#criptografia) |
+| **TI paralela** (*shadow IT*) | Subir dados de clientes em um serviço pessoal, sem aval da área de TI |
+| **Cair em phishing** | Clicar em um link ou fazer uma transferência a pedido de um golpista |
+| **Exposição acidental de dados** | Enviar o anexo errado; deixar uma chave de API visível em uma captura de tela |
+| **Vazamento de código ou credenciais** | Publicar segredos em um repositório público |
+
+Defesas: treinamento de conscientização, prevenção contra perda de dados (DLP), criptografia de disco, varredura de repositórios e boas alternativas aprovadas para reduzir a TI paralela. O ator acidental é **interno**, com recursos mínimos e capacidade variável, e suas ações **não parecem ataques**, o que as ferramentas tradicionais não percebem.
+
+## 5. Pegadinhas
+
+<Caixa tipo="pegadinha">
+
+- **Intenção não define o ator.** O funcionário que expõe dados sem querer é um ator de ameaça (acidental).
+- **Hacktivista não busca lucro.** Quem ataca por dinheiro é crime organizado.
+- **"Sem habilidade" não significa "inofensivo".** Ferramentas prontas causam dano real, principalmente a quem não se atualiza.
+- **Terrorista não é igual a Estado.** Compartilham motivações, mas a capacidade técnica costuma ser menor.
+- **Agente interno não é sempre malicioso.** Pode ser descuido.
+- **Interno ou externo** descreve de onde o ator age. Um externo com **credencial roubada** parece interno, e é por isso que se adota o Zero Trust.
+- **APT** é a forma de agir (persistente, furtiva), não só o Estado. Os grupos de crime mais capazes também fazem isso.
+
+</Caixa>
+
+<Caixa tipo="prova">
+
+**Cenário → ator.** Ferramenta pública e ataque por curiosidade: **sem habilidade**. Pichação de site ou DDoS para "passar uma mensagem": **hacktivista**. Operação estruturada de ransomware: **crime organizado**. Falhas de dia zero, anos de acesso silencioso: **Estado/APT**. Funcionário com acesso legítimo: **interno**. Segredo comercial de um rival: **concorrente**. Bucket público de nuvem: **acidental**.
+
+</Caixa>
+
+## 6. Como isso se liga
+
+- A **[motivação](../motivacoes/)** completa o retrato: o ator é definido pelo que **faz** (atributos) e pelo **porquê** (motivação).
+- Os atributos orientam o **[risco](../ameacas-probabilidade-inteligencia/)**: a probabilidade de um ataque depende de quem tem interesse e capacidade contra você.
+- Os atores usam **vetores** e exploram **[vulnerabilidades](../../glossario/#vulnerabilidade)**, que vêm nas próximas páginas deste domínio.
+- A defesa em camadas e o [Zero Trust](../../fundamentos/zero-trust/) respondem ao agente interno e à credencial roubada.
+
+## 7. Teste rápido
+
+<Teste pergunta="Certo ou errado: um funcionário que, sem querer, deixa um banco de dados aberto na internet não é considerado um ator de ameaça, pois não houve intenção.">
+
+**Errado.** O ator de ameaça é definido pelo **potencial de causar dano**, com ou sem intenção. Esse caso é o ator **acidental**.
+
+</Teste>
+
+<Teste pergunta="Quais são os três atributos usados para diferenciar atores de ameaça?">
+
+**Interno ou externo**, **recursos e financiamento** e **nível de sofisticação e capacidade**.
+
+</Teste>
+
+<Teste pergunta="Um grupo usa falhas de dia zero próprias, permanece anos sem ser detectado e rouba informações diplomáticas. Qual é o ator mais provável?">
+
+Um **Estado** (APT). Esses traços combinam recursos quase ilimitados, alta sofisticação e persistência para espionagem.
+
+</Teste>
+
+<Teste pergunta="Certo ou errado: um hacktivista ataca principalmente para obter lucro financeiro.">
+
+**Errado.** O hacktivista age por uma **causa** política, social ou ideológica. Lucro é a motivação típica do crime organizado.
+
+</Teste>
+
+<Referencias
+	videos={[
+		{
+			titulo: 'Professor Messer — Threat Actors (SY0-701, objetivo 2.1)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/threat-actors-sy0-701/',
+			nota: 'em inglês; vídeo do SY0-701, teoria equivalente (na V8 o tema é o objetivo 2.2)',
+		},
+	]}
+	links={[
+		{ titulo: 'NIST — Glossário: threat actor', url: 'https://csrc.nist.gov/glossary/term/threat_actor' },
+		{ titulo: 'MITRE ATT&CK — Grupos de ameaça', url: 'https://attack.mitre.org/groups/' },
+		{ titulo: 'CISA — Mitigação de ameaças internas', url: 'https://www.cisa.gov/topics/physical-security/insider-threat-mitigation' },
+	]}
+/>
