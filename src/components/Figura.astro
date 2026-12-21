@@ -11,8 +11,9 @@ interface Props {
 	fonteUrl: string;
 	fonteNome?: string;
 	licencaUrl?: string;
+	idioma?: string; // idioma dos rótulos na imagem; vazio = sem texto
 }
-const { id, arquivo, alt, legenda, autor, licenca, fonteUrl, fonteNome = 'Wikimedia Commons', licencaUrl } = Astro.props;
+const { id, arquivo, alt, legenda, autor, licenca, fonteUrl, fonteNome = 'Wikimedia Commons', licencaUrl, idioma = 'inglês' } = Astro.props;
 const src = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/figuras/${arquivo}`;
 ---
 
@@ -21,8 +22,8 @@ const src = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/figuras/${arquivo}`;
 	<figcaption>
 		<Fragment set:html={legenda} />
 		<span class="fonte">
-			Fonte: {autor}, via <a href={fonteUrl} rel="noopener">{fonteNome}</a>, licença
-			{licencaUrl ? <a href={licencaUrl} rel="noopener">{licenca}</a> : licenca}. Rótulos na imagem em inglês, traduzidos na legenda.
+			Fonte: {autor}, via <a href={fonteUrl} rel="noopener">{fonteNome}</a>, licença{' '}
+			{licencaUrl ? <a href={licencaUrl} rel="noopener">{licenca}</a> : licenca}.{idioma ? ` Rótulos na imagem em ${idioma}, traduzidos na legenda.` : ''}
 		</span>
 	</figcaption>
 </figure>

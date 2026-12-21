@@ -9,6 +9,7 @@ import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
 import QuizLink from '../../../components/QuizLink.astro';
 import Diagrama321 from '../../../components/Diagrama321.astro';
+import Figura from '../../../components/Figura.astro';
 
 <Foco objetivo="3.4" item="Backups: Retention, Immutability, Scope, Restoration testing" concursos="Completo × incremental × diferencial (o que se precisa para restaurar); regra 3-2-1 e 3-2-1-1-0; imutabilidade contra ransomware; backup sem teste é só esperança" />
 
@@ -48,6 +49,20 @@ Completo no domingo. Uma falha na **quinta-feira**: com **incrementais diários*
 
 </Caixa>
 
+A [Figura 1](#fig-backup-incremental-diferencial) compara, ao longo de uma semana, o que cada estratégia copia. No **incremental** (esquerda), cada dia guarda **só o que mudou desde o último backup de qualquer tipo**, então as barras são pequenas, mas a restauração exige o completo mais **todos** os incrementais em ordem. No **diferencial** (direita), cada dia guarda **tudo o que mudou desde o último backup completo**, então as barras crescem ao longo da semana, mas a restauração exige só o completo mais o **último** diferencial.
+
+<Figura
+	id="fig-backup-incremental-diferencial"
+	arquivo="backup-incremental-diferencial.svg"
+	alt="Dois gráficos de barras comparando o backup incremental, com barras pequenas por dia, e o diferencial, com barras acumulando ao longo da semana, entre um backup completo no fim de semana anterior e outro no seguinte"
+	legenda="Backup incremental × diferencial ao longo de uma semana. Rótulos em espanhol: <em>lunes</em> = segunda, <em>martes</em> = terça, <em>miércoles</em> = quarta, <em>jueves</em> = quinta, <em>viernes</em> = sexta, <em>weekend</em> = fim de semana; <em>completa semana</em> = backup completo da semana. Cada cor é o conteúdo copiado em um dia."
+	autor="Toniperis"
+	idioma="espanhol"
+	licenca="CC BY-SA 3.0"
+	licencaUrl="https://creativecommons.org/licenses/by-sa/3.0/"
+	fonteUrl="https://commons.wikimedia.org/wiki/File:Backup-incremental-vs-diferencial.svg"
+/>
+
 ## 4. Teste de restauração
 
 É o exercício **regular e deliberado** de retirar dados de um backup, restaurá-los em um sistema real ou de teste e **verificar que estão íntegros e utilizáveis**. Deve ocorrer **em um calendário** (mensal ou trimestral) e cobrir uma **amostra representativa**, porque fitas falham, contas de nuvem são mal configuradas e softwares geram arquivos corrompidos sem avisar.
@@ -67,7 +82,7 @@ Guardar documentos importantes: **o original** em casa, **uma cópia** em outro 
 
 </Caixa>
 
-A [Figura 1](#fig-regra-321) resume o conteúdo desta seção: Regra 3-2-1-1-0 de backup: 3 cópias, em 2 tipos de mídia, 1 fora do local, 1 imutável ou offline e 0 erros na verificação.
+A [Figura 2](#fig-regra-321) resume o conteúdo desta seção: Regra 3-2-1-1-0 de backup: 3 cópias, em 2 tipos de mídia, 1 fora do local, 1 imutável ou offline e 0 erros na verificação.
 
 <Diagrama321 />
 
