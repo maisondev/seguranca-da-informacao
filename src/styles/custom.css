@@ -105,16 +105,20 @@
 .teste-resposta > :first-child { margin-top: 0 !important; }
 
 /* ---------- Tabelas ---------- */
+/* Em telas largas a tabela ocupa toda a largura (sem vazio à direita); em telas estreitas rola na horizontal. */
 .sl-markdown-content table {
-	display: block;
+	display: table;
+	width: 100%;
 	max-width: 100%;
-	overflow-x: auto;
 	border-collapse: separate;
 	border-spacing: 0;
 	border: 1px solid var(--sl-color-gray-5);
 	border-radius: 8px;
 	font-size: var(--sl-text-sm);
 	margin-block: 1.5rem;
+}
+@media (max-width: 50rem) {
+	.sl-markdown-content table { display: block; overflow-x: auto; width: auto; }
 }
 .sl-markdown-content table :is(th, td) {
 	padding: 0.65rem 0.9rem;
