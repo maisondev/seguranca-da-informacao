@@ -1,7 +1,8 @@
 // Banco de questões do quiz central: tema = objetivo do exame (código, ex.: '1.1'). Mínimo de 5 questões por tema, em ordem de dificuldade.
 import { D1 } from './questoes/d1.mjs';
+import { D2 } from './questoes/d2.mjs';
 
-const brutas = { ...D1 };
+const brutas = { ...D1, ...D2 };
 
 export const QUESTOES = Object.fromEntries(
  Object.entries(brutas).map(([cod, qs]) => [
