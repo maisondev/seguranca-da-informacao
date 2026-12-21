@@ -5,11 +5,14 @@ description: "Perfil atual e perfil alvo, análise de lacunas, os quatro níveis
 
 import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
+import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
 import QuizLink from '../../../components/QuizLink.astro';
 import DiagramaPerfisTiers from '../../../components/DiagramaPerfisTiers.astro';
 
 <Foco encaixe="5.5" item="Frameworks and standards" concursos="Perfil atual × perfil alvo, análise de lacunas, quatro níveis (tiers) e o fato de que o CSF é flexível, voluntário e não certificável" />
+
+<Video url="https://www.youtube.com/watch?v=_jt_Cp1f49A" nota="Vídeo em português, longo (cerca de 49 min): para este assunto interessam os trechos sobre perfis, níveis e aplicação na organização." />
 
 <details class="termos-pagina">
 <summary>Termos usados nesta página e onde estudar cada um</summary>
@@ -128,6 +131,9 @@ Se a questão falar em **"estrutura flexível, voluntária, baseada em resultado
 <QuizLink objetivo="E2" />
 
 <Referencias
+	videos={[
+		{ titulo: 'Blue Team Academy — Dominando o NIST Cybersecurity Framework 2.0: o que mudou e como aplicar', url: 'https://www.youtube.com/watch?v=_jt_Cp1f49A', nota: 'em português' },
+	]}
 	links={[
 		{ titulo: 'NIST — Cybersecurity Framework 2.0 (CSWP 29), tradução em português', url: 'https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.por.pdf', nota: 'em português; veja a seção sobre perfis e níveis' },
 		{ titulo: 'NIST — SP 1300: guia de início rápido para pequenas empresas (português)', url: 'https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.1300.por.pdf', nota: 'em português' },

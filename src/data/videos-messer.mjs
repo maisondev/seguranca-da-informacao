@@ -485,5 +485,30 @@ export const VIDEOS = {
   "id": "ZFJsA8uh84g",
   "titulo": "Hexagrama Parkeriano: questões de T.I.",
   "canal": "Estudando T.I. - Questões comentadas"
+ },
+ "https://www.youtube.com/watch?v=rXMwNYwCHh8": {
+  "id": "rXMwNYwCHh8",
+  "titulo": "ISO 27000 e sua Família de Normas (cortes do Prof. Marcos Assi)",
+  "canal": "Marcos Assi"
+ },
+ "https://www.youtube.com/watch?v=HMqWhI94xao": {
+  "id": "HMqWhI94xao",
+  "titulo": "ISO 27001: o padrão ouro da segurança da informação explicado",
+  "canal": "Código Fonte TV"
+ },
+ "https://www.youtube.com/watch?v=SBofOVhpQYA": {
+  "id": "SBofOVhpQYA",
+  "titulo": "A nova ISO 27002:2022: entenda de vez",
+  "canal": "Guru De Risco"
+ },
+ "https://www.youtube.com/watch?v=i4_Tkda9Yhs": {
+  "id": "i4_Tkda9Yhs",
+  "titulo": "NIST CSF 2.0: entenda de vez",
+  "canal": "Guru De Risco"
+ },
+ "https://www.youtube.com/watch?v=_jt_Cp1f49A": {
+  "id": "_jt_Cp1f49A",
+  "titulo": "Dominando o NIST Cybersecurity Framework 2.0: o que mudou e como aplicar",
+  "canal": "Blue Team Academy"
  }
 };

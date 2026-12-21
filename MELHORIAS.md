@@ -451,7 +451,7 @@ Avaliação franca do que foi construído hoje (domínio 2 completo, player de v
 
 ## Extras: ISO/IEC 27000 e NIST CSF (21/12/2026)
 
-- **Sem vídeo ainda.** As páginas extras não têm `<Video>` (o Professor Messer não cobre o tema). Falta achar vídeos em português (ID do YouTube conferido no oEmbed) e acrescentar em `src/data/videos-messer.mjs`.
+- **Vídeos em português (21/12/2026):** família ISO (Marcos Assi, 2022, anterior à revisão da 27001/27002), 27001 (Código Fonte TV), 27002:2022 e CSF 2.0 (Guru De Risco), perfis e tiers (Blue Team Academy, 49 min, só alguns trechos). Não assisti aos vídeos inteiros: conferi título, canal e duração. O vídeo de "Aron Lange" foi descartado porque o título original é em inglês.
 - **Fatos de memória a conferir no texto oficial** (ISO é pago; o site da ISO bloqueia robôs): títulos das normas 27003 a 27037, contagem 37/8/14/34 e os 11 controles novos (conferidos em fontes secundárias), "prazo de transição terminou em 31/10/2025", validade de 3 anos da certificação e etapas 1 e 2, os cinco atributos da 27002 e os cinco passos de uso do CSF 2.0 (síntese).
 - **CSF 2.0:** 6 funções, 22 categorias e 106 subcategorias conferidas em fontes secundárias; a tradução oficial em português do CSWP 29 está na seção de referências.
 - Figuras próprias (5): família ISO, ciclo do SGSI, Anexo A, funções do CSF, perfis e níveis.

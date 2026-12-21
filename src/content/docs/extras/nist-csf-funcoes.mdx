@@ -5,11 +5,14 @@ description: "O que é o Cybersecurity Framework do NIST, para que serve, as sei
 
 import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
+import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
 import QuizLink from '../../../components/QuizLink.astro';
 import DiagramaCSFFuncoes from '../../../components/DiagramaCSFFuncoes.astro';
 
 <Foco encaixe="5.5" item="Frameworks and standards" concursos="Seis funções (Govern é a nova da 2.0), categorias de cada função, framework voluntário e sem certificação, diferença para a ISO/IEC 27001" />
+
+<Video url="https://www.youtube.com/watch?v=i4_Tkda9Yhs" nota="Vídeo em português (cerca de 17 min) sobre o CSF 2.0 e a função Govern." />
 
 <details class="termos-pagina">
 <summary>Termos usados nesta página e onde estudar cada um</summary>
@@ -131,6 +134,9 @@ Costuma cair: **"quantas funções?"** (seis), **"qual é a nova?"** (Governar),
 <QuizLink objetivo="E2" />
 
 <Referencias
+	videos={[
+		{ titulo: 'Guru De Risco — NIST CSF 2.0: entenda de vez', url: 'https://www.youtube.com/watch?v=i4_Tkda9Yhs', nota: 'em português' },
+	]}
 	links={[
 		{ titulo: 'NIST — Cybersecurity Framework 2.0 (CSWP 29), tradução em português', url: 'https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.por.pdf', nota: 'em português; tradução do documento oficial' },
 		{ titulo: 'NIST — Cybersecurity Framework 2.0 (CSWP 29), original', url: 'https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf', nota: 'em inglês; texto de referência' },
