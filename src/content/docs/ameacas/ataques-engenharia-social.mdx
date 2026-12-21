@@ -4,6 +4,7 @@ description: "Gatilhos psicológicos; phishing, spear phishing, whaling, smishin
 ---
 
 import Caixa from '../../../components/Caixa.astro';
+import Figura from '../../../components/Figura.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
@@ -41,6 +42,21 @@ Os gatilhos **se somam**: os ataques mais eficazes combinam dois ou três. Um go
 Um desdobramento conhecido é o **[BEC](../../glossario/#bec-business-email-compromise)** (*business email compromise*): o atacante **falsifica ou assume** o e-mail de um executivo ou fornecedor para pedir pagamentos ou dados. É uma das fraudes mais caras do mundo, justamente por não depender de [malware](../../glossario/#malware).
 
 Defesas: gateway de e-mail moderno, **[MFA](../../glossario/#mfa)**, [autenticação](../../glossario/#autenticação) do domínio com **[SPF](../../glossario/#spf-dkim-dmarc-e-bimi), DKIM e DMARC**, simulações periódicas com treinamento e **botão único de denúncia**.
+
+A [Figura 1](#fig-phishing-email) mostra os sinais de alerta em um e-mail de phishing.
+
+<Figura
+	id="fig-phishing-email"
+	arquivo="phishing-email-exemplo.png"
+	alt="Exemplo de e-mail de phishing que imita um banco, com remetente e link em domínio falso e pedido urgente de redefinição de senha"
+	legenda="Exemplo de e-mail de <em>phishing</em> (o texto da imagem está em inglês). Sinais de alerta: o <strong>remetente</strong> e o <strong>link</strong> usam um domínio que só <strong>imita</strong> o do banco (<em>trust.ameribank7.com</em>); o assunto causa <strong>alarme</strong> («um novo login na sua conta»); a saudação é <strong>genérica</strong> (<em>Dear account holder</em>); há <strong>urgência</strong> («redefina a senha imediatamente»); e o link leva ao mesmo domínio falso. Antes de clicar, confira o domínio real do remetente e do link, ou acesse o site digitando o endereço."
+	autor="Isochrone (modelo original), adaptado por Belbury"
+	licenca="CC BY 4.0"
+	fonteUrl="https://commons.wikimedia.org/wiki/File:Example_bank_phishing_email.svg"
+	licencaUrl="https://creativecommons.org/licenses/by/4.0/deed.pt_BR"
+	idioma=""
+/>
+
 
 ### Phishing em dispositivos móveis
 

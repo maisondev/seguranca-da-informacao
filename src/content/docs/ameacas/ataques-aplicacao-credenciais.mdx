@@ -4,6 +4,7 @@ description: "Injeção (SQL, comandos e XSS), estouro de buffer, replay, escala
 ---
 
 import Caixa from '../../../components/Caixa.astro';
+import Figura from '../../../components/Figura.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
@@ -23,6 +24,21 @@ import QuizLink from '../../../components/QuizLink.astro';
 | **[Escalada de privilégio](../../glossario/#escalada-de-privilégios)** | Obter **mais permissões** que as concedidas | Menor privilégio, correções e [hardening](../../glossario/#hardening) |
 | **Falsificação** (*forgery*) | Fazer o servidor ou o navegador **realizar uma ação em nome da vítima** | Tokens anti-CSRF; validar as URLs que o servidor consulta |
 | ***Directory traversal*** | Usar sequências como `../` para **sair da pasta permitida** e ler arquivos do servidor | Validar caminhos, restringir o acesso a arquivos |
+
+A [Figura 1](#fig-buffer-overflow) mostra o mecanismo do estouro de buffer.
+
+<Figura
+	id="fig-buffer-overflow"
+	arquivo="buffer-overflow.png"
+	alt="Duas linhas de memória: o buffer A de oito posições e a área vizinha B antes e depois de gravar a palavra excessive em A"
+	legenda="Estouro de buffer (<em>buffer overflow</em>). <strong>A</strong> é uma área de memória de 8 posições e <strong>B</strong> é a área vizinha (2 posições, que guardava o valor 3). Ao gravar em A a palavra «<em>excessive</em>», que <strong>não cabe</strong>, o excesso transborda e <strong>sobrescreve B</strong>, que passa a conter «e» e o terminador. Em um ataque real, o excesso reescreve dados ou endereços de retorno vizinhos, e o atacante pode desviar a execução do programa."
+	autor="Autoria indicada na página do arquivo"
+	licenca="CC BY-SA 2.0"
+	fonteUrl="https://commons.wikimedia.org/wiki/File:Buffer_overflow_basicexample.svg"
+	licencaUrl="https://creativecommons.org/licenses/by-sa/2.0/deed.pt_BR"
+	idioma=""
+/>
+
 
 ### Injeção: os tipos
 
@@ -44,6 +60,20 @@ A injeção é como **entregar um bilhete a um atendente que lê qualquer texto 
 |---|---|
 | **Vertical** | De uma conta comum para **uma de maior privilégio** (administrador, root) |
 | **Horizontal** | Acessar **dados de outro usuário do mesmo nível** |
+
+A [Figura 2](#fig-escalada-privilegio) ilustra a escalada vertical de privilégio.
+
+<Figura
+	id="fig-escalada-privilegio"
+	arquivo="escalada-privilegio.png"
+	alt="Quatro níveis de acesso empilhados, de usuário a kernel, com uma seta subindo entre eles"
+	legenda="Escalada de privilégio. Os níveis de acesso formam degraus: <strong>usuário</strong> (<em>User</em>), <strong>administrador</strong> (<em>Admin</em>), <strong><em>root</em></strong> e <strong>núcleo</strong> (<em>Kernel</em>). As linhas tracejadas são as barreiras entre eles, e a seta mostra a subida. Na escalada <strong>vertical</strong>, o atacante explora uma falha para passar a um nível <strong>mais alto</strong> do que o que lhe foi dado."
+	autor="User:AntiCompositeNumber"
+	licenca="CC0"
+	fonteUrl="https://commons.wikimedia.org/wiki/File:Privilege_Escalation_Diagram.svg"
+	licencaUrl="https://creativecommons.org/publicdomain/zero/1.0/deed.pt_BR"
+/>
+
 
 ### Falsificação
 
@@ -68,6 +98,20 @@ A injeção é como **entregar um bilhete a um atendente que lê qualquer texto 
 **Força bruta × spraying:** a força bruta testa **muitas senhas em uma conta**; o *spraying* testa **uma senha em muitas contas**, e por isso **evita o bloqueio** por tentativas.
 
 </Caixa>
+
+A [Figura 3](#fig-replay) mostra o ataque de replay contra credenciais.
+
+<Figura
+	id="fig-replay"
+	arquivo="replay-attack.png"
+	alt="A envia o [hash](../../glossario/#hash) da senha a B; E captura o hash e o reenvia a B"
+	legenda="Ataque de <em>replay</em>. <strong>A</strong> envia a <strong>B</strong> o <em>hash</em> da senha. O atacante <strong>E</strong> captura (<em>sniffs</em>) esse <em>hash</em> na rede e o <strong>reenvia</strong> (<em>replays</em>) a B, que o aceita como se viesse de A, sem que E precise conhecer a senha. A defesa é tornar o dado válido <strong>uma única vez</strong>: números usados uma vez (<em>nonces</em>), carimbo de tempo e tokens de uso único."
+	autor="Sleske"
+	licenca="CC0"
+	fonteUrl="https://commons.wikimedia.org/wiki/File:Replay_attack_on_hash.svg"
+	licencaUrl="https://creativecommons.org/publicdomain/zero/1.0/deed.pt_BR"
+/>
+
 
 ### Como o MFA é contornado
 

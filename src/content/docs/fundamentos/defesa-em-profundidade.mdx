@@ -4,6 +4,7 @@ description: Proteger a informação em camadas independentes, para que a falha 
 ---
 
 import Caixa from '../../../components/Caixa.astro';
+import Figura from '../../../components/Figura.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
@@ -89,6 +90,20 @@ Se a questão perguntar **por que** adotar a defesa em profundidade, a resposta 
 | **Host** | Cada equipamento | Antivírus, [patches](../../glossario/#patch), configuração segura |
 | **Aplicação** | O software | Validação de entradas, [autenticação](../../glossario/#autenticação), testes de segurança |
 | **Dados** | A informação em si | [Criptografia](../../glossario/#criptografia), [classificação](../../glossario/#classificação-da-informação), [backup](../../glossario/#backup) |
+
+A [Figura 2](#fig-defesa-cebola) mostra a ideia como uma cebola: camadas concêntricas em volta do que se quer proteger.
+
+<Figura
+	id="fig-defesa-cebola"
+	arquivo="defesa-cebola.png"
+	alt="Quatro elipses concêntricas: rede, host, aplicação e, no centro, dados"
+	legenda="Defesa em profundidade como uma <strong>cebola</strong>. Os <strong>dados</strong> (<em>data</em>) ficam no centro, protegidos por camadas concêntricas: <strong>aplicação</strong> (<em>application</em>), <strong>host</strong> (o equipamento) e <strong>rede</strong> (<em>network</em>). Para chegar ao dado, o atacante precisa atravessar uma camada de cada vez, e cada camada tem <strong>controles próprios</strong>, de modo que a falha de uma não expõe tudo."
+	autor="Autoria indicada na página do arquivo"
+	licenca="CC BY-SA 3.0"
+	fonteUrl="https://commons.wikimedia.org/wiki/File:Defense_In_Depth_-_Onion_Model.svg"
+	licencaUrl="https://creativecommons.org/licenses/by-sa/3.0/deed.pt_BR"
+/>
+
 
 ### Outra forma de contar: sete camadas
 

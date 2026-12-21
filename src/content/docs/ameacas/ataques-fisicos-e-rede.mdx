@@ -56,6 +56,21 @@ A [Figura 1](#fig-ddos-botnet) mostra a estrutura típica: o atacante comanda co
 - **Defesa em camadas:** serviço de **limpeza de tráfego** na origem (*scrubbing*), limitação de taxa, [WAF](../../glossario/#waf), filtragem na borda e um **plano testado**.
 - Para não virar parte de uma botnet: corrigir os dispositivos, usar [EDR](../../glossario/#edr), bloquear endereços de C2, [segmentar o IoT](../vetores-iot-ot-fisico-sinal/) e trocar [credenciais](../../glossario/#credencial) padrão.
 
+A [Figura 2](#fig-syn-flood) mostra como o *SYN flood* esgota o servidor.
+
+<Figura
+	id="fig-syn-flood"
+	arquivo="tcp-syn-flood.png"
+	alt="Diagrama de um SYN flood: o atacante envia muitos SYN, o servidor fica com conexões semiabertas e recusa o pedido de um usuário legítimo"
+	legenda="<em>SYN flood</em>. O atacante (à esquerda, de óculos) manda uma enxurrada de pedidos de conexão (<em>SYN</em>). O servidor responde a cada um com <em>SYN-ACK</em> e fica esperando o <em>ACK</em> final, que nunca chega: as conexões ficam <strong>semiabertas</strong> (relógio e interrogação). Com a fila de conexões cheia, o <em>SYN</em> de um usuário legítimo é <strong>recusado</strong> (símbolo de proibido). É um ataque de <strong>protocolo</strong> à disponibilidade."
+	autor="Autoria indicada na página do arquivo"
+	licenca="CC BY-SA 2.5"
+	fonteUrl="https://commons.wikimedia.org/wiki/File:Tcp_synflood.png"
+	licencaUrl="https://creativecommons.org/licenses/by-sa/2.5/deed.pt_BR"
+	idioma=""
+/>
+
+
 ## 3. Sniffing, spoofing e on-path
 
 | Ataque | O que é | Pistas e defesas |
@@ -64,7 +79,7 @@ A [Figura 1](#fig-ddos-botnet) mostra a estrutura típica: o atacante comanda co
 | ***Spoofing*** | **Forjar identidade** (a origem) para o tráfego ou a mensagem parecer legítima | Veja abaixo os tipos. **Defesa geral: autenticar a origem** |
 | **On-path** | O atacante se **posiciona entre duas partes**, lê e às vezes altera a comunicação. É o **novo nome** do *[man-in-the-middle](../../glossario/#man-in-the-middle-mitm)* | Defesa: criptografia ponta a ponta, validação rigorosa de certificados |
 
-A [Figura 2](#fig-on-path-mitm) mostra o *on-path*: Alice e Bob acreditam que falam um com o outro, mas Mallory (o atacante) está no meio da comunicação.
+A [Figura 3](#fig-on-path-mitm) mostra o *on-path*: Alice e Bob acreditam que falam um com o outro, mas Mallory (o atacante) está no meio da comunicação.
 
 <Figura
 	id="fig-on-path-mitm"
@@ -93,6 +108,20 @@ Como funciona um ataque **on-path** em uma rede local: o ***ARP poisoning*** (en
 O ataque **on-path** é o **carteiro desonesto**: ele recebe sua carta, **lê (e talvez reescreve)** e a entrega ao destinatário como se nada tivesse acontecido, e nenhuma das duas pontas percebe.
 
 </Caixa>
+
+A [Figura 4](#fig-arp-spoofing) mostra o efeito do *ARP poisoning* sobre o caminho do tráfego.
+
+<Figura
+	id="fig-arp-spoofing"
+	arquivo="arp-spoofing.png"
+	alt="Dois esquemas de rede: acima, o tráfego normal entre usuário, switch e gateway; abaixo, o tráfego desviado para um usuário malicioso por ARP poisoning"
+	legenda="Efeito do <em>ARP poisoning</em>. <strong>Acima</strong>, em operação normal, o usuário da rede local (<em>LAN User</em>) fala com o roteador (<em>LAN Gateway</em>) e, por ele, com a Internet. <strong>Abaixo</strong>, com o cache ARP envenenado, as setas vermelhas mostram o tráfego do usuário e do gateway sendo <strong>desviado</strong> para o usuário malicioso (<em>Malicious User</em>), que fica no meio da comunicação (ataque <em>on-path</em>)."
+	autor="0x55534C"
+	licenca="CC BY-SA 3.0"
+	fonteUrl="https://commons.wikimedia.org/wiki/File:ARP_Spoofing.svg"
+	licencaUrl="https://creativecommons.org/licenses/by-sa/3.0/deed.pt_BR"
+/>
+
 
 ## 4. Ataques a DNS
 

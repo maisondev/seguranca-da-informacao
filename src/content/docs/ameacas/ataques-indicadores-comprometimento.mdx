@@ -4,6 +4,7 @@ description: "Como reconhecer um ataque pelos rastros: hash, IP, domínio, proce
 ---
 
 import Caixa from '../../../components/Caixa.astro';
+import Figura from '../../../components/Figura.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
@@ -65,6 +66,19 @@ Um IoC raramente basta. A força está em **combinar**:
 2. **Confirme** (contexto, caminho, hash, quem fez, quando).
 3. **Contenha** (isole o equipamento, bloqueie o IP e o domínio, desative a conta).
 4. **Registre** novos indicadores para os próximos casos (e compartilhe, se houver um ISAC).
+
+Os indicadores aparecem em momentos diferentes do ataque. A [Figura 1](#fig-kill-chain) mostra as sete fases da *Intrusion [Kill Chain](../../glossario/#cyber-kill-chain)*: quanto mais cedo um indicador é visto, mais cedo a cadeia pode ser interrompida.
+
+<Figura
+	id="fig-kill-chain"
+	arquivo="kill-chain.png"
+	alt="As sete fases da Intrusion Kill Chain: reconhecimento, armamento, entrega, exploração, instalação, comando e controle e ações sobre o objetivo"
+	legenda="Fases da <em>Intrusion Kill Chain</em>: <strong>reconhecimento</strong> (<em>reconnaissance</em>, pesquisa dos alvos), <strong>armamento</strong> (<em>weaponization</em>, par de malware e [exploit](../../glossario/#exploit)), <strong>entrega</strong> (e-mail, site ou USB), <strong>exploração</strong> (a falha é explorada), <strong>instalação</strong> (porta dos fundos para acesso persistente), <strong>comando e controle</strong> (C2, controle remoto) e <strong>ações sobre o objetivo</strong> (exfiltrar ou destruir dados). Cada fase deixa rastros diferentes, e barrar uma delas quebra a cadeia."
+	autor="Comitê de Comércio, Ciência e Transporte do Senado dos EUA"
+	licenca="domínio público"
+	fonteUrl="https://commons.wikimedia.org/wiki/File:Intrusion_Kill_Chain_-_v2.png"
+/>
+
 
 ## 5. Pegadinhas
 

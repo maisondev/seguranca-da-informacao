@@ -4,6 +4,7 @@ description: "Infraestrutura como código, arquitetura monolítica × microsserv
 ---
 
 import Caixa from '../../../components/Caixa.astro';
+import Figura from '../../../components/Figura.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
@@ -82,6 +83,20 @@ Defesas: **malha de serviços** (Istio, Linkerd) para impor TLS mútuo, **API ga
 | **SCADA** | Um ICS usado quando os [ativos](../../glossario/#ativo) estão **espalhados por grande área geográfica**: recebe telemetria de sensores remotos e envia comandos |
 | **PLC** (controlador lógico programável) | Computador robusto que **executa a lógica de controle** no chão de fábrica |
 | **DCS** (sistema de controle distribuído) | Controla processos **dentro de uma única instalação** (refinaria, usina) |
+
+A [Figura 1](#fig-ics-niveis) mostra a hierarquia típica de um sistema de controle industrial.
+
+<Figura
+	id="fig-ics-niveis"
+	arquivo="ics-niveis.svg"
+	alt="Pirâmide de cinco níveis de um sistema de controle distribuído, da planta (nível 0) ao centro de computação (nível 4)"
+	legenda="Níveis funcionais de um sistema de controle distribuído (DCS), típico de <strong>OT</strong>. No <strong>nível 0</strong> está o processo físico (<em>Plant</em>: sensores e atuadores); no <strong>nível 1</strong>, o controle direto (microcontroladores, μC); no <strong>2</strong>, a supervisão da planta; no <strong>3</strong>, o controle da produção; e no <strong>4</strong>, o centro de computação que planeja a produção. Cada nível conversa com o vizinho, e as ligações com a TI corporativa, no topo, são os pontos que a segmentação precisa proteger."
+	autor="Daniele Pugliesi"
+	licenca="CC BY-SA 3.0"
+	fonteUrl="https://commons.wikimedia.org/wiki/File:Functional_levels_of_a_Distributed_Control_System.svg"
+	licencaUrl="https://creativecommons.org/licenses/by-sa/3.0/deed.pt_BR"
+/>
+
 
 ### Por que a OT é difícil de proteger
 

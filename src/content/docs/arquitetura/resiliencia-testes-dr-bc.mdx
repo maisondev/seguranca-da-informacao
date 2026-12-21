@@ -4,6 +4,7 @@ description: "Failover, simulação (tabletop e técnica) e processamento parale
 ---
 
 import Caixa from '../../../components/Caixa.astro';
+import Figura from '../../../components/Figura.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
@@ -48,6 +49,20 @@ Ambos os planos devem ser **definidos, documentados, testados** (failover, simul
 A **continuidade** é o **plano do hospital para continuar atendendo** durante um incêndio (transferir pacientes, usar outro prédio). A **recuperação** é o **plano da engenharia para religar** a energia e os equipamentos. Um é do **negócio**; o outro, da **tecnologia**.
 
 </Caixa>
+
+A [Figura 1](#fig-rpo-rto) mostra o [RPO](../../glossario/#rto-e-rpo) e o RTO em uma linha do tempo.
+
+<Figura
+	id="fig-rpo-rto"
+	arquivo="rpo-rto.png"
+	alt="Linha do tempo com um incidente no meio: à esquerda o RPO (perda de dados aceita) e à direita o RTO (tempo de recuperação aceito)"
+	legenda="<strong>RPO</strong> e <strong>RTO</strong> em uma linha do tempo. O incidente (a explosão) divide o eixo. À esquerda, o <strong>RPO</strong> (<em>Recovery Point Objective</em>) é quanto de dados a organização aceita perder, medido em tempo desde o último ponto de recuperação (<em>Actual Data Loss</em> é a perda real). À direita, o <strong>RTO</strong> (<em>Recovery Time Objective</em>) é o tempo aceitável para restabelecer o serviço (<em>Actual Recovery Period</em> é a recuperação real). Juntos formam as metas de recuperação (<em>Overall Recovery Goals</em>)."
+	autor="Autoria indicada na página do arquivo"
+	licenca="CC BY 4.0"
+	fonteUrl="https://commons.wikimedia.org/wiki/File:RPO_RTO_example_converted.png"
+	licencaUrl="https://creativecommons.org/licenses/by/4.0/deed.pt_BR"
+/>
+
 
 ## 3. Planejamento de capacidade
 

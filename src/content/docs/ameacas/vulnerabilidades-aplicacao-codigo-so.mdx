@@ -4,6 +4,7 @@ description: "Condição de corrida (TOC/TOU) e atualização maliciosa; segredo
 ---
 
 import Caixa from '../../../components/Caixa.astro';
+import Figura from '../../../components/Figura.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
@@ -115,6 +116,19 @@ Por que é tão perigoso:
 Dias zero são **caros** de desenvolver, então costumam ser reservados a **alvos de alto valor**. Os grandes compradores são [Estados](../atores-de-ameaca/), grupos avançados de ransomware e fornecedores comerciais de espionagem. Casos conhecidos: **Log4Shell** (dezembro de 2021, [CVSS](../../glossario/#cvss) 10, no Apache Log4j) e falhas exploradas em equipamentos de borda.
 
 Como **não dá para corrigir**, a defesa depende de camadas e de comportamento: [defesa em profundidade](../../fundamentos/defesa-em-profundidade/), EDR e NDR, análise comportamental, lista de permissão, [menor privilégio](../../glossario/#menor-privilégio), [segmentação](../../glossario/#segmentação-de-rede) e inteligência de [ameaças](../../glossario/#ameaça).
+
+A [Figura 2](#fig-zero-day) mostra onde o dia zero se encaixa no ciclo de vida de uma vulnerabilidade.
+
+<Figura
+	id="fig-zero-day"
+	arquivo="zero-day-linha-do-tempo.png"
+	alt="Linha do tempo de uma vulnerabilidade, da introdução da falha à aplicação da correção, com o período do ataque de dia zero em destaque"
+	legenda="Linha do tempo de uma vulnerabilidade. <em>t<sub>v</sub></em>: a falha é <strong>introduzida</strong>; <em>t<sub>e</sub></em>: o <em>exploit</em> passa a circular; <em>t<sub>d</sub></em>: o fabricante a descobre; <em>t<sub>0</sub></em>: a falha é <strong>divulgada</strong>; <em>t<sub>s</sub></em>: saem as assinaturas de antivírus; <em>t<sub>p</sub></em>: sai a <strong>correção</strong> (<em>[patch](../../glossario/#patch)</em>); <em>t<sub>a</sub></em>: a correção é <strong>aplicada</strong>. O <strong>ataque de dia zero</strong> acontece entre o <em>exploit</em> e a divulgação; os ataques seguintes (<em>follow-on</em>) vão da divulgação até a correção aplicada; e a <strong>janela de exposição</strong> vai da introdução da falha até a correção aplicada."
+	autor="Libicki et al."
+	licenca="domínio público"
+	fonteUrl="https://commons.wikimedia.org/wiki/File:Vulnerability_timeline.png"
+/>
+
 
 ## 5. Pegadinhas
 

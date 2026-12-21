@@ -4,6 +4,7 @@ description: "O que monitorar (sistemas, aplicações, infraestrutura), baseline
 ---
 
 import Caixa from '../../../components/Caixa.astro';
+import Figura from '../../../components/Figura.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
@@ -56,6 +57,20 @@ Ferramentas comuns: Gerenciador de Tarefas, `top`/`htop`, plataformas **[EDR](..
 **Agregar** é centralizar para **analisar**; **arquivar** é guardar por muito tempo para **conformidade e forense**. Não são sinônimos.
 
 </Caixa>
+
+A [Figura 1](#fig-siem) mostra a arquitetura básica de um SIEM.
+
+<Figura
+	id="fig-siem"
+	arquivo="siem-arquitetura.png"
+	alt="Arquitetura básica de um SIEM: fontes de eventos enviando registros a um coletor central com busca, relatórios e alertas"
+	legenda="Arquitetura básica de um <strong>SIEM</strong>. À esquerda, as fontes de eventos (servidores Windows, Linux/Unix e dispositivos de rede, IDS e IPS) enviam registros por agentes, APIs ou <em>[syslog](../../glossario/#netflow-snmp-e-syslog)</em>. No centro-direita, o SIEM <strong>ingere e indexa</strong> os dados, <strong>normaliza</strong> os eventos e os guarda em uma base central. Sobre ela ficam a busca, a visualização, os relatórios e os <strong>alertas</strong>, usados por analistas, auditoria e resposta a incidentes."
+	autor="Jbuchanan 1"
+	licenca="CC BY-SA 4.0"
+	fonteUrl="https://commons.wikimedia.org/wiki/File:Basic_SIEM_Infrastructure.png"
+	licencaUrl="https://creativecommons.org/licenses/by-sa/4.0/deed.pt_BR"
+/>
+
 
 ## 3. Alertas e ajuste de alertas
 
