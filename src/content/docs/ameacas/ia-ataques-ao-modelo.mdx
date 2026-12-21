@@ -7,7 +7,7 @@ import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
-import Teste from '../../../components/Teste.astro';
+import QuizLink from '../../../components/QuizLink.astro';
 
 <Foco objetivo="2.6" item="Model manipulation, Poisoning, Prompt injection, Jailbreaking, Evasion, Session hijacking, Code execution" concursos="Envenenamento (dados de treino) × evasão (entrada em produção); injeção de prompt × jailbreak; tratar a entrada e a saída do modelo como não confiáveis" />
 
@@ -131,31 +131,9 @@ Defesas: **treinamento adversarial**, validação de entradas, monitoramento de 
 - O *[deepfake](../../glossario/#deepfake)* é um ataque de [engenharia social](../ataques-engenharia-social/) feito com IA.
 - Próxima página: [IA: riscos de uso](../ia-riscos-de-uso/).
 
-## 9. Teste rápido
+## 9. Quiz deste assunto
 
-<Teste pergunta="Qual a diferença entre envenenamento de dados e evasão?">
-
-O **envenenamento** corrompe os **dados de treinamento** (antes). A **evasão** engana o modelo **já pronto** com entradas adversariais (em produção).
-
-</Teste>
-
-<Teste pergunta="O que é uma injeção de prompt indireta?">
-
-Instruções maliciosas **escondidas em conteúdo que o modelo processa** (página, e-mail, documento), que o fazem sobrescrever o comportamento original.
-
-</Teste>
-
-<Teste pergunta="Certo ou errado: o jailbreak e a injeção de prompt são a mesma coisa.">
-
-**Errado.** A injeção de prompt sobrescreve as instruções da **aplicação**. O jailbreak **contorna as salvaguardas do modelo** para obter conteúdo que ele recusaria.
-
-</Teste>
-
-<Teste pergunta="Por que tratar o código gerado por IA como não confiável?">
-
-Porque pode conter **falhas** (como injeção de SQL) ou ser fruto de uma **injeção de prompt**. Exige revisão humana, análise estática e execução isolada.
-
-</Teste>
+<QuizLink objetivo="2.6" />
 
 <Referencias
 	videos={[

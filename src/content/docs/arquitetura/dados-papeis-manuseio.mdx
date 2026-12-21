@@ -7,7 +7,7 @@ import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
-import Teste from '../../../components/Teste.astro';
+import QuizLink from '../../../components/QuizLink.astro';
 
 <Foco objetivo="3.3" item="Data protection roles: Data owner, Data custodian, Data steward, Data operator, Data controller, Data subprocessor; Data handling: Endpoints, Marking and labeling, Geofencing, Data location, Data placement" concursos="O dono é um executivo de negócio; a responsabilidade do controlador não se delega; correspondência com a LGPD (controlador, operador, encarregado); localização × posicionamento; dois tipos de geofencing" />
 
@@ -118,31 +118,9 @@ Uma empresa de pagamentos define que **dados de cartão** (classificação restr
 - A localização liga-se à [soberania de dados](../consideracoes-tecnicas-negocio/) e ao [modelo de nuvem](../modelos-nuvem/).
 - Os papéis aparecem na [conformidade](../dados-ciclo-vida-conformidade/) e na gestão do programa, no domínio 5; o DLP nos endpoints depende da [gestão de endpoints](../../ameacas/vetores-navegador-rede-acesso-endpoint/).
 
-## 5. Teste rápido
+## 5. Quiz deste assunto
 
-<Teste pergunta="Qual a diferença entre dono e custodiante dos dados?">
-
-O **dono** (executivo de negócio) **decide** classificação, acesso e retenção. O **custodiante** (TI) **implementa** os controles técnicos, sem decidir.
-
-</Teste>
-
-<Teste pergunta="Certo ou errado: o controlador pode transferir ao operador a responsabilidade legal pelos dados.">
-
-**Errado.** Pode transferir o **trabalho**, mas **não a responsabilidade**.
-
-</Teste>
-
-<Teste pergunta="O que diferencia localização e posicionamento de dados?">
-
-**Localização** é **onde o dado realmente está** (e as leis que se aplicam). **Posicionamento** é a **decisão** de onde colocar cada tipo de dado.
-
-</Teste>
-
-<Teste pergunta="Quais são os dois tipos de geofencing?">
-
-**Baseado em acesso** (de onde se pode conectar) e **baseado em armazenamento** (onde o dado pode residir).
-
-</Teste>
+<QuizLink objetivo="3.3" />
 
 <Referencias
 	videos={[

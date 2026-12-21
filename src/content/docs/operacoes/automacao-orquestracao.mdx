@@ -7,7 +7,7 @@ import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
-import Teste from '../../../components/Teste.astro';
+import QuizLink from '../../../components/QuizLink.astro';
 import DiagramaOrquestracao from '../../../components/DiagramaOrquestracao.astro';
 
 <Foco objetivo="4.6" item="Use cases of automation and scripting: User provisioning, Resource provisioning, Desired state management, Anomaly detection, Ticket management; Considerations: Guardrails, Automation logic, Process engineering, Complexity, Financial, Process risks, Deployment; AI: Capabilities (Agentic, Chatbot, Predictive analysis, AI-augmented baselines); Intended outcomes; SecOps: CI/CD; Workflows: Automation, Integrations" concursos="Automação = uma regra para um evento; orquestração = várias automações e ferramentas num fluxo (SOAR); os seis resultados esperados; as sete considerações, com guardrails em destaque; SAST × DAST × SCA; continuous delivery × deployment." />
@@ -201,37 +201,9 @@ A IA pode **alucinar**, errar a classificação ou ser enganada por entradas adv
 - O provisionamento automático depende dos [modelos de acesso](../iam-modelos-acesso-revisao/); o estado desejado reforça o [hardening](../controles-acesso-hardening-sandbox/).
 - Toda automação tem de respeitar o [gerenciamento de mudanças](../../fundamentos/mudancas-processo/): fluxo novo é mudança.
 
-## 9. Teste rápido
+## 9. Quiz deste assunto
 
-<Teste pergunta="Qual a diferença entre automação e orquestração?">
-
-**Automação** é uma tarefa guiada por regra para um evento; **orquestração** coordena várias automações e ferramentas em um fluxo maior, tipicamente em uma plataforma **SOAR**.
-
-</Teste>
-
-<Teste pergunta="Cite as sete considerações antes de automatizar e diga qual limita o dano de uma regra que falha.">
-
-Barreiras de proteção, lógica da automação, engenharia de processos, complexidade, financeiro, riscos do processo e implantação. As **barreiras de proteção** (*guardrails*) limitam o dano.
-
-</Teste>
-
-<Teste pergunta="Qual ferramenta cria os servidores na nuvem e quais configuram o que há dentro deles?">
-
-**Terraform** (IaC) cria os recursos; **Ansible, Puppet e Chef** impõem a configuração por dentro, e costumam ser usados juntos.
-
-</Teste>
-
-<Teste pergunta="Certo ou errado: na entrega contínua, o código vai à produção sem nenhuma aprovação humana.">
-
-**Errado.** Isso descreve a **implantação** contínua. Na **entrega** contínua, o último passo exige aprovação humana.
-
-</Teste>
-
-<Teste pergunta="O que SAST, DAST e SCA analisam?">
-
-**SAST:** o código-fonte. **DAST:** a aplicação em execução. **SCA:** bibliotecas e dependências de terceiros.
-
-</Teste>
+<QuizLink objetivo="4.6" />
 
 <Referencias
 	videos={[

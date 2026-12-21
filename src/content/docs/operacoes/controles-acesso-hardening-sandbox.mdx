@@ -7,7 +7,7 @@ import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
-import Teste from '../../../components/Teste.astro';
+import QuizLink from '../../../components/QuizLink.astro';
 
 <Foco objetivo="4.1" item="Segmentation; Access controls; Hardening; Sandboxing" concursos="Hardening é reduzir a superfície de ataque; lista de permissão é mais segura que lista de bloqueio; sandbox isola código suspeito. Pergunta típica: qual controle reduz a superfície no cenário descrito." />
 
@@ -98,25 +98,9 @@ Em produção, o SELinux deve estar em modo ***enforcing***. A **Política de Gr
 - O **hardening** é a aplicação prática da [defesa em profundidade](../../fundamentos/defesa-em-profundidade/).
 - Os **controles de engano**, o **monitoramento** e a **proteção de endpoints** continuam nas próximas páginas deste objetivo.
 
-## 6. Teste rápido
+## 6. Quiz deste assunto
 
-<Teste pergunta="Certo ou errado: o vestíbulo de controle de acesso impede tanto o piggybacking quanto o tailgating.">
-
-**Certo.** Como só uma porta abre por vez, ninguém entra junto com o autorizado, com ou sem consentimento dele.
-
-</Teste>
-
-<Teste pergunta="O que o SELinux em modo enforcing acrescenta ao Linux?">
-
-**Controle de acesso obrigatório (MAC)** com rótulos de segurança que nem o *root* consegue contornar.
-
-</Teste>
-
-<Teste pergunta="Por que uma sandbox revela malware ofuscado?">
-
-Porque ela observa o **comportamento durante a execução** (arquivos, registro, processos, rede), e não apenas a assinatura do arquivo.
-
-</Teste>
+<QuizLink objetivo="4.1" />
 
 <Referencias
 	videos={[

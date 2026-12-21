@@ -7,7 +7,7 @@ import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
-import Teste from '../../../components/Teste.astro';
+import QuizLink from '../../../components/QuizLink.astro';
 import DiagramaAtores from '../../../components/DiagramaAtores.astro';
 
 <Foco objetivo="2.2" item="Threat actors: Crime syndicate/organized crime, Terrorist, Unskilled attacker, Hacktivist, Insider, Accidental/unintentional, Competitor, State-sponsored; Attributes of actors: Internal/external, Resources/funding, Level of sophistication/capability" concursos="Identificar o ator pelo cenário; diferenciar interno de externo; saber que o acidental também é um ator de ameaça" />
@@ -167,31 +167,9 @@ Defesas: treinamento de conscientização, prevenção contra perda de dados ([D
 - Os atores usam **vetores** e exploram **[vulnerabilidades](../../glossario/#vulnerabilidade)**, que vêm nas próximas páginas deste domínio.
 - A defesa em camadas e o [Zero Trust](../../fundamentos/zero-trust/) respondem ao agente interno e à credencial roubada.
 
-## 7. Teste rápido
+## 7. Quiz deste assunto
 
-<Teste pergunta="Certo ou errado: um funcionário que, sem querer, deixa um banco de dados aberto na internet não é considerado um ator de ameaça, pois não houve intenção.">
-
-**Errado.** O ator de ameaça é definido pelo **potencial de causar dano**, com ou sem intenção. Esse caso é o ator **acidental**.
-
-</Teste>
-
-<Teste pergunta="Quais são os três atributos usados para diferenciar atores de ameaça?">
-
-**Interno ou externo**, **recursos e financiamento** e **nível de sofisticação e capacidade**.
-
-</Teste>
-
-<Teste pergunta="Um grupo usa falhas de dia zero próprias, permanece anos sem ser detectado e rouba informações diplomáticas. Qual é o ator mais provável?">
-
-Um **Estado** (APT). Esses traços combinam recursos quase ilimitados, alta sofisticação e persistência para espionagem.
-
-</Teste>
-
-<Teste pergunta="Certo ou errado: um hacktivista ataca principalmente para obter lucro financeiro.">
-
-**Errado.** O hacktivista age por uma **causa** política, social ou ideológica. Lucro é a motivação típica do crime organizado.
-
-</Teste>
+<QuizLink objetivo="2.2" />
 
 <Referencias
 	videos={[

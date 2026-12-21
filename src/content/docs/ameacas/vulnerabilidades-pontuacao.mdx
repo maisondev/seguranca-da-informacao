@@ -7,7 +7,7 @@ import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
-import Teste from '../../../components/Teste.astro';
+import QuizLink from '../../../components/QuizLink.astro';
 
 <Foco objetivo="2.1" item="Vulnerabilities: Scoring (Common Vulnerability Scoring System [CVSS]), Prioritization, Vulnerability types, Common Vulnerabilities and Exposures (CVE)" concursos="Faixas do CVSS; diferença entre CVE, NVD e CVSS; priorizar além da nota; saber que CVSS mede gravidade técnica, não risco" />
 
@@ -137,31 +137,9 @@ O tratamento da falha depois de priorizada (correção, mudança de configuraç�
 - Os **tipos de vulnerabilidade** (2.4) e a **varredura e remediação** (4.3) aprofundam o que aqui é visão geral.
 - A priorização usa a mesma lógica de **probabilidade × impacto** da análise de risco.
 
-## 9. Teste rápido
+## 9. Quiz deste assunto
 
-<Teste pergunta="Certo ou errado: o CVSS indica o risco real da vulnerabilidade para a organização.">
-
-**Errado.** O CVSS mede a **gravidade técnica**. O risco depende de exposição, valor do ativo e exploração ativa.
-
-</Teste>
-
-<Teste pergunta="Qual é a diferença entre CVE, NVD e CVSS?">
-
-**CVE** é o identificador (MITRE), **NVD** é a base que enriquece cada CVE (NIST) e **CVSS** é a nota de 0 a 10.
-
-</Teste>
-
-<Teste pergunta="Uma falha com nota 9,8 recebe qual classificação?">
-
-**Crítica**, pois a faixa de 9,0 a 10,0 é crítica.
-
-</Teste>
-
-<Teste pergunta="Uma falha de nota 6,5 está no catálogo KEV da CISA. Qual a conduta?">
-
-Priorizar a correção **imediata**. Estar no KEV indica exploração ativa, e isso pesa mais do que a nota.
-
-</Teste>
+<QuizLink objetivo="2.1" />
 
 <Referencias
 	videos={[

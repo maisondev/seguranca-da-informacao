@@ -7,7 +7,7 @@ import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
-import Teste from '../../../components/Teste.astro';
+import QuizLink from '../../../components/QuizLink.astro';
 
 <Foco objetivo="4.4" item="Tools: Benchmarks, Agents/agentless, SIEM, Antivirus, DLP, Vulnerability scanners, Orchestration, Packet analyzer; Protocols: NetFlow, SNMP, syslog, SCAP; Port mirroring; Dashboards; Network management systems" concursos="SIEM coleta, normaliza, correlaciona e analisa; NetFlow = metadados de fluxo; SNMPv3 é o seguro; níveis de syslog 0 a 7; SCAP automatiza conformidade; espelhamento de porta não interrompe o tráfego." />
 
@@ -121,31 +121,9 @@ Há versões virtuais (VMware, Hyper-V) e em nuvem (AWS VPC Traffic Mirroring, A
 - O SIEM recebe [logs, alertas e ajustes](../monitoramento-atividades/) e alimenta a [resposta a incidentes](../controles-engano-monitoramento/).
 - O NetFlow e o espelhamento de porta sustentam [IDS/IPS](../controles-ids-firewall-filtro/); o SCAP e os *benchmarks* medem o [hardening](../controles-acesso-hardening-sandbox/).
 
-## 7. Teste rápido
+## 7. Quiz deste assunto
 
-<Teste pergunta="Qual protocolo informa quem falou com quem, por quanto tempo e em que volume, sem guardar o conteúdo?">
-
-**NetFlow** (ou IPFIX).
-
-</Teste>
-
-<Teste pergunta="Qual a vantagem do espelhamento de porta sobre colocar o IDS em linha?">
-
-É **não disruptivo**: o monitor recebe uma **cópia**; se ele falhar, o tráfego de produção continua.
-
-</Teste>
-
-<Teste pergunta="Qual a diferença entre CIS Benchmarks e DISA STIGs?">
-
-Os **CIS** são diretrizes de consenso, neutras quanto a fornecedor e amplamente usadas; os **STIGs** são guias militares dos EUA, **mais rígidos e prescritivos**. Ambos têm formato SCAP.
-
-</Teste>
-
-<Teste pergunta="Certo ou errado: uma mensagem de syslog com severidade 0 é a mais grave.">
-
-**Certo.** O nível 0 é *Emergency* (sistema inutilizável); o 7 é *Debug*.
-
-</Teste>
+<QuizLink objetivo="4.4" />
 
 <Referencias
 	videos={[

@@ -7,7 +7,7 @@ import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
-import Teste from '../../../components/Teste.astro';
+import QuizLink from '../../../components/QuizLink.astro';
 
 <Foco objetivo="2.5" item="Application attacks: Injection, Buffer overflow, Replay, Privilege escalation, Forgery, Directory traversal; Credential attacks: Password spraying, Brute force, User enumeration, Replay, Multifactor authentication (MFA) bypass" concursos="Injeção = entrada tratada como instrução (valide e parametrize); spraying × força bruta; replay × MFA; escalada vertical × horizontal" />
 
@@ -123,31 +123,9 @@ Um atacante tem a lista de funcionários e tenta a senha "Verao2026!" em cada co
 - A autenticação ([AAA](../../fundamentos/aaa/)), o MFA e a gestão de senhas são aprofundados no objetivo 4.5.
 - Voltar a [engenharia social](../ataques-engenharia-social/), que muitas vezes fornece as credenciais.
 
-## 5. Teste rápido
+## 5. Quiz deste assunto
 
-<Teste pergunta="Qual a diferença entre força bruta e password spraying?">
-
-A **força bruta** testa **muitas senhas contra uma conta**. O **spraying** testa **uma senha comum contra muitas contas**, o que evita o bloqueio por tentativas.
-
-</Teste>
-
-<Teste pergunta="Qual é a principal defesa contra a injeção de SQL?">
-
-**Validar e sanear a entrada** e usar **consultas parametrizadas**, com o menor privilégio no banco de dados.
-
-</Teste>
-
-<Teste pergunta="Certo ou errado: ativar o MFA torna uma conta imune a qualquer ataque de credenciais.">
-
-**Errado.** O MFA pode ser contornado por **fadiga de notificações**, **proxy on-path**, **roubo de sessão** e **troca de SIM**. O mais forte é o MFA **resistente a phishing**.
-
-</Teste>
-
-<Teste pergunta="Por que as mensagens de erro de login devem ser genéricas?">
-
-Para **impedir a enumeração de usuários**: se a resposta varia entre "usuário inexistente" e "senha incorreta", o atacante descobre quais contas existem.
-
-</Teste>
+<QuizLink objetivo="2.5" />
 
 <Referencias
 	videos={[

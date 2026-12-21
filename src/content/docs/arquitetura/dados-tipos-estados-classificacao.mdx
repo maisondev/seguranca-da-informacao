@@ -7,7 +7,7 @@ import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
-import Teste from '../../../components/Teste.astro';
+import QuizLink from '../../../components/QuizLink.astro';
 import DiagramaEstadosDados from '../../../components/DiagramaEstadosDados.astro';
 
 <Foco objetivo="3.3" item="Data types: Structured, Unstructured; Data states: Data at rest, Data in use, Data in transit; Data classifications: Sensitive, Secret, Critical, Confidential, Public, Top secret, Restricted" concursos="Estruturado × não estruturado; estado do dado × controle; o dono do dado define a classificação; confidencial tem dois sentidos; classificação da LAI (reservado, secreto, ultrassecreto)" />
@@ -121,31 +121,9 @@ Uma operadora de planos de saúde tem **prontuários** (estruturados, em um banc
 - A classificação decide a [arquitetura](../consideracoes-tecnicas-negocio/) e as [zonas](../infraestrutura-zonas/).
 - Os [métodos de proteção](../dados-metodos-protecao/), os [papéis e manuseio](../dados-papeis-manuseio/) e o [ciclo de vida](../dados-ciclo-vida-conformidade/) completam o objetivo 3.3.
 
-## 6. Teste rápido
+## 6. Quiz deste assunto
 
-<Teste pergunta="Por que dados não estruturados são mais difíceis de proteger?">
-
-Porque não têm esquema: as ferramentas precisam **ler o conteúdo** para descobrir o que é sensível. Por isso o **DLP** e classificadores são importantes.
-
-</Teste>
-
-<Teste pergunta="Qual é o estado dos dados mais difícil de proteger e por quê?">
-
-**Em uso**, porque o dado precisa estar **legível** para ser processado. Respostas: **ambientes de execução confiáveis**, **computação confidencial** e **criptografia homomórfica**.
-
-</Teste>
-
-<Teste pergunta="Certo ou errado: o departamento de TI define a classificação dos dados da empresa.">
-
-**Errado.** Quem classifica é o **dono do dado** (executivo de negócio). A TI, como custodiante, aplica a proteção.
-
-</Teste>
-
-<Teste pergunta="Quais são as três classificações de informação sigilosa da LAI e seus prazos?">
-
-**Reservada** (5 anos), **secreta** (15 anos) e **ultrassecreta** (25 anos).
-
-</Teste>
+<QuizLink objetivo="3.3" />
 
 <Referencias
 	videos={[

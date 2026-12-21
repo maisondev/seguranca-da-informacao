@@ -7,7 +7,7 @@ import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
-import Teste from '../../../components/Teste.astro';
+import QuizLink from '../../../components/QuizLink.astro';
 
 <Foco objetivo="3.3" item="Methods used to secure data: Masking, Hashing, Filtering, Tokenization, Encryption, Data transpose, Deidentification, Obfuscation" concursos="Mascaramento (unidirecional, exibição) × tokenização (reversível pelo cofre, processamento); criptografia (reversível, sigilo) × hash (unidirecional, integridade); dado pseudonimizado continua pessoal" />
 
@@ -115,31 +115,9 @@ Um hospital quer entregar dados a pesquisadores. Aplica **filtragem** (remove no
 - Reduzem o escopo da [conformidade](../dados-ciclo-vida-conformidade/) (PCI DSS) e apoiam a privacidade.
 - O hash de senhas e a salga estão em [hash, salting e ofuscação](../../fundamentos/cripto-hash-salting-ofuscacao/); a [IA e a privacidade](../../ameacas/ia-riscos-de-uso/) também dependem desses métodos.
 
-## 6. Teste rápido
+## 6. Quiz deste assunto
 
-<Teste pergunta="Qual a diferença entre mascaramento e tokenização?">
-
-O **mascaramento** substitui parte do valor e é **unidirecional** (exibição). A **tokenização** troca o valor inteiro por um token **reversível pelo cofre** (processamento).
-
-</Teste>
-
-<Teste pergunta="Por que se usa hash para armazenar senhas e não criptografia?">
-
-Porque o hash é **unidirecional**: ninguém precisa recuperar a senha original, só **comparar** o hash do que foi digitado. Com a criptografia, quem tivesse a chave leria todas as senhas.
-
-</Teste>
-
-<Teste pergunta="Certo ou errado: dados pseudonimizados estão fora do escopo da LGPD.">
-
-**Errado.** Dado pseudonimizado ainda pode ser ligado a uma pessoa e continua sendo dado pessoal. Só o dado **anonimizado** de fato sai do escopo.
-
-</Teste>
-
-<Teste pergunta="O que é generalização e a qual método pertence?">
-
-Trocar um valor específico por outro **menos específico** (data de nascimento por ano). É técnica de **desidentificação**.
-
-</Teste>
+<QuizLink objetivo="3.3" />
 
 <Referencias
 	videos={[

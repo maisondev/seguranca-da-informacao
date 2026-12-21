@@ -7,7 +7,7 @@ import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
-import Teste from '../../../components/Teste.astro';
+import QuizLink from '../../../components/QuizLink.astro';
 
 <Foco objetivo="1.2" item="Technical implications: Allow lists/deny lists, Restricted activities, Downtime, Service restart, Application restart, Legacy applications, Dependencies" concursos="Allow list × deny list; efeitos de uma mudança (indisponibilidade, reinício, legado, dependências) em cenários" />
 
@@ -170,43 +170,9 @@ Em cenários, a pergunta costuma ser **o que a mudança afeta** ou **por que ela
 
 </Caixa>
 
-## 8. Teste rápido
+## 8. Quiz deste assunto
 
-<Teste pergunta="Certo ou errado: uma lista de negação é mais restritiva que uma lista de permissão.">
-
-**Errado.** A lista de **permissão** é mais restritiva, pois bloqueia tudo o que não está na lista.
-
-</Teste>
-
-<Teste pergunta="Por que um sistema legado torna uma mudança mais arriscada?">
-
-Porque, em geral, não tem suporte do fabricante, nem sempre há correções disponíveis e é difícil prever o que vai quebrar.
-
-</Teste>
-
-<Teste pergunta="Uma atualização de um serviço só passa a valer depois de reiniciá-lo. Qual implicação técnica isso gera?">
-
-**Reinício de serviço**, que pode causar **indisponibilidade** e deve ser prevista na janela de manutenção.
-
-</Teste>
-
-<Teste pergunta="Qual a diferença entre atividade restrita e congelamento de mudanças?">
-
-A **atividade restrita** é uma operação sensível que exige aprovação e cuidado extras (por exemplo, tirar o controlador de domínio do ar). O **congelamento** é um período em que mudanças não urgentes ficam suspensas. Um trata de **o que** exige cuidado; o outro, de **quando** mudar.
-
-</Teste>
-
-<Teste pergunta="Por que o reinício de uma aplicação é mais delicado que o de um serviço?">
-
-Porque envolve **todos os componentes** da aplicação, que precisam subir na **ordem certa**, com verificação de saúde. Fora de ordem, surgem conexões recusadas, dados inconsistentes ou filas travadas.
-
-</Teste>
-
-<Teste pergunta="O que são dependências em uma mudança?">
-
-Sistemas ou serviços de que outro precisa para funcionar. Por isso, a **ordem** das mudanças precisa ser planejada.
-
-</Teste>
+<QuizLink objetivo="1.2" />
 
 <Referencias
 	videos={[

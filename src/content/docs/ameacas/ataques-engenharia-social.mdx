@@ -7,7 +7,7 @@ import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
-import Teste from '../../../components/Teste.astro';
+import QuizLink from '../../../components/QuizLink.astro';
 
 <Foco objetivo="2.5" item="Social engineering attacks: Smishing, Vishing, Phishing, Whaling, Spear phishing, Quishing, Impersonation, Deepfake" concursos="Ligar o canal ao termo (SMS, voz, QR code); phishing × spear × whaling; falsa identidade × pretexto; a defesa é conscientização e verificação" />
 
@@ -128,31 +128,9 @@ A consequência prática: **ver ou ouvir alguém deixou de ser prova de identida
 - Os [ataques físicos](../ataques-fisicos-e-rede/) (como *[tailgating](../../glossario/#tailgating)* e *shoulder surfing*) são a face presencial da engenharia social.
 - A engenharia social entrega as credenciais usadas em [ataques a credenciais](../ataques-aplicacao-credenciais/).
 
-## 7. Teste rápido
+## 7. Quiz deste assunto
 
-<Teste pergunta="Qual a diferença entre phishing, spear phishing e whaling?">
-
-O **phishing** é amplo e genérico. O **spear phishing** é personalizado para uma pessoa ou organização. O **whaling** é um spear phishing dirigido a **executivos**.
-
-</Teste>
-
-<Teste pergunta="Certo ou errado: o identificador de chamada exibido no celular comprova quem está ligando.">
-
-**Errado.** Ele pode ser **falsificado** com facilidade. A verificação correta é ligar de volta para um número conhecido.
-
-</Teste>
-
-<Teste pergunta="Por que o quishing contorna o gateway de e-mail?">
-
-Porque o link malicioso está **dentro de uma imagem** (o QR code), que o gateway não consegue ler, e o escaneamento ocorre em um celular fora dos controles corporativos.
-
-</Teste>
-
-<Teste pergunta="Qual a melhor defesa geral contra a engenharia social?">
-
-**Conscientização e verificação** por canal confiável. Por atingir pessoas, nenhum patch ou dispositivo a elimina sozinho.
-
-</Teste>
+<QuizLink objetivo="2.5" />
 
 <Referencias
 	videos={[

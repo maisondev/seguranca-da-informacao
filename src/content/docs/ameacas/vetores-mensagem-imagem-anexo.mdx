@@ -7,7 +7,7 @@ import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
-import Teste from '../../../components/Teste.astro';
+import QuizLink from '../../../components/QuizLink.astro';
 import DiagramaVetores from '../../../components/DiagramaVetores.astro';
 
 <Foco objetivo="2.3" item="Message-based: Email, SMS, RCS, Instant messaging, Collaboration tools; Image-based: QR codes, Embedded content, CAPTCHA; Attachment-based: Embedded macros, RTF documents, PDFs" concursos="Classificar o cenário na categoria de vetor; reconhecer smishing e quishing; saber que macros exigem 'Habilitar conteúdo'" />
@@ -127,31 +127,9 @@ Leia o cenário e **classifique o vetor primeiro**. Link por SMS: **mensagem** (
 - A carga costuma explorar uma [vulnerabilidade](../vulnerabilidades-pontuacao/) do leitor de documentos ou do sistema.
 - Próxima página: [vetores de navegador, rede, acesso remoto e endpoint](../vetores-navegador-rede-acesso-endpoint/).
 
-## 7. Teste rápido
+## 7. Quiz deste assunto
 
-<Teste pergunta="Certo ou errado: um QR code em um cartaz impresso passa pelo gateway de e-mail e pode ser bloqueado por ele.">
-
-**Errado.** O QR code é uma imagem fora do e-mail, então o gateway não o inspeciona. O golpe se chama *quishing*, e o controle é treinamento e proteção do dispositivo móvel.
-
-</Teste>
-
-<Teste pergunta="Qual é o principal controle contra macros maliciosas em documentos vindos da internet?">
-
-**Bloquear a execução de macros** de arquivos da internet por política de grupo, além de treinar o usuário a não clicar em "Habilitar conteúdo".
-
-</Teste>
-
-<Teste pergunta="Por que os mensageiros e as ferramentas de colaboração são um vetor à parte do e-mail?">
-
-Porque **contornam** as defesas do e-mail corporativo, e o usuário tende a **confiar mais** na plataforma, clicando em links com menos desconfiança.
-
-</Teste>
-
-<Teste pergunta="Certo ou errado: SPF, DKIM e DMARC protegem contra phishing enviado por SMS.">
-
-**Errado.** Eles autenticam o **remetente de e-mail**. Para SMS e RCS, os controles são treinamento e filtros da operadora.
-
-</Teste>
+<QuizLink objetivo="2.3" />
 
 <Referencias
 	videos={[

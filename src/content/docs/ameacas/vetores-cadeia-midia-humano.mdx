@@ -7,7 +7,7 @@ import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
-import Teste from '../../../components/Teste.astro';
+import QuizLink from '../../../components/QuizLink.astro';
 
 <Foco objetivo="2.3" item="Supply chain-based: Third-party providers, Managed service providers (MSP), Logistic providers, SaaS providers; External media-based: Malicious USB; Human-based: Impersonation, Contractor, Visitor, Biometric, Watering hole" concursos="Fornecedor ou atualização comprometida = cadeia de suprimentos; BadUSB × juice jacking; watering hole × phishing" />
 
@@ -101,31 +101,9 @@ Alguém liga para o suporte dizendo ser um gerente em viagem, com dados que enco
 - O ataque à cadeia de suprimentos é o exemplo de [ator Estado/APT](../atores-de-ameaca/) mais sofisticado.
 - Página anterior: [navegador, rede, acesso remoto e endpoint](../vetores-navegador-rede-acesso-endpoint/). Próxima: [IoT, OT, físico e sinal](../vetores-iot-ot-fisico-sinal/).
 
-## 6. Teste rápido
+## 6. Quiz deste assunto
 
-<Teste pergunta="Certo ou errado: em um ataque à cadeia de suprimentos, o atacante invade diretamente o alvo final.">
-
-**Errado.** Ele compromete um **terceiro de confiança** (fornecedor, MSP, SaaS) e usa essa relação para chegar ao alvo.
-
-</Teste>
-
-<Teste pergunta="Qual a diferença entre BadUSB e juice jacking?">
-
-O **BadUSB** é um dispositivo que se apresenta como **teclado** e digita comandos. O ***juice jacking*** altera uma **porta de carregamento público** para entregar malware ou extrair dados. O controle do segundo é o bloqueador de dados USB.
-
-</Teste>
-
-<Teste pergunta="Como a ligação de retorno ajuda contra a falsa identidade no suporte?">
-
-Ao **ligar de volta para o número cadastrado**, o suporte confirma que fala com a pessoa real, em vez de confiar em quem ligou.
-
-</Teste>
-
-<Teste pergunta="Certo ou errado: em um watering hole, o atacante envia e-mails diretamente às vítimas.">
-
-**Errado.** Ele compromete um **site que o grupo já visita** e espera as vítimas chegarem. O envio direto de mensagens é phishing.
-
-</Teste>
+<QuizLink objetivo="2.3" />
 
 <Referencias
 	videos={[

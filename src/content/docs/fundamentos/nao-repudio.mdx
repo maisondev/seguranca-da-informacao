@@ -7,7 +7,7 @@ import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
-import Teste from '../../../components/Teste.astro';
+import QuizLink from '../../../components/QuizLink.astro';
 
 <Foco objetivo="1.1" item="Non-repudiation" concursos="Irretratabilidade e assinatura digital; ICP-Brasil" />
 
@@ -77,25 +77,9 @@ A associação **assinatura digital = integridade + autenticidade + não repúdi
 
 </Caixa>
 
-## 6. Teste rápido
+## 6. Quiz deste assunto
 
-<Teste pergunta="Certo ou errado: o hash de um documento é suficiente para garantir o não repúdio.">
-
-**Errado.** O hash só garante integridade. O não repúdio exige a assinatura digital com chave privada do autor.
-
-</Teste>
-
-<Teste pergunta="Duas pessoas compartilham a mesma conta e senha. Qual garantia fica comprometida?">
-
-O **não repúdio** (e a contabilização), pois não é possível provar qual pessoa realizou cada ação.
-
-</Teste>
-
-<Teste pergunta="Qual é o sinônimo, usado em provas brasileiras, de non-repudiation?">
-
-**Irretratabilidade.**
-
-</Teste>
+<QuizLink objetivo="1.1" />
 
 <Referencias
 	videos={[

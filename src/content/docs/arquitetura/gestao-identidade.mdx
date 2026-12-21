@@ -7,7 +7,7 @@ import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
-import Teste from '../../../components/Teste.astro';
+import QuizLink from '../../../components/QuizLink.astro';
 
 <Foco objetivo="3.2" item="Identity management: Group Managed Service Accounts (gMSAs), Least privilege access accounts, Privilege creep" concursos="gMSA = senha gerada e girada pelo AD que ninguém conhece; menor privilégio com RBAC, JIT e PAM; privilege creep se combate com revisão periódica de acessos" />
 
@@ -90,25 +90,9 @@ Marta entrou no financeiro, passou a RH, depois à auditoria. Em cada mudança g
 - Alimenta o [Zero Trust](../zero-trust-arquitetura/) e o [acesso remoto seguro](../comunicacao-acesso-seguro/).
 - A escalada de privilégio em [ataques a aplicações e credenciais](../../ameacas/ataques-aplicacao-credenciais/) é o que essa gestão limita; o IAM completo é o objetivo 4.5.
 
-## 6. Teste rápido
+## 6. Quiz deste assunto
 
-<Teste pergunta="O que torna a gMSA diferente de uma conta de serviço comum?">
-
-A **senha é gerada e trocada automaticamente pelo Active Directory**, e **nenhum humano a conhece**. Pode ser usada por **um grupo de servidores**.
-
-</Teste>
-
-<Teste pergunta="Como o privilege creep acontece e como combatê-lo?">
-
-Por **mudança de função sem remoção** das permissões antigas. Combate-se com **revisões periódicas de acesso**, **RBAC** e **governança de identidades**.
-
-</Teste>
-
-<Teste pergunta="Certo ou errado: o princípio do menor privilégio vale apenas para usuários humanos.">
-
-**Errado.** Vale para **qualquer identidade**: pessoas, serviços, scripts, contêineres e APIs.
-
-</Teste>
+<QuizLink objetivo="3.2" />
 
 <Referencias
 	videos={[

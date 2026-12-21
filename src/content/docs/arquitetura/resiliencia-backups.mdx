@@ -7,7 +7,7 @@ import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
-import Teste from '../../../components/Teste.astro';
+import QuizLink from '../../../components/QuizLink.astro';
 
 <Foco objetivo="3.4" item="Backups: Retention, Immutability, Scope, Restoration testing" concursos="Completo × incremental × diferencial (o que se precisa para restaurar); regra 3-2-1 e 3-2-1-1-0; imutabilidade contra ransomware; backup sem teste é só esperança" />
 
@@ -91,31 +91,9 @@ Guardar documentos importantes: **o original** em casa, **uma cópia** em outro 
 - O **[RPO](../../glossario/#rto-e-rpo)** dita a frequência do backup, e o **RTO**, a velocidade da restauração; veja as [métricas](../resiliencia-metricas/).
 - A restauração é validada nos [testes de resiliência](../resiliencia-testes-dr-bc/); o ransomware está em [ataques de malware](../../ameacas/ataques-malware/).
 
-## 8. Teste rápido
+## 8. Quiz deste assunto
 
-<Teste pergunta="O que é preciso para restaurar com backup incremental e com diferencial?">
-
-**Incremental:** o último completo **+ todos os incrementais**, em ordem. **Diferencial:** o último completo **+ apenas o último diferencial**.
-
-</Teste>
-
-<Teste pergunta="O que significa a regra 3-2-1-1-0?">
-
-**3** cópias, **2** tipos de mídia, **1** fora do local, **1** imutável e **0** erros nos testes de restauração.
-
-</Teste>
-
-<Teste pergunta="Por que a imutabilidade é importante?">
-
-Porque o ransomware ataca os backups: uma cópia que **ninguém consegue alterar ou apagar**, nem um administrador, sobrevive ao ataque.
-
-</Teste>
-
-<Teste pergunta="Certo ou errado: um backup concluído com sucesso garante que a restauração funcionará.">
-
-**Errado.** Só um **teste de restauração** confirma que os dados estão íntegros e utilizáveis.
-
-</Teste>
+<QuizLink objetivo="3.4" />
 
 <Referencias
 	videos={[

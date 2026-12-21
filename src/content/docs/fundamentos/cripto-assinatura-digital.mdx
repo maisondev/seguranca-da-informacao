@@ -7,7 +7,7 @@ import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
-import Teste from '../../../components/Teste.astro';
+import QuizLink from '../../../components/QuizLink.astro';
 import DiagramaAssinatura from '../../../components/DiagramaAssinatura.astro';
 
 <Foco objetivo="1.3" item="Digital signatures" concursos="Assina com a chave privada, verifica com a pública; integridade, autenticidade e não repúdio; não dá sigilo; ICP-Brasil" />
@@ -125,31 +125,9 @@ Questão pede **integridade + autenticidade + não repúdio**: **assinatura digi
 - Sustenta o [não repúdio](../nao-repudio/) da tríade e da tabela de [AAA](../aaa/).
 - Só é confiável com [certificados e PKI](../cripto-pki-certificados/).
 
-## 8. Teste rápido
+## 8. Quiz deste assunto
 
-<Teste pergunta="Qual chave o remetente usa para assinar um documento?">
-
-A **sua chave privada**. Qualquer pessoa verifica com a chave pública correspondente.
-
-</Teste>
-
-<Teste pergunta="Uma assinatura digital protege o conteúdo contra leitura por terceiros?">
-
-**Não.** Ela garante autoria e integridade. Para sigilo é preciso cifrar o conteúdo.
-
-</Teste>
-
-<Teste pergunta="Por que se assina o hash e não o documento inteiro?">
-
-Porque a [criptografia](../../glossario/#criptografia) assimétrica é lenta e o hash é pequeno, fixo e muda se o documento mudar.
-
-</Teste>
-
-<Teste pergunta="Certo ou errado: uma assinatura digital garante a integridade e a autoria de um documento, mas não impede que terceiros leiam o seu conteúdo.">
-
-**Certo.** A assinatura prova quem assinou e que nada mudou, mas o conteúdo continua legível. Para sigilo é preciso cifrar o documento.
-
-</Teste>
+<QuizLink objetivo="1.3" />
 
 <Referencias
 	videos={[

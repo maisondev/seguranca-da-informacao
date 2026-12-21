@@ -7,7 +7,7 @@ import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
-import Teste from '../../../components/Teste.astro';
+import QuizLink from '../../../components/QuizLink.astro';
 import DiagramaZonas from '../../../components/DiagramaZonas.astro';
 
 <Foco objetivo="3.2" item="Infrastructure considerations: Device placement, Security zones, Attack surface, Diversity; Failure modes" concursos="Quatro decisões de projeto (posição, zonas, superfície, diversidade); DMZ; fail-closed (seguro) × fail-open (seguro para pessoas e disponibilidade); firewall de perímetro falha fechado" />
@@ -128,31 +128,9 @@ Uma empresa coloca o **WAF** na frente do portal público (posicionamento), sepa
 - A superfície de ataque é o que os [vetores de ameaça](../../ameacas/vetores-navegador-rede-acesso-endpoint/) exploram; o *fail-open* aparece nas [vulnerabilidades de sistemas](../../ameacas/vulnerabilidades-sistemas-configuracao/).
 - A [gestão fora de banda](../comunicacao-acesso-seguro/) é um exemplo de zona de gerenciamento.
 
-## 8. Teste rápido
+## 8. Quiz deste assunto
 
-<Teste pergunta="Quais são as quatro considerações de infraestrutura do objetivo 3.2?">
-
-**Posicionamento de dispositivos**, **zonas de segurança**, **superfície de ataque** e **diversidade**.
-
-</Teste>
-
-<Teste pergunta="Por que um firewall de perímetro costuma ser configurado como fail-closed?">
-
-Porque, se falhar, deve **bloquear tudo** em vez de abrir o caminho ao atacante: um portão que abre quando quebra não protege.
-
-</Teste>
-
-<Teste pergunta="Certo ou errado: portas de saída de um prédio devem ser fail-secure para proteger o patrimônio.">
-
-**Errado.** Saídas de pessoas devem ser **fail-safe** (destravar), para a evacuação. Apenas áreas como salas de servidores e cofres são exceções (*fail-secure*).
-
-</Teste>
-
-<Teste pergunta="Qual o benefício e o custo da diversidade de fornecedores?">
-
-**Benefício:** uma falha em um produto não compromete tudo. **Custo:** mais treinamento e complexidade operacional.
-
-</Teste>
+<QuizLink objetivo="3.2" />
 
 <Referencias
 	videos={[

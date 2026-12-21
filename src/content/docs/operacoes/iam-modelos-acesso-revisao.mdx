@@ -7,7 +7,7 @@ import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
-import Teste from '../../../components/Teste.astro';
+import QuizLink from '../../../components/QuizLink.astro';
 
 <Foco objetivo="4.5" item="Access control models: Rule-based, Role-based, Time-based, Mandatory, Discretionary, Just-in-time; Access management: Authentication, Policies (Logical/technical, Administrative/business), Access review" concursos="Palavra-chave → modelo: clearance e rótulos = MAC; papéis por função = RBAC; dono decide = DAC; regras condicionais = por regras; elevação temporária = JIT. Revisão de acesso pega privilege creep, contas órfãs e violações de segregação de funções." />
 
@@ -73,31 +73,9 @@ Fluxo típico: a plataforma de governança **lista quem acessa o quê**, gestore
 - O [menor privilégio](../../fundamentos/menor-privilegio/) é o princípio; os modelos acima são os mecanismos; a revisão confirma que continua sendo respeitado.
 - O SELinux (MAC) aparece também no [hardening](../controles-acesso-hardening-sandbox/).
 
-## 5. Teste rápido
+## 5. Quiz deste assunto
 
-<Teste pergunta="Um sistema militar rotula documentos como secreto e usuários com níveis de credencial, e ninguém pode alterar a regra. Qual o modelo?">
-
-**MAC** (controle de acesso obrigatório).
-
-</Teste>
-
-<Teste pergunta="Qual modelo é a melhor resposta para elevar privilégios de administrador por poucas horas, com aprovação?">
-
-***Just-in-time* (JIT)**.
-
-</Teste>
-
-<Teste pergunta="Um usuário pertence aos grupos aprovador e auditor financeiro. O que a revisão de acesso aponta?">
-
-Uma **violação de política** (conflito de **segregação de funções**).
-
-</Teste>
-
-<Teste pergunta="Certo ou errado: no DAC, a política é imposta centralmente e o dono do arquivo não pode alterá-la.">
-
-**Errado.** Isso descreve o **MAC**. No DAC o **dono** decide quem acessa.
-
-</Teste>
+<QuizLink objetivo="4.5" />
 
 <Referencias
 	videos={[

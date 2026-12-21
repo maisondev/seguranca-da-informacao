@@ -6,7 +6,7 @@ description: "Formato do exame, estratégia de prova, como ler as questões e co
 import Caixa from '../../components/Caixa.astro';
 import Foco from '../../components/Foco.astro';
 import Referencias from '../../components/Referencias.astro';
-import Teste from '../../components/Teste.astro';
+import QuizLink from '../../components/QuizLink.astro';
 
 <Foco item="Estratégia de estudo e de prova" concursos="Ler a pergunta com atenção; escolher a melhor resposta; identificar o distrator; Certo/Errado exige atenção a palavras absolutas" />
 
@@ -116,25 +116,9 @@ Uma regra de bolso do guia: obter de forma consistente **85% ou mais** em simula
 
 </Caixa>
 
-## 7. Teste rápido
+## 7. Quiz deste assunto
 
-<Teste pergunta="Certo ou errado: na Security+, para escolher a resposta você deve se basear principalmente na sua experiência de trabalho.">
-
-**Errado.** A prova usa o vocabulário e os conceitos do material de estudo. Quando a prática do seu trabalho diverge, vale o padrão da certificação.
-
-</Teste>
-
-<Teste pergunta="O que fazer com uma questão prática que está consumindo muito tempo?">
-
-**Marcá-la, pulá-la e voltar depois** de resolver as de múltipla escolha, para que uma única simulação não gaste o tempo da prova.
-
-</Teste>
-
-<Teste pergunta="Qual conceito costuma ser o gatilho para 'integridade'?">
-
-O **hash**. Confidencialidade aponta para criptografia, e disponibilidade aponta para redundância e resiliência.
-
-</Teste>
+<QuizLink />
 
 <Referencias
 	links={[

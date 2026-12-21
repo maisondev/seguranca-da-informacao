@@ -7,7 +7,7 @@ import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
-import Teste from '../../../components/Teste.astro';
+import QuizLink from '../../../components/QuizLink.astro';
 import DiagramaCicloIncidente from '../../../components/DiagramaCicloIncidente.astro';
 import DiagramaTabletopSimulacao from '../../../components/DiagramaTabletopSimulacao.astro';
 
@@ -157,37 +157,9 @@ Os caçadores usam os dados que já existem (SIEM, telemetria de EDR, fluxo de r
 | Políticas e planos de resposta | Governança, no domínio 5 (ainda sem página) |
 | **Próximas fases** (investigação, contenção, erradicação, notificação, pós-incidente) | [Resposta a incidentes: contenção, recuperação e pós-incidente](../incidentes-contencao-recuperacao-pos/) |
 
-## 6. Teste rápido
+## 6. Quiz deste assunto
 
-<Teste pergunta="Qual a diferença entre um exercício de mesa (tabletop) e uma simulação?">
-
-O *tabletop* é uma **discussão** de um cenário, sem tocar em nenhum sistema; a simulação é **prática**, com ferramentas e comandos usados em ambiente controlado.
-
-</Teste>
-
-<Teste pergunta="Cite os três papéis de uma equipe de resposta a incidentes.">
-
-**Comandante do incidente** (conduz e decide a contenção), **analistas** (trabalho técnico) e **partes interessadas** (decisões de negócio e divulgação).
-
-</Teste>
-
-<Teste pergunta="Um fornecedor avisa que uma atualização sua foi adulterada. De que origem de identificação se trata?">
-
-**Aviso externo.** Detecção vem das ferramentas da própria organização; aviso interno vem de outra área dela.
-
-</Teste>
-
-<Teste pergunta="Depois de identificar o incidente, quais três coisas a equipe precisa saber?">
-
-O **tipo** (categorização), o **tamanho** (escopo) e a **urgência** (gravidade).
-
-</Teste>
-
-<Teste pergunta="Por que a caça a ameaças existe, se já há SIEM e EDR?">
-
-Porque invasores usam ferramentas legítimas e credenciais válidas para **escapar de regras e assinaturas**. A caça parte da hipótese de que já há alguém dentro e procura ativamente, reduzindo o tempo em que ele fica escondido.
-
-</Teste>
+<QuizLink objetivo="4.7" />
 
 <Referencias
 	videos={[

@@ -7,7 +7,7 @@ import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
-import Teste from '../../../components/Teste.astro';
+import QuizLink from '../../../components/QuizLink.astro';
 
 <Foco objetivo="4.5" item="MFA: Hard token, Soft token, Biometrics, One-time password (OTP), Backup code; Authentication; Password concepts: Passkey, Password managers, Passwordless, Password best practices: Length, Complexity, Reuse, Expiration, Age, Compromised credential monitoring, Account auditing, Policy report" concursos="Os cinco fatores; MFA exige categorias diferentes; FIDO2 é o mais resistente a phishing e SMS o mais fraco; NIST: comprimento acima de complexidade, sem expiração periódica arbitrária, lista de bloqueio de senhas." />
 
@@ -85,31 +85,9 @@ A prova antiga dizia "troque a senha a cada 90 dias e exija símbolos". A orient
 - As técnicas de ataque a senhas estão em [ataques a credenciais](../../ameacas/ataques-aplicacao-credenciais/); o armazenamento seguro (*hash*, *[salt](../../glossario/#salt)*) em [hash e salting](../../fundamentos/cripto-hash-salting-ofuscacao/).
 - O MFA entra no [Zero Trust](../../fundamentos/zero-trust/) e na [segurança de endpoints](../controles-endpoint-nac-mdm/).
 
-## 6. Teste rápido
+## 6. Quiz deste assunto
 
-<Teste pergunta="Senha + pergunta de segurança é MFA?">
-
-**Não.** Ambos são fatores de **conhecimento**; MFA exige categorias **diferentes**.
-
-</Teste>
-
-<Teste pergunta="Por que a passkey resiste a phishing?">
-
-Porque a credencial é **atrelada à origem (domínio)** do site legítimo e a [chave privada](../../glossario/#chave-pública-e-chave-privada) **nunca sai do dispositivo**.
-
-</Teste>
-
-<Teste pergunta="Certo ou errado: a NIST recomenda que as senhas expirem a cada 60 dias.">
-
-**Errado.** A NIST recomenda **contra a expiração periódica arbitrária**; troca-se quando há evidência de comprometimento.
-
-</Teste>
-
-<Teste pergunta="Qual a diferença entre idade mínima e idade máxima de senha?">
-
-A **mínima** impede que o usuário troque várias vezes seguidas para voltar à senha antiga; a **máxima** é o tempo limite de uso (ainda aplicado a contas de serviço e privilegiadas).
-
-</Teste>
+<QuizLink objetivo="4.5" />
 
 <Referencias
 	videos={[

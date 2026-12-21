@@ -7,7 +7,7 @@ import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
-import Teste from '../../../components/Teste.astro';
+import QuizLink from '../../../components/QuizLink.astro';
 import Sim from '../../../components/Sim.astro';
 import Nao from '../../../components/Nao.astro';
 
@@ -113,25 +113,9 @@ Quadros que cruzam **categoria** e **tipo** são muito comuns ("o *backup* é um
 
 </Caixa>
 
-## 7. Teste rápido
+## 7. Quiz deste assunto
 
-<Teste pergunta="Um sistema legado não pode receber o patch do fabricante, então a equipe o isola em uma rede restrita. Que tipo de controle é esse isolamento?">
-
-**Compensatório**, pois substitui o controle que não pôde ser aplicado (o patch).
-
-</Teste>
-
-<Teste pergunta="Qual a diferença de função entre um IDS e um IPS?">
-
-O IDS **detecta e alerta** (detectivo). O IPS fica no caminho do tráfego e **bloqueia** (preventivo).
-
-</Teste>
-
-<Teste pergunta="Certo ou errado: uma política de segurança é um controle técnico preventivo.">
-
-**Errado.** É um controle **gerencial** de tipo **diretivo**.
-
-</Teste>
+<QuizLink objetivo="1.1" />
 
 <Referencias
 	videos={[

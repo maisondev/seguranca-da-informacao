@@ -7,7 +7,7 @@ import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
-import Teste from '../../../components/Teste.astro';
+import QuizLink from '../../../components/QuizLink.astro';
 
 <Foco objetivo="4.1" item="Deception and disruption technology: Honeypot, Honeynet, Honeyfile, Honeytoken, Canary account; Monitoring/alerting" concursos="Distinguir honeypot (um sistema-isca) de honeynet (uma rede de iscas); honeyfile (arquivo), honeytoken (dado falso) e conta canário (usuário falso). Alertas de engano têm poucos falsos positivos." />
 
@@ -68,25 +68,9 @@ Muito alerta **não** é bom monitoramento. Alertas em excesso geram **fadiga** 
 - A isca **detecta** o que a [segmentação](../../arquitetura/segmentacao/) e o [hardening](../controles-acesso-hardening-sandbox/) não impediram: é a [defesa em profundidade](../../fundamentos/defesa-em-profundidade/) em ação.
 - O alerta do engano alimenta a **resposta a [incidentes](../../glossario/#incidente)** (objetivo 4.7).
 
-## 5. Teste rápido
+## 5. Quiz deste assunto
 
-<Teste pergunta="Qual a diferença entre honeypot e honeynet?">
-
-*Honeypot* é **um** sistema isca; *honeynet* é uma **rede** de *honeypots*, que permite observar movimento lateral.
-
-</Teste>
-
-<Teste pergunta="Certo ou errado: um alerta vindo de uma conta canário costuma ser falso positivo.">
-
-**Errado.** Ninguém legítimo usa a conta; qualquer uso é **alerta de alta confiança**.
-
-</Teste>
-
-<Teste pergunta="Um arquivo falso numa pasta de rede que dispara alerta ao ser aberto é um…">
-
-***Honeyfile***.
-
-</Teste>
+<QuizLink objetivo="4.1" />
 
 <Referencias
 	videos={[

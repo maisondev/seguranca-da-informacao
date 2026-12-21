@@ -7,7 +7,7 @@ import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
-import Teste from '../../../components/Teste.astro';
+import QuizLink from '../../../components/QuizLink.astro';
 
 <Foco objetivo="4.5" item="Provisioning/deprovisioning user accounts; Permissions assignments and implications; Identity proofing; Account types: User, Privileged (Global, Local), Service, Third-party, Emergency access" concursos="Comprovação de identidade vem antes da conta; privilege creep × conta órfã; atribuir por grupo/papel; global × local; conta de serviço nunca é interativa; conta de emergência (break-glass) com alerta a cada uso." />
 
@@ -86,31 +86,9 @@ Acesso que sobrou depois de mudar de cargo = **privilege creep**. Conta ativa se
 - O que cada conta pode fazer é decidido pelos [modelos de acesso](../iam-modelos-acesso-revisao/); a prova do usuário, por [autenticação e MFA](../iam-autenticacao-mfa-senhas/); a confiança entre domínios, por [federação e SSO](../iam-federacao-sso/).
 - O ciclo fecha o triângulo [AAA](../../fundamentos/aaa/) (autenticação, autorização, auditoria).
 
-## 5. Teste rápido
+## 5. Quiz deste assunto
 
-<Teste pergunta="Qual a diferença entre comprovação de identidade e autenticação?">
-
-A **comprovação** ocorre **antes** da conta existir e confirma que a pessoa é quem diz ser; a **autenticação** ocorre **depois** e confirma que é a mesma pessoa cadastrada.
-
-</Teste>
-
-<Teste pergunta="Um funcionário foi para o financeiro, mas manteve o acesso do antigo setor. Qual o problema?">
-
-***Privilege creep***, prevenido removendo o acesso antigo na movimentação e detectado em revisões de acesso.
-
-</Teste>
-
-<Teste pergunta="Certo ou errado: contas de serviço podem ser usadas por administradores para login interativo em emergências.">
-
-**Errado.** São contas **não humanas** e não devem ser usadas em *login* interativo; para emergências existe a conta de ***break-glass***.
-
-</Teste>
-
-<Teste pergunta="Que controle impede que a senha do administrador local seja a mesma em todas as máquinas?">
-
-O **LAPS**, que randomiza a senha por *endpoint*.
-
-</Teste>
+<QuizLink objetivo="4.5" />
 
 <Referencias
 	videos={[

@@ -7,7 +7,7 @@ import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
-import Teste from '../../../components/Teste.astro';
+import QuizLink from '../../../components/QuizLink.astro';
 
 <Foco objetivo="3.3" item="Data management life cycle: Creation, Management, Distribution, Retention, Disposal; Data compliance: Standards, Health data, Personal information, Financial, Child/minor data, Intellectual property, Legal data" concursos="Cinco fases em ordem; a criação é a mais importante; descarte verificável (apagamento criptográfico, NIST 800-88); cada norma e o que protege; PCI DSS é padrão contratual; LGPD, LAI e Marco Civil no Brasil" />
 
@@ -111,31 +111,9 @@ Uma loja virtual brasileira vende a clientes da União Europeia e aceita cartõe
 - Os [papéis](../dados-papeis-manuseio/) respondem por cada fase; a retenção afeta os [backups](../resiliencia-backups/).
 - A conformidade e a privacidade são aprofundadas no domínio 5 (governança, risco e conformidade); o descarte de dispositivos aparece em operações.
 
-## 5. Teste rápido
+## 5. Quiz deste assunto
 
-<Teste pergunta="Quais são as cinco fases do ciclo de vida dos dados, em ordem?">
-
-**Criação, gestão, distribuição, retenção e descarte.** A criação é a mais importante.
-
-</Teste>
-
-<Teste pergunta="O que é apagamento criptográfico?">
-
-**Destruir as chaves** de criptografia de um dado cifrado, tornando-o ilegível. É um método de descarte.
-
-</Teste>
-
-<Teste pergunta="Certo ou errado: o PCI DSS é uma lei federal que obriga todas as empresas que aceitam cartão.">
-
-**Errado.** É um **padrão contratual** imposto pelas bandeiras de cartão, e não uma lei.
-
-</Teste>
-
-<Teste pergunta="Qual lei protege dados pessoais no Brasil e quem a fiscaliza?">
-
-A **LGPD** (Lei 13.709/2018), fiscalizada pela **ANPD**.
-
-</Teste>
+<QuizLink objetivo="3.3" />
 
 <Referencias
 	videos={[

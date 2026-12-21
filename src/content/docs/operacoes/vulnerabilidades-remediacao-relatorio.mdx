@@ -7,7 +7,7 @@ import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
-import Teste from '../../../components/Teste.astro';
+import QuizLink from '../../../components/QuizLink.astro';
 
 <Foco objetivo="4.3" item="Remediation; Verification; Reporting: Internal, External: Bounty program, Responsible disclosure policies" concursos="Quatro formas de remediar; aceitação de risco exige dono, documento e reavaliação; verificar = rescan, regressão e validação; bug bounty paga por resultado; divulgação responsável dá prazo ao fabricante." />
 
@@ -88,31 +88,9 @@ Exige **escopo claro**, regras (sem [engenharia social](../../glossario/#engenha
 
 </Caixa>
 
-## 5. Teste rápido
+## 5. Quiz deste assunto
 
-<Teste pergunta="O sistema operacional é fim de vida e não recebe mais patches. Qual remediação?">
-
-**Controle compensatório** (isolar em VLAN, WAF, IDS, MFA, monitoramento extra). Se o custo superar o risco e a direção assinar, pode haver **aceitação de risco** formal.
-
-</Teste>
-
-<Teste pergunta="Qual a diferença entre rescan e teste de regressão?">
-
-O *rescan* confirma que a **falha sumiu**; a regressão confirma que **nada mais quebrou**.
-
-</Teste>
-
-<Teste pergunta="Certo ou errado: um programa de bug bounty substitui o teste de invasão e a equipe interna.">
-
-**Errado.** Ele complementa: dá cobertura contínua, mas não substitui varredura, revisão de código, *pentest* nem a equipe interna.
-
-</Teste>
-
-<Teste pergunta="Por que relatórios de vulnerabilidade devem ser cifrados e de acesso restrito?">
-
-Porque são, na prática, um **roteiro de como invadir** a rede.
-
-</Teste>
+<QuizLink objetivo="4.3" />
 
 <Referencias
 	videos={[

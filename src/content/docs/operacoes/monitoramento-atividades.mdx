@@ -7,7 +7,7 @@ import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
-import Teste from '../../../components/Teste.astro';
+import QuizLink from '../../../components/QuizLink.astro';
 
 <Foco objetivo="4.4" item="Monitoring computing resources: Systems, Application, Infrastructure; Activities: Log aggregation, Alerting, Scanning, Archiving, Reporting, Alert tuning; Automated alerts" concursos="Métricas por categoria; diferença entre agregação (centralizar para analisar) e arquivamento (guardar por conformidade e forense); fadiga de alertas se resolve com ajuste, não com mais alertas." />
 
@@ -100,25 +100,9 @@ A **varredura** (de vulnerabilidades e de conformidade) é fonte contínua de da
 - A coleta e a correlação dependem do [SIEM](../monitoramento-ferramentas-protocolos/); a detecção vem de [IDS/IPS e engano](../controles-ids-firewall-filtro/).
 - Os logs sustentam a [investigação](../../glossario/) e a resposta a incidentes (objetivos 4.7 e 4.8).
 
-## 6. Teste rápido
+## 6. Quiz deste assunto
 
-<Teste pergunta="Quais métricas formam o monitoramento de sistemas e de aplicações?">
-
-**Sistemas:** CPU, memória, disco, processos. **Aplicações:** tempo de resposta, erros e transações.
-
-</Teste>
-
-<Teste pergunta="Por que reter logs por apenas 30 dias é arriscado?">
-
-Porque invasões costumam levar **meses** para ser descobertas; sem logs antigos não há como reconstruir o ataque (forense) nem cumprir exigências como as do PCI DSS.
-
-</Teste>
-
-<Teste pergunta="Certo ou errado: para combater a fadiga de alertas, deve-se criar mais regras de alerta.">
-
-**Errado.** Deve-se **ajustar** as regras (limiares, contexto, supressão, priorização) para reduzir falsos positivos.
-
-</Teste>
+<QuizLink objetivo="4.4" />
 
 <Referencias
 	videos={[

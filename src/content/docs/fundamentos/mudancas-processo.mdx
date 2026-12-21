@@ -7,7 +7,7 @@ import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
-import Teste from '../../../components/Teste.astro';
+import QuizLink from '../../../components/QuizLink.astro';
 
 <Foco objetivo="1.2" item="Impact analysis, Test results, Backout planning, Fail forward, Maintenance window, Standard operating procedures (SOPs)" concursos="Plano de retorno × backup; testar antes de produção; janela de manutenção; o que fazer quando a mudança falha" />
 
@@ -192,49 +192,9 @@ Em cenários do tipo "a mudança causou falha em produção, o que fazer?", a re
 
 </Caixa>
 
-## 8. Teste rápido
+## 8. Quiz deste assunto
 
-<Teste pergunta="Certo ou errado: o plano de retorno é o mesmo que o backup dos dados.">
-
-**Errado.** O backup é uma cópia dos dados. O plano de retorno é o **procedimento** para desfazer a mudança.
-
-</Teste>
-
-<Teste pergunta="Por que testar o plano de retorno, e não só a mudança?">
-
-Porque, se algo falhar em produção, é preciso ter certeza de que a volta ao estado anterior **funciona**.
-
-</Teste>
-
-<Teste pergunta="Qual a diferença entre backout e fail forward?">
-
-No **backout**, desfaz-se a mudança e volta-se ao estado anterior. No ***fail forward***, corrige-se o problema e a mudança segue em frente.
-
-</Teste>
-
-<Teste pergunta="Qual teste confirma que a mudança não quebrou o que já funcionava?">
-
-O **teste de regressão**.
-
-</Teste>
-
-<Teste pergunta="Em qual ordem uma mudança costuma avançar pelos ambientes?">
-
-**Desenvolvimento → QA → homologação (*staging*) → produção.** A homologação imita a produção para o ensaio final.
-
-</Teste>
-
-<Teste pergunta="Diferencie rolling, blue-green e canary.">
-
-**Rolling:** atualiza alguns servidores por vez. **Blue-green:** monta um ambiente novo e troca todo o tráfego de uma vez. **Canary:** envia uma pequena parcela dos usuários à versão nova e vai aumentando.
-
-</Teste>
-
-<Teste pergunta="Por que as mudanças são feitas, em regra, em uma janela de manutenção?">
-
-Para **reduzir o impacto** sobre os usuários, permitir a comunicação prévia e dar tempo para testar e, se necessário, reverter.
-
-</Teste>
+<QuizLink objetivo="1.2" />
 
 <Referencias
 	videos={[

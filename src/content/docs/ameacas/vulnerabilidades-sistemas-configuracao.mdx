@@ -7,7 +7,7 @@ import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
-import Teste from '../../../components/Teste.astro';
+import QuizLink from '../../../components/QuizLink.astro';
 
 <Foco objetivo="2.4" item="Unsupported products, Unpatched systems, Obsolete systems, Unmanaged systems, Rogue devices, Shadow IT; Ports and services, Misconfiguration, Public repositories, Public object storage" concursos="Distinguir sem suporte × sem correção × obsoleto × não gerenciado; rogue device × shadow IT; configuração incorreta não é falha de código" />
 
@@ -100,31 +100,9 @@ Um desenvolvedor sobe um projeto ao GitHub com a chave da nuvem no arquivo de co
 - A gestão de ativos, a linha de base e a varredura são aprofundadas no objetivo 4.
 - Próxima página: [aplicações, código, sistema operacional, virtualização e dia zero](../vulnerabilidades-aplicacao-codigo-so/).
 
-## 6. Teste rápido
+## 6. Quiz deste assunto
 
-<Teste pergunta="Certo ou errado: um sistema 'sem suporte' é o mesmo que um sistema 'sem correção'.">
-
-**Errado.** No sem suporte, o fabricante **não emite mais** correções. No sem correção, ela **existe**, mas não foi aplicada.
-
-</Teste>
-
-<Teste pergunta="Funcionários usam um serviço de nuvem pessoal para guardar arquivos de clientes, sem informar a TI. Qual a vulnerabilidade?">
-
-**TI paralela** (*shadow IT*). Um equipamento ligado à rede sem autorização seria *rogue*.
-
-</Teste>
-
-<Teste pergunta="Uma chave de acesso foi publicada por engano em um repositório público e removida em seguida. O que fazer?">
-
-**Rotacionar a chave imediatamente**, pois robôs a coletam em minutos. Remover o arquivo não basta.
-
-</Teste>
-
-<Teste pergunta="Por que uma vulnerabilidade de configuração é considerada 'altamente evitável'?">
-
-Porque nasce de **escolhas de implantação** (padrões, erros humanos), e não do código. Linhas de base, automação e auditorias a previnem.
-
-</Teste>
+<QuizLink objetivo="2.4" />
 
 <Referencias
 	videos={[

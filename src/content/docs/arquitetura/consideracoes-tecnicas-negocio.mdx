@@ -7,7 +7,7 @@ import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
-import Teste from '../../../components/Teste.astro';
+import QuizLink from '../../../components/QuizLink.astro';
 
 <Foco objetivo="3.1" item="Technical considerations: Availability, Resilience, Proprietary vs. open source, Usability, Responsibility, Compute, Power requirements, Ease of recovery; Business considerations: Data sovereignty, Data classification, Cost, Ownership, Environmental requirements, Scalability, Risk" concursos="Ligar a palavra-chave do cenário à consideração (LGPD/GDPR = soberania; verba = custo; pico = escala); não existe arquitetura perfeita, só a adequada ao cenário" />
 
@@ -97,31 +97,9 @@ Uma startup de saúde vai lançar um aplicativo no Brasil com dados de pacientes
 - Recuperação, redundância e custo se encontram na [resiliência](../resiliencia-sites-redundancia/).
 - A análise de risco que fecha a decisão é do domínio 5.
 
-## 5. Teste rápido
+## 5. Quiz deste assunto
 
-<Teste pergunta="Qual a diferença entre disponibilidade e resiliência?">
-
-**Disponibilidade** é o percentual de tempo em que o sistema está no ar. **Resiliência** é a capacidade de **absorver falhas e continuar operando**, ainda que degradado.
-
-</Teste>
-
-<Teste pergunta="Uma empresa precisa manter dados de clientes europeus na União Europeia. Que consideração de negócio é essa?">
-
-**Soberania de dados**: os dados ficam sujeitos às leis do país (ou bloco) onde estão armazenados.
-
-</Teste>
-
-<Teste pergunta="Qual a diferença entre escalar vertical e horizontalmente?">
-
-**Vertical:** aumentar um sistema (mais CPU e memória). **Horizontal:** adicionar mais sistemas atrás de um balanceador de carga.
-
-</Teste>
-
-<Teste pergunta="Certo ou errado: um SLA de 99,99% significa cerca de 52 minutos de indisponibilidade por ano.">
-
-**Certo.** É 0,01% de 525.600 minutos, cerca de 52,6 minutos.
-
-</Teste>
+<QuizLink objetivo="3.1" />
 
 <Referencias
 	videos={[

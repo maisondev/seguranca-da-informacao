@@ -7,7 +7,7 @@ import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
-import Teste from '../../../components/Teste.astro';
+import QuizLink from '../../../components/QuizLink.astro';
 
 <Foco objetivo="4.1" item="Repositories: Secrets scanning; Application security: Input validation, Secure cookies, Static code analysis, Code signing; Email security: DMARC, SPF, DKIM, BIMI; Operating systems security: Group Policy, SELinux" concursos="Cada flag de cookie com o ataque que previne; SAST × DAST; SPF autoriza IPs, DKIM assina, DMARC dá a política, BIMI mostra o logotipo; apagar o commit não remove o segredo vazado." />
 
@@ -86,31 +86,9 @@ O detalhe está em [Controles de acesso, hardening e sandboxing](../controles-ac
 - **Política de Grupo** (Windows/Active Directory): aplica configurações e a linha de base por GPO em toda a rede.
 - **SELinux** (Linux): [controle de acesso](../../glossario/#controle-de-acesso) **obrigatório** com rótulos; use o modo ***enforcing*** em produção.
 
-## 6. Teste rápido
+## 6. Quiz deste assunto
 
-<Teste pergunta="Qual atributo de cookie impede que JavaScript o leia e, assim, reduz o roubo por XSS?">
-
-**HttpOnly**.
-
-</Teste>
-
-<Teste pergunta="Um desenvolvedor publicou uma chave de API no GitHub e apagou o commit em seguida. Isso resolve?">
-
-**Não.** A chave deve ser **revogada e rotacionada**; o histórico do Git e eventuais clones ainda a contêm.
-
-</Teste>
-
-<Teste pergunta="Qual padrão de e-mail define o que o receptor deve fazer quando SPF e DKIM falham?">
-
-O **DMARC** (*none*, *quarantine* ou *reject*).
-
-</Teste>
-
-<Teste pergunta="Certo ou errado: SAST testa a aplicação em execução enviando requisições.">
-
-**Errado.** Isso é **DAST**. O SAST analisa o código-fonte **sem executar**.
-
-</Teste>
+<QuizLink objetivo="4.1" />
 
 <Referencias
 	videos={[

@@ -7,7 +7,7 @@ import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
-import Teste from '../../../components/Teste.astro';
+import QuizLink from '../../../components/QuizLink.astro';
 
 <Foco objetivo="1.2" item="Documentation: Updating diagrams, Updating policies/procedures; Version control" concursos="Documentar como parte da mudança; rastreabilidade e reversão com controle de versão; versão × backup" />
 
@@ -129,43 +129,9 @@ Pense no **Google Docs com histórico de versões**: dá para ver quem editou, q
 
 </Caixa>
 
-## 6. Teste rápido
+## 6. Quiz deste assunto
 
-<Teste pergunta="Certo ou errado: o diagrama de rede só precisa ser atualizado quando houver uma auditoria.">
-
-**Errado.** Deve ser atualizado **a cada mudança** que altere o ambiente.
-
-</Teste>
-
-<Teste pergunta="Qual a diferença entre controle de versão e backup?">
-
-O **controle de versão** registra o histórico das alterações e permite voltar a uma versão anterior. O **backup** é uma cópia dos dados para restaurar após perda ou falha.
-
-</Teste>
-
-<Teste pergunta="Qual a diferença entre política e procedimento?">
-
-A **política** é a regra de alto nível (o que a organização faz e não faz). O **procedimento** é o passo a passo de como executar.
-
-</Teste>
-
-<Teste pergunta="Como uma solicitação de mesclagem (pull/merge request) se relaciona com a gestão de mudanças?">
-
-Ela funciona como uma **aprovação**: a alteração só entra depois de revisada por outras pessoas, e o histórico fica registrado como trilha de auditoria.
-
-</Teste>
-
-<Teste pergunta="O que é deriva (drift) em GitOps?">
-
-É a **diferença** entre o que está no repositório (a fonte da verdade) e o que realmente está em funcionamento, normalmente causada por uma alteração manual não autorizada.
-
-</Teste>
-
-<Teste pergunta="Como o controle de versão ajuda numa investigação de incidente?">
-
-Mostra **o que mudou, quando e quem mudou**, facilitando achar a alteração que causou o problema.
-
-</Teste>
+<QuizLink objetivo="1.2" />
 
 <Referencias
 	videos={[

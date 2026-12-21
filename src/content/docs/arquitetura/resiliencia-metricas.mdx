@@ -7,7 +7,7 @@ import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
-import Teste from '../../../components/Teste.astro';
+import QuizLink from '../../../components/QuizLink.astro';
 import DiagramaRpoRto from '../../../components/DiagramaRpoRto.astro';
 
 <Foco objetivo="3.4" item="Recovery metrics: Recovery time objective (RTO), Recovery point objective (RPO), Mean time to repair (MTTR), Mean time between failures (MTBF)" concursos="RTO = tempo fora do ar tolerável; RPO = dado que se aceita perder; metas × medidas; MTTR deve ser menor que o RTO; disponibilidade = MTBF / (MTBF + MTTR)" />
@@ -96,31 +96,9 @@ O sistema de pedidos de uma loja tem **RTO de 1 hora** e **RPO de 15 minutos**. 
 - Os [testes](../resiliencia-testes-dr-bc/) confirmam se o MTTR real cabe no RTO.
 - Os valores vêm da **[análise de impacto](../../glossario/#análise-de-impacto) no negócio** (domínio 5) e do apetite a [risco](../../glossario/#risco).
 
-## 6. Teste rápido
+## 6. Quiz deste assunto
 
-<Teste pergunta="Qual a diferença entre RTO e RPO?">
-
-O **RTO** é o **tempo máximo fora do ar** tolerável. O **RPO** é a **quantidade máxima de dados** que se aceita perder, medida em tempo.
-
-</Teste>
-
-<Teste pergunta="Com MTBF de 999 horas e MTTR de 1 hora, qual é a disponibilidade?">
-
-999 ÷ (999 + 1) = **99,9%**.
-
-</Teste>
-
-<Teste pergunta="Certo ou errado: MTTR e MTBF são metas definidas pelo negócio.">
-
-**Errado.** São **medições** do desempenho real. As **metas** definidas pelo negócio são o **RTO** e o **RPO**.
-
-</Teste>
-
-<Teste pergunta="Um RPO de 5 minutos é compatível com backup noturno?">
-
-**Não.** Exige **replicação contínua** ou cópias muito frequentes. O backup noturno atende a um RPO de cerca de 24 horas.
-
-</Teste>
+<QuizLink objetivo="3.4" />
 
 <Referencias
 	videos={[

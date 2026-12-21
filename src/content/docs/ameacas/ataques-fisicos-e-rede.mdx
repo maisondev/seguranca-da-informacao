@@ -7,7 +7,7 @@ import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
-import Teste from '../../../components/Teste.astro';
+import QuizLink from '../../../components/QuizLink.astro';
 
 <Foco objetivo="2.5" item="Physical attacks: Tailgating, Shoulder surfing, Skimming, Forced entry; Network attacks: DDoS, Protocol downgrade, Rogue, Sniffing, Spoofing, On-path, DNS attacks, Cache poisoning" concursos="DDoS ataca a disponibilidade; on-path é o novo nome do man-in-the-middle; defesa de spoofing é autenticar a origem; envenenamento de cache DNS" />
 
@@ -145,31 +145,9 @@ Em um aeroporto, o celular de um executivo se conecta à rede "Aeroporto_Free" c
 - O *skimming* e o *tailgating* são os ataques de quem tem [acesso físico](../vetores-iot-ot-fisico-sinal/).
 - Os rastros desses ataques aparecem nos [indicadores de comprometimento](../ataques-indicadores-comprometimento/).
 
-## 9. Teste rápido
+## 9. Quiz deste assunto
 
-<Teste pergunta="Qual a diferença entre tailgating e piggybacking?">
-
-No **tailgating**, o atacante **segue sem ser percebido**. No **piggybacking**, o funcionário **é convencido a deixá-lo entrar**.
-
-</Teste>
-
-<Teste pergunta="Certo ou errado: um ataque on-path é o mesmo que o antigo man-in-the-middle.">
-
-**Certo.** *On-path* é o termo atual para o atacante posicionado entre duas partes.
-
-</Teste>
-
-<Teste pergunta="Como o envenenamento de cache DNS afeta os usuários?">
-
-O resolvedor passa a devolver **respostas falsas**, e todos que o usam são levados ao endereço do atacante. O **DNSSEC** ajuda a evitar isso.
-
-</Teste>
-
-<Teste pergunta="Qual a defesa geral contra spoofing e sniffing?">
-
-Contra o **spoofing**: **autenticar a origem** (SPF/DKIM/DMARC, filtragem de entrada). Contra o **sniffing**: **criptografar o tráfego em trânsito**.
-
-</Teste>
+<QuizLink objetivo="2.5" />
 
 <Referencias
 	videos={[

@@ -7,7 +7,7 @@ import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
-import Teste from '../../../components/Teste.astro';
+import QuizLink from '../../../components/QuizLink.astro';
 
 <Foco encaixe="1.1" item="base do 1.1: ameaça, vulnerabilidade, risco e impacto" concursos="Conceitos-base que as questões trocam entre si em cenários" />
 
@@ -119,31 +119,9 @@ Os conceitos de **ameaça**, **vulnerabilidade**, **risco** e **impacto** são a
 
 </Caixa>
 
-## 6. Teste rápido
+## 6. Quiz deste assunto
 
-<Teste pergunta="Certo ou errado: uma vulnerabilidade, por si só, já é um incidente de segurança.">
-
-**Errado.** Vulnerabilidade é uma fraqueza. O incidente só ocorre quando uma ameaça a explora e compromete a confidencialidade, a integridade ou a disponibilidade.
-
-</Teste>
-
-<Teste pergunta="Em 'um funcionário descontente (A) copia a base de clientes por causa de uma permissão excessiva (B)', o que é A e o que é B?">
-
-**A é a ameaça** (quem pode causar dano). **B é a vulnerabilidade** (a permissão excessiva que torna o dano possível).
-
-</Teste>
-
-<Teste pergunta="Instalar um patch elimina o risco por completo?">
-
-Não. Reduz o risco, mas sempre sobra algum **risco residual**.
-
-</Teste>
-
-<Teste pergunta="O que é superfície de ataque e como reduzi-la?">
-
-É a soma de todos os pontos pelos quais um atacante pode tentar entrar ou tirar dados (portas, serviços, contas, equipamentos e pessoas). Reduz-se desativando o que não é usado, fechando portas, removendo contas esquecidas, aplicando o menor privilégio e atualizando os sistemas.
-
-</Teste>
+<QuizLink objetivo="1.1" />
 
 <Referencias
 	videos={[

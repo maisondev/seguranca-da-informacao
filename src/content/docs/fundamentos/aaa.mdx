@@ -7,7 +7,7 @@ import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
-import Teste from '../../../components/Teste.astro';
+import QuizLink from '../../../components/QuizLink.astro';
 import DiagramaAAA from '../../../components/DiagramaAAA.astro';
 
 <Foco objetivo="1.1" item="Authentication, authorization, accounting (AAA)" concursos="Autenticação × autorização; fatores e MFA; RADIUS × TACACS+" />
@@ -163,43 +163,9 @@ A troca entre **autenticação** e **autorização** é a pegadinha mais comum n
 
 </Caixa>
 
-## 6. Teste rápido
+## 6. Quiz deste assunto
 
-<Teste pergunta="Certo ou errado: usar senha e PIN configura autenticação multifator.">
-
-**Errado.** Ambos são "algo que você sabe". Multifator exige categorias diferentes.
-
-</Teste>
-
-<Teste pergunta="Após o login, o sistema libera ao usuário apenas a pasta do seu departamento. Que etapa do AAA é essa?">
-
-**Autorização.** O login foi a autenticação.
-
-</Teste>
-
-<Teste pergunta="Em qual modelo de controle de acesso o dono do recurso decide quem mais pode acessá-lo?">
-
-No **DAC** (discricionário). No **MAC**, quem decide é o sistema, com base na classificação do dado e na habilitação da pessoa.
-
-</Teste>
-
-<Teste pergunta="Qual modelo decide o acesso com base em atributos do usuário, do recurso e do contexto?">
-
-O **ABAC**. É o mais fino e dá suporte a políticas de [Zero Trust](../../glossario/#zero-trust).
-
-</Teste>
-
-<Teste pergunta="Qual ferramenta correlaciona eventos de todo o ambiente e qual centraliza os registros?">
-
-O **SIEM** correlaciona e alerta. O **syslog** centraliza os registros.
-
-</Teste>
-
-<Teste pergunta="Qual protocolo cifra todo o conteúdo do pacote e separa autenticação, autorização e contabilização?">
-
-**TACACS+.** O RADIUS cifra apenas a senha e combina autenticação com autorização.
-
-</Teste>
+<QuizLink objetivo="1.1" />
 
 <Referencias
 	videos={[

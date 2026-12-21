@@ -7,7 +7,7 @@ import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
-import Teste from '../../../components/Teste.astro';
+import QuizLink from '../../../components/QuizLink.astro';
 
 <Foco objetivo="1.3" item="Encryption: Algorithms, Key length, Key exchange" concursos="Reconhecer AES, DES, 3DES, RSA e ECC; atual × obsoleto; quanto maior a chave, mais forte; Diffie-Hellman como troca de chaves" />
 
@@ -134,37 +134,9 @@ Quando a pergunta é "qual algoritmo simétrico usar", responda **AES**. Reconhe
 - O ECDHE e o RSA aparecem nos [certificados e na PKI](../cripto-pki-certificados/).
 - O tamanho da chave também depende de como ela é [gerada, guardada e renovada](../cripto-gestao-chaves/).
 
-## 8. Teste rápido
+## 8. Quiz deste assunto
 
-<Teste pergunta="Qual é o algoritmo simétrico padrão atual?">
-
-O **AES**, com chaves de 128, 192 ou 256 bits.
-
-</Teste>
-
-<Teste pergunta="Diffie-Hellman serve para cifrar dados?">
-
-**Não.** Ele é um método de **troca de chaves**: permite que duas partes cheguem à mesma chave secreta por um canal aberto.
-
-</Teste>
-
-<Teste pergunta="O que significa sigilo futuro (forward secrecy)?">
-
-Que, se a chave privada do servidor for roubada depois, as **sessões passadas continuam protegidas**, porque cada sessão usou uma chave efêmera já descartada (DHE ou ECDHE).
-
-</Teste>
-
-<Teste pergunta="Por que se recomenda AES-256 para dados que precisam de sigilo por décadas?">
-
-Porque o algoritmo de Grover (computação quântica) reduz a força efetiva de uma chave simétrica à metade. O AES-256 mantém uma margem de segurança grande mesmo assim.
-
-</Teste>
-
-<Teste pergunta="Certo ou errado: o Diffie-Hellman é um algoritmo de cifragem de dados em massa, concorrente do AES.">
-
-**Errado.** O Diffie-Hellman é um método de **troca de chaves**. Ele só permite que as partes cheguem a uma chave secreta comum, e a cifragem dos dados fica com um algoritmo simétrico, como o AES.
-
-</Teste>
+<QuizLink objetivo="1.3" />
 
 <Referencias
 	videos={[

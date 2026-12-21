@@ -7,7 +7,7 @@ import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
-import Teste from '../../../components/Teste.astro';
+import QuizLink from '../../../components/QuizLink.astro';
 import DiagramaKillChain from '../../../components/DiagramaKillChain.astro';
 
 <Foco objetivo="2.1" item="Threats: Threat feeds, Likelihood, Impact, Intelligence sources, Life cycle" concursos="Probabilidade × impacto para priorizar; tipos de inteligência (estratégica, operacional, tática); ordem das etapas do ataque" />
@@ -132,31 +132,9 @@ Algumas fontes resumem a cadeia em **cinco** etapas: reconhecimento, armamento, 
 - As **[vulnerabilidades](../vulnerabilidades-pontuacao/)** definem o quão fácil é o ataque. Ameaça (quem) + [vulnerabilidade](../../glossario/#vulnerabilidade) (falha) + ativo (valor) = risco.
 - A cadeia de ataque conecta-se aos **vetores** (como a carga chega) e aos **indicadores** de comprometimento (o que se observa).
 
-## 8. Teste rápido
+## 8. Quiz deste assunto
 
-<Teste pergunta="Certo ou errado: um feed de ameaças e a inteligência de ameaças são a mesma coisa.">
-
-**Errado.** O feed é um fluxo de indicadores brutos. A inteligência é o resultado da análise desses dados no contexto da organização.
-
-</Teste>
-
-<Teste pergunta="Qual nível de inteligência fornece listas de IPs e hashes para bloquear nas ferramentas?">
-
-O **tático**. O estratégico apoia decisões da diretoria e o operacional descreve campanhas.
-
-</Teste>
-
-<Teste pergunta="Por que a entrega é a primeira etapa em que o defensor consegue agir?">
-
-Porque o reconhecimento é passivo ou difícil de ver e o armamento ocorre do lado do atacante. Na entrega a carga chega ao ambiente da vítima, onde filtros e treinamento podem barrá-la.
-
-</Teste>
-
-<Teste pergunta="Certo ou errado: uma ameaça de baixa probabilidade e alto impacto deve sempre ser ignorada.">
-
-**Errado.** Ela pode ser **transferida** (seguro), ter o impacto reduzido ou ser preparada com planos de resposta. A decisão considera as duas dimensões.
-
-</Teste>
+<QuizLink objetivo="2.1" />
 
 <Referencias
 	videos={[

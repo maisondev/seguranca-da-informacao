@@ -7,7 +7,7 @@ import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
-import Teste from '../../../components/Teste.astro';
+import QuizLink from '../../../components/QuizLink.astro';
 import DiagramaOrdemVolatilidade from '../../../components/DiagramaOrdemVolatilidade.astro';
 
 <Foco objetivo="4.7" item="Investigation: Digital forensics, Chain of custody, E-discovery, Preservation; Containment: Quarantine/isolation; Negotiation; Eradication/recovery; Notification/external reporting: Stakeholders, Customers, Law enforcement, Mandatory; Post-incident: Lessons learned, Root cause analysis, Post-incident reporting (PIR)" concursos="Quarentena × isolamento; cadeia de custódia, preservação e e-discovery; ordem de volatilidade; prazos de notificação (GDPR 72 h, LGPD 3 dias úteis); lição aprendida sem culpa; causa raiz × erro humano." />
@@ -180,43 +180,9 @@ A reunião de lições aprendidas é **sem culpados**: melhora o sistema, não p
 | Proteção de dados pessoais e prazos legais | [Ciclo de vida e conformidade de dados](../../arquitetura/dados-ciclo-vida-conformidade/) |
 | Política de resposta a incidentes, retenção legal, privacidade | Governança, no domínio 5 (ainda sem página) |
 
-## 7. Teste rápido
+## 7. Quiz deste assunto
 
-<Teste pergunta="Qual a diferença entre quarentena e isolamento?">
-
-**Quarentena** segura a ameaça em um estado controlado para análise (sem destruí-la); **isolamento** corta o sistema da rede para que não se comunique.
-
-</Teste>
-
-<Teste pergunta="Antes de desligar um servidor comprometido, o que deve ser coletado e por quê?">
-
-A **memória RAM**, pela ordem de volatilidade: é a que mais depressa se perde, e ao desligar somem processos, conexões e chaves que a investigação precisaria.
-
-</Teste>
-
-<Teste pergunta="O que a cadeia de custódia prova?">
-
-**Quem** teve a evidência, **quando**, o que fez com ela e como a guardou. Qualquer lacuna pode servir para contestá-la.
-
-</Teste>
-
-<Teste pergunta="Pagar o resgate resolve o incidente de ransomware?">
-
-**Não.** Não há garantia de chave funcional, o invasor pode manter os dados roubados e extorquir de novo, e o pagamento pode ser ilegal. O caminho seguro é restaurar de *backups* limpos.
-
-</Teste>
-
-<Teste pergunta="Em quanto tempo o GDPR exige notificar a autoridade, e a SEC (8-K)?">
-
-**72 horas** após tomar ciência da violação (GDPR) e **4 dias úteis** após determinar que o incidente é material (SEC). Para a LGPD, o regulamento da ANPD fixa 3 dias úteis.
-
-</Teste>
-
-<Teste pergunta="Por que a reunião de lições aprendidas deve ser sem culpados e a causa raiz não deve parar no erro humano?">
-
-Porque o objetivo é **melhorar o sistema**, não punir. A causa raiz verdadeira está nos processos e controles que permitiram que um erro humano virasse violação.
-
-</Teste>
+<QuizLink objetivo="4.7" />
 
 <Referencias
 	videos={[

@@ -7,7 +7,7 @@ import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
-import Teste from '../../../components/Teste.astro';
+import QuizLink from '../../../components/QuizLink.astro';
 
 <Foco objetivo="1.1" item="Least privilege" concursos="Violação de menor privilégio e de segregação de funções em cenários" />
 
@@ -93,31 +93,9 @@ Como lembrar: menor privilégio limita **o quanto**, necessidade de conhecer lim
 
 </Caixa>
 
-## 5. Teste rápido
+## 5. Quiz deste assunto
 
-<Teste pergunta="Um analista mudou de setor e continua com acesso ao sistema antigo. Que problema é esse?">
-
-**Acúmulo de privilégios** (*privilege creep*), uma violação do menor privilégio.
-
-</Teste>
-
-<Teste pergunta="O que é acesso just-in-time e que problema ele resolve?">
-
-É conceder poder elevado **apenas pelo tempo necessário** e retirá-lo automaticamente. Resolve o problema de administradores com privilégio ligado o tempo todo (privilégio permanente).
-
-</Teste>
-
-<Teste pergunta="Qual a principal defesa contra o acúmulo de privilégios?">
-
-A **revisão periódica de acessos**: confirmar, de tempos em tempos, quem ainda precisa de cada permissão.
-
-</Teste>
-
-<Teste pergunta="Certo ou errado: o menor privilégio dispensa a revisão periódica de acessos.">
-
-**Errado.** As necessidades mudam, e sem revisão os acessos se acumulam além do necessário.
-
-</Teste>
+<QuizLink objetivo="1.1" />
 
 <Referencias
 	videos={[

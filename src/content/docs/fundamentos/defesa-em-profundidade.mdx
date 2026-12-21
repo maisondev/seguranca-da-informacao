@@ -7,7 +7,7 @@ import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
-import Teste from '../../../components/Teste.astro';
+import QuizLink from '../../../components/QuizLink.astro';
 import DiagramaDefesa from '../../../components/DiagramaDefesa.astro';
 
 <Foco objetivo="1.1" item="Defense in depth" concursos="Camadas independentes × controle único no perímetro" />
@@ -161,37 +161,9 @@ A defesa em profundidade é a **visão geral**. Cada camada tem páginas própri
 
 Duas ligações para guardar: o **[Zero Trust](../zero-trust/)** leva a defesa em profundidade ao extremo (nenhuma camada é confiável por padrão), e o **[menor privilégio](../menor-privilegio/)** limita o estrago quando uma camada de identidade falha.
 
-## 7. Teste rápido
+## 7. Quiz deste assunto
 
-<Teste pergunta="Qual problema a defesa em profundidade resolve?">
-
-O de **depender de um único controle**: como todo controle pode falhar, ser contornado ou mal configurado, as camadas garantem que a falha de uma não comprometa tudo, ganhando também tempo para detectar e responder.
-
-</Teste>
-
-<Teste pergunta="Certo ou errado: instalar um firewall muito robusto no perímetro dispensa outros controles internos, segundo a defesa em profundidade.">
-
-**Errado.** A defesa em profundidade parte do princípio de que qualquer controle pode falhar, e por isso exige outras camadas.
-
-</Teste>
-
-<Teste pergunta="Por que dois firewalls idênticos em sequência oferecem pouca profundidade?">
-
-Porque tendem a falhar **pelo mesmo motivo**. A diversidade de controles é que dá a profundidade real.
-
-</Teste>
-
-<Teste pergunta="Cite as sete camadas de uma defesa em profundidade corporativa.">
-
-**Perímetro, rede, equipamento (*endpoint*), aplicação, dados, identidade e acesso, e humana.** O número de camadas varia conforme o autor; a ideia central é a mesma.
-
-</Teste>
-
-<Teste pergunta="Por que comprar muitos produtos de segurança não é, por si só, defesa em profundidade?">
-
-Porque o objetivo é evitar **pontos únicos de falha**, combinando controles técnicos, administrativos e físicos que se complementam. Muitos produtos iguais falham do mesmo jeito.
-
-</Teste>
+<QuizLink objetivo="1.1" />
 
 <Referencias
 	videos={[

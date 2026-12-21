@@ -7,7 +7,7 @@ import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
-import Teste from '../../../components/Teste.astro';
+import QuizLink from '../../../components/QuizLink.astro';
 
 <Foco objetivo="2.4" item="Wireless and low-powered communications; Mobile devices; Large language models (LLMs)" concursos="Rogue AP × evil twin; WEP→WPA3; jailbreak (iOS) × root (Android); MDM + MAM no BYOD; injeção de prompt é o 'SQL injection' dos LLMs" />
 
@@ -109,31 +109,9 @@ O tema reaparece no objetivo 2.6, que trata das ameaças e vulnerabilidades da i
 - A injeção de prompt aplica o princípio do [menor privilégio](../../fundamentos/menor-privilegio/) e conecta-se ao objetivo 2.6.
 - Anterior: [criptografia, credenciais e identidade](../vulnerabilidades-cripto-credenciais-identidade/).
 
-## 6. Teste rápido
+## 6. Quiz deste assunto
 
-<Teste pergunta="Qual a diferença entre rogue access point e evil twin?">
-
-O **rogue** é um AP **não autorizado** conectado à rede da organização. O **evil twin** **imita uma rede legítima** para capturar credenciais.
-
-</Teste>
-
-<Teste pergunta="Como proteger dados corporativos em celulares pessoais (BYOD)?">
-
-Com **MDM + MAM**, que criam um **contêiner de trabalho** que pode ser apagado sem afetar os dados pessoais, além de acesso condicional e bloqueio de aparelhos com jailbreak ou root.
-
-</Teste>
-
-<Teste pergunta="Certo ou errado: a alucinação de um LLM é o mesmo que o vazamento de dados.">
-
-**Errado.** A alucinação é a **invenção** de informação falsa. O vazamento é a saída de dados sensíveis pela **forma de uso ou integração** do modelo.
-
-</Teste>
-
-<Teste pergunta="Por que a injeção de prompt é comparada à injeção de SQL?">
-
-Porque em ambas a **entrada que deveria ser dado vira instrução**. A defesa é tratar a entrada como **não confiável** e aplicar o **menor privilégio**.
-
-</Teste>
+<QuizLink objetivo="2.4" />
 
 <Referencias
 	videos={[

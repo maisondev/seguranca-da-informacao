@@ -7,7 +7,7 @@ import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
-import Teste from '../../../components/Teste.astro';
+import QuizLink from '../../../components/QuizLink.astro';
 
 <Foco objetivo="3.4" item="Testing: Failover, Simulation, Parallel processing; Disaster recovery; Business continuity; Capacity planning" concursos="Failover (real, risco maior) × simulação (sem parar a produção) × processamento paralelo (migrações); DR é um subconjunto de BC; BC é da liderança e DR é da TI; quatro dimensões da capacidade" />
 
@@ -101,31 +101,9 @@ Uma varejista terá a Black Friday. O **processamento paralelo** valida a nova p
 - As prioridades vêm da [análise de impacto](../../glossario/#análise-de-impacto) no negócio e se expressam em [RTO e RPO](../resiliencia-metricas/).
 - O planejamento de capacidade usa as [considerações técnicas e de negócio](../consideracoes-tecnicas-negocio/); a resposta a [incidentes](../../glossario/#incidente) é do domínio 4, e a gestão do programa, do 5.
 
-## 6. Teste rápido
+## 6. Quiz deste assunto
 
-<Teste pergunta="Qual a diferença entre failover, simulação e processamento paralelo?">
-
-**Failover** transfere de fato a operação (máximo realismo e risco). **Simulação** modela o cenário sem parar a produção. **Paralelo** roda principal e secundário juntos para comparar resultados, geralmente em migrações.
-
-</Teste>
-
-<Teste pergunta="Qual a diferença entre DR e BC e quem é dono de cada um?">
-
-**DR** recupera a **TI** e é executado por **TI e segurança**. **BC** mantém **todo o negócio** funcionando e é de responsabilidade da **alta liderança**. O DR é subconjunto da BC.
-
-</Teste>
-
-<Teste pergunta="Quais as quatro dimensões do planejamento de capacidade?">
-
-**Computação, armazenamento, rede e pessoal.**
-
-</Teste>
-
-<Teste pergunta="Certo ou errado: o planejamento de capacidade deve considerar apenas o pico normal de demanda.">
-
-**Errado.** Deve considerar o **pico durante uma falha**, para que o que sobrar consiga atender à **carga total**.
-
-</Teste>
+<QuizLink objetivo="3.4" />
 
 <Referencias
 	videos={[

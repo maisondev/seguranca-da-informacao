@@ -7,7 +7,7 @@ import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
-import Teste from '../../../components/Teste.astro';
+import QuizLink from '../../../components/QuizLink.astro';
 import DiagramaSegmentacao from '../../../components/DiagramaSegmentacao.astro';
 
 <Foco objetivo="3.1" item="Logical segmentation, Physical segmentation, Air-gapped network" concursos="Segmentar é a resposta para conter violação e movimento lateral; lógica (VLAN, sub-rede, grupo de segurança) × física (hardware separado); microssegmentação e Zero Trust" />
@@ -98,31 +98,9 @@ Uma clínica separa em **VLANs** a recepção, o Wi-Fi de visitantes e os equipa
 - A [defesa em profundidade](../../fundamentos/defesa-em-profundidade/) usa a segmentação como uma de suas camadas.
 - Os ataques de [movimento lateral e on-path](../../ameacas/ataques-fisicos-e-rede/) são o que ela dificulta.
 
-## 8. Teste rápido
+## 8. Quiz deste assunto
 
-<Teste pergunta="Qual a principal função da segmentação de rede?">
-
-**Conter violações**, retardando ou impedindo o **movimento lateral** do atacante.
-
-</Teste>
-
-<Teste pergunta="Qual a diferença entre segmentação lógica e física?">
-
-A **lógica** cria zonas por configuração no **mesmo hardware** (VLAN, sub-rede, grupos de segurança). A **física** usa **hardware separado**, e não pode ser cruzada por um ataque de software.
-
-</Teste>
-
-<Teste pergunta="Certo ou errado: uma VLAN é suficiente para impedir qualquer comunicação entre dois grupos de máquinas.">
-
-**Errado.** A VLAN separa a difusão, mas a comunicação entre VLANs depende de um roteador ou firewall, e uma configuração falha (ou o VLAN hopping) pode quebrar o isolamento.
-
-</Teste>
-
-<Teste pergunta="O que é microssegmentação e a qual arquitetura ela serve?">
-
-Um **firewall em volta de cada carga de trabalho**, bloco básico do **Zero Trust**.
-
-</Teste>
+<QuizLink objetivo="3.1" />
 
 <Referencias
 	videos={[

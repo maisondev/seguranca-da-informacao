@@ -5,7 +5,7 @@ description: Quem são os autores, órgãos e normas de referência da seguranç
 
 import Caixa from '../../components/Caixa.astro';
 import Referencias from '../../components/Referencias.astro';
-import Teste from '../../components/Teste.astro';
+import QuizLink from '../../components/QuizLink.astro';
 
 <Caixa tipo="resumo">
 
@@ -108,25 +108,9 @@ Quando a questão disser "segundo a norma" ou "segundo o autor", responda com a 
 
 </Caixa>
 
-## 4. Teste rápido
+## 4. Quiz deste assunto
 
-<Teste pergunta="Qual modelo clássico trata de confidencialidade e qual trata de integridade?">
-
-**Bell–LaPadula** trata de **confidencialidade**. **Biba** (1977) e **Clark–Wilson** (1987) tratam de **integridade**.
-
-</Teste>
-
-<Teste pergunta="Certo ou errado: toda fonte de referência considera autenticidade e não repúdio como pilares independentes do CID.">
-
-**Errado.** Na lei federal dos EUA (44 U.S.C. § 3552), por exemplo, ambos estão incluídos na definição de **integridade**.
-
-</Teste>
-
-<Teste pergunta="Quem propôs o modelo de seis elementos que amplia o CID?">
-
-**Donn B. Parker**, em 1998. Veja o [hexagrama parkeriano](../fundamentos/hexagrama-parkeriano/).
-
-</Teste>
+<QuizLink />
 
 <Referencias
 	links={[

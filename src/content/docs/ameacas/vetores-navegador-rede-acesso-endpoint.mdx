@@ -7,7 +7,7 @@ import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
-import Teste from '../../../components/Teste.astro';
+import QuizLink from '../../../components/QuizLink.astro';
 
 <Foco objetivo="2.3" item="Browser-based: Extensions, JavaScript, Password managers, Cookies, Session tokens; Network-based: Infrastructure devices, Virtualized devices, Session keys; Remote access: Remote desktop, VNC, VPN; Endpoint-based: Mobile devices, Workstations, Servers, Tablets, Trusted devices, Built-in tools, Living-off-the-land tools" concursos="Roubo de cookie ou token contorna o MFA; não expor RDP à internet; reconhecer 'living off the land'" />
 
@@ -120,31 +120,9 @@ Um analista clica em um link e a estação é comprometida (**endpoint**). O ata
 - A autenticação multifator e a gestão de sessões são aprofundadas no objetivo 4.5.
 - Próxima página: [cadeia de suprimentos, mídia externa e pessoas](../vetores-cadeia-midia-humano/).
 
-## 7. Teste rápido
+## 7. Quiz deste assunto
 
-<Teste pergunta="Certo ou errado: o MFA impede qualquer uso de um cookie de sessão roubado.">
-
-**Errado.** O atacante reutiliza uma sessão **já autenticada**, e não precisa passar pelo MFA de novo. Por isso se usam vida curta e vínculo do token ao dispositivo.
-
-</Teste>
-
-<Teste pergunta="Qual é a defesa mais importante para o RDP?">
-
-**Não expô-lo diretamente à internet**, exigir MFA, usar um gateway de área de trabalho remota e restringir por IP.
-
-</Teste>
-
-<Teste pergunta="Por que o antivírus tradicional falha contra 'living off the land'?">
-
-Porque as ferramentas abusadas são **legítimas e assinadas** pelo fabricante do sistema, e não são vistas como maliciosas. Detectar exige monitorar o **comportamento** (EDR).
-
-</Teste>
-
-<Teste pergunta="Qual é a modernização recomendada para VPNs tradicionais?">
-
-O **acesso de rede Zero Trust** (ZTNA), que dá acesso a **aplicações específicas** após verificação, e não à rede inteira.
-
-</Teste>
+<QuizLink objetivo="2.3" />
 
 <Referencias
 	videos={[

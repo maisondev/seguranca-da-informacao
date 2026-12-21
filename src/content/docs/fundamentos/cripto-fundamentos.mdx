@@ -7,7 +7,7 @@ import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
-import Teste from '../../../components/Teste.astro';
+import QuizLink from '../../../components/QuizLink.astro';
 import DiagramaHibrida from '../../../components/DiagramaHibrida.astro';
 
 <Foco objetivo="1.3" item="PKI: Public key, Private key; Encryption: Symmetric, Asymmetric" concursos="Simétrica × assimétrica; qual chave cifra e qual decifra; criptografia como meio de garantir a confidencialidade" />
@@ -178,37 +178,9 @@ Se o enunciado fala em **grande volume de dados** ou **velocidade**, pense em **
 - Os [certificados e a PKI](../cripto-pki-certificados/) resolvem a pergunta "essa chave pública é mesmo de quem diz ser?".
 - Os [algoritmos e o tamanho de chave](../cripto-algoritmos-chaves/) definem **quão forte** é cada solução.
 
-## 9. Teste rápido
+## 9. Quiz deste assunto
 
-<Teste pergunta="Qual é o principal problema da criptografia simétrica?">
-
-A **distribuição da chave**: é preciso entregá-la com segurança a quem vai decifrar, e o número de chaves cresce rapidamente com o número de pessoas.
-
-</Teste>
-
-<Teste pergunta="Para enviar uma mensagem confidencial a Maria, com qual chave devo cifrá-la?">
-
-Com a **chave pública de Maria**. Só a chave privada dela, que ela guarda, consegue decifrar.
-
-</Teste>
-
-<Teste pergunta="Por que o HTTPS usa criptografia assimétrica e simétrica ao mesmo tempo?">
-
-A assimétrica autentica o servidor e entrega a chave de sessão, mas é lenta. A simétrica, rápida, cifra o volume de dados com essa chave. É o modelo **híbrido**.
-
-</Teste>
-
-<Teste pergunta="O que diz o princípio de Kerckhoffs?">
-
-Que a segurança deve depender do segredo da **chave**, e não do segredo do algoritmo. Um sistema bom continua seguro mesmo que o método seja conhecido.
-
-</Teste>
-
-<Teste pergunta="Certo ou errado: na criptografia assimétrica, para garantir a confidencialidade, o remetente cifra a mensagem com a sua própria chave privada.">
-
-**Errado.** Para confidencialidade, cifra-se com a chave **pública do destinatário**. Cifrar com a chave privada do remetente é o que se faz na **assinatura digital**, e serve para provar autoria.
-
-</Teste>
+<QuizLink objetivo="1.3" />
 
 <Referencias
 	videos={[

@@ -7,7 +7,7 @@ import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
-import Teste from '../../../components/Teste.astro';
+import QuizLink from '../../../components/QuizLink.astro';
 
 <Foco objetivo="4.3" item="Identification methods: Scanning, IPAM, CSPM, Source code review; Prioritization: Severity assessment, Penetration test report review" concursos="Varredura autenticada acha mais e erra menos; passiva em sistemas frágeis; IPAM para IP, CSPM para nuvem; SAST × DAST × SCA; faixas do CVSS; KEV tem prioridade imediata." />
 
@@ -117,31 +117,9 @@ Nota alta **não** é sinônimo de risco alto para você, e nota baixa **não** 
 
 </Caixa>
 
-## 6. Teste rápido
+## 6. Quiz deste assunto
 
-<Teste pergunta="Qual ferramenta encontra um bucket de nuvem público e qual lista os IPs da rede interna?">
-
-**CSPM** para a nuvem; **IPAM** para os IPs e dispositivos das redes tradicionais.
-
-</Teste>
-
-<Teste pergunta="Um CVE com nota 9,8 aparece. Qual a severidade?">
-
-**Crítica** (9,0 a 10,0).
-
-</Teste>
-
-<Teste pergunta="Certo ou errado: o CVSS mede o risco real da vulnerabilidade para a organização.">
-
-**Errado.** Mede a severidade técnica; o risco depende do contexto (exposição, dados, exploração ativa, KEV).
-
-</Teste>
-
-<Teste pergunta="Qual técnica verifica dependências de código aberto contra CVEs conhecidos?">
-
-**SCA** (análise de composição de software).
-
-</Teste>
+<QuizLink objetivo="4.3" />
 
 <Referencias
 	videos={[

@@ -7,7 +7,7 @@ import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
-import Teste from '../../../components/Teste.astro';
+import QuizLink from '../../../components/QuizLink.astro';
 
 <Foco objetivo="3.1" item="Infrastructure as Code (IaC), OT, On-premises infrastructure, Air-gapped network, Microservices" concursos="Três riscos de IaC (modelo, segredos, deriva); monolito × microsserviços; OT inverte a ordem da CID (segurança e disponibilidade primeiro); air gap não é infalível" />
 
@@ -145,31 +145,9 @@ Uma empresa de saneamento tem estações remotas (**SCADA**) e controladores (**
 - Os [vetores de IoT e OT](../../ameacas/vetores-iot-ot-fisico-sinal/) mostram como esses ambientes são atacados.
 - O [menor privilégio](../../fundamentos/menor-privilegio/) vale para os papéis de função, de serviço e de pipeline.
 
-## 7. Teste rápido
+## 7. Quiz deste assunto
 
-<Teste pergunta="Quais são os três riscos de segurança da IaC?">
-
-**Segurança do modelo** (adulteração), **gestão de segredos** (credenciais no código) e **deriva** (ambiente diferente do código).
-
-</Teste>
-
-<Teste pergunta="Por que a OT inverte a ordem da CID?">
-
-Porque uma falha de controle pode **ferir pessoas e destruir equipamentos**. Por isso a **segurança e a disponibilidade** vêm antes da confidencialidade.
-
-</Teste>
-
-<Teste pergunta="Certo ou errado: uma rede air-gapped é imune a malware.">
-
-**Errado.** O Stuxnet atravessou um *air gap* por **pendrives infectados**. O controle de mídia removível é essencial.
-
-</Teste>
-
-<Teste pergunta="Como garantir que a comunicação entre microsserviços é autenticada?">
-
-Com **TLS mútuo** (muitas vezes por meio de uma malha de serviços como Istio ou Linkerd) ou **tokens de curta duração**, mais autorização por serviço.
-
-</Teste>
+<QuizLink objetivo="3.1" />
 
 <Referencias
 	videos={[

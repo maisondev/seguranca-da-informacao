@@ -7,7 +7,7 @@ import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
-import Teste from '../../../components/Teste.astro';
+import QuizLink from '../../../components/QuizLink.astro';
 
 <Foco objetivo="3.2" item="Secure communication/access: VPN, Remote access, Tunneling, User management, User access (Least privilege), End-to-end encrypted messaging, Out-of-band management, File transfer, Security Service Edge (SSE)" concursos="Protocolo certo para o caso (IPsec, TLS, SSH); portas; split × full tunnel; RDP nunca exposto; SFTP × FTPS × SCP × MFT; SSE = SWG + CASB + ZTNA; SSE × SASE" />
 
@@ -153,37 +153,9 @@ Uma consultoria com equipe remota usa o **SSE**: o **SWG** filtra a navegação,
 - O [Zero Trust](../zero-trust-arquitetura/) e o SSE substituem a confiança no perímetro.
 - A [segmentação](../segmentacao/) separa a rede de gerência; as [vulnerabilidades](../../ameacas/vetores-navegador-rede-acesso-endpoint/) de RDP e VPN são vetores de entrada.
 
-## 9. Teste rápido
+## 9. Quiz deste assunto
 
-<Teste pergunta="Qual a diferença entre AH e ESP no IPsec?">
-
-O **AH** dá integridade e autenticação, **sem criptografia**. O **ESP** acrescenta **confidencialidade** (e é o mais usado).
-
-</Teste>
-
-<Teste pergunta="Por que um túnel dividido (split tunnel) é mais arriscado?">
-
-Porque o cliente fica conectado **à VPN e a uma rede não confiável ao mesmo tempo**, ampliando a superfície de ataque. Em troca, é mais rápido.
-
-</Teste>
-
-<Teste pergunta="Certo ou errado: SFTP é o FTP com TLS.">
-
-**Errado.** **SFTP** é um subsistema do **SSH** (porta 22). O FTP com TLS é o **FTPS**.
-
-</Teste>
-
-<Teste pergunta="Quais são os três componentes do SSE?">
-
-**SWG** (navegação web), **CASB** (visibilidade e controle de aplicações em nuvem) e **ZTNA** (acesso por aplicação, no lugar da VPN).
-
-</Teste>
-
-<Teste pergunta="Por que a gestão fora de banda é importante?">
-
-Porque permite administrar os equipamentos **mesmo quando a rede de produção cai ou é comprometida**, por um canal isolado e auditável.
-
-</Teste>
+<QuizLink objetivo="3.2" />
 
 <Referencias
 	videos={[

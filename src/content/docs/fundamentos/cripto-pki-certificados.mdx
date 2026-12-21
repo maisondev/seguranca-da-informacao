@@ -7,7 +7,7 @@ import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
-import Teste from '../../../components/Teste.astro';
+import QuizLink from '../../../components/QuizLink.astro';
 import DiagramaCadeiaCertificados from '../../../components/DiagramaCadeiaCertificados.astro';
 
 <Foco objetivo="1.3" item="PKI; Certificates: Certificate authorities, CRLs, OCSP, Self-signed, Third-party, Root of trust, CSR generation, Wildcard" concursos="AC, AR e ICP-Brasil; certificado liga chave pública a identidade; CRL × OCSP; cadeia de confiança" />
@@ -166,37 +166,9 @@ Se o enunciado fala em **vincular chave pública à identidade**: **certificado 
 - As chaves das ACs devem estar em [HSM e ser bem gerenciadas](../cripto-gestao-chaves/).
 - Usa os [algoritmos e tamanhos de chave](../cripto-algoritmos-chaves/) do certificado e o [hash](../cripto-hash-salting-ofuscacao/) para assinar.
 
-## 10. Teste rápido
+## 10. Quiz deste assunto
 
-<Teste pergunta="O que o certificado digital liga a quê?">
-
-Liga uma **chave pública** a uma **identidade**, com a assinatura de uma autoridade certificadora confiável.
-
-</Teste>
-
-<Teste pergunta="O que é enviado à AC em um CSR?">
-
-A **chave pública** e os dados de identificação. A **chave privada permanece** com o solicitante.
-
-</Teste>
-
-<Teste pergunta="Por que a chave da AC raiz fica offline?">
-
-Porque o comprometimento da raiz derrubaria toda a cadeia. Mantendo-a offline, a emissão rotineira fica com intermediárias, que podem ser revogadas isoladamente.
-
-</Teste>
-
-<Teste pergunta="Qual a vantagem do OCSP stapling?">
-
-O servidor anexa uma resposta de status recente assinada pela AC, evitando atraso na consulta e preservando a privacidade do cliente.
-
-</Teste>
-
-<Teste pergunta="Certo ou errado: ao pedir um certificado, o solicitante envia à autoridade certificadora o CSR contendo a sua chave pública e também a sua chave privada.">
-
-**Errado.** O CSR leva apenas a **chave pública** e os dados de identificação. A chave privada **nunca** sai do solicitante.
-
-</Teste>
+<QuizLink objetivo="1.3" />
 
 <Referencias
 	videos={[

@@ -7,7 +7,7 @@ import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
-import Teste from '../../../components/Teste.astro';
+import QuizLink from '../../../components/QuizLink.astro';
 import DiagramaResponsabilidade from '../../../components/DiagramaResponsabilidade.astro';
 
 <Foco objetivo="3.1" item="Architecture and infrastructure concepts: Cloud (Serverless, Multicloud, Deployment models: Hybrid, Private, Public, Community), On-premises infrastructure; Technical considerations: Responsibility" concursos="Quem gerencia o quê em IaaS × PaaS × SaaS; público × privado × híbrido × comunitário por palavras-chave; falha de configuração na nuvem é do cliente" />
@@ -119,37 +119,9 @@ Um banco precisa manter dados de clientes no Brasil e atender a picos de uso em 
 - A [segmentação](../segmentacao/) é feita em nuvem com grupos de segurança.
 - O multicloud serve à [resiliência](../resiliencia-sites-redundancia/); as falhas de configuração na nuvem aparecem em [vulnerabilidades de configuração](../../ameacas/vulnerabilidades-sistemas-configuracao/).
 
-## 8. Teste rápido
+## 8. Quiz deste assunto
 
-<Teste pergunta="Em qual modelo de serviço o cliente aplica os patches do sistema operacional?">
-
-No **IaaS**. Em PaaS e SaaS, o provedor gerencia o sistema operacional.
-
-</Teste>
-
-<Teste pergunta="Certo ou errado: se os dados estão em um SaaS, o provedor é totalmente responsável por protegê-los.">
-
-**Errado.** O cliente continua responsável pelos **dados, identidades, permissões e configurações**, em qualquer modelo.
-
-</Teste>
-
-<Teste pergunta="Uma empresa mantém dados sensíveis em infraestrutura própria e usa a nuvem pública para picos de demanda. Que modelo é esse?">
-
-**Nuvem híbrida.** O principal desafio é proteger os dois ambientes e a conexão entre eles.
-
-</Teste>
-
-<Teste pergunta="Qual a diferença entre multicloud e nuvem híbrida?">
-
-**Multicloud** usa **dois ou mais provedores** de nuvem. A **híbrida** combina **infraestrutura própria (privada ou local) com nuvem pública**.
-
-</Teste>
-
-<Teste pergunta="Qual é o principal risco do serverless?">
-
-**Permissões excessivas** nas funções e injeção por eventos. Um papel amplo demais permite que o atacante use a função para avançar no ambiente.
-
-</Teste>
+<QuizLink objetivo="3.1" />
 
 <Referencias
 	videos={[

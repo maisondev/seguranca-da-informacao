@@ -7,7 +7,7 @@ import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
-import Teste from '../../../components/Teste.astro';
+import QuizLink from '../../../components/QuizLink.astro';
 
 <Foco objetivo="2.3" item="Internet of Things (IoT)-based: Cameras, Sensors, Printers; Operational technology (OT)-based; Physical-based: Lock and key, Access vestibule, Access passes; Signal-based: Bluetooth, Radio frequency (RF), Near-field communications (NFC)" concursos="Trocar credenciais padrão e segmentar IoT; OT = ICS + SCADA; vestíbulo contra tailgating; alcance do NFC" />
 
@@ -117,31 +117,9 @@ Um visitante, fingindo ser técnico, passa pelo vestíbulo seguindo um funcioná
 - Os produtos sem suporte e as credenciais padrão reaparecem como **[vulnerabilidades](../../glossario/#vulnerabilidade)** no objetivo 2.4.
 - Página anterior: [cadeia de suprimentos, mídia externa e pessoas](../vetores-cadeia-midia-humano/).
 
-## 7. Teste rápido
+## 7. Quiz deste assunto
 
-<Teste pergunta="Quais são as duas defesas de maior rendimento para IoT?">
-
-**Trocar as credenciais padrão** e **segmentar** o IoT em uma rede (VLAN) própria, para que um comprometimento não alcance os servidores.
-
-</Teste>
-
-<Teste pergunta="Qual a diferença entre ICS e SCADA?">
-
-O **ICS** inclui os equipamentos que controlam o processo (CLPs, controle distribuído, interfaces). O **SCADA** é a camada de supervisão que monitora esses componentes em uma área ampla.
-
-</Teste>
-
-<Teste pergunta="Certo ou errado: o vestíbulo de acesso é o controle indicado contra o tailgating.">
-
-**Certo.** A porta externa trava antes de a interna abrir, e sensores detectam uma segunda pessoa.
-
-</Teste>
-
-<Teste pergunta="Qual tecnologia sem fio tem o menor alcance, e qual o ataque típico contra ela?">
-
-O **NFC**, com poucos centímetros de alcance. O ataque típico é a **retransmissão**, que estende o alcance, e o controle é o uso de tokens criptográficos.
-
-</Teste>
+<QuizLink objetivo="2.3" />
 
 <Referencias
 	videos={[

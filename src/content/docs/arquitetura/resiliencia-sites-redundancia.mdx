@@ -7,7 +7,7 @@ import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
-import Teste from '../../../components/Teste.astro';
+import QuizLink from '../../../components/QuizLink.astro';
 import DiagramaSitesRecuperacao from '../../../components/DiagramaSitesRecuperacao.astro';
 
 <Foco objetivo="3.4" item="Site considerations: Hot, Cold, Warm, Environmental; Platform diversity; Redundancy strategies and solutions: Load balancing, Clustering, Autoscaling, High availability, Multicloud systems, Power (UPS, RPS, Power generator, Surge protector); Storage" concursos="Hot × warm × cold (custo × tempo, decide o RTO); dispersão geográfica; balanceamento × cluster; os noves; RAID 0, 1, 5, 6 e 10 e que RAID não é backup; UPS × gerador × protetor de surtos" />
@@ -146,31 +146,9 @@ Uma operadora de pagamentos exige **RTO de 5 minutos**: usa um **site quente** e
 - O [multicloud](../modelos-nuvem/) e a [diversidade](../infraestrutura-zonas/) servem à resiliência; a [capacidade](../resiliencia-testes-dr-bc/) deve prever a falha.
 - A [disponibilidade](../consideracoes-tecnicas-negocio/) (os noves) e o dimensionamento fecham o raciocínio.
 
-## 8. Teste rápido
+## 8. Quiz deste assunto
 
-<Teste pergunta="Que fator decide entre site quente, morno ou frio?">
-
-O **RTO** (o tempo máximo tolerável fora do ar): quanto menor, mais rápido e mais caro o site.
-
-</Teste>
-
-<Teste pergunta="Qual a diferença entre balanceamento de carga e cluster?">
-
-O **balanceamento** distribui tráfego entre servidores **independentes**. O **cluster** coordena servidores que **compartilham estado** e assumem um o lugar do outro.
-
-</Teste>
-
-<Teste pergunta="Certo ou errado: RAID 5 protege contra ransomware.">
-
-**Errado.** RAID protege contra **falha de disco**, mas o ransomware é cifrado e espelhado em todos os discos. Só **backups** (imutáveis) protegem.
-
-</Teste>
-
-<Teste pergunta="Qual a função do UPS e do gerador, e como se complementam?">
-
-O **UPS** dá energia **imediata** por 5 a 30 minutos. O **gerador** assume em 30 a 60 segundos e sustenta **quedas longas**. O UPS faz a ponte até o gerador.
-
-</Teste>
+<QuizLink objetivo="3.4" />
 
 <Referencias
 	videos={[

@@ -7,7 +7,7 @@ import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
-import Teste from '../../../components/Teste.astro';
+import QuizLink from '../../../components/QuizLink.astro';
 import DiagramaCorrelacaoLogs from '../../../components/DiagramaCorrelacaoLogs.astro';
 
 <Foco objetivo="4.8" item="Log and trace data types: Access and accounting (Logical, Physical), Device, Server, Application, Authentication, Communication, Audit, Endpoint, Network, Metadata; Data sources: Vulnerability scans, Automated reports, NetFlow/IPFIX, Surveillance footage, Security tools, Dashboards, Packet captures; Log-parsing techniques" concursos="Qual log responde a qual pergunta; NetFlow (metadados, barato) × captura de pacotes (conteúdo completo, caro); grep × awk × sed; SPL × KQL; correlação por horário." />
@@ -139,37 +139,9 @@ Duas boas práticas: **sincronize os relógios** (NTP) de todas as fontes, ou a 
 | Fases de resposta, forense e cadeia de custódia | [Investigação e contenção](../incidentes-contencao-recuperacao-pos/) |
 | Retenção e conformidade de logs | [Ciclo de vida e conformidade de dados](../../arquitetura/dados-ciclo-vida-conformidade/) |
 
-## 6. Teste rápido
+## 6. Quiz deste assunto
 
-<Teste pergunta="Em uma investigação de roubo de credenciais, qual log você consulta primeiro?">
-
-O de **autenticação**: mostra quais contas entraram, quando e de onde (IPs e navegadores incomuns).
-
-</Teste>
-
-<Teste pergunta="Qual a diferença entre NetFlow e captura de pacotes?">
-
-O NetFlow guarda **metadados** das conversas (origem, destino, portas, bytes, horários) e é barato; a captura de pacotes guarda o **conteúdo completo**, é a mais detalhada e a mais cara de armazenar.
-
-</Teste>
-
-<Teste pergunta="Por que as imagens das câmeras devem ser preservadas assim que o incidente é declarado?">
-
-Porque a retenção costuma ser de **30 a 90 dias** e as gravações são sobrescritas; é preciso pedir retenção antes que se percam.
-
-</Teste>
-
-<Teste pergunta="Qual ferramenta de linha de comando serve para procurar linhas com um padrão, e qual para somar e agrupar colunas?">
-
-**`grep`** procura padrões; **`awk`** processa colunas (somar, contar, agrupar). O **`sed`** faz substituições.
-
-</Teste>
-
-<Teste pergunta="Por que os metadados são valiosos numa investigação?">
-
-Porque descrevem o contexto (quem, quando, onde, qual arquivo) e **sobrevivem** mesmo que o conteúdo seja alterado ou apagado em parte.
-
-</Teste>
+<QuizLink objetivo="4.8" />
 
 <Referencias
 	videos={[

@@ -7,7 +7,7 @@ import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
-import Teste from '../../../components/Teste.astro';
+import QuizLink from '../../../components/QuizLink.astro';
 
 <Foco objetivo="2.5" item="Indicators of compromise: Hash, IP address, Domain, Malicious processes, File system artifacts, Timestamp, Log manipulation, Excessive resource consumption, Plaintext strings, Account lockout, Impossible travel, Concurrent sessions" concursos="Ligar o rastro à causa (pico de rede = exfiltração; Word abrindo PowerShell = processo malicioso); logs fora da máquina; viagem impossível" />
 
@@ -100,31 +100,9 @@ Um IoC raramente basta. A força está em **combinar**:
 - Os rastros de [malware](../ataques-malware/), de [ataques de rede](../ataques-fisicos-e-rede/) e de [credenciais](../ataques-aplicacao-credenciais/) aparecem aqui.
 - A coleta e a análise de logs (SIEM, [EDR](../../glossario/#edr-xdr-e-antivírus)) são aprofundadas no objetivo 4.4, e a resposta a [incidentes](../../glossario/#incidente) no 4.8.
 
-## 7. Teste rápido
+## 7. Quiz deste assunto
 
-<Teste pergunta="Por que o hash de um arquivo nem sempre detecta um malware?">
-
-Porque malware **polimórfico** muda a cada infecção, e cada cópia tem um **hash diferente**. O hash só reconhece cópias idênticas.
-
-</Teste>
-
-<Teste pergunta="Por que enviar os logs para um SIEM ajuda contra a manipulação de logs?">
-
-Porque a **cópia central** sobrevive mesmo que o atacante **apague ou desative** o log local.
-
-</Teste>
-
-<Teste pergunta="O mesmo usuário aparece logado no Brasil e na Rússia com 10 minutos de diferença. Que indicador é esse?">
-
-**Viagem impossível**, que sugere credencial roubada em uso por outra pessoa (embora uma VPN possa explicá-lo, e por isso se investiga).
-
-</Teste>
-
-<Teste pergunta="Um servidor mostra tráfego de saída muito acima do normal durante a madrugada. O que isso sugere?">
-
-**Exfiltração de dados** (consumo excessivo de rede). É um dos indicadores mais confiáveis, e exige uma **linha de base** para ser percebido.
-
-</Teste>
+<QuizLink objetivo="2.5" />
 
 <Referencias
 	videos={[

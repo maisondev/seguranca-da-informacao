@@ -7,7 +7,7 @@ import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
-import Teste from '../../../components/Teste.astro';
+import QuizLink from '../../../components/QuizLink.astro';
 
 <Foco objetivo="4.1" item="Intrusion detection/prevention systems: NIDS/NIPS, HIDS/HIPS, WIPS; Firewalls: Rate-limiting requests, WAF, Rule-based, UTM, Layer 4/Layer 7; Content filter; DLP: Agent-based, Centralized proxy" concursos="IDS detecta e alerta; IPS fica em linha e bloqueia. Firewall de camada 4 não vê o conteúdo; de camada 7 (NGFW, WAF) vê. DLP protege dados em repouso, em trânsito e em uso." />
 
@@ -90,31 +90,9 @@ WAF **não substitui código seguro**. Invasores contornam regras com truques de
 
 Organizações maduras usam **as duas**, empacotadas no **SSE** (*Secure Service Edge*), a metade de segurança do SASE (ver [comunicação segura](../../arquitetura/comunicacao-acesso-seguro/)). DLP e filtros ajudam a provar controle sobre dados exigido por [LGPD](../../glossario/#lgpd), [HIPAA](../../glossario/#hipaa-gdpr-e-pci-dss), PCI DSS e GDPR.
 
-## 4. Teste rápido
+## 4. Quiz deste assunto
 
-<Teste pergunta="Qual a diferença de posição entre IDS e IPS?">
-
-O IDS recebe **cópia** do tráfego e só alerta; o IPS fica **em linha** e pode bloquear.
-
-</Teste>
-
-<Teste pergunta="Por que um firewall de camada 4 não protege contra SQL injection em HTTPS?">
-
-Porque decide só por IP e porta; o ataque vai dentro de uma requisição HTTPS válida na porta 443. É preciso um **WAF** ou NGFW de camada 7.
-
-</Teste>
-
-<Teste pergunta="Qual tipo de DLP enxerga dados em uso, como cópia para pendrive?">
-
-O **baseado em agente**, instalado no *endpoint*.
-
-</Teste>
-
-<Teste pergunta="Certo ou errado: o WIPS detecta evil twin, algo que um firewall cabeado não vê.">
-
-**Certo.** Ele monitora o espectro de rádio.
-
-</Teste>
+<QuizLink objetivo="4.1" />
 
 <Referencias
 	videos={[

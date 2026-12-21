@@ -7,7 +7,7 @@ import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
-import Teste from '../../../components/Teste.astro';
+import QuizLink from '../../../components/QuizLink.astro';
 
 <Foco objetivo="2.4" item="Cryptographic vulnerabilities; Unmanaged/stale credentials; Identity providers" concursos="Pares fraco × forte (DES→AES, MD5/SHA-1→SHA-2, SSL/TLS antigo→TLS 1.2/1.3, WEP→WPA3); credencial obsoleta e conta de serviço; IdP comprometido afeta tudo" />
 
@@ -105,31 +105,9 @@ Uma conta de serviço criada para uma migração em 2019 nunca foi desativada. E
 - A [autenticação](../../fundamentos/aaa/) e o MFA são aprofundados no objetivo 4.5, e a identidade federada no 3.2.
 - Anterior: [aplicação, código, SO e dia zero](../vulnerabilidades-aplicacao-codigo-so/). Próxima: [sem fio, dispositivos móveis e LLM](../vulnerabilidades-semfio-movel-llm/).
 
-## 6. Teste rápido
+## 6. Quiz deste assunto
 
-<Teste pergunta="Certo ou errado: usar AES garante que o sistema é seguro, qualquer que seja o resto da implementação.">
-
-**Errado.** A cadeia é tão forte quanto o elo mais fraco: chave curta, implementação com falha (como um gerador de números aleatórios previsível) ou protocolo quebrado a comprometem.
-
-</Teste>
-
-<Teste pergunta="Qual a diferença entre credencial não gerenciada e credencial obsoleta?">
-
-**Não gerenciada** não é rastreada nem rotacionada pela governança de identidade. **Obsoleta** existe há tempo demais sem atualização, frequentemente de quem já saiu ou de contas de serviço abandonadas.
-
-</Teste>
-
-<Teste pergunta="O que é um ataque Golden SAML?">
-
-O atacante obtém a **chave de assinatura SAML** e **forja asserções** que parecem legítimas para todas as aplicações que confiam no IdP.
-
-</Teste>
-
-<Teste pergunta="Qual é a melhor defesa para contas administrativas de um IdP?">
-
-**MFA resistente a phishing**, junto de acesso condicional, vínculo do token ao dispositivo e monitoramento de comportamento anormal.
-
-</Teste>
+<QuizLink objetivo="2.4" />
 
 <Referencias
 	videos={[

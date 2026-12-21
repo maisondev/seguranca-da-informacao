@@ -7,7 +7,7 @@ import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
-import Teste from '../../../components/Teste.astro';
+import QuizLink from '../../../components/QuizLink.astro';
 import DiagramaImagemForense from '../../../components/DiagramaImagemForense.astro';
 
 <Foco objetivo="4.8" item="File/log integrity; System image: Memory dump, Bit-level copy, Snapshot; Stakeholders: Human Resources (HR), Accounts, Legal" concursos="Hash prova integridade; assinatura prova integridade, autenticidade e não repúdio; MD5 (128 bits, quebrado) × SHA-256 (256 bits); RAM antes do disco; bloqueador de escrita; analisar só a cópia; RH × contabilidade × jurídico." />
@@ -114,37 +114,9 @@ Uma mesma evidência costuma atender a mais de um público, cada um com objetivo
 | Snapshots e nuvem | [Modelos de nuvem](../../arquitetura/modelos-nuvem/), [backups](../../arquitetura/resiliencia-backups/) |
 | Retenção legal e privacidade | [Ciclo de vida e conformidade de dados](../../arquitetura/dados-ciclo-vida-conformidade/); a retenção legal é tratada também no domínio 5 (ainda sem página) |
 
-## 5. Teste rápido
+## 5. Quiz deste assunto
 
-<Teste pergunta="Um hash prova que tipo de propriedade? E uma assinatura digital?">
-
-O hash prova **integridade**. A assinatura digital prova **integridade, autenticidade e não repúdio**.
-
-</Teste>
-
-<Teste pergunta="Por que o MD5 não é mais recomendado para forense, e qual o padrão atual?">
-
-Porque o MD5 (128 bits) é **quebrado**: é possível produzir colisões propositais. O padrão atual é o **SHA-256** (256 bits).
-
-</Teste>
-
-<Teste pergunta="Em que ordem se coletam a memória e o disco de um equipamento comprometido, e por quê?">
-
-**Memória primeiro**, pois é a mais volátil e some ao desligar; depois a cópia bit a bit do disco, por um bloqueador de escrita.
-
-</Teste>
-
-<Teste pergunta="O que um monitoramento de integridade (FIM) detecta?">
-
-**Alterações não autorizadas** em arquivos, logs, registros e configurações, comparando o hash atual com uma linha de base. Detecta, por exemplo, um invasor apagando um log.
-
-</Teste>
-
-<Teste pergunta="Um caso começou como fraude interna (RH) e agora pode virar processo judicial. A que padrão de evidência você deve trabalhar?">
-
-Ao do **jurídico** (admissibilidade): sempre se pode rebaixar o rigor para RH ou contabilidade, mas não elevá-lo depois.
-
-</Teste>
+<QuizLink objetivo="4.8" />
 
 <Referencias
 	videos={[

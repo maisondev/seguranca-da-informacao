@@ -7,7 +7,7 @@ import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
-import Teste from '../../../components/Teste.astro';
+import QuizLink from '../../../components/QuizLink.astro';
 
 <Foco objetivo="3.2" item="Zero Trust architecture: User authentication, Device management (Health, Inventory), Application access control" concursos="Nunca confie, sempre verifique; três pilares (usuário, dispositivo, aplicação); ZTNA substitui a VPN; é uma jornada, não um produto" />
 
@@ -97,31 +97,9 @@ Uma analista abre o sistema financeiro de casa. O *broker* ZTNA verifica a **ide
 - O ZTNA é um dos três componentes do [SSE](../comunicacao-acesso-seguro/).
 - Aplica o [menor privilégio](../../fundamentos/menor-privilegio/) e o [AAA](../../fundamentos/aaa/) continuamente.
 
-## 6. Teste rápido
+## 6. Quiz deste assunto
 
-<Teste pergunta="Quais são os três pilares do Zero Trust na arquitetura?">
-
-**Autenticação do usuário**, **gestão de dispositivos** (inventário e saúde) e **controle de acesso por aplicação**.
-
-</Teste>
-
-<Teste pergunta="Qual a diferença entre ZTNA e VPN tradicional?">
-
-A VPN coloca o usuário **na rede**. O **ZTNA** conecta um usuário e um dispositivo verificados **apenas a uma aplicação específica**, sem expor a rede.
-
-</Teste>
-
-<Teste pergunta="O que a saúde do dispositivo verifica?">
-
-SO **atualizado**, disco **criptografado**, **EDR** ativo e ausência de **jailbreak/root**. Quem falha é bloqueado ou remediado.
-
-</Teste>
-
-<Teste pergunta="Certo ou errado: Zero Trust consiste em comprar um produto de Zero Trust.">
-
-**Errado.** É uma **estratégia e jornada** que combina identidade, dispositivos, [segmentação](../../glossario/#segmentação-de-rede) e monitoramento.
-
-</Teste>
+<QuizLink objetivo="3.2" />
 
 <Referencias
 	videos={[

@@ -7,7 +7,7 @@ import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
-import Teste from '../../../components/Teste.astro';
+import QuizLink from '../../../components/QuizLink.astro';
 
 <Foco objetivo="1.3" item="PKI: Key escrow; Tools" concursos="Guardar a chave é mais importante que o algoritmo; TPM × HSM; custódia de chaves" />
 
@@ -110,31 +110,9 @@ Um notebook corporativo usa o **TPM** para guardar a chave do disco cifrado. Os 
 - O TPM e o KMS sustentam a [cifragem de disco e de banco](../cripto-niveis-transporte/).
 - Fazem parte dos [controles técnicos](../controles/) da organização.
 
-## 8. Teste rápido
+## 8. Quiz deste assunto
 
-<Teste pergunta="Qual o principal risco do key escrow?">
-
-O repositório de custódia vira um alvo de alto valor: se for comprometido, expõe as chaves de tudo o que ele cobre.
-
-</Teste>
-
-<Teste pergunta="Qual a diferença entre TPM e HSM?">
-
-O TPM é um chip na máquina local, com uso limitado. O HSM é um equipamento corporativo resistente a violação, de alto desempenho, usado para proteger chaves de toda a organização.
-
-</Teste>
-
-<Teste pergunta="Quando se deve rotacionar uma chave?">
-
-Periodicamente e **imediatamente** após qualquer suspeita de comprometimento.
-
-</Teste>
-
-<Teste pergunta="Certo ou errado: a custódia de chaves (key escrow) elimina o risco de perda de acesso aos dados sem criar novos riscos.">
-
-**Errado.** A custódia permite recuperar chaves perdidas, mas o repositório vira um **alvo de alto valor**. Por isso exige HSM, controle por mais de uma pessoa e auditoria.
-
-</Teste>
+<QuizLink objetivo="1.3" />
 
 <Referencias
 	videos={[

@@ -1,0 +1,19 @@
+---
+import { QUESTOES } from '../data/questoes.mjs';
+interface Props { objetivo?: string }
+const { objetivo } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const n = objetivo ? (QUESTOES[objetivo]?.length ?? 0) : 0;
+const href = n ? `${base}/quiz/?tema=${objetivo}` : `${base}/quiz/`;
+---
+
+<div class="quiz-link">
+	<p class="quiz-link__texto">
+		{
+			n
+				? <>Teste o que aprendeu com <strong>{n} questões</strong> de múltipla escolha do objetivo <strong>{objetivo}</strong>, da mais fácil para a mais difícil, com explicação de cada resposta.</>
+				: <>O quiz deste tema ainda está sendo escrito. Veja os temas já disponíveis.</>
+		}
+	</p>
+	<a class="quiz-link__botao" href={href}>{n ? `Fazer o quiz do objetivo ${objetivo}` : 'Ir para o quiz'} &rarr;</a>
+</div>

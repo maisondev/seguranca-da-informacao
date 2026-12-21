@@ -7,7 +7,7 @@ import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
-import Teste from '../../../components/Teste.astro';
+import QuizLink from '../../../components/QuizLink.astro';
 import Sim from '../../../components/Sim.astro';
 import Nao from '../../../components/Nao.astro';
 import DiagramaCID from '../../../components/DiagramaCID.astro';
@@ -177,31 +177,9 @@ O CID é tema-base e aparece como pano de fundo de muitas questões. O padrão m
 
 </Caixa>
 
-## 8. Teste rápido
+## 8. Quiz deste assunto
 
-<Teste pergunta="Certo ou errado: calcular o hash de um arquivo impede que outras pessoas leiam o seu conteúdo.">
-
-**Errado.** O hash serve para verificar **integridade**. Para impedir a leitura, usa-se criptografia.
-
-</Teste>
-
-<Teste pergunta="Um ransomware cifra todos os servidores e exige resgate. Qual pilar é o principal afetado?">
-
-**Disponibilidade**, pois os dados deixam de ser acessíveis. Se os criminosos também vazarem os dados, a **confidencialidade** é comprometida junto.
-
-</Teste>
-
-<Teste pergunta="Certo ou errado: o CID foi criado por um único autor em um único documento.">
-
-**Errado.** O modelo foi sendo consolidado ao longo de décadas. O Relatório Anderson (1972) e o trabalho de Saltzer e Schroeder (1975) estão entre os marcos citados, mas não há autor único.
-
-</Teste>
-
-<Teste pergunta="Qual mecanismo da tabela garante a disponibilidade?">
-
-[Backup](../../glossario/#backup), [redundância](../../glossario/#redundância), [RAID](../../glossario/#raid) e [failover](../../glossario/#failover). Nenhum deles garante confidencialidade.
-
-</Teste>
+<QuizLink objetivo="1.1" />
 
 <Referencias
 	videos={[

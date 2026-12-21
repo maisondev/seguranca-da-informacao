@@ -7,7 +7,7 @@ import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
-import Teste from '../../../components/Teste.astro';
+import QuizLink from '../../../components/QuizLink.astro';
 
 <Foco objetivo="4.2" item="Asset management life cycle: Planning/scoping, Acquisition/procurement process, Assignment/accounting, Monitoring/asset tracking, Disposal/decommissioning" concursos="Ordem das cinco fases; ativo fantasma e shadow IT; limpar, expurgar e destruir (NIST 800-88); desmagnetização só funciona em mídia magnética; certificado de destruição como prova." />
 
@@ -87,31 +87,9 @@ Decore: **clear, purge, destroy**. Desmagnetizar **SSD** é pegadinha clássica:
 - O descarte aplica o fim do [ciclo de vida dos dados](../../arquitetura/dados-ciclo-vida-conformidade/) ao *hardware* que os guardava.
 - *Shadow IT* e dispositivos não gerenciados aparecem como [tipos de vulnerabilidade](../../ameacas/vulnerabilidades-sistemas-configuracao/).
 
-## 5. Teste rápido
+## 5. Quiz deste assunto
 
-<Teste pergunta="Em qual fase surgem os ativos fantasma?">
-
-Na **atribuição e contabilização**: o ativo existe, mas não tem dono nem registro.
-
-</Teste>
-
-<Teste pergunta="Certo ou errado: desmagnetizar um SSD é um método válido de sanitização.">
-
-**Errado.** A desmagnetização só atua em mídia **magnética**. Em SSD use apagamento criptográfico, ATA Secure Erase ou trituração.
-
-</Teste>
-
-<Teste pergunta="Qual documento prova que um disco específico foi destruído?">
-
-O **certificado de destruição**, com série, data, método e operador.
-
-</Teste>
-
-<Teste pergunta="Quais são os três níveis de sanitização da NIST SP 800-88?">
-
-***Clear***, ***purge*** e ***destroy***.
-
-</Teste>
+<QuizLink objetivo="4.2" />
 
 <Referencias
 	videos={[

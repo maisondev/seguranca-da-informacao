@@ -7,7 +7,7 @@ import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
-import Teste from '../../../components/Teste.astro';
+import QuizLink from '../../../components/QuizLink.astro';
 
 <Foco objetivo="4.5" item="Federation; Single sign-on (SSO): Security Assertions Markup Language (SAML), Lightweight Directory Access Protocol (LDAP), Open authorization (OAuth)" concursos="Federação = confiança entre domínios; SSO = um login, vários apps; SAML (XML, asserções assinadas), LDAP (diretório; use LDAPS), OAuth (autorização delegada) e OIDC (autenticação sobre OAuth 2.0)." />
 
@@ -60,31 +60,9 @@ O botão **"Entrar com Google"** ou **"Entrar com Microsoft"** usa **OIDC**. Qua
 - O IdP deve exigir [MFA forte](../iam-autenticacao-mfa-senhas/); o que o usuário faz depois do *login* é decidido pelos [modelos de acesso](../iam-modelos-acesso-revisao/).
 - A federação sustenta o [Zero Trust](../../fundamentos/zero-trust/) e o [SSE/ZTNA](../../arquitetura/comunicacao-acesso-seguro/).
 
-## 4. Teste rápido
+## 4. Quiz deste assunto
 
-<Teste pergunta="Qual a diferença entre federação e SSO?">
-
-**Federação** é a **relação de confiança** entre domínios; **SSO** é a **experiência de um login** para vários aplicativos (frequentemente baseada em federação).
-
-</Teste>
-
-<Teste pergunta="Qual protocolo usa asserções XML assinadas para SSO corporativo?">
-
-**SAML**.
-
-</Teste>
-
-<Teste pergunta="Certo ou errado: o OAuth 2.0 é, por si só, um protocolo de autenticação.">
-
-**Errado.** O OAuth trata de **autorização delegada**; a autenticação vem do **OpenID Connect**, construído sobre ele.
-
-</Teste>
-
-<Teste pergunta="Qual o principal risco de concentrar tudo em um IdP?">
-
-Ele vira **ponto único de falha** e alvo de alto valor; por isso exige autenticação forte.
-
-</Teste>
+<QuizLink objetivo="4.5" />
 
 <Referencias
 	videos={[

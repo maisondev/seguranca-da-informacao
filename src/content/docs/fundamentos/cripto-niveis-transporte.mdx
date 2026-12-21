@@ -7,7 +7,7 @@ import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
-import Teste from '../../../components/Teste.astro';
+import QuizLink from '../../../components/QuizLink.astro';
 
 <Foco objetivo="1.3" item="Encryption: Protocols, Level (full disk, partition, file, volume, database, record), Transport/communication" concursos="Cifragem de disco protege contra furto; TLS no HTTPS; VPN/IPsec; dados em repouso × em trânsito" />
 
@@ -107,37 +107,9 @@ Questão sobre **furto de notebook**: **cifragem de disco inteiro**. **Proteger 
 - As chaves de disco e de banco ficam em [TPM, HSM ou KMS](../cripto-gestao-chaves/).
 - Cada camada é um exemplo de [defesa em profundidade](../defesa-em-profundidade/).
 
-## 5. Teste rápido
+## 5. Quiz deste assunto
 
-<Teste pergunta="Um notebook cifrado com BitLocker é roubado, desligado. Os dados estão protegidos?">
-
-**Sim**, é exatamente o cenário que a cifragem de disco inteiro protege. Com o sistema ligado e desbloqueado, a proteção deixa de valer.
-
-</Teste>
-
-<Teste pergunta="Qual nível impede até o administrador do banco de ler o CPF dos clientes?">
-
-A cifragem em nível de **registro (campo ou coluna)**, com as chaves controladas fora do alcance do administrador.
-
-</Teste>
-
-<Teste pergunta="Qual a diferença entre AH e ESP no IPsec?">
-
-O **AH** dá integridade e autenticação, mas **não cifra**. O **ESP** dá [confidencialidade](../../glossario/#confidencialidade), integridade e autenticação.
-
-</Teste>
-
-<Teste pergunta="Por que o TLS não substitui o S/MIME?">
-
-O TLS protege a conexão entre dois pontos, mas a mensagem fica legível nos servidores. O S/MIME cifra e assina a mensagem de ponta a ponta.
-
-</Teste>
-
-<Teste pergunta="Certo ou errado: o AH do IPsec cifra o conteúdo dos pacotes, e o ESP apenas autentica a origem.">
-
-**Errado.** Os papéis estão trocados. O **ESP** cifra (e também autentica). O **AH** dá integridade e autenticação, mas **não cifra**.
-
-</Teste>
+<QuizLink objetivo="1.3" />
 
 <Referencias
 	videos={[

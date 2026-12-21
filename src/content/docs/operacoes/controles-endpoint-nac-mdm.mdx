@@ -7,7 +7,7 @@ import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
-import Teste from '../../../components/Teste.astro';
+import QuizLink from '../../../components/QuizLink.astro';
 
 <Foco objetivo="4.1" item="Mobile device management (MDM); Application control: Allow lists, Block lists; Endpoint security: EDR, XDR, Antivirus; Network access control: Captive portals, 802.1X, Endpoint posture/compliance" concursos="Antivírus pega o conhecido por assinatura; EDR registra telemetria e responde; XDR correlaciona várias fontes. Lista de permissão é mais segura; 802.1X é o padrão forte do NAC; limpeza total × seletiva no MDM." />
 
@@ -81,31 +81,9 @@ Produtos: Cisco ISE, Aruba ClearPass, Forescout. O NAC também é bloco do [Zero
 - A postura do NAC usa a **linha de base** do [hardening](../controles-acesso-hardening-sandbox/).
 - O MDM aplica *geofencing* e criptografia vistos em [proteção de dados](../../arquitetura/dados-papeis-manuseio/).
 
-## 6. Teste rápido
+## 6. Quiz deste assunto
 
-<Teste pergunta="Qual a progressão de ferramentas de endpoint?">
-
-**Antivírus** (assinaturas) → **EDR** (telemetria e resposta no endpoint) → **XDR** (correlação entre endpoint, e-mail, nuvem, identidade e rede).
-
-</Teste>
-
-<Teste pergunta="Um funcionário saiu da empresa levando o celular pessoal (BYOD). Qual limpeza usar?">
-
-A **seletiva (corporativa)**, que apaga só os dados da empresa e preserva os pessoais.
-
-</Teste>
-
-<Teste pergunta="Certo ou errado: a lista de bloqueio é a abordagem mais segura de controle de aplicações.">
-
-**Errado.** A mais segura é a **lista de permissão**; a de bloqueio só barra o que já é conhecido.
-
-</Teste>
-
-<Teste pergunta="Quais são os três papéis do 802.1X?">
-
-**Suplicante**, **autenticador** e **servidor de autenticação** (RADIUS).
-
-</Teste>
+<QuizLink objetivo="4.1" />
 
 <Referencias
 	videos={[
