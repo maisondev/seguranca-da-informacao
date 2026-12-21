@@ -55,9 +55,20 @@
 		setTimeout(function () { n.classList.add('some'); }, 5000);
 		setTimeout(function () { n.remove(); }, 5600);
 	}
+	// Guarda, por página, se o leitor já leu até o fim e assistiu ao vídeo. Assim, quando o quiz for
+	// concluído sem erros em OUTRA página, o quiz consegue marcar as páginas daquele objetivo como estudadas.
+	function registrarProgresso(l, v) {
+		var q = document.querySelector('.quiz-link[data-objetivo]');
+		var h1 = document.getElementById('_top');
+		var chaveReg = 'estudo-pag:' + location.pathname.replace(/\/+$/, '');
+		var novo = JSON.stringify({ o: q ? q.getAttribute('data-objetivo') : null, l: l ? 1 : 0, v: v ? 1 : 0, t: h1 ? h1.textContent : '' });
+		try { if (localStorage.getItem(chaveReg) !== novo) localStorage.setItem(chaveReg, novo); } catch (_) {}
+	}
 	function verificarAutomatico() {
 		if (!document.querySelector('.marcar-estudado') || estudado(location.pathname)) return;
-		if (lidoAteOFim() && videosAssistidos() && quizPerfeito()) {
+		var lido = lidoAteOFim(), vistos = videosAssistidos();
+		registrarProgresso(lido, vistos);
+		if (lido && vistos && quizPerfeito()) {
 			definir(location.pathname, true);
 			atualizar();
 			aviso('Página marcada como estudada: vídeo assistido, leitura concluída e quiz sem erros.');

@@ -87,6 +87,25 @@ const dados = { base, temas, questoes: QUESTOES };
 		raiz.querySelectorAll<HTMLButtonElement>('.quiz__tema:not([disabled])').forEach((b) => b.addEventListener('click', () => iniciar(b.dataset.cod!)));
 	}
 
+	// Quiz sem erros: marca como estudadas as páginas deste objetivo que o leitor já leu até o fim e cujo vídeo já assistiu
+	// (o registro é feito por public/progresso-estudo.js em 'estudo-pag:<caminho>').
+	function marcarPaginasEstudadas(cod: string): string[] {
+		const titulos: string[] = [];
+		try {
+			for (let i = 0; i < localStorage.length; i++) {
+				const k = localStorage.key(i);
+				if (!k || !k.startsWith('estudo-pag:')) continue;
+				const r = JSON.parse(localStorage.getItem(k) ?? 'null');
+				if (!r || r.o !== cod || !r.l || !r.v) continue;
+				const chaveEst = 'estudado:' + k.slice('estudo-pag:'.length);
+				if (localStorage.getItem(chaveEst) === '1') continue;
+				localStorage.setItem(chaveEst, '1');
+				titulos.push(r.t || k.slice('estudo-pag:'.length));
+			}
+		} catch {}
+		return titulos;
+	}
+
 	function tituloDe(cod: string) {
 		for (const d of dados.temas) for (const o of d.objetivos) if (o.cod === cod) return o.titulo;
 		return cod;
@@ -137,9 +156,11 @@ const dados = { base, temas, questoes: QUESTOES };
 
 		function fim() {
 			salvar(cod, acertos, qs.length);
+			const marcadas = acertos === qs.length ? marcarPaginasEstudadas(cod) : [];
 			const pct = Math.round((acertos / qs.length) * 100);
 			raiz.innerHTML = `
 				<h2 class="quiz__resultado">${acertos} de ${qs.length} (${pct}%)</h2>
+				${marcadas.length ? `<p class="quiz__marcadas"><strong>Marcadas como estudadas:</strong> ${marcadas.map((t) => esc(t)).join('; ')}.</p>` : ''}
 				${erradas.length ? `<h3>Para revisar</h3><ul class="quiz__revisar">${erradas.map(({ q, marcada }) => `<li><strong>${fmt(q.enunciado)}</strong><br>Você marcou: ${fmt(marcada)}<br>Correta: ${fmt(q.alternativas[0])}<br><a href="${dados.base}/${q.revisar}/">Revisar este assunto</a></li>`).join('')}</ul>` : '<p>Sem erros neste tema.</p>'}
 				<p class="quiz__acoes"><button type="button" class="quiz__prox" id="q-refazer">Refazer</button> <button type="button" class="quiz__voltar" id="q-temas">Escolher outro tema</button></p>`;
 			document.getElementById('q-refazer')!.addEventListener('click', () => iniciar(cod));

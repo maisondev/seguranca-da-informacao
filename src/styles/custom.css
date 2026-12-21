@@ -369,6 +369,7 @@ mark.destaque-busca { background: #ffd54a; color: #1a1a1a; border-radius: 3px; p
 .sum-extra-nota { margin: 0.4rem 0 0.6rem; font-size: var(--sl-text-sm); color: var(--sl-color-gray-2); }
 
 /* Filtro dos assuntos extras no menu lateral */
-.filtro-extras { display: flex; align-items: center; gap: 0.5rem; margin: 0 0 0.75rem; padding: 0.4rem 0.6rem; border: 1px solid var(--sl-color-gray-5); border-radius: 8px; font-size: var(--sl-text-sm); color: var(--sl-color-gray-2); cursor: pointer; }
+.filtros-menu { display: flex; flex-direction: column; gap: 0.35rem; margin: 0 0 0.75rem; }
+.filtro-extras { display: flex; align-items: center; gap: 0.5rem; margin: 0; padding: 0.35rem 0.6rem; border: 1px solid var(--sl-color-gray-5); border-radius: 8px; font-size: var(--sl-text-sm); color: var(--sl-color-gray-2); cursor: pointer; }
 .filtro-extras input { accent-color: var(--sl-color-accent); cursor: pointer; }
-.extras-oculto { display: none !important; }
+.extras-oculto, .filtro-oculto, .estudado-oculto { display: none !important; }
