@@ -1,0 +1,31 @@
+<figure class="figura" id="fig-log-encadeado">
+	<svg class="dg" viewBox="0 0 760 232" role="img" aria-label="Registros de log encadeados: cada registro guarda o hash do anterior, então alterar um registro quebra a cadeia; os registros são enviados a um servidor central e o carimbo de tempo vem de uma fonte confiável.">
+		<defs>
+			<marker id="seta-fig-log-encadeado" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+				<path d="M0 0 10 5 0 10z" class="seta"></path>
+			</marker>
+		</defs>
+		<rect x="5" y="10" width="214" height="100" rx="10" class="azul"></rect>
+		<text x="112" y="33" text-anchor="middle" class="t" style="font-size:14px">Registro 1</text>
+		<text x="112" y="55" text-anchor="middle" class="s" style="font-size:12px">quem: ana.silva</text>
+		<text x="112" y="73" text-anchor="middle" class="s" style="font-size:12px">o quê: aprovou o pagamento</text>
+		<text x="112" y="91" text-anchor="middle" class="s" style="font-size:12px">quando: 14:02:07 · de onde: IP</text>
+		<rect x="273" y="10" width="214" height="100" rx="10" class="verde"></rect>
+		<text x="380" y="33" text-anchor="middle" class="t" style="font-size:14px">Registro 2</text>
+		<text x="380" y="55" text-anchor="middle" class="s" style="font-size:12px">quem, o quê, quando, onde</text>
+		<text x="380" y="77" text-anchor="middle" class="t" style="font-size:12px">+ hash do registro 1</text>
+		<rect x="541" y="10" width="214" height="100" rx="10" class="ambar"></rect>
+		<text x="648" y="33" text-anchor="middle" class="t" style="font-size:14px">Registro 3</text>
+		<text x="648" y="55" text-anchor="middle" class="s" style="font-size:12px">quem, o quê, quando, onde</text>
+		<text x="648" y="77" text-anchor="middle" class="t" style="font-size:12px">+ hash do registro 2</text>
+		<line x1="221" y1="60" x2="271" y2="60" class="linha" marker-end="url(#seta-fig-log-encadeado)"></line>
+		<line x1="489" y1="60" x2="539" y2="60" class="linha" marker-end="url(#seta-fig-log-encadeado)"></line>
+		<rect x="5" y="128" width="750" height="46" rx="10" class="plano"></rect>
+		<text x="380" y="149" text-anchor="middle" class="s" style="font-size:12px">Alterar ou apagar o registro 2 muda o seu hash e quebra a ligação com o registro 3:</text>
+		<text x="380" y="166" text-anchor="middle" class="s" style="font-size:12px">a adulteração fica evidente na verificação.</text>
+		<rect x="5" y="186" width="750" height="40" rx="10" class="plano"></rect>
+		<text x="380" y="204" text-anchor="middle" class="s" style="font-size:12px">Também: horário de fonte confiável (NTP sincronizado), envio imediato a um servidor central (SIEM)</text>
+		<text x="380" y="220" text-anchor="middle" class="s" style="font-size:12px">fora do alcance de quem foi registrado, e armazenamento que não permite regravar (WORM).</text>
+	</svg>
+	<figcaption>Um log confiável como prova. Cada registro responde a <strong>quem, o quê, quando e de onde</strong> e guarda o <strong>hash do anterior</strong>, de modo que qualquer adulteração é detectável.<span class="fonte"> Fonte: elaboração própria, a partir do conteúdo desta página.</span></figcaption>
+</figure>

@@ -6,6 +6,7 @@ description: Como impedir que alguém negue uma ação, qual a diferença para a
 import Caixa from '../../../components/Caixa.astro';
 import Figura from '../../../components/Figura.astro';
 import Foco from '../../../components/Foco.astro';
+import DiagramaLogEncadeado from '../../../components/DiagramaLogEncadeado.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
 import QuizLink from '../../../components/QuizLink.astro';
@@ -57,6 +58,24 @@ A [Figura 1](#fig-assinatura-digital) mostra os dois lados: o signatário gera a
 Um banco registra a ordem de pagamento assinada digitalmente pelo cliente, com o horário e o endereço de origem em um log protegido. Se o cliente contestar, o banco apresenta a assinatura e o registro como prova.
 
 </Caixa>
+
+### Como os logs sustentam o não repúdio
+
+A assinatura prova **quem assinou aquele conteúdo**. Mas muitas ações não têm assinatura (entrar no sistema, apagar um arquivo, aprovar um pedido em uma tela). Nesses casos, quem sustenta o não repúdio é o **log**, e ele só vale como prova se cumprir cinco condições:
+
+| Condição | O que garante | Como se faz |
+|---|---|---|
+| **Identidade individual** | O registro aponta **uma pessoa**, e não um grupo | Conta pessoal e intransferível, sem contas compartilhadas, com [MFA](../../glossario/#mfa) para o login ser difícil de negar («não fui eu») |
+| **Conteúdo completo** | Responde a **quem, o quê, quando e de onde** | Usuário, ação, objeto afetado, horário e endereço de origem em cada registro |
+| **Horário confiável** | O «quando» não pode ser contestado | Relógios sincronizados por **NTP** de fonte confiável (ou carimbo de tempo de um terceiro) |
+| **Integridade do registro** | Ninguém altera ou apaga depois | **Hash encadeado** ou assinatura dos registros, armazenamento que não permite regravar (**[WORM](../../glossario/#worm)**) |
+| **Guarda fora do alcance do registrado** | Quem agiu não consegue apagar o próprio rastro | Envio imediato a um servidor central (o [SIEM](../../glossario/#siem)), com acesso restrito e [segregação de funções](../../glossario/#segregação-de-funções): o administrador do sistema não administra o log |
+
+A [Figura 2](#fig-log-encadeado) mostra como o encadeamento por *hash* torna a adulteração evidente.
+
+<DiagramaLogEncadeado />
+
+**Assinatura × log:** a assinatura digital dá a prova **forte e autônoma** de autoria de um conteúdo (qualquer um confere, mesmo sem acesso aos sistemas). O log dá a prova do **contexto e da sequência** dos fatos, e depende da confiança na infraestrutura que o guarda. Por isso, em sistemas sérios, **os dois se combinam**: a ordem é assinada e o log registra quando, de onde e em que sequência ela chegou.
 
 ## 3. Autenticidade × integridade × não repúdio
 
