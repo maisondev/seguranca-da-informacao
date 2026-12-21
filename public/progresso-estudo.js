@@ -81,6 +81,8 @@
 			atualizar();
 		});
 		atualizar();
+		// guarda a última página de estudo aberta, para o botão "Continuar" da página inicial
+		if (botao) { var h = document.getElementById('_top'); try { localStorage.setItem('ultima-pagina', JSON.stringify({ p: location.pathname, t: h ? h.textContent : '' })); } catch (_) {} }
 		var b2 = document.querySelector('.marcar-estudado');
 		if (b2) b2.title = 'Também é marcada sozinha ao assistir ao vídeo, ler até o fim e acertar todo o quiz do objetivo.';
 		addEventListener('scroll', verificarAutomatico, { passive: true });

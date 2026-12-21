@@ -8,15 +8,18 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 type No = { t: string; en?: string; p?: string; f?: No[] };
+// Uma página ligada a um item cobre também todos os subitens dele.
+const contar = (n: No): number => (n.f?.length ? n.f.map(contar).reduce((a, b) => a + b, 0) : 1);
 const folhas = (n: No): [number, number] =>
-	n.f?.length ? n.f.map(folhas).reduce((a, b) => [a[0] + b[0], a[1] + b[1]], [0, 0]) : [n.p ? 1 : 0, 1];
+	n.p ? [contar(n), contar(n)] : n.f?.length ? n.f.map(folhas).reduce((a, b) => [a[0] + b[0], a[1] + b[1]], [0, 0]) : [0, 1];
 const soma = (ns: No[]) => ns.map(folhas).reduce((a, b) => [a[0] + b[0], a[1] + b[1]], [0, 0]);
 
-const no = (n: No): string => {
+const no = (n: No, herdada = false): string => {
 	const txt = n.p ? `<a href="${base}/${n.p}/">${esc(n.t)}</a>` : esc(n.t);
 	const dica = n.en ? ` title="Termo oficial: ${esc(n.en)}"` : '';
-	const cls = n.p ? 'ok' : 'pend';
-	const filhos = n.f?.length ? `<ul>${n.f.map(no).join('')}</ul>` : '';
+	const cobre = !!n.p || herdada;
+	const cls = cobre ? 'ok' : 'pend';
+	const filhos = n.f?.length ? `<ul>${n.f.map((c) => no(c, cobre)).join('')}</ul>` : '';
 	return `<li class="${cls}"><span${dica}>${txt}</span>${filhos}</li>`;
 };
 

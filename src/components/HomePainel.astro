@@ -1,0 +1,115 @@
+---
+// Painel da página inicial: números do site, progresso do leitor, cards dos domínios e dos extras.
+// Os números vêm dos dados do próprio site (objetivos, quiz, extras, glossário) e não precisam de manutenção manual.
+import { DOMINIOS } from '../data/objetivos.mjs';
+import { EXTRAS } from '../data/extras.mjs';
+import { QUESTOES } from '../data/questoes.mjs';
+import glossarioBruto from '../content/docs/glossario.mdx?raw';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+type No = { p?: string; f?: No[] };
+// Uma página ligada a um item cobre também todos os subitens dele.
+const contar = (n: No): number => (n.f?.length ? n.f.map(contar).reduce((a, b) => a + b, 0) : 1);
+const folhas = (n: No): [number, number] =>
+	n.p ? [contar(n), contar(n)] : n.f?.length ? n.f.map(folhas).reduce((a, b) => [a[0] + b[0], a[1] + b[1]], [0, 0]) : [0, 1];
+const soma = (ns: No[]) => ns.map(folhas).reduce((a, b) => [a[0] + b[0], a[1] + b[1]], [0, 0]);
+
+const pastas = ['fundamentos', 'ameacas', 'arquitetura', 'operacoes', 'programa'];
+const descricoes = [
+	'CID, AAA, Zero Trust, controles, gerenciamento de mudanças e criptografia.',
+	'Atores, vetores, vulnerabilidades, ataques, indicadores e IA.',
+	'Modelos, infraestrutura, proteção de dados, resiliência e recuperação.',
+	'Mitigação, ativos, vulnerabilidades, monitoramento, IAM, automação, incidentes e investigação.',
+	'Governança, riscos, terceiros, conformidade, auditoria e conscientização.',
+];
+const dominios = DOMINIOS.map((d, i) => {
+	const [f, t] = soma(d.objetivos.flatMap((o) => o.itens as No[]));
+	return { n: d.n, nome: d.nome, peso: d.peso, f, t, pct: Math.round((f / t) * 100), pasta: pastas[i], desc: descricoes[i], objetivos: d.objetivos.length };
+});
+
+const questoes = Object.values(QUESTOES).reduce((n: number, q: any) => n + q.length, 0);
+const termos = (glossarioBruto.match(/^## /gm) ?? []).length;
+const paginasExtras = EXTRAS.reduce((n, e) => n + e.itens.length, 0);
+const numeros = [
+	{ v: '5', r: 'domínios' },
+	{ v: '27', r: 'objetivos oficiais' },
+	{ v: String(questoes), r: 'questões no quiz' },
+	{ v: String(termos), r: 'termos no glossário' },
+];
+---
+
+<div class="home-numeros">
+	{numeros.map((n) => <div><strong>{n.v}</strong><span>{n.r}</span></div>)}
+</div>
+
+<div class="home-progresso" id="home-progresso" hidden>
+	<div class="home-progresso__texto">
+		<strong id="home-prog-texto"></strong>
+		<span>O progresso fica salvo só neste navegador.</span>
+	</div>
+	<a class="home-progresso__continuar" id="home-continuar" href="#" hidden>Continuar de onde parou</a>
+</div>
+
+<h2 id="dominios">Os 5 domínios</h2>
+<div class="home-grade">
+	{
+		dominios.map((d) => (
+			<a class="home-card" href={`${base}/${d.pasta}/`}>
+				<span class="home-card__topo"><span class="home-card__n">{d.n}</span><span class="home-card__peso">{d.peso}% do exame</span></span>
+				<strong class="home-card__titulo">{d.nome}</strong>
+				<span class="home-card__desc">{d.desc}</span>
+				<span class="home-card__barra" role="img" aria-label={`${d.pct}% dos itens com página`}><span style={`width:${d.pct}%`} /></span>
+				<span class="home-card__meta">{d.objetivos} objetivos · {d.f} de {d.t} itens com página</span>
+			</a>
+		))
+	}
+</div>
+
+<h2 id="extras-home">Extras: além da CompTIA <span class="badge-extra">Extra</span></h2>
+<p>Temas que não fazem parte do exame Security+, mas complementam o estudo e aparecem em concursos. Ficam fora da contagem oficial e podem ser ocultados no menu lateral.</p>
+<div class="home-grade home-grade--extras">
+	{
+		EXTRAS.map((e) => (
+			<div class="home-card home-card--extra">
+				<span class="home-card__topo"><span class="home-card__n">{e.cod}</span><span class="badge-extra">Extra</span></span>
+				<strong class="home-card__titulo">{e.nome}</strong>
+				<span class="home-card__desc">{e.resumo}</span>
+				<ul class="home-card__lista">
+					{e.itens.map((i) => <li><a href={`${base}/${i.p}/`}>{i.t}</a></li>)}
+				</ul>
+				<a class="home-card__quiz" href={`${base}/quiz/?tema=${e.cod}`}>Quiz {e.cod}: {(QUESTOES[e.cod] ?? []).length} questões</a>
+			</div>
+		))
+	}
+</div>
+<p><a href={`${base}/extras/`}>Ver a visão geral dos extras</a> ({paginasExtras} páginas).</p>
+
+<script is:inline>
+	(function () {
+		function ler() {
+			var n = 0;
+			try {
+				for (var i = 0; i < localStorage.length; i++) {
+					var k = localStorage.key(i);
+					if (k && k.indexOf('estudado:') === 0 && localStorage.getItem(k) === '1') n++;
+				}
+			} catch (_) {}
+			var caixa = document.getElementById('home-progresso');
+			if (!caixa) return;
+			var ultima = null;
+			try { ultima = JSON.parse(localStorage.getItem('ultima-pagina') || 'null'); } catch (_) {}
+			if (!n && !ultima) return;
+			caixa.hidden = false;
+			document.getElementById('home-prog-texto').textContent = n
+				? n + (n === 1 ? ' página marcada como estudada' : ' páginas marcadas como estudadas')
+				: 'Bem-vindo de volta';
+			if (ultima && ultima.p) {
+				var a = document.getElementById('home-continuar');
+				a.hidden = false;
+				a.href = ultima.p;
+				a.textContent = 'Continuar: ' + (ultima.t || 'última página');
+			}
+		}
+		if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ler); else ler();
+	})();
+</script>

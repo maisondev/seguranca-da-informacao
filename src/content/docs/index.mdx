@@ -20,35 +20,34 @@ import { Card, CardGrid } from '@astrojs/starlight/components';
 import Caixa from '../../components/Caixa.astro';
 import SumarioObjetivos from '../../components/SumarioObjetivos.astro';
 
-## Sumário
+import HomePainel from '../../components/HomePainel.astro';
+
+<HomePainel />
+
+## Como estudar cada tema
+
+<CardGrid>
+  <Card title="1. Leia o conceito" icon="open-book">
+    Cada página abre direto no conceito, com **o que é e para que serve**, analogia, exemplo e pegadinhas.
+  </Card>
+  <Card title="2. Veja o vídeo" icon="seti:video">
+    Vídeo de apoio no topo (Professor Messer ou, quando não há, em português). O ponto onde você parou fica salvo.
+  </Card>
+  <Card title="3. Faça o quiz" icon="approve-check">
+    Quiz do objetivo no fim da página, com 4 alternativas e dificuldade crescente.
+  </Card>
+  <Card title="4. Marque como estudado" icon="pencil">
+    A página é marcada sozinha ao ler até o fim, assistir ao vídeo e acertar todo o quiz. Dá para ocultar os estudados no menu.
+  </Card>
+</CardGrid>
+
+## Sumário completo
 
 O sumário segue o documento oficial *CompTIA Security+ SY0-801 Exam Objectives 2.0*: **5 domínios, 27 objetivos** e todos os itens de cada um, como na prova. Os títulos foram traduzidos livremente para o português, mantendo em inglês as expressões consagradas. Itens com marca verde já têm página; os demais são a fila de construção da teoria.
 
 <SumarioObjetivos />
 
 **Material de apoio:** [Quiz por tema](quiz/) · [Como estudar e fazer a prova](como-estudar/) · [Autores e fontes de referência](autores/) · [Glossário](glossario/)
-
-## Como o conteúdo é organizado
-
-O site segue os **5 domínios do exame Security+ SY0-801 (V8)**, lançado em novembro de 2026. Cada tema vem em uma sequência lógica: **origem, definição, funcionamento, analogia, exemplo, comparações, pegadinhas e teste rápido**.
-
-<CardGrid>
-  <Card title="1. Conceitos Gerais · 16%" icon="open-book">
-    CID, AAA, Zero Trust, controles, mudanças e criptografia. **1.1, 1.2 e 1.3 disponíveis.**
-  </Card>
-  <Card title="2. Ameaças e Ataques · 24%" icon="warning">
-    Em breve.
-  </Card>
-  <Card title="3. Arquitetura · 19%" icon="setting">
-    Em breve.
-  </Card>
-  <Card title="4. Operações · 27%" icon="seti:shell">
-    Em breve.
-  </Card>
-  <Card title="5. Gestão do Programa · 14%" icon="document">
-    Em breve.
-  </Card>
-</CardGrid>
 
 <Caixa tipo="prova" titulo="Foco em concursos e na certificação">
 

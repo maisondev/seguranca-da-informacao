@@ -375,3 +375,31 @@ mark.destaque-busca { background: #ffd54a; color: #1a1a1a; border-radius: 3px; p
 .extras-oculto, .filtro-oculto, .estudado-oculto { display: none !important; }
 
 .badge-extra { display: inline-block; margin-left: 0.4rem; padding: 0 0.45rem; border-radius: 999px; font-size: var(--sl-text-xs); font-weight: 600; line-height: 1.5; color: var(--sl-color-text-invert); background: var(--sl-color-green); vertical-align: middle; }
+
+/* Página inicial */
+.home-numeros { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; margin: 1rem 0 1.5rem; }
+.home-numeros div { display: flex; flex-direction: column; align-items: center; padding: 0.8rem 0.5rem; border: 1px solid var(--sl-color-gray-5); border-radius: 10px; background: var(--sl-color-gray-6); }
+.home-numeros strong { font-size: var(--sl-text-2xl); line-height: 1.1; color: var(--sl-color-accent-high); }
+.home-numeros span { font-size: var(--sl-text-sm); color: var(--sl-color-gray-2); text-align: center; }
+.home-progresso { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; justify-content: space-between; margin: 0 0 1.5rem; padding: 0.8rem 1rem; border: 1px solid var(--sl-color-accent); border-radius: 10px; background: var(--sl-color-gray-6); }
+.home-progresso[hidden], .home-progresso__continuar[hidden] { display: none; }
+.home-progresso__texto { display: flex; flex-direction: column; gap: 0.1rem; }
+.home-progresso__texto span { font-size: var(--sl-text-xs); color: var(--sl-color-gray-3); }
+.home-progresso__continuar { padding: 0.45rem 0.9rem; border-radius: 999px; background: var(--sl-color-accent); color: var(--sl-color-text-invert); font-weight: 600; text-decoration: none; }
+.home-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 0.9rem; margin: 0.75rem 0 1rem; }
+.home-card { display: flex; flex-direction: column; gap: 0.45rem; padding: 1rem; border: 1px solid var(--sl-color-gray-5); border-radius: 12px; background: var(--sl-color-gray-6); text-decoration: none; color: var(--sl-color-text); transition: border-color .15s, transform .15s; }
+a.home-card:hover { border-color: var(--sl-color-accent); transform: translateY(-2px); }
+.home-card__topo { display: flex; align-items: center; justify-content: space-between; }
+.home-card__n { display: inline-flex; align-items: center; justify-content: center; min-width: 1.9rem; height: 1.9rem; padding: 0 0.4rem; border-radius: 8px; background: var(--sl-color-accent); color: var(--sl-color-text-invert); font-weight: 700; }
+.home-card__peso { font-size: var(--sl-text-xs); color: var(--sl-color-gray-3); }
+.home-card__titulo { font-size: var(--sl-text-lg); line-height: 1.25; }
+.home-card__desc { font-size: var(--sl-text-sm); color: var(--sl-color-gray-2); }
+.home-card__barra { display: block; height: 6px; border-radius: 999px; background: var(--sl-color-gray-5); overflow: hidden; }
+.home-card__barra > span { display: block; height: 100%; background: var(--sl-color-green); }
+.home-card__meta { font-size: var(--sl-text-xs); color: var(--sl-color-gray-3); }
+.home-card--extra { border-style: dashed; }
+.home-card__lista { margin: 0; padding-left: 1.1rem; font-size: var(--sl-text-sm); }
+.home-card__quiz { font-size: var(--sl-text-sm); font-weight: 600; margin-top: auto; }
+@media (max-width: 40rem) { .home-numeros { grid-template-columns: repeat(2, 1fr); } }
+.sl-markdown-content .home-grade > *, .sl-markdown-content .home-card > * { margin-top: 0; }
+.sl-markdown-content .home-card > * + * { margin-top: 0.45rem; }
