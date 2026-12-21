@@ -19,6 +19,7 @@ export default defineConfig({
 			components: { PageTitle: './src/components/PageTitle.astro' },
 			head: [
 				{ tag: 'script', attrs: { src: `${process.env.NODE_ENV === 'production' ? '/seguranca-da-informacao' : ''}/destaque-busca.js`, defer: true } },
+				{ tag: 'script', attrs: { src: `${process.env.NODE_ENV === 'production' ? '/seguranca-da-informacao' : ''}/progresso-estudo.js`, defer: true } },
 				{
 					tag: 'script',
 					content: `(function(){var d=document;function i(){if(d.querySelector('.progresso-leitura'))return;var w=d.createElement('div');w.className='progresso-leitura';w.setAttribute('role','progressbar');w.setAttribute('aria-label','Progresso de leitura');w.setAttribute('aria-valuemin','0');w.setAttribute('aria-valuemax','100');var b=d.createElement('div');b.className='progresso-leitura__barra';w.appendChild(b);d.body.appendChild(w);var t=false;function u(){t=false;var e=d.documentElement,m=e.scrollHeight-e.clientHeight,p=m>0?Math.min(1,Math.max(0,e.scrollTop/m)):0;b.style.transform='scaleX('+p+')';w.setAttribute('aria-valuenow',Math.round(p*100))}function r(){if(!t){t=true;requestAnimationFrame(u)}}addEventListener('scroll',r,{passive:true});addEventListener('resize',r);u()}if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',i);else i()})();`,

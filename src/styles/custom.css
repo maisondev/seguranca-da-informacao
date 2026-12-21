@@ -245,3 +245,14 @@
 
 /* Termo buscado, destacado na página aberta pelo resultado da busca (public/destaque-busca.js) */
 mark.destaque-busca { background: #ffd54a; color: #1a1a1a; border-radius: 3px; padding: 0 0.12em; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15); }
+
+/* Progresso de estudo (salvo no navegador; ver public/progresso-estudo.js e Video.astro) */
+.marcar-estudado, .video-assistido { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.25rem 0.7rem; border: 1px solid var(--sl-color-gray-4); border-radius: 999px; background: transparent; color: var(--sl-color-gray-2); font: inherit; font-size: var(--sl-text-sm); cursor: pointer; }
+.marcar-estudado { margin: 0.4rem 0 0; margin-inline-start: 0.75rem; }
+.video-assistido { margin: 0.5rem 0 0; font-size: var(--sl-text-xs); }
+.marcar-estudado:hover, .video-assistido:hover { border-color: var(--sl-color-accent); color: var(--sl-color-white); }
+.marcar-estudado svg, .video-assistido svg { opacity: 0.45; }
+.marcar-estudado[aria-pressed='true'], .video-assistido[aria-pressed='true'] { border-color: #3fb950; color: #3fb950; background: rgba(63, 185, 80, 0.12); }
+.marcar-estudado[aria-pressed='true'] svg, .video-assistido[aria-pressed='true'] svg { opacity: 1; }
+.sidebar-content a.estudado::after { content: ''; flex: none; width: 14px; height: 14px; margin-inline-start: auto; background: #3fb950; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center / contain no-repeat; }
+@media print { .marcar-estudado, .video-assistido { display: none; } }
