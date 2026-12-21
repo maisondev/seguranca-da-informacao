@@ -1,0 +1,42 @@
+<figure class="figura" id="fig-ciclo-chave">
+	<svg class="dg" viewBox="0 0 760 200" role="img" aria-label="Ciclo de vida de uma chave criptográfica: geração, distribuição, armazenamento, uso, rotação, revogação e destruição.">
+		<defs>
+			<marker id="seta-ck" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+				<path d="M0 0 10 5 0 10z" class="seta"></path>
+			</marker>
+		</defs>
+		<rect x="5" y="15" width="166" height="80" rx="10" class="azul"></rect>
+		<text x="88" y="39" text-anchor="middle" class="t" style="font-size:14px">Gerar</text>
+		<text x="88" y="61" text-anchor="middle" class="s" style="font-size:12px">aleatória e do</text>
+		<text x="88" y="79" text-anchor="middle" class="s" style="font-size:12px">tamanho certo</text>
+		<line x1="173" y1="55" x2="197" y2="55" class="linha" marker-end="url(#seta-ck)"></line>
+		<rect x="199" y="15" width="166" height="80" rx="10" class="verde"></rect>
+		<text x="282" y="39" text-anchor="middle" class="t" style="font-size:14px">Distribuir</text>
+		<text x="282" y="61" text-anchor="middle" class="s" style="font-size:12px">canal protegido</text>
+		<line x1="367" y1="55" x2="391" y2="55" class="linha" marker-end="url(#seta-ck)"></line>
+		<rect x="393" y="15" width="166" height="80" rx="10" class="ambar"></rect>
+		<text x="476" y="39" text-anchor="middle" class="t" style="font-size:14px">Armazenar</text>
+		<text x="476" y="61" text-anchor="middle" class="s" style="font-size:12px">em hardware,</text>
+		<text x="476" y="79" text-anchor="middle" class="s" style="font-size:12px">nunca em claro</text>
+		<line x1="561" y1="55" x2="585" y2="55" class="linha" marker-end="url(#seta-ck)"></line>
+		<rect x="587" y="15" width="166" height="80" rx="10" class="roxo"></rect>
+		<text x="670" y="39" text-anchor="middle" class="t" style="font-size:14px">Usar</text>
+		<text x="670" y="61" text-anchor="middle" class="s" style="font-size:12px">uma chave por</text>
+		<text x="670" y="79" text-anchor="middle" class="s" style="font-size:12px">finalidade</text>
+		<rect x="5" y="110" width="231" height="80" rx="10" class="azul"></rect>
+		<text x="120.5" y="134" text-anchor="middle" class="t" style="font-size:14px">Rotacionar</text>
+		<text x="120.5" y="156" text-anchor="middle" class="s" style="font-size:12px">periodicamente e</text>
+		<text x="120.5" y="174" text-anchor="middle" class="s" style="font-size:12px">sob suspeita</text>
+		<line x1="238" y1="150" x2="262" y2="150" class="linha" marker-end="url(#seta-ck)"></line>
+		<rect x="264" y="110" width="231" height="80" rx="10" class="verde"></rect>
+		<text x="379.5" y="134" text-anchor="middle" class="t" style="font-size:14px">Revogar</text>
+		<text x="379.5" y="156" text-anchor="middle" class="s" style="font-size:12px">CRL e OCSP</text>
+		<text x="379.5" y="174" text-anchor="middle" class="s" style="font-size:12px">em certificados</text>
+		<line x1="497" y1="150" x2="521" y2="150" class="linha" marker-end="url(#seta-ck)"></line>
+		<rect x="523" y="110" width="231" height="80" rx="10" class="ambar"></rect>
+		<text x="638.5" y="134" text-anchor="middle" class="t" style="font-size:14px">Destruir</text>
+		<text x="638.5" y="156" text-anchor="middle" class="s" style="font-size:12px">apagar de forma</text>
+		<text x="638.5" y="174" text-anchor="middle" class="s" style="font-size:12px">segura</text>
+	</svg>
+	<figcaption>A segurança da cifra depende da <strong>gestão da chave</strong>: uma chave mal guardada anula o melhor algoritmo.<span class="fonte"> Fonte: elaboração própria.</span></figcaption>
+</figure>

@@ -8,6 +8,7 @@ import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
 import QuizLink from '../../../components/QuizLink.astro';
+import DiagramaFatoresMFA from '../../../components/DiagramaFatoresMFA.astro';
 
 <Foco objetivo="4.5" item="MFA: Hard token, Soft token, Biometrics, One-time password (OTP), Backup code; Authentication; Password concepts: Passkey, Password managers, Passwordless, Password best practices: Length, Complexity, Reuse, Expiration, Age, Compromised credential monitoring, Account auditing, Policy report" concursos="Os cinco fatores; MFA exige categorias diferentes; FIDO2 é o mais resistente a phishing e SMS o mais fraco; NIST: comprimento acima de complexidade, sem expiração periódica arbitrária, lista de bloqueio de senhas." />
 
@@ -32,6 +33,10 @@ import QuizLink from '../../../components/QuizLink.astro';
 | **Algo que você faz** | Comportamento | Ritmo de digitação, movimento do mouse |
 
 Um fator só é **autenticação de fator único**. **MFA** combina **dois ou mais fatores de categorias diferentes**: senha + código do celular é MFA (sabe + tem); usuário + senha, **não** (ambos são "sabe"). **Senha + pergunta de segurança continua sendo fator único.** O MFA funciona porque obriga o atacante a comprometer **mais de uma coisa independente**.
+
+A [Figura 1](#fig-fatores-mfa) resume o conteúdo desta seção: Cinco fatores de autenticação: algo que você sabe, tem, é, onde está e faz. MFA combina fatores de categorias diferentes.
+
+<DiagramaFatoresMFA />
 
 ## 2. Métodos de MFA
 

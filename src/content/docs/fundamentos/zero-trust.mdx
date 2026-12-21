@@ -84,6 +84,8 @@ A arquitetura divide-se em dois planos:
 - **Plano de controle:** decide. Contém o **Policy Engine** (PE), que concede ou nega, e o **Policy Administrator** (PA), que executa a decisão.
 - **Plano de dados:** aplica. Contém o **Policy Enforcement Point** (PEP), a "porta" por onde passa todo o tráfego entre o sujeito e o recurso.
 
+A [Figura 1](#fig-zero-trust) resume o conteúdo desta seção: Arquitetura Zero Trust: plano de controle com Policy Engine e Policy Administrator, e plano de dados com sujeito, ponto de aplicação da política e recurso.
+
 <DiagramaZeroTrust />
 
 Fluxo resumido: o sujeito pede acesso ao recurso, o PEP **intercepta** o pedido, o PA consulta o PE, o PE avalia a política e o contexto, e o PA manda o PEP **abrir ou manter fechado**.

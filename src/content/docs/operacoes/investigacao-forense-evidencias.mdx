@@ -69,6 +69,8 @@ Ao mexer em um sistema ligado, você já o altera. Por isso o analista **congela
 | **Cópia bit a bit** (imagem forense) | **Cada bit** do disco, inclusive arquivos apagados e espaço não alocado, que uma cópia comum ignora | FTK Imager, `dd`, dcfldd, EnCase. Análise: **Autopsy**, FTK, EnCase |
 | ***Snapshot*** | Cópia de um ponto no tempo de uma **máquina virtual** ou volume em nuvem (disco e, às vezes, memória em execução) | VMware, Hyper-V; instantâneos de volume da AWS, Azure e Google Cloud |
 
+A [Figura 1](#fig-imagem-forense) resume o conteúdo desta seção: Fluxo de aquisição forense: primeiro a memória RAM, depois a cópia bit a bit do disco por um bloqueador de escrita; os dois geram hash que vai para a cadeia de custódia; a análise é feita sobre a cópia, nunca sobre o original.
+
 <DiagramaImagemForense />
 
 **Regras de ouro:**

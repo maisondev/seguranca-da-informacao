@@ -110,6 +110,8 @@ O salt não impede que o atacante teste senhas **uma a uma**, e hashes como SHA-
 
 Combinação recomendada: **salt único + função lenta**. Alguns sistemas acrescentam ainda um *pepper*, segredo global guardado fora do banco de dados.
 
+A [Figura 1](#fig-hash-salt) resume o conteúdo desta seção: Hash: a senha passa por uma função unidirecional e gera um resumo de tamanho fixo. Com sal, a mesma senha gera resumos diferentes por usuário, o que derrota tabelas arco-íris.
+
 <DiagramaHashSalt />
 
 ## 4. Ofuscação

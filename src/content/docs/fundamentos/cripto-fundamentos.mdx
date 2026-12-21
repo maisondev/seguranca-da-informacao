@@ -130,6 +130,8 @@ Como lembrar: **para esconder, use a pública de quem vai receber. Para provar q
 
 Cada tipo resolve o problema do outro. Por isso quase todo sistema real **usa os dois**:
 
+A [Figura 1](#fig-hibrida) resume o conteúdo desta seção: Criptografia híbrida: o remetente gera uma chave de sessão simétrica, cifra essa chave com a chave pública do destinatário e cifra os dados com a chave de sessão; o destinatário decifra a chave de sessão com sua chave privada e então decifra os dados.
+
 <DiagramaHibrida />
 
 1. A **assimétrica** serve para **autenticar** e para **entregar** uma pequena chave de sessão.

@@ -42,6 +42,8 @@ Uma ferramenta de inspeção que vê **apenas tráfego leste-oeste já confiáve
 
 Uma **zona de segurança** é um agrupamento lógico de sistemas com o **mesmo nível de confiança e a mesma política**, separado das outras por um **firewall** ou outro ponto de imposição. O tráfego entre zonas só passa se casar com uma **regra explícita**, o que limita até onde o atacante chega depois de violar um único equipamento. Veja a técnica de [segmentação](../segmentacao/).
 
+A [Figura 1](#fig-zonas) resume o conteúdo desta seção: Zonas de segurança: internet, firewall externo, sub-rede protegida (DMZ) com servidores públicos, firewall interno e rede interna com zona de usuários, zona de servidores e zona restrita para dados sensíveis.
+
 <DiagramaZonas />
 
 | Zona | O que abriga |

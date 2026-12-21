@@ -54,6 +54,8 @@ A **AC pública** (como DigiCert, Sectigo e Let's Encrypt) tem a raiz **pré-ins
 
 ## 3. A cadeia de confiança
 
+A [Figura 1](#fig-cadeia-certificados) resume o conteúdo desta seção: Cadeia de certificados: a autoridade certificadora raiz, autoassinada e mantida offline, assina o certificado da autoridade intermediária, que assina o certificado do servidor; o navegador valida a cadeia de baixo para cima até uma raiz em que já confia.
+
 <DiagramaCadeiaCertificados />
 
 - A **AC raiz** é a **raiz de confiança** (*root of trust*). Seu certificado é **autoassinado**, e a chave privada fica **offline**, muitas vezes em um [HSM](../../glossario/#hsm).

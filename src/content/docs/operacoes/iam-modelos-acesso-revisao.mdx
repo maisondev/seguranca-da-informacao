@@ -8,6 +8,7 @@ import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
 import QuizLink from '../../../components/QuizLink.astro';
+import DiagramaModelosAcesso from '../../../components/DiagramaModelosAcesso.astro';
 
 <Foco objetivo="4.5" item="Access control models: Rule-based, Role-based, Time-based, Mandatory, Discretionary, Just-in-time; Access management: Authentication, Policies (Logical/technical, Administrative/business), Access review" concursos="Palavra-chave → modelo: clearance e rótulos = MAC; papéis por função = RBAC; dono decide = DAC; regras condicionais = por regras; elevação temporária = JIT. Revisão de acesso pega privilege creep, contas órfãs e violações de segregação de funções." />
 
@@ -41,6 +42,10 @@ Na prática combinam-se: **RBAC** como base, **regras condicionais**, **restriç
 MAC = **o sistema** impõe, o usuário não muda. DAC = **o dono** decide. RBAC = **função**. Se a questão fala em "clearance", pense em **MAC**.
 
 </Caixa>
+
+A [Figura 1](#fig-modelos-acesso) resume o conteúdo desta seção: Seis modelos de controle de acesso e quem decide em cada um: regras, papéis, tempo, obrigatório (sistema), discricionário (dono) e just-in-time.
+
+<DiagramaModelosAcesso />
 
 ## 2. Gestão de acesso
 

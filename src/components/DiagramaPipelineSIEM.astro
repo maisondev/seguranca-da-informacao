@@ -1,0 +1,41 @@
+<figure class="figura" id="fig-pipeline-siem">
+	<svg class="dg" viewBox="0 0 760 238" role="img" aria-label="Pipeline de um SIEM: coleta de logs de várias fontes, normalização, correlação, alerta e resposta, com SOAR automatizando ações.">
+		<defs>
+			<marker id="seta-si" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+				<path d="M0 0 10 5 0 10z" class="seta"></path>
+			</marker>
+		</defs>
+		<rect x="5" y="20" width="140" height="100" rx="10" class="plano"></rect>
+		<text x="75" y="44" text-anchor="middle" class="t" style="font-size:14px">Fontes</text>
+		<text x="75" y="66" text-anchor="middle" class="s" style="font-size:12px">firewall, servidores,</text>
+		<text x="75" y="84" text-anchor="middle" class="s" style="font-size:12px">endpoints, nuvem,</text>
+		<text x="75" y="102" text-anchor="middle" class="s" style="font-size:12px">identidade</text>
+		<rect x="190" y="20" width="130" height="100" rx="10" class="azul"></rect>
+		<text x="255" y="44" text-anchor="middle" class="t" style="font-size:14px">Coletar</text>
+		<text x="255" y="66" text-anchor="middle" class="s" style="font-size:12px">syslog, agentes,</text>
+		<text x="255" y="84" text-anchor="middle" class="s" style="font-size:12px">APIs</text>
+		<rect x="365" y="20" width="130" height="100" rx="10" class="verde"></rect>
+		<text x="430" y="44" text-anchor="middle" class="t" style="font-size:14px">Normalizar</text>
+		<text x="430" y="66" text-anchor="middle" class="s" style="font-size:12px">formato comum</text>
+		<rect x="540" y="20" width="210" height="100" rx="10" class="ambar"></rect>
+		<text x="645" y="44" text-anchor="middle" class="t" style="font-size:14px">Correlacionar</text>
+		<text x="645" y="66" text-anchor="middle" class="s" style="font-size:12px">liga eventos de fontes</text>
+		<text x="645" y="84" text-anchor="middle" class="s" style="font-size:12px">diferentes (viagem</text>
+		<text x="645" y="102" text-anchor="middle" class="s" style="font-size:12px">impossível)</text>
+		<line x1="147" y1="70" x2="188" y2="70" class="linha" marker-end="url(#seta-si)"></line>
+		<line x1="322" y1="70" x2="363" y2="70" class="linha" marker-end="url(#seta-si)"></line>
+		<line x1="497" y1="70" x2="538" y2="70" class="linha" marker-end="url(#seta-si)"></line>
+		<rect x="540" y="150" width="210" height="60" rx="10" class="roxo"></rect>
+		<text x="645" y="174" text-anchor="middle" class="t" style="font-size:14px">Alerta → analista</text>
+		<text x="645" y="196" text-anchor="middle" class="s" style="font-size:12px">investiga no SOC</text>
+		<line x1="645" y1="122" x2="645" y2="148" class="linha" marker-end="url(#seta-si)"></line>
+		<rect x="260" y="150" width="210" height="76" rx="10" class="azul"></rect>
+		<text x="365" y="174" text-anchor="middle" class="t" style="font-size:14px">SOAR</text>
+		<text x="365" y="196" text-anchor="middle" class="s" style="font-size:12px">age sozinho: desativa conta,</text>
+		<text x="365" y="214" text-anchor="middle" class="s" style="font-size:12px">isola endpoint</text>
+		<line x1="538" y1="180" x2="472" y2="180" class="linha tracejado" marker-end="url(#seta-si)"></line>
+		<text x="110" y="185" text-anchor="middle" class="s" style="font-size:11px">SIEM = registro de longo prazo</text>
+		<text x="110" y="203" text-anchor="middle" class="s" style="font-size:11px">XDR aprofunda endpoint, identidade, e-mail</text>
+	</svg>
+	<figcaption>O SIEM <strong>coleta, normaliza e correlaciona</strong>; o SOAR <strong>automatiza a resposta</strong>; o XDR <strong>aprofunda</strong> a visão de endpoint, identidade e e-mail.<span class="fonte"> Fonte: elaboração própria.</span></figcaption>
+</figure>

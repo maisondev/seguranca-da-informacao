@@ -8,6 +8,7 @@ import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
 import QuizLink from '../../../components/QuizLink.astro';
+import DiagramaRemediacao from '../../../components/DiagramaRemediacao.astro';
 
 <Foco objetivo="4.3" item="Remediation; Verification; Reporting: Internal, External: Bounty program, Responsible disclosure policies" concursos="Quatro formas de remediar; aceitação de risco exige dono, documento e reavaliação; verificar = rescan, regressão e validação; bug bounty paga por resultado; divulgação responsável dá prazo ao fabricante." />
 
@@ -39,6 +40,10 @@ Remediar é o trabalho de **corrigir** o que foi identificado e priorizado ([pá
 </Caixa>
 
 A remediação passa pela [gestão de mudanças](../../fundamentos/mudancas-processo/): avaliar o risco, agendar e preparar o **[plano de retorno](../../glossario/#plano-de-retorno-backout)** (*backout*).
+
+A [Figura 1](#fig-remediacao) resume o conteúdo desta seção: Formas de remediar uma vulnerabilidade: aplicar patch, mudar a configuração, adotar controle compensatório quando não é possível corrigir, ou aceitar o risco formalmente.
+
+<DiagramaRemediacao />
 
 ## 2. Verificação
 

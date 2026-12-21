@@ -1,4 +1,4 @@
-<figure class="figura">
+<figure class="figura" id="fig-simetrica-assimetrica">
 	<svg class="dg" viewBox="0 0 760 300" role="img" aria-label="Criptografia simétrica usa a mesma chave para cifrar e decifrar; a assimétrica usa um par: a chave pública cifra e a privada decifra.">
 		<defs>
 			<marker id="seta-sa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
@@ -12,9 +12,9 @@
 		<text x="305" y="64" text-anchor="middle" class="t" style="font-size:14px">Texto cifrado</text>
 		<line x1="132" y1="70" x2="248" y2="70" class="linha" marker-end="url(#seta-sa)"></line>
 		<text x="190" y="60" text-anchor="middle" class="s" style="font-size:11px">cifra com a chave K</text>
-		<rect x="135" y="130" width="110" height="50" rx="10" class="ambar"></rect>
+		<rect x="135" y="130" width="110" height="58" rx="10" class="ambar"></rect>
 		<text x="190" y="154" text-anchor="middle" class="t" style="font-size:14px">Chave K</text>
-		<text x="190" y="176" text-anchor="middle" class="s" style="font-size:12px">a mesma nos dois lados</text>
+		<text x="190" y="176" text-anchor="middle" class="s" style="font-size:12px">a mesma dos dois lados</text>
 		<line x1="190" y1="130" x2="190" y2="102" class="linha tracejado" marker-end="url(#seta-sa)"></line>
 		<text x="570" y="22" text-anchor="middle" class="s" style="font-size:13px">Assimétrica: par de chaves</text>
 		<rect x="400" y="40" width="110" height="60" rx="10" class="azul"></rect>
@@ -23,10 +23,10 @@
 		<text x="685" y="64" text-anchor="middle" class="t" style="font-size:14px">Texto cifrado</text>
 		<line x1="512" y1="70" x2="628" y2="70" class="linha" marker-end="url(#seta-sa)"></line>
 		<text x="570" y="60" text-anchor="middle" class="s" style="font-size:11px">cifra com a PÚBLICA</text>
-		<rect x="450" y="130" width="110" height="50" rx="10" class="verde"></rect>
+		<rect x="450" y="130" width="110" height="58" rx="10" class="verde"></rect>
 		<text x="505" y="154" text-anchor="middle" class="t" style="font-size:14px">Chave pública</text>
 		<text x="505" y="176" text-anchor="middle" class="s" style="font-size:12px">pode ser divulgada</text>
-		<rect x="580" y="130" width="110" height="50" rx="10" class="ambar"></rect>
+		<rect x="580" y="130" width="110" height="58" rx="10" class="ambar"></rect>
 		<text x="635" y="154" text-anchor="middle" class="t" style="font-size:14px">Chave privada</text>
 		<text x="635" y="176" text-anchor="middle" class="s" style="font-size:12px">fica em segredo</text>
 		<rect x="5" y="205" width="750" height="80" rx="10" class="plano"></rect>
@@ -34,5 +34,5 @@
 		<text x="380" y="252" text-anchor="middle" class="s" style="font-size:12px">Assimétrica: mais lenta; resolve a troca de chaves, a assinatura digital e a identidade.</text>
 		<text x="380" y="274" text-anchor="middle" class="s" style="font-size:12px">Na prática (TLS): a assimétrica negocia a chave e a simétrica cifra os dados (cifra híbrida).</text>
 	</svg>
-	<figcaption>Na <strong>simétrica</strong>, quem cifra e quem decifra compartilham a mesma chave. Na <strong>assimétrica</strong>, o que a pública cifra só a privada decifra (e, para assinar, o caminho se inverte).</figcaption>
+	<figcaption>Na <strong>simétrica</strong>, quem cifra e quem decifra compartilham a mesma chave. Na <strong>assimétrica</strong>, o que a pública cifra só a privada decifra (e, para assinar, o caminho se inverte).<span class="fonte"> Fonte: elaboração própria.</span></figcaption>
 </figure>

@@ -38,6 +38,8 @@ Ocorre quando o resultado de uma operação **depende da ordem ou do momento exa
 | **TOC** (*time-of-check*) | Momento da verificação | A aplicação confere o estado do recurso | Verifica se há saldo |
 | **TOU** (*time-of-use*) | Momento do uso | A aplicação **usa** o recurso | Faz a transferência |
 
+A [Figura 1](#fig-corrida) resume o conteúdo desta seção: Condição de corrida: a aplicação verifica o saldo (momento da verificação, TOC), o atacante insere outra transação na janela de tempo, e a aplicação usa o dado antigo (momento do uso, TOU).
+
 <DiagramaCorrida />
 
 Se uma transação é inserida entre o TOC e o TOU, a aplicação age sobre um **estado desatualizado**. Isso já foi usado para esvaziar contas e contornar permissões de arquivos. Um exemplo conhecido é a falha **Dirty COW**, no kernel do Linux, que explorava uma corrida para escalar privilégios. Esse tipo de falha também se chama **TOCTOU**.

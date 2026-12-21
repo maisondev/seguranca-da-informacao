@@ -1,4 +1,4 @@
-<figure class="figura">
+<figure class="figura" id="fig-posicao-controles">
 	<svg class="dg" viewBox="0 0 760 290" role="img" aria-label="Posição dos controles de rede: a internet chega ao firewall de borda, depois ao WAF e ao proxy, e o IPS inspeciona em linha enquanto o IDS observa uma cópia do tráfego; o DLP vigia a saída de dados.">
 		<defs>
 			<marker id="seta-pc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
@@ -8,19 +8,19 @@
 		<rect x="5" y="90" width="100" height="70" rx="10" class="plano"></rect>
 		<text x="55" y="114" text-anchor="middle" class="t" style="font-size:14px">Internet</text>
 		<text x="55" y="136" text-anchor="middle" class="s" style="font-size:12px">tráfego externo</text>
-		<rect x="145" y="90" width="110" height="70" rx="10" class="roxo"></rect>
+		<rect x="145" y="90" width="110" height="76" rx="10" class="roxo"></rect>
 		<text x="200" y="114" text-anchor="middle" class="t" style="font-size:14px">Firewall</text>
 		<text x="200" y="136" text-anchor="middle" class="s" style="font-size:12px">filtra por regras</text>
 		<text x="200" y="154" text-anchor="middle" class="s" style="font-size:12px">portas e IPs</text>
-		<rect x="295" y="90" width="100" height="70" rx="10" class="ambar"></rect>
+		<rect x="295" y="90" width="100" height="76" rx="10" class="ambar"></rect>
 		<text x="345" y="114" text-anchor="middle" class="t" style="font-size:14px">IPS</text>
 		<text x="345" y="136" text-anchor="middle" class="s" style="font-size:12px">em linha: detecta</text>
 		<text x="345" y="154" text-anchor="middle" class="s" style="font-size:12px">e BLOQUEIA</text>
-		<rect x="435" y="90" width="110" height="70" rx="10" class="verde"></rect>
+		<rect x="435" y="90" width="110" height="76" rx="10" class="verde"></rect>
 		<text x="490" y="114" text-anchor="middle" class="t" style="font-size:14px">WAF</text>
 		<text x="490" y="136" text-anchor="middle" class="s" style="font-size:12px">protege o app web</text>
 		<text x="490" y="154" text-anchor="middle" class="s" style="font-size:12px">(SQLi, XSS)</text>
-		<rect x="585" y="90" width="165" height="70" rx="10" class="azul"></rect>
+		<rect x="585" y="90" width="165" height="76" rx="10" class="azul"></rect>
 		<text x="667.5" y="114" text-anchor="middle" class="t" style="font-size:14px">Rede interna</text>
 		<text x="667.5" y="136" text-anchor="middle" class="s" style="font-size:12px">servidores, usuários</text>
 		<text x="667.5" y="154" text-anchor="middle" class="s" style="font-size:12px">e dados</text>
@@ -28,17 +28,17 @@
 		<line x1="257" y1="125" x2="293" y2="125" class="linha" marker-end="url(#seta-pc)"></line>
 		<line x1="397" y1="125" x2="433" y2="125" class="linha" marker-end="url(#seta-pc)"></line>
 		<line x1="547" y1="125" x2="583" y2="125" class="linha" marker-end="url(#seta-pc)"></line>
-		<rect x="295" y="195" width="100" height="60" rx="10" class="plano"></rect>
+		<rect x="295" y="195" width="100" height="76" rx="10" class="plano"></rect>
 		<text x="345" y="219" text-anchor="middle" class="t" style="font-size:14px">IDS</text>
 		<text x="345" y="241" text-anchor="middle" class="s" style="font-size:12px">observa uma cópia</text>
 		<text x="345" y="259" text-anchor="middle" class="s" style="font-size:12px">e ALERTA</text>
 		<line x1="345" y1="162" x2="345" y2="193" class="linha tracejado" marker-end="url(#seta-pc)"></line>
-		<rect x="585" y="195" width="165" height="60" rx="10" class="plano"></rect>
+		<rect x="585" y="195" width="165" height="76" rx="10" class="plano"></rect>
 		<text x="667.5" y="219" text-anchor="middle" class="t" style="font-size:14px">DLP / filtro</text>
 		<text x="667.5" y="241" text-anchor="middle" class="s" style="font-size:12px">vigia a SAÍDA de</text>
 		<text x="667.5" y="259" text-anchor="middle" class="s" style="font-size:12px">dados e conteúdo</text>
 		<line x1="667" y1="162" x2="667" y2="193" class="linha tracejado" marker-end="url(#seta-pc)"></line>
 		<text x="380" y="60" text-anchor="middle" class="s" style="font-size:13px">O que chega de fora</text>
 	</svg>
-	<figcaption><strong>Firewall</strong> filtra; <strong>IPS</strong> fica no caminho e bloqueia; <strong>IDS</strong> só observa e alerta; <strong>WAF</strong> protege a aplicação web; <strong>DLP</strong> cuida do que sai.</figcaption>
+	<figcaption><strong>Firewall</strong> filtra; <strong>IPS</strong> fica no caminho e bloqueia; <strong>IDS</strong> só observa e alerta; <strong>WAF</strong> protege a aplicação web; <strong>DLP</strong> cuida do que sai.<span class="fonte"> Fonte: elaboração própria.</span></figcaption>
 </figure>

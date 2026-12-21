@@ -8,6 +8,7 @@ import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
 import QuizLink from '../../../components/QuizLink.astro';
+import DiagramaPipelineSIEM from '../../../components/DiagramaPipelineSIEM.astro';
 
 <Foco objetivo="4.4" item="Tools: Benchmarks, Agents/agentless, SIEM, Antivirus, DLP, Vulnerability scanners, Orchestration, Packet analyzer; Protocols: NetFlow, SNMP, syslog, SCAP; Port mirroring; Dashboards; Network management systems" concursos="SIEM coleta, normaliza, correlaciona e analisa; NetFlow = metadados de fluxo; SNMPv3 é o seguro; níveis de syslog 0 a 7; SCAP automatiza conformidade; espelhamento de porta não interrompe o tráfego." />
 
@@ -42,6 +43,10 @@ Um SOC moderno costuma rodar **SIEM + [SOAR](../../glossario/#soar) + [XDR](../.
 | Nuvem | Microsoft Sentinel, Google Security Operations, CrowdStrike Falcon Next-Gen SIEM, Cortex XSIAM |
 
 Implantar bem exige mais que instalar: definir os **eventos em escopo**, criar **casos de uso de detecção**, planejar as ações de resposta, ter um processo de chamados, fazer ***threat hunting*** periódico (para o que os alertas não pegam) e manter **trilha de evidências** para auditoria.
+
+A [Figura 1](#fig-pipeline-siem) resume o conteúdo desta seção: Pipeline de um SIEM: coleta de logs de várias fontes, normalização, correlação, alerta e resposta, com SOAR automatizando ações.
+
+<DiagramaPipelineSIEM />
 
 ## 2. Protocolos de monitoramento
 

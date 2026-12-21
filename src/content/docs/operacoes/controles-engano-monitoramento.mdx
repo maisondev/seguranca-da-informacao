@@ -8,6 +8,7 @@ import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
 import QuizLink from '../../../components/QuizLink.astro';
+import DiagramaEngano from '../../../components/DiagramaEngano.astro';
 
 <Foco objetivo="4.1" item="Deception and disruption technology: Honeypot, Honeynet, Honeyfile, Honeytoken, Canary account; Monitoring/alerting" concursos="Distinguir honeypot (um sistema-isca) de honeynet (uma rede de iscas); honeyfile (arquivo), honeytoken (dado falso) e conta canário (usuário falso). Alertas de engano têm poucos falsos positivos." />
 
@@ -50,6 +51,10 @@ Plataformas como Thinkst Canary (e o serviço gratuito Canarytokens) empacotam e
 Alertas de engano têm **taxa muito baixa de falso positivo**, porque o usuário legítimo nunca toca a isca. Cuidado jurídico: *honeypots* **públicos** levantam questões de **responsabilidade e indução** (*entrapment*) se o atacante usá-los para atacar terceiros; por isso muitas empresas os usam **só internamente**.
 
 </Caixa>
+
+A [Figura 1](#fig-engano) resume o conteúdo desta seção: Cinco iscas de engano: honeypot (um sistema), honeynet (uma rede), honeyfile (um arquivo), honeytoken (um dado ou credencial) e conta canário (um usuário falso).
+
+<DiagramaEngano />
 
 ## 3. Monitoramento e alertas
 

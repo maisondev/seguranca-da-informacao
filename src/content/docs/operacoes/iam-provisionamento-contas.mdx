@@ -8,6 +8,7 @@ import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
 import QuizLink from '../../../components/QuizLink.astro';
+import DiagramaCicloConta from '../../../components/DiagramaCicloConta.astro';
 
 <Foco objetivo="4.5" item="Provisioning/deprovisioning user accounts; Permissions assignments and implications; Identity proofing; Account types: User, Privileged (Global, Local), Service, Third-party, Emergency access" concursos="Comprovação de identidade vem antes da conta; privilege creep × conta órfã; atribuir por grupo/papel; global × local; conta de serviço nunca é interativa; conta de emergência (break-glass) com alerta a cada uso." />
 
@@ -59,6 +60,10 @@ Boa prática: processos automatizados de ***joiner-mover-leaver***, revisões de
 Acesso que sobrou depois de mudar de cargo = **privilege creep**. Conta ativa sem responsável atual = **conta órfã**. Ambas se pegam em **revisões de acesso** e se previnem com desprovisionamento oportuno.
 
 </Caixa>
+
+A [Figura 1](#fig-ciclo-conta) resume o conteúdo desta seção: Ciclo de vida de uma conta: provisionar com o mínimo, atribuir por papel, ajustar nas mudanças de função e desprovisionar na saída. Integrado ao RH.
+
+<DiagramaCicloConta />
 
 ## 3. Tipos de conta
 

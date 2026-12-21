@@ -1,0 +1,37 @@
+<figure class="figura" id="fig-remediacao">
+	<svg class="dg" viewBox="0 0 760 296" role="img" aria-label="Formas de remediar uma vulnerabilidade: aplicar patch, mudar a configuração, adotar controle compensatório quando não é possível corrigir, ou aceitar o risco formalmente.">
+		<defs>
+			<marker id="seta-rm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+				<path d="M0 0 10 5 0 10z" class="seta"></path>
+			</marker>
+		</defs>
+		<rect x="5" y="90" width="170" height="60" rx="10" class="azul"></rect>
+		<text x="90" y="114" text-anchor="middle" class="t" style="font-size:14px">Vulnerabilidade</text>
+		<text x="90" y="136" text-anchor="middle" class="s" style="font-size:12px">identificada e priorizada</text>
+		<rect x="240" y="8" width="200" height="58" rx="10" class="verde"></rect>
+		<text x="340" y="32" text-anchor="middle" class="t" style="font-size:14px">Patch</text>
+		<text x="340" y="54" text-anchor="middle" class="s" style="font-size:12px">há correção suportada</text>
+		<rect x="240" y="72" width="200" height="58" rx="10" class="ambar"></rect>
+		<text x="340" y="96" text-anchor="middle" class="t" style="font-size:14px">Configuração</text>
+		<text x="340" y="118" text-anchor="middle" class="s" style="font-size:12px">falha é config insegura</text>
+		<rect x="240" y="136" width="200" height="58" rx="10" class="roxo"></rect>
+		<text x="340" y="160" text-anchor="middle" class="t" style="font-size:14px">Controle compensatório</text>
+		<text x="340" y="182" text-anchor="middle" class="s" style="font-size:12px">não dá para corrigir</text>
+		<rect x="240" y="200" width="200" height="58" rx="10" class="plano"></rect>
+		<text x="340" y="224" text-anchor="middle" class="t" style="font-size:14px">Aceitar o risco</text>
+		<text x="340" y="246" text-anchor="middle" class="s" style="font-size:12px">custo &gt; risco, assinado</text>
+		<line x1="177" y1="125" x2="238" y2="37" class="linha" marker-end="url(#seta-rm)"></line>
+		<line x1="177" y1="125" x2="238" y2="101" class="linha" marker-end="url(#seta-rm)"></line>
+		<line x1="177" y1="125" x2="238" y2="165" class="linha" marker-end="url(#seta-rm)"></line>
+		<line x1="177" y1="125" x2="238" y2="229" class="linha" marker-end="url(#seta-rm)"></line>
+		<rect x="500" y="60" width="250" height="94" rx="10" class="plano"></rect>
+		<text x="625" y="84" text-anchor="middle" class="t" style="font-size:14px">Depois: verificar</text>
+		<text x="625" y="106" text-anchor="middle" class="s" style="font-size:12px">reescanear e confirmar</text>
+		<text x="625" y="124" text-anchor="middle" class="s" style="font-size:12px">que a falha sumiu</text>
+		<text x="625" y="142" text-anchor="middle" class="s" style="font-size:12px">e relatar</text>
+		<line x1="442" y1="37" x2="498" y2="95" class="linha tracejado" marker-end="url(#seta-rm)"></line>
+		<line x1="442" y1="165" x2="498" y2="125" class="linha tracejado" marker-end="url(#seta-rm)"></line>
+		<text x="380" y="282" text-anchor="middle" class="s" style="font-size:11px">Ignorar não é aceitar: aceitar exige avaliação, documentação, assinatura do dono do risco e data de reavaliação.</text>
+	</svg>
+	<figcaption>Escolha a forma pela situação; a remediação passa pela <strong>gestão de mudanças</strong> e termina com <strong>verificação</strong>.<span class="fonte"> Fonte: elaboração própria.</span></figcaption>
+</figure>

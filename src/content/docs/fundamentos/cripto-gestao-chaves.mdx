@@ -8,6 +8,7 @@ import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
 import QuizLink from '../../../components/QuizLink.astro';
+import DiagramaCicloChave from '../../../components/DiagramaCicloChave.astro';
 
 <Foco objetivo="1.3" item="PKI: Key escrow; Tools" concursos="Guardar a chave é mais importante que o algoritmo; TPM × HSM; custódia de chaves" />
 
@@ -37,6 +38,10 @@ De nada adianta um AES-256 se a chave está anotada em um arquivo de texto, no c
 | **Rotação** | Trocar periodicamente e **após qualquer suspeita** de comprometimento |
 | **Revogação** | Invalidar a chave comprometida (certificados: [CRL e OCSP](../cripto-pki-certificados/)) |
 | **Destruição** | Apagar de forma segura quando a chave sair de uso |
+
+A [Figura 1](#fig-ciclo-chave) resume o conteúdo desta seção: Ciclo de vida de uma chave criptográfica: geração, distribuição, armazenamento, uso, rotação, revogação e destruição.
+
+<DiagramaCicloChave />
 
 ## 3. Custódia de chaves (*key escrow*)
 
