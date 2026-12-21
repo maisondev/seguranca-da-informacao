@@ -15,71 +15,15 @@ hero:
 
 import { Card, CardGrid } from '@astrojs/starlight/components';
 import Caixa from '../../components/Caixa.astro';
+import SumarioObjetivos from '../../components/SumarioObjetivos.astro';
 
 ## Sumário
 
-O sumário segue os **27 objetivos oficiais** do documento *CompTIA Security+ SY0-801 Exam Objectives 2.0* (títulos traduzidos livremente). Hoje estão disponíveis **3 dos 27**; cada objetivo mostra as páginas que o cobrem.
+O sumário segue o documento oficial *CompTIA Security+ SY0-801 Exam Objectives 2.0*: **5 domínios, 27 objetivos** e todos os itens de cada um, como na prova. Os títulos dos objetivos estão traduzidos livremente. Itens com marca verde já têm página; os demais são a fila de construção da teoria.
 
-<nav class="sumario" aria-label="Sumário do site">
+<SumarioObjetivos />
 
-1. **[Conceitos Gerais de Segurança](fundamentos/)** · 16% do exame
-   - **1.1** Explicar conceitos e controles de segurança.
-     1. [O que é segurança da informação](fundamentos/o-que-e-seguranca-da-informacao/)
-     2. [Tríade CID](fundamentos/cia/)
-     3. [Hexagrama Parkeriano](fundamentos/hexagrama-parkeriano/)
-     4. [AAA: autenticação, autorização e contabilização](fundamentos/aaa/)
-     5. [Não repúdio](fundamentos/nao-repudio/)
-     6. [Menor privilégio](fundamentos/menor-privilegio/)
-     7. [Defesa em profundidade](fundamentos/defesa-em-profundidade/)
-     8. [Zero Trust](fundamentos/zero-trust/)
-     9. [Categorias e tipos de controles](fundamentos/controles/)
-   - **1.2** Dado um cenário, demonstrar o impacto dos processos de gerenciamento de mudanças na segurança.
-     1. [Visão geral, CAB e aprovação](fundamentos/mudancas-visao-geral/)
-     2. [O processo de mudança](fundamentos/mudancas-processo/)
-     3. [Implicações técnicas](fundamentos/mudancas-implicacoes-tecnicas/)
-     4. [Documentação e controle de versão](fundamentos/mudancas-documentacao/)
-   - **1.3** Explicar a importância de usar soluções criptográficas adequadas.
-     1. [Fundamentos da criptografia](fundamentos/cripto-fundamentos/)
-     2. [Algoritmos e tamanho de chave](fundamentos/cripto-algoritmos-chaves/)
-     3. [Hash, salting e ofuscação](fundamentos/cripto-hash-salting-ofuscacao/)
-     4. [Assinatura digital](fundamentos/cripto-assinatura-digital/)
-     5. [PKI e certificados](fundamentos/cripto-pki-certificados/)
-     6. [Gestão de chaves e ferramentas](fundamentos/cripto-gestao-chaves/)
-     7. [Níveis e transporte](fundamentos/cripto-niveis-transporte/)
-2. **Ameaças, Vulnerabilidades e Ataques** · 24% do exame
-   - **2.1** Explicar as características de ameaças e vulnerabilidades. · <span class="em-breve">em breve</span>
-   - **2.2** Descrever atores de ameaça comuns e suas motivações. · <span class="em-breve">em breve</span>
-   - **2.3** Descrever vetores e fontes de ameaça. · <span class="em-breve">em breve</span>
-   - **2.4** Explicar tipos de vulnerabilidades e superfícies de ataque. · <span class="em-breve">em breve</span>
-   - **2.5** Dado um cenário, analisar indicadores de atividade maliciosa. · <span class="em-breve">em breve</span>
-   - **2.6** Resumir ameaças e vulnerabilidades associadas ao uso de inteligência artificial (IA). · <span class="em-breve">em breve</span>
-3. **Arquitetura de Segurança** · 19% do exame
-   - **3.1** Comparar e contrastar as implicações de segurança de diferentes modelos de arquitetura. · <span class="em-breve">em breve</span>
-   - **3.2** Dado um cenário, gerenciar a arquitetura de segurança para proteger melhor a infraestrutura. · <span class="em-breve">em breve</span>
-   - **3.3** Resumir conceitos e estratégias usados para proteger dados. · <span class="em-breve">em breve</span>
-   - **3.4** Explicar a importância de resiliência e recuperação na arquitetura de segurança. · <span class="em-breve">em breve</span>
-4. **Operações de Segurança** · 27% do exame
-   - **4.1** Dado um cenário, aplicar controles de mitigação, técnicas e soluções para proteger o ambiente. · <span class="em-breve">em breve</span>
-   - **4.2** Explicar as implicações de segurança do gerenciamento adequado de ativos de hardware, software e dados. · <span class="em-breve">em breve</span>
-   - **4.3** Dado um cenário, executar tarefas de gerenciamento de vulnerabilidades. · <span class="em-breve">em breve</span>
-   - **4.4** Explicar conceitos e ferramentas de alerta e monitoramento de segurança. · <span class="em-breve">em breve</span>
-   - **4.5** Dado um cenário, aplicar conceitos de gerenciamento de identidade e acesso. · <span class="em-breve">em breve</span>
-   - **4.6** Dado um cenário, aplicar soluções de automação e orquestração para proteger as operações. · <span class="em-breve">em breve</span>
-   - **4.7** Resumir conceitos associados às atividades de resposta a incidentes. · <span class="em-breve">em breve</span>
-   - **4.8** Dado um cenário, usar dados, artefatos e fontes para apoiar uma investigação de segurança. · <span class="em-breve">em breve</span>
-5. **Gestão e Supervisão do Programa de Segurança** · 14% do exame
-   - **5.1** Explicar a importância de governança, risco e conformidade (artefatos). · <span class="em-breve">em breve</span>
-   - **5.2** Explicar o impacto dos processos de gerenciamento de risco na segurança da organização. · <span class="em-breve">em breve</span>
-   - **5.3** Explicar os processos de avaliação e gestão associados ao risco de terceiros. · <span class="em-breve">em breve</span>
-   - **5.4** Resumir elementos de uma conformidade de segurança eficaz. · <span class="em-breve">em breve</span>
-   - **5.5** Explicar conceitos associados às atividades de auditoria e avaliação. · <span class="em-breve">em breve</span>
-   - **5.6** Dado um cenário, aplicar conceitos de conscientização de segurança para melhorar a segurança organizacional. · <span class="em-breve">em breve</span>
-6. **Material de apoio**
-   - [Como estudar e fazer a prova](como-estudar/)
-   - [Autores e fontes de referência](autores/)
-   - [Glossário](glossario/)
-
-</nav>
+**Material de apoio:** [Como estudar e fazer a prova](como-estudar/) · [Autores e fontes de referência](autores/) · [Glossário](glossario/)
 
 ## Como o conteúdo é organizado
 

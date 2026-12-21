@@ -203,3 +203,23 @@
 .dg a:focus-visible rect { stroke-width: 4.5; }
 .dg a:focus-visible { outline: none; }
 .dg a text { fill: var(--sl-color-text); }
+
+/* Sumário completo por objetivos oficiais */
+.sumario-obj { padding: 1rem 1.25rem; }
+.sumario-resumo { margin: 0 0 1rem; }
+.sumario-obj details { margin: 0.35rem 0; }
+.sumario-obj summary { cursor: pointer; display: flex; flex-wrap: wrap; gap: 0.25rem 0.75rem; align-items: baseline; padding: 0.35rem 0; }
+.sumario-obj .sum-dom > summary { font-size: var(--sl-text-lg); font-weight: 600; border-bottom: 1px solid var(--sl-color-gray-5); }
+.sumario-obj .sum-obj { margin-inline-start: 1rem; }
+.sumario-obj .sum-cod { font-weight: 700; color: var(--sl-color-accent-high); min-width: 2.2rem; }
+.sumario-obj .sum-titulo { flex: 1 1 18rem; }
+.sumario-obj .sum-meta { font-size: var(--sl-text-xs); color: var(--sl-color-gray-3); white-space: nowrap; }
+.sumario-obj .sum-obj.completo > summary .sum-meta { color: var(--sl-color-green-high); }
+.sumario-obj .sum-obj.vazio > summary .sum-titulo { color: var(--sl-color-gray-2); }
+.sumario-obj .sum-ingles { margin: 0.1rem 0 0.4rem 3rem; font-size: var(--sl-text-xs); color: var(--sl-color-gray-3); font-style: italic; }
+.sumario-obj .sum-arvore, .sumario-obj .sum-arvore ul { list-style: none; margin: 0; padding-inline-start: 1.1rem; }
+.sumario-obj .sum-arvore { margin-inline-start: 2.6rem; }
+.sumario-obj .sum-arvore li { position: relative; margin-block: 0.15rem; padding-inline-start: 0.2rem; font-size: var(--sl-text-sm); }
+.sumario-obj .sum-arvore li::before { content: ""; position: absolute; inset-inline-start: -0.95rem; top: 0.55em; width: 0.5rem; height: 0.5rem; border-radius: 50%; border: 2px solid var(--sl-color-gray-4); box-sizing: border-box; }
+.sumario-obj .sum-arvore li.ok::before { background: var(--sl-color-green); border-color: var(--sl-color-green); }
+.sumario-obj .sum-arvore li.pend > span { color: var(--sl-color-gray-2); }

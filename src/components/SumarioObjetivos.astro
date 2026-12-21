@@ -1,0 +1,58 @@
+---
+// Sumário completo: domínios → objetivos → grupos e itens oficiais da Security+ V8.
+// Os dados vêm de src/data/objetivos.mjs. Itens com `p` já têm página; os demais aparecem como pendentes.
+import { DOMINIOS } from '../data/objetivos.mjs';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+type No = { t: string; p?: string; f?: No[] };
+const folhas = (n: No): [number, number] =>
+	n.f?.length ? n.f.map(folhas).reduce((a, b) => [a[0] + b[0], a[1] + b[1]], [0, 0]) : [n.p ? 1 : 0, 1];
+const soma = (ns: No[]) => ns.map(folhas).reduce((a, b) => [a[0] + b[0], a[1] + b[1]], [0, 0]);
+
+const no = (n: No): string => {
+	const txt = n.p ? `<a href="${base}/${n.p}/">${esc(n.t)}</a>` : esc(n.t);
+	const cls = n.p ? 'ok' : 'pend';
+	const filhos = n.f?.length ? `<ul>${n.f.map(no).join('')}</ul>` : '';
+	return `<li class="${cls}"><span>${txt}</span>${filhos}</li>`;
+};
+
+const todos = DOMINIOS.flatMap((d) => d.objetivos.flatMap((o) => o.itens as No[]));
+const [feitos, total] = soma(todos);
+const pct = Math.round((feitos / total) * 100);
+---
+
+<div class="sumario sumario-obj">
+	<p class="sumario-resumo">
+		<strong>{feitos} de {total}</strong> itens oficiais já têm página ({pct}%). Os termos dos itens estão em inglês, como aparecem na prova.
+	</p>
+	{
+		DOMINIOS.map((d) => {
+			const [f, t] = soma(d.objetivos.flatMap((o) => o.itens as No[]));
+			return (
+				<details class="sum-dom" open={d.n === 1}>
+					<summary>
+						<span class="sum-titulo">{d.n}. {d.nome}</span>
+						<span class="sum-meta">{d.peso}% do exame · {f}/{t} itens</span>
+					</summary>
+					{d.objetivos.map((o) => {
+						const [fo, to] = soma(o.itens as No[]);
+						const estado = fo === to ? 'completo' : fo > 0 ? 'parcial' : 'vazio';
+						return (
+							<details class={`sum-obj ${estado}`}>
+								<summary>
+									<span class="sum-cod">{o.cod}</span>
+									<span class="sum-titulo">{o.titulo}</span>
+									<span class="sum-meta">{fo}/{to}</span>
+								</summary>
+								<p class="sum-ingles">{o.ingles}</p>
+								<ul class="sum-arvore" set:html={(o.itens as No[]).map(no).join('')} />
+							</details>
+						);
+					})}
+				</details>
+			);
+		})
+	}
+</div>
