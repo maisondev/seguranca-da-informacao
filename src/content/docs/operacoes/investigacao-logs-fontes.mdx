@@ -14,15 +14,8 @@ import DiagramaCorrelacaoLogs from '../../../components/DiagramaCorrelacaoLogs.a
 
 <Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/log-data-sy0-701/" nota="Vídeo do SY0-701 (o V8 não tem vídeo deste tema); a teoria de logs é a mesma." />
 
-<Caixa tipo="resumo">
-
-- Uma investigação de segurança é, no fundo, **reconstruir o que aconteceu a partir de rastros**: logs, dados de rede, imagens de câmera, relatórios e ferramentas de segurança.
-- Cada tipo de log responde a uma pergunta diferente: **quem** entrou (autenticação), **o que** tocou (acesso), **o que fez** (contabilização), **o que mudou** (auditoria), **o que rodou** (servidor, aplicação, [endpoint](../../glossario/#endpoint)) e **com quem falou** (rede, comunicação).
-- Com muito volume, a análise depende de **técnicas de leitura** (`grep`, expressões regulares, consultas de SIEM) e da **correlação pelo horário**.
-
-</Caixa>
-
-## Antes de começar: termos usados nesta página
+<details class="termos-pagina">
+<summary>Termos usados nesta página e onde estudar cada um</summary>
 
 | Termo | Em uma frase | Onde estudar |
 |---|---|---|
@@ -34,6 +27,8 @@ import DiagramaCorrelacaoLogs from '../../../components/DiagramaCorrelacaoLogs.a
 | **[Incidente](../../glossario/#incidente) e investigação** | O evento a tratar e a fase que descobre o que houve | [Preparação e identificação](../incidentes-preparacao-deteccao/), [investigação e contenção](../incidentes-contencao-recuperacao-pos/) |
 | **[Vulnerabilidade](../../glossario/#vulnerabilidade)** | Fraqueza que pode ser explorada | [Identificação e priorização](../vulnerabilidades-identificacao-priorizacao/) |
 | **Evidência, [hash](../../glossario/#hash) e cadeia de custódia** | Dados que provam o ocorrido, sua "impressão digital" e o registro de quem os guardou | [Evidências e forense](../investigacao-forense-evidencias/) |
+
+</details>
 
 ## 1. O que é e para que serve
 
@@ -140,6 +135,14 @@ Duas boas práticas: **sincronize os relógios** (NTP) de todas as fontes, ou a 
 | [Integridade](../../glossario/#integridade), imagens de sistema e [partes interessadas](../../glossario/#partes-interessadas) | [Investigação: evidências, integridade e forense](../investigacao-forense-evidencias/) |
 | Fases de resposta, forense e cadeia de custódia | [Investigação e contenção](../incidentes-contencao-recuperacao-pos/) |
 | Retenção e conformidade de logs | [Ciclo de vida e conformidade de dados](../../arquitetura/dados-ciclo-vida-conformidade/) |
+
+<Caixa tipo="resumo">
+
+- Uma investigação de segurança é, no fundo, **reconstruir o que aconteceu a partir de rastros**: logs, dados de rede, imagens de câmera, relatórios e ferramentas de segurança.
+- Cada tipo de log responde a uma pergunta diferente: **quem** entrou (autenticação), **o que** tocou (acesso), **o que fez** (contabilização), **o que mudou** (auditoria), **o que rodou** (servidor, aplicação, [endpoint](../../glossario/#endpoint)) e **com quem falou** (rede, comunicação).
+- Com muito volume, a análise depende de **técnicas de leitura** (`grep`, expressões regulares, consultas de SIEM) e da **correlação pelo horário**.
+
+</Caixa>
 
 ## 6. Quiz deste assunto
 

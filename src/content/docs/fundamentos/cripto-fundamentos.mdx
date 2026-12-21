@@ -14,15 +14,6 @@ import DiagramaHibrida from '../../../components/DiagramaHibrida.astro';
 
 <Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/encrypting-data-sy0-701/" />
 
-<Caixa tipo="resumo">
-
-- **[Criptografia](../../glossario/#criptografia)** é a ciência de transformar informação legível (*texto claro*) em ilegível (*texto cifrado*), de modo que só quem tem a **chave** consiga reverter.
-- **Simétrica:** **uma** chave, a mesma para cifrar e decifrar. É **rápida**, mas tem o problema de como entregar a chave com segurança.
-- **Assimétrica:** **um par** de chaves, a pública e a privada. Resolve a entrega da chave, mas é **lenta**.
-- Na prática, usa-se as duas juntas, no modelo **híbrido**.
-
-</Caixa>
-
 ## 1. Para que serve a criptografia
 
 A [tríade CID](../cia/) pede [confidencialidade](../../glossario/#confidencialidade): só quem tem direito deve ler a informação. A criptografia é o principal mecanismo técnico para isso. Mas ela vai além: combinada com outras técnicas, sustenta também outros objetivos.
@@ -179,6 +170,15 @@ Se o enunciado fala em **grande volume de dados** ou **velocidade**, pense em **
 - A [assinatura digital](../cripto-assinatura-digital/) usa a assimétrica para sustentar o [não repúdio](../nao-repudio/).
 - Os [certificados e a PKI](../cripto-pki-certificados/) resolvem a pergunta "essa chave pública é mesmo de quem diz ser?".
 - Os [algoritmos e o tamanho de chave](../cripto-algoritmos-chaves/) definem **quão forte** é cada solução.
+
+<Caixa tipo="resumo">
+
+- **[Criptografia](../../glossario/#criptografia)** é a ciência de transformar informação legível (*texto claro*) em ilegível (*texto cifrado*), de modo que só quem tem a **chave** consiga reverter.
+- **Simétrica:** **uma** chave, a mesma para cifrar e decifrar. É **rápida**, mas tem o problema de como entregar a chave com segurança.
+- **Assimétrica:** **um par** de chaves, a pública e a privada. Resolve a entrega da chave, mas é **lenta**.
+- Na prática, usa-se as duas juntas, no modelo **híbrido**.
+
+</Caixa>
 
 ## 9. Quiz deste assunto
 

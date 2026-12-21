@@ -16,15 +16,6 @@ import DiagramaCorrida from '../../../components/DiagramaCorrida.astro';
 
 <Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/zero-day-vulnerabilities-sy0-701/" nota="Vídeo do SY0-701 (objetivo 2.3 de lá); a teoria é a mesma." />
 
-<Caixa tipo="resumo">
-
-- **Aplicação:** **[condição de corrida](../../glossario/#condição-de-corrida-toctou)** (TOC/TOU) e **atualização maliciosa**.
-- **Código:** **[segredos fixos](../../glossario/#hardcoded-secret)** no código (*hardcoded*) e **tratamento inseguro de exceções**.
-- **Sistema operacional:** falhas no **kernel** e **escalada de privilégio**. **Virtualização:** **[VM escape](../../glossario/#vm-escape)**, falhas do *hypervisor* e ataques a recursos compartilhados.
-- **Dia zero:** falha desconhecida do fabricante e sem correção. Só **defesas em camadas e por comportamento** ajudam.
-
-</Caixa>
-
 ## 1. Vulnerabilidades de aplicação
 
 São fraquezas em **como a aplicação processa dados, lida com operações simultâneas ou confia em entradas e atualizações**.
@@ -152,6 +143,15 @@ Como **não dá para corrigir**, a defesa depende de camadas e de comportamento:
 - A escalada de privilégio é o que o [menor privilégio](../../fundamentos/menor-privilegio/) tenta conter.
 - O desenvolvimento seguro e a segurança de aplicações são aprofundados no objetivo 4.
 - Anterior: [sistemas fora de gestão e configuração](../vulnerabilidades-sistemas-configuracao/). Próxima: [criptografia, credenciais e identidade](../vulnerabilidades-cripto-credenciais-identidade/).
+
+<Caixa tipo="resumo">
+
+- **Aplicação:** **[condição de corrida](../../glossario/#condição-de-corrida-toctou)** (TOC/TOU) e **atualização maliciosa**.
+- **Código:** **[segredos fixos](../../glossario/#hardcoded-secret)** no código (*hardcoded*) e **tratamento inseguro de exceções**.
+- **Sistema operacional:** falhas no **kernel** e **escalada de privilégio**. **Virtualização:** **[VM escape](../../glossario/#vm-escape)**, falhas do *hypervisor* e ataques a recursos compartilhados.
+- **Dia zero:** falha desconhecida do fabricante e sem correção. Só **defesas em camadas e por comportamento** ajudam.
+
+</Caixa>
 
 ## 7. Quiz deste assunto
 

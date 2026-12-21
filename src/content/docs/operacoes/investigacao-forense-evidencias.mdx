@@ -14,15 +14,8 @@ import DiagramaImagemForense from '../../../components/DiagramaImagemForense.ast
 
 <Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/digital-forensics-sy0-701/" nota="Vídeo do SY0-701 (o V8 não tem vídeo deste tema), o mesmo da página de investigação do 4.7." />
 
-<Caixa tipo="resumo">
-
-- **[Integridade](../../glossario/#integridade)** é provar que um arquivo ou [log](../../glossario/#log) **não foi alterado** desde que foi criado ou coletado. Três técnicas: **hash**, **[assinatura digital](../../glossario/#assinatura-digital)** e **monitoramento de integridade** (FIM).
-- **Imagem de sistema** é uma cópia forense do estado de um sistema: **despejo de memória** (RAM), **cópia bit a bit** (disco) e **snapshot** (máquina virtual ou volume em nuvem).
-- A investigação atende **[partes interessadas](../../glossario/#partes-interessadas)** com necessidades diferentes: **RH**, **contabilidade** e **jurídico**. Construa tudo para o padrão mais exigente, o do jurídico.
-
-</Caixa>
-
-## Antes de começar: termos usados nesta página
+<details class="termos-pagina">
+<summary>Termos usados nesta página e onde estudar cada um</summary>
 
 | Termo | Em uma frase | Onde estudar |
 |---|---|---|
@@ -33,6 +26,8 @@ import DiagramaImagemForense from '../../../components/DiagramaImagemForense.ast
 | **Cadeia de custódia, preservação e ordem de volatilidade** | Quem guardou a evidência, como ela foi mantida e o que coletar primeiro | [Investigação e contenção](../incidentes-contencao-recuperacao-pos/) |
 | **Máquina virtual e nuvem** | Computador simulado por software e infraestrutura alugada | [Modelos de nuvem](../../arquitetura/modelos-nuvem/) |
 | **Logs e fontes de dados** | O material que a investigação analisa | [Logs, fontes de dados e análise](../investigacao-logs-fontes/) |
+
+</details>
 
 ## 1. Integridade de arquivos e logs
 
@@ -115,6 +110,14 @@ Uma mesma evidência costuma atender a mais de um público, cada um com objetivo
 | Logs e fontes de dados | [Logs, fontes de dados e análise](../investigacao-logs-fontes/) |
 | Snapshots e nuvem | [Modelos de nuvem](../../arquitetura/modelos-nuvem/), [backups](../../arquitetura/resiliencia-backups/) |
 | Retenção legal e privacidade | [Ciclo de vida e conformidade de dados](../../arquitetura/dados-ciclo-vida-conformidade/); a retenção legal é tratada também no domínio 5 (ainda sem página) |
+
+<Caixa tipo="resumo">
+
+- **[Integridade](../../glossario/#integridade)** é provar que um arquivo ou [log](../../glossario/#log) **não foi alterado** desde que foi criado ou coletado. Três técnicas: **hash**, **[assinatura digital](../../glossario/#assinatura-digital)** e **monitoramento de integridade** (FIM).
+- **Imagem de sistema** é uma cópia forense do estado de um sistema: **despejo de memória** (RAM), **cópia bit a bit** (disco) e **snapshot** (máquina virtual ou volume em nuvem).
+- A investigação atende **[partes interessadas](../../glossario/#partes-interessadas)** com necessidades diferentes: **RH**, **contabilidade** e **jurídico**. Construa tudo para o padrão mais exigente, o do jurídico.
+
+</Caixa>
 
 ## 5. Quiz deste assunto
 

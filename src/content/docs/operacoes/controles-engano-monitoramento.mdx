@@ -14,14 +14,6 @@ import DiagramaEngano from '../../../components/DiagramaEngano.astro';
 
 <Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/deception-and-disruption-sy0-701/" nota="Vídeo do SY0-701 (objetivo 1.2); a teoria é a mesma." />
 
-<Caixa tipo="resumo">
-
-- **Tecnologia de engano** planta **[ativos](../../glossario/#ativo) falsos** que nenhum usuário legítimo tem motivo para tocar. Qualquer interação é suspeita e gera um **alerta de alta confiança**.
-- Cinco tipos: ***[honeypot](../../glossario/#honeypot-honeynet-honeyfile-honeytoken-e-conta-canário)***, ***honeynet***, ***honeyfile***, ***honeytoken*** e **conta canário**.
-- **Monitoramento e alertas** transformam esses sinais (e todos os outros) em ação a tempo.
-
-</Caixa>
-
 ## 1. Por que enganar o atacante
 
 Os controles preventivos tentam impedir a entrada. Mas quem já passou pelo perímetro se comporta como usuário legítimo e é difícil de distinguir. A ideia do engano é simples: **espalhar iscas**. Como ninguém de verdade usa a isca, **quem a usa é intruso**. Além de detectar, o engano **faz o atacante perder tempo** investigando sistemas falsos, validando credenciais falsas e roubando dados falsos, o que dá tempo à defesa para detectar, conter e expulsar.
@@ -72,6 +64,14 @@ Muito alerta **não** é bom monitoramento. Alertas em excesso geram **fadiga** 
 
 - A isca **detecta** o que a [segmentação](../../arquitetura/segmentacao/) e o [hardening](../controles-acesso-hardening-sandbox/) não impediram: é a [defesa em profundidade](../../fundamentos/defesa-em-profundidade/) em ação.
 - O alerta do engano alimenta a **resposta a [incidentes](../../glossario/#incidente)** (objetivo 4.7).
+
+<Caixa tipo="resumo">
+
+- **Tecnologia de engano** planta **[ativos](../../glossario/#ativo) falsos** que nenhum usuário legítimo tem motivo para tocar. Qualquer interação é suspeita e gera um **alerta de alta confiança**.
+- Cinco tipos: ***[honeypot](../../glossario/#honeypot-honeynet-honeyfile-honeytoken-e-conta-canário)***, ***honeynet***, ***honeyfile***, ***honeytoken*** e **conta canário**.
+- **Monitoramento e alertas** transformam esses sinais (e todos os outros) em ação a tempo.
+
+</Caixa>
 
 ## 5. Quiz deste assunto
 

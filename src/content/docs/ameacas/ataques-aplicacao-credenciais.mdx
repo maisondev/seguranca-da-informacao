@@ -13,14 +13,6 @@ import QuizLink from '../../../components/QuizLink.astro';
 
 <Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/application-attacks-sy0-701/" nota="O vídeo trata de ataques a aplicações; os ataques a credenciais estão no texto." />
 
-<Caixa tipo="resumo">
-
-- **Aplicações:** **injeção** (SQL, comandos, XSS), **[estouro de buffer](../../glossario/#estouro-de-buffer)**, **replay**, **escalada de privilégio**, **falsificação** (CSRF/SSRF) e **directory traversal**.
-- **Credenciais:** **[password spraying](../../glossario/#password-spraying)** (uma senha, muitas contas), **força bruta** (muitas senhas, uma conta), **enumeração de usuários**, **replay** e **contorno de [MFA](../../glossario/#mfa)**.
-- A raiz comum dos ataques a aplicações: **confiar na entrada do usuário**. A defesa é **validar** e **parametrizar**.
-
-</Caixa>
-
 ## 1. Ataques a aplicações
 
 | Ataque | O que é | Defesa-chave |
@@ -122,6 +114,14 @@ Um atacante tem a lista de funcionários e tenta a senha "Verao2026!" em cada co
 - Os ataques a credenciais deixam [rastros de conta](../ataques-indicadores-comprometimento/): bloqueios, viagem impossível e sessões simultâneas.
 - A autenticação ([AAA](../../fundamentos/aaa/)), o MFA e a gestão de senhas são aprofundados no objetivo 4.5.
 - Voltar a [engenharia social](../ataques-engenharia-social/), que muitas vezes fornece as credenciais.
+
+<Caixa tipo="resumo">
+
+- **Aplicações:** **injeção** (SQL, comandos, XSS), **[estouro de buffer](../../glossario/#estouro-de-buffer)**, **replay**, **escalada de privilégio**, **falsificação** (CSRF/SSRF) e **directory traversal**.
+- **Credenciais:** **[password spraying](../../glossario/#password-spraying)** (uma senha, muitas contas), **força bruta** (muitas senhas, uma conta), **enumeração de usuários**, **replay** e **contorno de [MFA](../../glossario/#mfa)**.
+- A raiz comum dos ataques a aplicações: **confiar na entrada do usuário**. A defesa é **validar** e **parametrizar**.
+
+</Caixa>
 
 ## 5. Quiz deste assunto
 

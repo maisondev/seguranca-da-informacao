@@ -13,15 +13,6 @@ import QuizLink from '../../../components/QuizLink.astro';
 
 <Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/email-security-sy0-701/" nota="Vídeo do SY0-701 (objetivo 4.5); a teoria é a mesma." />
 
-<Caixa tipo="resumo">
-
-- **Aplicações:** validar entrada e proteger *cookies* (em produção); análise estática e assinatura de código (no desenvolvimento).
-- **Repositórios:** varredura de segredos impede credenciais no código.
-- **E-mail:** **[SPF](../../glossario/#spf-dkim-dmarc-e-bimi) + DKIM + DMARC** (+ BIMI) combatem a falsificação de domínio.
-- **Sistema operacional:** Política de Grupo (Windows) e SELinux (Linux).
-
-</Caixa>
-
 ## 1. Segurança de aplicações (em execução)
 
 Quase todo grande ataque web começa por **entrada controlada pelo atacante**.
@@ -85,6 +76,15 @@ O detalhe está em [Controles de acesso, hardening e sandboxing](../controles-ac
 
 - **Política de Grupo** (Windows/Active Directory): aplica configurações e a linha de base por GPO em toda a rede.
 - **SELinux** (Linux): [controle de acesso](../../glossario/#controle-de-acesso) **obrigatório** com rótulos; use o modo ***enforcing*** em produção.
+
+<Caixa tipo="resumo">
+
+- **Aplicações:** validar entrada e proteger *cookies* (em produção); análise estática e assinatura de código (no desenvolvimento).
+- **Repositórios:** varredura de segredos impede credenciais no código.
+- **E-mail:** **[SPF](../../glossario/#spf-dkim-dmarc-e-bimi) + DKIM + DMARC** (+ BIMI) combatem a falsificação de domínio.
+- **Sistema operacional:** Política de Grupo (Windows) e SELinux (Linux).
+
+</Caixa>
 
 ## 6. Quiz deste assunto
 

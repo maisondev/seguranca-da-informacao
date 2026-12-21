@@ -14,15 +14,6 @@ import DiagramaCicloChave from '../../../components/DiagramaCicloChave.astro';
 
 <Video url="https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/encrypting-data-sy0-801/" nota="Vídeo do SY0-801 (V8)." />
 
-<Caixa tipo="resumo">
-
-- A força de um sistema criptográfico depende de **como as chaves são gerenciadas**, e não só do algoritmo.
-- **Ciclo de vida:** gerar → distribuir → armazenar → usar → rotacionar → revogar → destruir.
-- **Key escrow** (custódia) guarda uma cópia da chave com um terceiro de confiança, para recuperação. Vira um alvo valioso.
-- **TPM:** chip da máquina. **HSM:** equipamento corporativo resistente a violação. **KMS:** serviço central de chaves. **Secure enclave:** área isolada do processador.
-
-</Caixa>
-
 ## 1. Por que gerir chaves
 
 De nada adianta um AES-256 se a chave está anotada em um arquivo de texto, no código-fonte ou no mesmo servidor que os dados. A [criptografia](../cripto-fundamentos/) transforma o problema de proteger **muitos dados** no de proteger **poucas chaves**. Portanto o cuidado com a chave é o ponto central.
@@ -114,6 +105,15 @@ Um notebook corporativo usa o **TPM** para guardar a chave do disco cifrado. Os 
 - As chaves das ACs ficam em HSM na [PKI](../cripto-pki-certificados/).
 - O TPM e o KMS sustentam a [cifragem de disco e de banco](../cripto-niveis-transporte/).
 - Fazem parte dos [controles técnicos](../controles/) da organização.
+
+<Caixa tipo="resumo">
+
+- A força de um sistema criptográfico depende de **como as chaves são gerenciadas**, e não só do algoritmo.
+- **Ciclo de vida:** gerar → distribuir → armazenar → usar → rotacionar → revogar → destruir.
+- **Key escrow** (custódia) guarda uma cópia da chave com um terceiro de confiança, para recuperação. Vira um alvo valioso.
+- **TPM:** chip da máquina. **HSM:** equipamento corporativo resistente a violação. **KMS:** serviço central de chaves. **Secure enclave:** área isolada do processador.
+
+</Caixa>
 
 ## 8. Quiz deste assunto
 

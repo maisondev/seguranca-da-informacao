@@ -14,15 +14,6 @@ import DiagramaSimetricaAssimetrica from '../../../components/DiagramaSimetricaA
 
 <Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/key-exchange-sy0-701/" />
 
-<Caixa tipo="resumo">
-
-- **Simétricos:** **AES** é o padrão atual (chaves de 128, 192 e 256 bits). **DES**, **3DES**, **RC4** e semelhantes estão **obsoletos**.
-- **Assimétricos:** **RSA** (mínimo de 2048 bits), **ECC** (chaves menores para a mesma força) e **Diffie-Hellman** (troca de chaves, e não cifra de dados).
-- **Tamanho da chave:** cada bit a mais **dobra** o esforço de um ataque de força bruta.
-- **Computação quântica:** [ameaça](../../glossario/#ameaça) os assimétricos atuais e enfraquece os simétricos, o que leva à adoção de algoritmos **pós-quânticos**.
-
-</Caixa>
-
 Esta página parte do que você viu em [fundamentos da criptografia](../cripto-fundamentos/) e responde a duas perguntas: **qual algoritmo** usar e **de que tamanho** deve ser a chave.
 
 ## 1. Algoritmos simétricos
@@ -138,6 +129,15 @@ Quando a pergunta é "qual algoritmo simétrico usar", responda **AES**. Reconhe
 - A escolha do algoritmo e do tamanho vale para cada nível de [criptografia em repouso e em trânsito](../cripto-niveis-transporte/).
 - O ECDHE e o RSA aparecem nos [certificados e na PKI](../cripto-pki-certificados/).
 - O tamanho da chave também depende de como ela é [gerada, guardada e renovada](../cripto-gestao-chaves/).
+
+<Caixa tipo="resumo">
+
+- **Simétricos:** **AES** é o padrão atual (chaves de 128, 192 e 256 bits). **DES**, **3DES**, **RC4** e semelhantes estão **obsoletos**.
+- **Assimétricos:** **RSA** (mínimo de 2048 bits), **ECC** (chaves menores para a mesma força) e **Diffie-Hellman** (troca de chaves, e não cifra de dados).
+- **Tamanho da chave:** cada bit a mais **dobra** o esforço de um ataque de força bruta.
+- **Computação quântica:** [ameaça](../../glossario/#ameaça) os assimétricos atuais e enfraquece os simétricos, o que leva à adoção de algoritmos **pós-quânticos**.
+
+</Caixa>
 
 ## 8. Quiz deste assunto
 

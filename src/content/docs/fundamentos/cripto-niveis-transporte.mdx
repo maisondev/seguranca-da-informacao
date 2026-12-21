@@ -13,15 +13,6 @@ import QuizLink from '../../../components/QuizLink.astro';
 
 <Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/encryption-technologies-sy0-701/" />
 
-<Caixa tipo="resumo">
-
-- **Níveis** (do maior ao menor): **disco inteiro, partição, volume, arquivo, banco de dados e registro**. Quanto mais fino, mais controle e mais complexidade.
-- **Disco cifrado** protege contra **furto** do equipamento desligado, mas não com o sistema ligado e desbloqueado.
-- **Em trânsito:** **TLS** (HTTPS), **SSH**, **IPsec** ([VPN](../../glossario/#vpn)) e **S/MIME** (e-mail).
-- Normalmente se **combinam** vários níveis.
-
-</Caixa>
-
 ## 1. Níveis de criptografia
 
 Escolher o nível é equilibrar **o que proteger**, o **custo de desempenho** e **quão fino deve ser o [controle de acesso](../../glossario/#controle-de-acesso)**.
@@ -106,6 +97,15 @@ Questão sobre **furto de notebook**: **cifragem de disco inteiro**. **Proteger 
 - O TLS depende da [PKI e dos certificados](../cripto-pki-certificados/) e da [troca de chaves](../cripto-algoritmos-chaves/).
 - As chaves de disco e de banco ficam em [TPM, HSM ou KMS](../cripto-gestao-chaves/).
 - Cada camada é um exemplo de [defesa em profundidade](../defesa-em-profundidade/).
+
+<Caixa tipo="resumo">
+
+- **Níveis** (do maior ao menor): **disco inteiro, partição, volume, arquivo, banco de dados e registro**. Quanto mais fino, mais controle e mais complexidade.
+- **Disco cifrado** protege contra **furto** do equipamento desligado, mas não com o sistema ligado e desbloqueado.
+- **Em trânsito:** **TLS** (HTTPS), **SSH**, **IPsec** ([VPN](../../glossario/#vpn)) e **S/MIME** (e-mail).
+- Normalmente se **combinam** vários níveis.
+
+</Caixa>
 
 ## 5. Quiz deste assunto
 

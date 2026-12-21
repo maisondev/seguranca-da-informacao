@@ -14,14 +14,6 @@ import DiagramaResponsabilidade from '../../../components/DiagramaResponsabilida
 
 <Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/cloud-infrastructures-sy0-701/" nota="Vídeo do SY0-701; a teoria é equivalente." />
 
-<Caixa tipo="resumo">
-
-- **Nuvem** é a entrega de servidores, armazenamento, bancos de dados, redes e software **pela internet**, com cobrança por uso (AWS, Azure, Google Cloud).
-- Duas perguntas diferentes: **o que o provedor entrega** (modelos de **serviço**: [IaaS](../../glossario/#iaas-paas-e-saas), PaaS, SaaS, [serverless](../../glossario/#serverless)) e **quem é dono e compartilha a infraestrutura** (modelos de **implantação**: pública, privada, híbrida, comunitária).
-- Em qualquer modelo, **dados, identidades e configurações continuam sendo do cliente**.
-
-</Caixa>
-
 ## 1. Por que a arquitetura importa
 
 A arquitetura de segurança é a forma como a organização **desenha e organiza** sistemas, redes e serviços. Quase todo controle depende dela: um [firewall](../../glossario/#firewall) bem configurado não ajuda se a rede for plana, e um [backup](../../glossario/#backup) perfeito não ajuda se estiver no mesmo local do servidor.
@@ -120,6 +112,14 @@ Um banco precisa manter dados de clientes no Brasil e atender a picos de uso em 
 - A [infraestrutura como código e os microsserviços](../iac-microsservicos-ot/) são como a nuvem é construída e operada.
 - A [segmentação](../segmentacao/) é feita em nuvem com grupos de segurança.
 - O multicloud serve à [resiliência](../resiliencia-sites-redundancia/); as falhas de configuração na nuvem aparecem em [vulnerabilidades de configuração](../../ameacas/vulnerabilidades-sistemas-configuracao/).
+
+<Caixa tipo="resumo">
+
+- **Nuvem** é a entrega de servidores, armazenamento, bancos de dados, redes e software **pela internet**, com cobrança por uso (AWS, Azure, Google Cloud).
+- Duas perguntas diferentes: **o que o provedor entrega** (modelos de **serviço**: [IaaS](../../glossario/#iaas-paas-e-saas), PaaS, SaaS, [serverless](../../glossario/#serverless)) e **quem é dono e compartilha a infraestrutura** (modelos de **implantação**: pública, privada, híbrida, comunitária).
+- Em qualquer modelo, **dados, identidades e configurações continuam sendo do cliente**.
+
+</Caixa>
 
 ## 8. Quiz deste assunto
 

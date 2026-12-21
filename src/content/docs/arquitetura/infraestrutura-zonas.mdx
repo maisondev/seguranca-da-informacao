@@ -14,14 +14,6 @@ import DiagramaZonas from '../../../components/DiagramaZonas.astro';
 
 <Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/secure-infrastructures-sy0-701/" nota="Vídeo do SY0-701; a teoria é equivalente." />
 
-<Caixa tipo="resumo">
-
-- **Infraestrutura de segurança** é o conjunto de hardware, software, redes, identidades e políticas que trabalham juntos para proteger dados e serviços.
-- Quatro decisões de projeto: **posicionamento** dos dispositivos (o que você enxerga e impõe), **zonas** de segurança (quem fala com quem), **[superfície de ataque](../../glossario/#superfície-de-ataque)** (quantas portas ficam abertas) e **diversidade** (se o mau dia de um fornecedor vira o da empresa inteira).
-- **Modo de falha:** o que o dispositivo faz quando quebra: **[fail-closed](../../glossario/#fail-open-e-fail-closed)** (bloqueia) ou **fail-open** (libera).
-
-</Caixa>
-
 ## 1. Posicionamento de dispositivos
 
 **Posicionar** é colocar os equipamentos de segurança, física e logicamente, onde eles **realmente enxergam o tráfego que importa**. Um dispositivo no lugar errado fica **cego** e não impõe política.
@@ -129,6 +121,14 @@ Uma empresa coloca o **WAF** na frente do portal público (posicionamento), sepa
 - A diversidade é irmã da [defesa em profundidade](../../fundamentos/defesa-em-profundidade/).
 - A superfície de ataque é o que os [vetores de ameaça](../../ameacas/vetores-navegador-rede-acesso-endpoint/) exploram; o *fail-open* aparece nas [vulnerabilidades de sistemas](../../ameacas/vulnerabilidades-sistemas-configuracao/).
 - A [gestão fora de banda](../comunicacao-acesso-seguro/) é um exemplo de zona de gerenciamento.
+
+<Caixa tipo="resumo">
+
+- **Infraestrutura de segurança** é o conjunto de hardware, software, redes, identidades e políticas que trabalham juntos para proteger dados e serviços.
+- Quatro decisões de projeto: **posicionamento** dos dispositivos (o que você enxerga e impõe), **zonas** de segurança (quem fala com quem), **[superfície de ataque](../../glossario/#superfície-de-ataque)** (quantas portas ficam abertas) e **diversidade** (se o mau dia de um fornecedor vira o da empresa inteira).
+- **Modo de falha:** o que o dispositivo faz quando quebra: **[fail-closed](../../glossario/#fail-open-e-fail-closed)** (bloqueia) ou **fail-open** (libera).
+
+</Caixa>
 
 ## 8. Quiz deste assunto
 

@@ -14,14 +14,6 @@ import DiagramaFederacaoSSO from '../../../components/DiagramaFederacaoSSO.astro
 
 <Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/identity-and-access-management-sy0-701/" nota="Vídeo do SY0-701; a teoria é a mesma." />
 
-<Caixa tipo="resumo">
-
-- **Federação** estabelece **confiança entre domínios de identidade**: o **[IdP](../../glossario/#provedor-de-identidade-idp)** (provedor de identidade) atesta o usuário e o **SP** (provedor de serviço) confia.
-- **SSO** é a **experiência**: um *login*, vários aplicativos.
-- **Protocolos:** **SAML** (SSO corporativo, XML), **[LDAP](../../glossario/#oauth-oidc-e-ldap)** (consulta a diretórios), **OAuth** (autorização delegada) + **OIDC** (autenticação).
-
-</Caixa>
-
 ## 1. Federação e SSO
 
 ***Federation*** cria uma relação de **confiança entre dois ou mais domínios de identidade**, de modo que usuários de um acessem recursos de outro **sem conta separada**. Uma organização age como **provedor de identidade (IdP)**; outra, como **provedor de serviço (SP)**, que confia no IdP para atestar o usuário.
@@ -64,6 +56,14 @@ O botão **"Entrar com Google"** ou **"Entrar com Microsoft"** usa **OIDC**. Qua
 
 - O IdP deve exigir [MFA forte](../iam-autenticacao-mfa-senhas/); o que o usuário faz depois do *login* é decidido pelos [modelos de acesso](../iam-modelos-acesso-revisao/).
 - A federação sustenta o [Zero Trust](../../fundamentos/zero-trust/) e o [SSE/ZTNA](../../arquitetura/comunicacao-acesso-seguro/).
+
+<Caixa tipo="resumo">
+
+- **Federação** estabelece **confiança entre domínios de identidade**: o **[IdP](../../glossario/#provedor-de-identidade-idp)** (provedor de identidade) atesta o usuário e o **SP** (provedor de serviço) confia.
+- **SSO** é a **experiência**: um *login*, vários aplicativos.
+- **Protocolos:** **SAML** (SSO corporativo, XML), **[LDAP](../../glossario/#oauth-oidc-e-ldap)** (consulta a diretórios), **OAuth** (autorização delegada) + **OIDC** (autenticação).
+
+</Caixa>
 
 ## 4. Quiz deste assunto
 

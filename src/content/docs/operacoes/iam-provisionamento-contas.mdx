@@ -14,14 +14,6 @@ import DiagramaCicloConta from '../../../components/DiagramaCicloConta.astro';
 
 <Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/identity-and-access-management-sy0-701/" nota="Vídeo do SY0-701; a teoria é a mesma." />
 
-<Caixa tipo="resumo">
-
-- Quase toda violação grande envolve **identidade**: ela é a "porta da frente" da empresa e o novo perímetro.
-- **Ciclo da identidade:** comprovar quem é → **provisionar** → mudar (movimentação) → **desprovisionar**.
-- **Cinco tipos de conta:** usuário, **privilegiada** (global ou local), **serviço**, **terceiro** e **emergência**, cada uma com um controle característico.
-
-</Caixa>
-
 ## 1. Comprovação de identidade (*identity proofing*)
 
 É verificar que a pessoa **realmente é quem diz ser** **antes** de criar a conta. Não é autenticação: a **autenticação** pergunta se você é **a mesma pessoa que se cadastrou**; a **comprovação** pergunta se você é **quem diz ser** logo de início. Acontece no cadastro ou *onboarding*.
@@ -90,6 +82,14 @@ A [Figura 1](#fig-ciclo-conta) resume o conteúdo desta seção: Ciclo de vida d
 
 - O que cada conta pode fazer é decidido pelos [modelos de acesso](../iam-modelos-acesso-revisao/); a prova do usuário, por [autenticação e MFA](../iam-autenticacao-mfa-senhas/); a confiança entre domínios, por [federação e SSO](../iam-federacao-sso/).
 - O ciclo fecha o triângulo [AAA](../../fundamentos/aaa/) (autenticação, autorização, auditoria).
+
+<Caixa tipo="resumo">
+
+- Quase toda violação grande envolve **identidade**: ela é a "porta da frente" da empresa e o novo perímetro.
+- **Ciclo da identidade:** comprovar quem é → **provisionar** → mudar (movimentação) → **desprovisionar**.
+- **Cinco tipos de conta:** usuário, **privilegiada** (global ou local), **serviço**, **terceiro** e **emergência**, cada uma com um controle característico.
+
+</Caixa>
 
 ## 5. Quiz deste assunto
 

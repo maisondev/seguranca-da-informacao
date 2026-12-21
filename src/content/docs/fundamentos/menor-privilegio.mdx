@@ -14,14 +14,6 @@ import DiagramaMenorPrivilegio from '../../../components/DiagramaMenorPrivilegio
 
 <Video url="https://www.youtube.com/watch?v=PRQBKgpEZcg" nota="Trata o privilégio mínimo dentro do Controle 06 do CIS." />
 
-<Caixa tipo="resumo">
-
-- **Menor privilégio** (*least privilege*): cada usuário, processo ou sistema recebe **somente** o acesso de que precisa para a tarefa, e **só pelo tempo necessário**.
-- É a regra de ouro da etapa de **autorização** do [AAA](../aaa/).
-- Reduz o estrago quando uma conta é invadida, e é a base do [Zero Trust](../zero-trust/).
-
-</Caixa>
-
 ## 1. Por que existe
 
 Contas com poder demais são o sonho do invasor: ao tomar uma conta comum, ele herda tudo que ela pode. Se essa conta só acessa o que o trabalho exige, o dano fica **contido**. O mesmo vale para erro humano: quem não tem permissão de apagar não apaga por engano.
@@ -95,6 +87,14 @@ Como lembrar: menor privilégio limita **o quanto**, necessidade de conhecer lim
 <Caixa tipo="prova">
 
 É comum pedir qual princípio é violado quando "um usuário tem mais permissões do que o necessário" (menor privilégio) ou quando "uma só pessoa inicia e aprova a mesma operação" (segregação de funções).
+
+</Caixa>
+
+<Caixa tipo="resumo">
+
+- **Menor privilégio** (*least privilege*): cada usuário, processo ou sistema recebe **somente** o acesso de que precisa para a tarefa, e **só pelo tempo necessário**.
+- É a regra de ouro da etapa de **autorização** do [AAA](../aaa/).
+- Reduz o estrago quando uma conta é invadida, e é a base do [Zero Trust](../zero-trust/).
 
 </Caixa>
 

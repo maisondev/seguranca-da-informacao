@@ -15,15 +15,8 @@ import DiagramaTabletopSimulacao from '../../../components/DiagramaTabletopSimul
 
 <Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/incident-planning-sy0-701/" nota="Vídeo do SY0-701; a teoria de planejamento de incidentes é a mesma." />
 
-<Caixa tipo="resumo">
-
-- **Resposta a incidentes** é o processo estruturado e repetível que a organização segue quando algo dá errado em segurança. Tem **sete fases**: preparação, identificação, investigação, contenção, erradicação e recuperação, notificação e pós-incidente.
-- A **preparação** acontece **antes** do incidente e decide como todas as outras fases vão correr: treinamento, testes, exercícios de mesa, *playbooks*, simulação e papéis definidos.
-- A **identificação** é o momento em que um evento vira incidente, por **detecção**, **aviso interno** ou **aviso externo**; a **caça a [ameaças](../../glossario/#ameaça)** procura o que escapou dos alertas.
-
-</Caixa>
-
-## Antes de começar: termos usados nesta página
+<details class="termos-pagina">
+<summary>Termos usados nesta página e onde estudar cada um</summary>
 
 | Termo | Em uma frase | Onde estudar |
 |---|---|---|
@@ -36,6 +29,8 @@ import DiagramaTabletopSimulacao from '../../../components/DiagramaTabletopSimul
 | **[Indicador de comprometimento](../../glossario/#indicador-de-comprometimento-ioc)** | Evidência de que houve ou há um ataque (um *[hash](../../glossario/#hash)*, um IP, um processo suspeito) | [Indicadores de comprometimento](../../ameacas/ataques-indicadores-comprometimento/) |
 | **Inteligência de ameaças** | Conhecimento sobre quem ataca, com quais táticas e técnicas | [Probabilidade e inteligência de ameaças](../../ameacas/ameacas-probabilidade-inteligencia/) |
 | **[Ator de ameaça](../../glossario/#ator-de-ameaça)** | Quem executa o ataque | [Atores de ameaça](../../ameacas/atores-de-ameaca/) |
+
+</details>
 
 ## 1. O que é e para que serve
 
@@ -160,6 +155,14 @@ Os caçadores usam os dados que já existem (SIEM, telemetria de EDR, fluxo de r
 | *Backups* e recuperação (testes de restauração) | [Backups](../../arquitetura/resiliencia-backups/), [testes de DR e BC](../../arquitetura/resiliencia-testes-dr-bc/) |
 | Políticas e planos de resposta | Governança, no domínio 5 (ainda sem página) |
 | **Próximas fases** (investigação, contenção, erradicação, notificação, pós-incidente) | [Resposta a incidentes: contenção, recuperação e pós-incidente](../incidentes-contencao-recuperacao-pos/) |
+
+<Caixa tipo="resumo">
+
+- **Resposta a incidentes** é o processo estruturado e repetível que a organização segue quando algo dá errado em segurança. Tem **sete fases**: preparação, identificação, investigação, contenção, erradicação e recuperação, notificação e pós-incidente.
+- A **preparação** acontece **antes** do incidente e decide como todas as outras fases vão correr: treinamento, testes, exercícios de mesa, *playbooks*, simulação e papéis definidos.
+- A **identificação** é o momento em que um evento vira incidente, por **detecção**, **aviso interno** ou **aviso externo**; a **caça a [ameaças](../../glossario/#ameaça)** procura o que escapou dos alertas.
+
+</Caixa>
 
 ## 6. Quiz deste assunto
 

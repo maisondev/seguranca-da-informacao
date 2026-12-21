@@ -13,14 +13,6 @@ import QuizLink from '../../../components/QuizLink.astro';
 
 <Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/endpoint-security-sy0-701/" nota="Vídeo do SY0-701 (objetivo 4.5); a teoria é a mesma." />
 
-<Caixa tipo="resumo">
-
-- **[Endpoint](../../glossario/#endpoint)** (notebook, servidor, celular) é onde o usuário e o atacante se encontram. As ferramentas evoluem: **antivírus → [EDR](../../glossario/#edr-xdr-e-antivírus) → XDR**.
-- **Controle de aplicações** define **o que pode executar** ([lista de permissão](../../glossario/#lista-de-permissão-e-lista-de-negação) ou de bloqueio).
-- **[MDM](../../glossario/#mdm-e-mam)** gerencia celulares e *tablets* em escala; **[NAC](../../glossario/#8021x-e-nac)** decide **quem e o que entra na rede**.
-
-</Caixa>
-
 ## 1. Segurança de endpoint
 
 | Ferramenta | O que faz | Limite |
@@ -80,6 +72,14 @@ Produtos: Cisco ISE, Aruba ClearPass, Forescout. O NAC também é bloco do [Zero
 - O **EDR/XDR** alimenta o [SIEM](../../glossario/#siem) e a resposta a incidentes (objetivos 4.4 e 4.7).
 - A postura do NAC usa a **linha de base** do [hardening](../controles-acesso-hardening-sandbox/).
 - O MDM aplica *geofencing* e criptografia vistos em [proteção de dados](../../arquitetura/dados-papeis-manuseio/).
+
+<Caixa tipo="resumo">
+
+- **[Endpoint](../../glossario/#endpoint)** (notebook, servidor, celular) é onde o usuário e o atacante se encontram. As ferramentas evoluem: **antivírus → [EDR](../../glossario/#edr-xdr-e-antivírus) → XDR**.
+- **Controle de aplicações** define **o que pode executar** ([lista de permissão](../../glossario/#lista-de-permissão-e-lista-de-negação) ou de bloqueio).
+- **[MDM](../../glossario/#mdm-e-mam)** gerencia celulares e *tablets* em escala; **[NAC](../../glossario/#8021x-e-nac)** decide **quem e o que entra na rede**.
+
+</Caixa>
 
 ## 6. Quiz deste assunto
 

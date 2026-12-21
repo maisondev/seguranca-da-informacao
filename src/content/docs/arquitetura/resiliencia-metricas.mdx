@@ -14,15 +14,6 @@ import DiagramaRpoRto from '../../../components/DiagramaRpoRto.astro';
 
 <Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/business-impact-analysis-sy0-701/" nota="Vídeo do SY0-701 sobre análise de impacto no negócio, que fundamenta o RTO e o RPO." />
 
-<Caixa tipo="resumo">
-
-- **[RTO](../../glossario/#rto-e-rpo)** (*recovery time objective*): **tempo máximo** que uma função pode ficar fora do ar. **RPO** (*recovery point objective*): **quantidade máxima de dados** que se aceita perder, medida em tempo.
-- **[MTTR](../../glossario/#mttr-e-mtbf)** (tempo médio de reparo) e **MTBF** (tempo médio entre falhas) **medem** o desempenho real.
-- RTO e RPO são **metas** (definidas pelo negócio); MTTR e MTBF são **medições**.
-- **[Disponibilidade](../../glossario/#disponibilidade) = MTBF ÷ (MTBF + MTTR).**
-
-</Caixa>
-
 ## 1. RTO e RPO: as metas
 
 A [Figura 1](#fig-rpo-rto) resume o conteúdo desta seção: Linha do tempo: o último backup, depois o desastre, depois a recuperação. O intervalo entre o último backup e o desastre é o RPO (dados perdidos); o intervalo entre o desastre e a volta do serviço é o RTO (tempo fora do ar).
@@ -97,6 +88,15 @@ O sistema de pedidos de uma loja tem **RTO de 1 hora** e **RPO de 15 minutos**. 
 - O RTO escolhe o [site de recuperação](../resiliencia-sites-redundancia/) e o RPO, a frequência do [backup](../resiliencia-backups/).
 - Os [testes](../resiliencia-testes-dr-bc/) confirmam se o MTTR real cabe no RTO.
 - Os valores vêm da **[análise de impacto](../../glossario/#análise-de-impacto) no negócio** (domínio 5) e do apetite a [risco](../../glossario/#risco).
+
+<Caixa tipo="resumo">
+
+- **[RTO](../../glossario/#rto-e-rpo)** (*recovery time objective*): **tempo máximo** que uma função pode ficar fora do ar. **RPO** (*recovery point objective*): **quantidade máxima de dados** que se aceita perder, medida em tempo.
+- **[MTTR](../../glossario/#mttr-e-mtbf)** (tempo médio de reparo) e **MTBF** (tempo médio entre falhas) **medem** o desempenho real.
+- RTO e RPO são **metas** (definidas pelo negócio); MTTR e MTBF são **medições**.
+- **[Disponibilidade](../../glossario/#disponibilidade) = MTBF ÷ (MTBF + MTTR).**
+
+</Caixa>
 
 ## 6. Quiz deste assunto
 

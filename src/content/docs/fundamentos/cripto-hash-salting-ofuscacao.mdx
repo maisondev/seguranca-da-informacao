@@ -15,16 +15,6 @@ import Figura from '../../../components/Figura.astro';
 
 <Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/hashing-and-digital-signatures-sy0-701/" />
 
-<Caixa tipo="resumo">
-
-- **[Hash](../../glossario/#hash)** é uma função de **via única**: transforma qualquer entrada em um resumo de tamanho fixo (*digest*). Serve para **integridade**.
-- **MD5** e **SHA-1** estão **quebrados** para segurança. Use **SHA-2** (como SHA-256) ou **SHA-3**.
-- **Salt** é um valor aleatório, **diferente por senha**, misturado antes do hash. Derrota as *rainbow tables*.
-- **Senhas** pedem funções **lentas** de propósito: bcrypt, scrypt, Argon2 e PBKDF2.
-- **Ofuscação** esconde ou confunde, mas **não é [criptografia](../../glossario/#criptografia)**. Nunca é o controle principal.
-
-</Caixa>
-
 ## 1. O que é um hash
 
 Uma função de **hash** recebe dados de **qualquer tamanho** e devolve um valor de **tamanho fixo**, o *digest* (ou resumo). Quatro propriedades definem uma boa função:
@@ -186,6 +176,16 @@ Pergunta sobre **integridade** de arquivo ou mensagem: **hash**. Se a questão f
 - O hash é metade da [assinatura digital](../cripto-assinatura-digital/): assina-se o resumo, e não o documento.
 - O hash sustenta a [integridade](../cia/) da tríade CID. A [criptografia](../cripto-fundamentos/) cuida do sigilo.
 - A [autenticação](../aaa/) por senha depende de como o hash é guardado.
+
+<Caixa tipo="resumo">
+
+- **[Hash](../../glossario/#hash)** é uma função de **via única**: transforma qualquer entrada em um resumo de tamanho fixo (*digest*). Serve para **integridade**.
+- **MD5** e **SHA-1** estão **quebrados** para segurança. Use **SHA-2** (como SHA-256) ou **SHA-3**.
+- **Salt** é um valor aleatório, **diferente por senha**, misturado antes do hash. Derrota as *rainbow tables*.
+- **Senhas** pedem funções **lentas** de propósito: bcrypt, scrypt, Argon2 e PBKDF2.
+- **Ofuscação** esconde ou confunde, mas **não é [criptografia](../../glossario/#criptografia)**. Nunca é o controle principal.
+
+</Caixa>
 
 ## 7. Quiz deste assunto
 

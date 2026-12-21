@@ -13,17 +13,6 @@ import QuizLink from '../../../components/QuizLink.astro';
 
 <Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/change-management-sy0-701/" />
 
-<Caixa tipo="resumo">
-
-- **Análise de [impacto](../../glossario/#impacto):** o que a mudança pode afetar e o que pode dar errado?
-- **Resultados de teste:** funcionou em ambiente de teste?
-- **Plano de retorno (*backout*):** como desfazer se der errado?
-- ***Fail forward*:** em vez de desfazer, corrigir e seguir adiante.
-- **Janela de manutenção:** quando é o melhor horário para mudar? Há padrões (*rolling*, *blue-green* e *canary*) que reduzem a indisponibilidade.
-- **POP/SOP:** o procedimento padrão, documentado, que todos seguem.
-
-</Caixa>
-
 Esta página detalha as etapas 2 a 5 do ciclo apresentado na [visão geral do gerenciamento de mudanças](../mudancas-visao-geral/).
 
 ## 1. Análise de impacto
@@ -189,6 +178,17 @@ Uma empresa precisa atualizar o servidor de autenticação.
 <Caixa tipo="prova">
 
 Em cenários do tipo "a mudança causou falha em produção, o que fazer?", a resposta esperada costuma ser **acionar o plano de retorno** para restaurar o serviço. Também é comum perguntar a diferença entre **plano de retorno e backup**, o objetivo da **janela de manutenção** e a razão de **testar antes** de implementar.
+
+</Caixa>
+
+<Caixa tipo="resumo">
+
+- **Análise de [impacto](../../glossario/#impacto):** o que a mudança pode afetar e o que pode dar errado?
+- **Resultados de teste:** funcionou em ambiente de teste?
+- **Plano de retorno (*backout*):** como desfazer se der errado?
+- ***Fail forward*:** em vez de desfazer, corrigir e seguir adiante.
+- **Janela de manutenção:** quando é o melhor horário para mudar? Há padrões (*rolling*, *blue-green* e *canary*) que reduzem a indisponibilidade.
+- **POP/SOP:** o procedimento padrão, documentado, que todos seguem.
 
 </Caixa>
 

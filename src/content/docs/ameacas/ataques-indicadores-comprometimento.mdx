@@ -13,15 +13,6 @@ import QuizLink from '../../../components/QuizLink.astro';
 
 <Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/indicators-of-compromise-sy0-701/" nota="Vídeo do SY0-701; a teoria é equivalente." />
 
-<Caixa tipo="resumo">
-
-- Um **[indicador de comprometimento](../../glossario/#indicador-de-comprometimento-ioc)** (IoC) é uma **evidência forense**, um "farelo" digital que sugere que houve ou há um ataque.
-- Os **12 itens** se agrupam em **rastros de arquivo e rede** ([hash](../../glossario/#hash), IP, domínio), **rastros no sistema** (processos, artefatos, timestamp, [logs](../../glossario/#log), strings, recursos) e **rastros de conta** (bloqueio, viagem impossível, sessões simultâneas).
-- IoCs são distribuídos por CISA, [ISACs](../../glossario/#isac) e fornecedores, em [feeds de ameaça](../ameacas-probabilidade-inteligencia/).
-- **Nenhum IoC isolado confirma** um comprometimento: investigue antes de concluir.
-
-</Caixa>
-
 ## 1. Arquivos e rede
 
 | IoC | O que é | Uso e limite |
@@ -99,6 +90,15 @@ Um IoC raramente basta. A força está em **combinar**:
 - Os IoCs de **hash, IP e domínio** vêm dos [feeds de ameaça](../ameacas-probabilidade-inteligencia/) e são o nível **tático** da inteligência.
 - Os rastros de [malware](../ataques-malware/), de [ataques de rede](../ataques-fisicos-e-rede/) e de [credenciais](../ataques-aplicacao-credenciais/) aparecem aqui.
 - A coleta e a análise de logs (SIEM, [EDR](../../glossario/#edr-xdr-e-antivírus)) são aprofundadas no objetivo 4.4, e a resposta a [incidentes](../../glossario/#incidente) no 4.8.
+
+<Caixa tipo="resumo">
+
+- Um **[indicador de comprometimento](../../glossario/#indicador-de-comprometimento-ioc)** (IoC) é uma **evidência forense**, um "farelo" digital que sugere que houve ou há um ataque.
+- Os **12 itens** se agrupam em **rastros de arquivo e rede** ([hash](../../glossario/#hash), IP, domínio), **rastros no sistema** (processos, artefatos, timestamp, [logs](../../glossario/#log), strings, recursos) e **rastros de conta** (bloqueio, viagem impossível, sessões simultâneas).
+- IoCs são distribuídos por CISA, [ISACs](../../glossario/#isac) e fornecedores, em [feeds de ameaça](../ameacas-probabilidade-inteligencia/).
+- **Nenhum IoC isolado confirma** um comprometimento: investigue antes de concluir.
+
+</Caixa>
 
 ## 7. Quiz deste assunto
 

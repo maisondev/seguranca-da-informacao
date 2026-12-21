@@ -14,16 +14,6 @@ import DiagramaAssinatura from '../../../components/DiagramaAssinatura.astro';
 
 <Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/hashing-and-digital-signatures-sy0-701/" />
 
-<Caixa tipo="resumo">
-
-- A [assinatura digital](../../glossario/#assinatura-digital) prova **quem** assinou ([autenticidade](../../glossario/#autenticidade)), que **nada mudou** ([integridade](../../glossario/#integridade)) e que o autor **não pode negar** (não repúdio).
-- Ela combina um **[hash](../../glossario/#hash)** do documento com a **[chave privada](../../glossario/#chave-pública-e-chave-privada)** do signatário.
-- **Assina-se com a chave privada** e **verifica-se com a pública**.
-- Ela **não cifra** o documento: não dá [confidencialidade](../../glossario/#confidencialidade).
-- Depende de **certificados** ([PKI](../../glossario/#pki)) para saber que a chave pública é mesmo de quem diz ser.
-
-</Caixa>
-
 ## 1. O que a assinatura digital garante
 
 | Propriedade | O que significa | Como é obtida |
@@ -126,6 +116,16 @@ Questão pede **integridade + autenticidade + não repúdio**: **assinatura digi
 - Usa o [hash](../cripto-hash-salting-ofuscacao/) e a [criptografia assimétrica](../cripto-fundamentos/).
 - Sustenta o [não repúdio](../nao-repudio/) da tríade e da tabela de [AAA](../aaa/).
 - Só é confiável com [certificados e PKI](../cripto-pki-certificados/).
+
+<Caixa tipo="resumo">
+
+- A [assinatura digital](../../glossario/#assinatura-digital) prova **quem** assinou ([autenticidade](../../glossario/#autenticidade)), que **nada mudou** ([integridade](../../glossario/#integridade)) e que o autor **não pode negar** (não repúdio).
+- Ela combina um **[hash](../../glossario/#hash)** do documento com a **[chave privada](../../glossario/#chave-pública-e-chave-privada)** do signatário.
+- **Assina-se com a chave privada** e **verifica-se com a pública**.
+- Ela **não cifra** o documento: não dá [confidencialidade](../../glossario/#confidencialidade).
+- Depende de **certificados** ([PKI](../../glossario/#pki)) para saber que a chave pública é mesmo de quem diz ser.
+
+</Caixa>
 
 ## 8. Quiz deste assunto
 

@@ -14,14 +14,6 @@ import DiagramaModelosAcesso from '../../../components/DiagramaModelosAcesso.ast
 
 <Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/access-controls-sy0-701/" nota="Vídeo do SY0-701 (objetivo 4.6); a teoria é a mesma." />
 
-<Caixa tipo="resumo">
-
-- **Modelo de [controle de acesso](../../glossario/#controle-de-acesso)** define **como** se decide se um usuário já autenticado pode fazer uma ação sobre um recurso.
-- Seis modelos: **por regras**, **por papéis ([RBAC](../../glossario/#rbac))**, **por tempo**, **obrigatório (MAC)**, **discricionário ([DAC](../../glossario/#dac))** e ***[just-in-time](../../glossario/#acesso-just-in-time-jit)***. Organizações maduras **combinam** vários.
-- **Gestão de acesso** = autenticação adequada ao [risco](../../glossario/#risco) + **políticas** (técnicas e administrativas) + **revisão de acesso** periódica.
-
-</Caixa>
-
 ## 1. Os seis modelos
 
 | Modelo | Quem decide / como | Característica | Palavra-chave |
@@ -77,6 +69,14 @@ Fluxo típico: a plataforma de governança **lista quem acessa o quê**, gestore
 
 - O [menor privilégio](../../fundamentos/menor-privilegio/) é o princípio; os modelos acima são os mecanismos; a revisão confirma que continua sendo respeitado.
 - O SELinux (MAC) aparece também no [hardening](../controles-acesso-hardening-sandbox/).
+
+<Caixa tipo="resumo">
+
+- **Modelo de [controle de acesso](../../glossario/#controle-de-acesso)** define **como** se decide se um usuário já autenticado pode fazer uma ação sobre um recurso.
+- Seis modelos: **por regras**, **por papéis ([RBAC](../../glossario/#rbac))**, **por tempo**, **obrigatório (MAC)**, **discricionário ([DAC](../../glossario/#dac))** e ***[just-in-time](../../glossario/#acesso-just-in-time-jit)***. Organizações maduras **combinam** vários.
+- **Gestão de acesso** = autenticação adequada ao [risco](../../glossario/#risco) + **políticas** (técnicas e administrativas) + **revisão de acesso** periódica.
+
+</Caixa>
 
 ## 5. Quiz deste assunto
 

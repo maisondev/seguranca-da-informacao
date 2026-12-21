@@ -15,15 +15,6 @@ import Figura from '../../../components/Figura.astro';
 
 <Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/resiliency-sy0-701/" nota="Vídeo do SY0-701; a teoria é equivalente." />
 
-<Caixa tipo="resumo">
-
-- **Resiliência** é a capacidade de **continuar operando ou se recuperar rápido** diante de falha de hardware, queda de energia, [ransomware](../../glossario/#ransomware), desastre ou queda de provedor. **Recuperação** é o que se faz **depois** para voltar ao normal. A premissa: **algo vai falhar**.
-- **Sites:** **quente** (minutos, mais caro), **morno** (horas a dias) e **frio** (semanas, mais barato).
-- **[Redundância](../../glossario/#redundância):** balanceamento, cluster, autoscaling, alta [disponibilidade](../../glossario/#disponibilidade), [multicloud](../../glossario/#multicloud), [RAID](../../glossario/#raid) e energia em camadas.
-- **Diversidade de plataforma:** fornecedor, hardware e virtualização diferentes, para não ter um ponto único de falha.
-
-</Caixa>
-
 ## 1. Sites de recuperação
 
 Um **site de recuperação** é um local alternativo para onde se faz o *[failover](../../glossario/#failover)* quando o site principal cai.
@@ -172,6 +163,15 @@ Uma operadora de pagamentos exige **RTO de 5 minutos**: usa um **site quente** e
 - A [recuperação](../resiliencia-metricas/) mede o que esses sites e redundâncias entregam; os [backups](../resiliencia-backups/) cobrem o que a redundância não cobre.
 - O [multicloud](../modelos-nuvem/) e a [diversidade](../infraestrutura-zonas/) servem à resiliência; a [capacidade](../resiliencia-testes-dr-bc/) deve prever a falha.
 - A [disponibilidade](../consideracoes-tecnicas-negocio/) (os noves) e o dimensionamento fecham o raciocínio.
+
+<Caixa tipo="resumo">
+
+- **Resiliência** é a capacidade de **continuar operando ou se recuperar rápido** diante de falha de hardware, queda de energia, [ransomware](../../glossario/#ransomware), desastre ou queda de provedor. **Recuperação** é o que se faz **depois** para voltar ao normal. A premissa: **algo vai falhar**.
+- **Sites:** **quente** (minutos, mais caro), **morno** (horas a dias) e **frio** (semanas, mais barato).
+- **[Redundância](../../glossario/#redundância):** balanceamento, cluster, autoscaling, alta [disponibilidade](../../glossario/#disponibilidade), [multicloud](../../glossario/#multicloud), [RAID](../../glossario/#raid) e energia em camadas.
+- **Diversidade de plataforma:** fornecedor, hardware e virtualização diferentes, para não ter um ponto único de falha.
+
+</Caixa>
 
 ## 8. Quiz deste assunto
 

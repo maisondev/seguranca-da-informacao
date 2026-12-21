@@ -13,13 +13,6 @@ import QuizLink from '../../../components/QuizLink.astro';
 
 <Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/vulnerability-scanning-sy0-701/" nota="Vídeo do SY0-701 (objetivo 4.3); a teoria é a mesma." />
 
-<Caixa tipo="resumo">
-
-- Gestão de [vulnerabilidades](../../glossario/#vulnerabilidade) é um **ciclo contínuo**, não um evento: **identificar → priorizar → corrigir → verificar → reportar**. O objetivo é **encurtar a janela** entre o surgimento da falha e a sua correção.
-- **Identificar:** varredura, [IPAM](../../glossario/#ipam-e-cspm), CSPM e revisão de código. **Priorizar:** [CVSS](../../glossario/#cvss) ajustado por contexto (exposição, exploração ativa, [KEV](../../glossario/#kev)) e relatórios de teste de invasão.
-
-</Caixa>
-
 ## 1. O ciclo
 
 | Etapa | Pergunta | Página |
@@ -114,6 +107,13 @@ Um processo robusto: nota CVSS do NVD → ajuste por exposição e sensibilidade
 <Caixa tipo="pegadinha">
 
 Nota alta **não** é sinônimo de risco alto para você, e nota baixa **não** é sinônimo de ignorar. A **exploração ativa** (KEV) e o **contexto** mudam a ordem.
+
+</Caixa>
+
+<Caixa tipo="resumo">
+
+- Gestão de [vulnerabilidades](../../glossario/#vulnerabilidade) é um **ciclo contínuo**, não um evento: **identificar → priorizar → corrigir → verificar → reportar**. O objetivo é **encurtar a janela** entre o surgimento da falha e a sua correção.
+- **Identificar:** varredura, [IPAM](../../glossario/#ipam-e-cspm), CSPM e revisão de código. **Priorizar:** [CVSS](../../glossario/#cvss) ajustado por contexto (exposição, exploração ativa, [KEV](../../glossario/#kev)) e relatórios de teste de invasão.
 
 </Caixa>
 

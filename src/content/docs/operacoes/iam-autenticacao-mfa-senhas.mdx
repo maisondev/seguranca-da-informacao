@@ -14,14 +14,6 @@ import DiagramaFatoresMFA from '../../../components/DiagramaFatoresMFA.astro';
 
 <Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/multifactor-authentication-sy0-701/" nota="Vídeo do SY0-701 (objetivo 4.6); a teoria é a mesma." />
 
-<Caixa tipo="resumo">
-
-- **Autenticação** vem depois da identificação (dizer quem é) e antes da autorização (o que pode fazer).
-- **[MFA](../../glossario/#mfa)** combina fatores de **categorias diferentes**. Mais forte: **chave FIDO2**. Mais fraco: **OTP por SMS**.
-- **Senhas modernas:** comprimento > complexidade, **sem expiração arbitrária**, **sem reutilização**, lista de bloqueio, monitoramento de credenciais vazadas; **[passkeys](../../glossario/#passkey-e-autenticação-sem-senha)** e **sem senha** eliminam o segredo digitado.
-
-</Caixa>
-
 ## 1. Fatores de autenticação
 
 | Fator | Categoria | Exemplos |
@@ -89,6 +81,14 @@ A prova antiga dizia "troque a senha a cada 90 dias e exija símbolos". A orient
 
 - As técnicas de ataque a senhas estão em [ataques a credenciais](../../ameacas/ataques-aplicacao-credenciais/); o armazenamento seguro (*hash*, *[salt](../../glossario/#salt)*) em [hash e salting](../../fundamentos/cripto-hash-salting-ofuscacao/).
 - O MFA entra no [Zero Trust](../../fundamentos/zero-trust/) e na [segurança de endpoints](../controles-endpoint-nac-mdm/).
+
+<Caixa tipo="resumo">
+
+- **Autenticação** vem depois da identificação (dizer quem é) e antes da autorização (o que pode fazer).
+- **[MFA](../../glossario/#mfa)** combina fatores de **categorias diferentes**. Mais forte: **chave FIDO2**. Mais fraco: **OTP por SMS**.
+- **Senhas modernas:** comprimento > complexidade, **sem expiração arbitrária**, **sem reutilização**, lista de bloqueio, monitoramento de credenciais vazadas; **[passkeys](../../glossario/#passkey-e-autenticação-sem-senha)** e **sem senha** eliminam o segredo digitado.
+
+</Caixa>
 
 ## 6. Quiz deste assunto
 

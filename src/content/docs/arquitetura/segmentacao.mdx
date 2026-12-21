@@ -14,15 +14,6 @@ import DiagramaSegmentacao from '../../../components/DiagramaSegmentacao.astro';
 
 <Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/network-infrastructure-concepts-sy0-701/" nota="Vídeo do SY0-701; a teoria é equivalente." />
 
-<Caixa tipo="resumo">
-
-- **Segmentar** é dividir a rede em partes menores e isoladas, para **controlar, inspecionar e limitar** o tráfego entre elas.
-- **Lógica:** software e configuração criam zonas no **mesmo hardware** (**[VLAN](../../glossario/#vlan), sub-rede, grupos de segurança**). Flexível e barata, mas **depende de configuração**.
-- **Física:** **hardware, cabos e equipamentos separados**. Muito mais forte, porém cara e rígida. A forma extrema é o ***[air gap](../../glossario/#air-gap)***.
-- **[Microssegmentação](../../glossario/#microssegmentação):** um pequeno [firewall](../../glossario/#firewall) **em volta de cada carga de trabalho**; base do [Zero Trust](../../fundamentos/zero-trust/).
-
-</Caixa>
-
 ## 1. Por que segmentar
 
 Em uma **rede plana**, comprometer **um único dispositivo** permite ao atacante **circular livremente** por todos os outros sistemas. Foi assim que, na violação da Target em 2013, o ataque partiu de um fornecedor de climatização e alcançou os sistemas de ponto de venda.
@@ -99,6 +90,15 @@ Uma clínica separa em **VLANs** a recepção, o Wi-Fi de visitantes e os equipa
 - O [Zero Trust](../zero-trust-arquitetura/) leva a ideia ao extremo (microssegmentação).
 - A [defesa em profundidade](../../fundamentos/defesa-em-profundidade/) usa a segmentação como uma de suas camadas.
 - Os ataques de [movimento lateral e on-path](../../ameacas/ataques-fisicos-e-rede/) são o que ela dificulta.
+
+<Caixa tipo="resumo">
+
+- **Segmentar** é dividir a rede em partes menores e isoladas, para **controlar, inspecionar e limitar** o tráfego entre elas.
+- **Lógica:** software e configuração criam zonas no **mesmo hardware** (**[VLAN](../../glossario/#vlan), sub-rede, grupos de segurança**). Flexível e barata, mas **depende de configuração**.
+- **Física:** **hardware, cabos e equipamentos separados**. Muito mais forte, porém cara e rígida. A forma extrema é o ***[air gap](../../glossario/#air-gap)***.
+- **[Microssegmentação](../../glossario/#microssegmentação):** um pequeno [firewall](../../glossario/#firewall) **em volta de cada carga de trabalho**; base do [Zero Trust](../../fundamentos/zero-trust/).
+
+</Caixa>
 
 ## 8. Quiz deste assunto
 

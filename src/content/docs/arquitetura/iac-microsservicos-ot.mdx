@@ -13,15 +13,6 @@ import QuizLink from '../../../components/QuizLink.astro';
 
 <Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/other-infrastructure-concepts-sy0-701/" nota="Vídeo do SY0-701; a teoria é equivalente." />
 
-<Caixa tipo="resumo">
-
-- **[IaC](../../glossario/#infraestrutura-como-código-iac):** a infraestrutura é criada por **arquivos de código** (Terraform, CloudFormation), não por cliques. Traz **consistência, versionamento, velocidade e repetibilidade**, e três [riscos](../../glossario/#risco): **modelo adulterado, segredos no código e [deriva](../../glossario/#deriva-de-configuração-drift)**.
-- **[Microsserviços](../../glossario/#microsserviços):** muitos serviços pequenos e independentes, em vez de um **monolito**. Escalam melhor, mas **ampliam a [superfície de ataque](../../glossario/#superfície-de-ataque)**.
-- **OT:** tecnologia que controla o **mundo físico** (rede elétrica, água, fábrica). Prioriza **segurança e [disponibilidade](../../glossario/#disponibilidade)**, e muitas vezes não pode receber [patches](../../glossario/#patch).
-- **[Air gap](../../glossario/#air-gap):** isolamento físico total. Forte, mas **não infalível** (Stuxnet).
-
-</Caixa>
-
 ## 1. Infraestrutura como código (IaC)
 
 **IaC** é a prática de criar e gerenciar infraestrutura (máquinas virtuais, redes, balanceadores, armazenamento, regras de [firewall](../../glossario/#firewall)) por **arquivos de definição legíveis por máquina**, em vez de configurar manualmente no console. O código é **declarativo**: você descreve o **estado final desejado**, e a ferramenta faz a realidade coincidir com ele.
@@ -144,6 +135,15 @@ Uma empresa de saneamento tem estações remotas (**SCADA**) e controladores (**
 - A [segmentação](../segmentacao/) separa TI de OT; a [resiliência](../resiliencia-sites-redundancia/) mede a recuperação.
 - Os [vetores de IoT e OT](../../ameacas/vetores-iot-ot-fisico-sinal/) mostram como esses ambientes são atacados.
 - O [menor privilégio](../../fundamentos/menor-privilegio/) vale para os papéis de função, de serviço e de pipeline.
+
+<Caixa tipo="resumo">
+
+- **[IaC](../../glossario/#infraestrutura-como-código-iac):** a infraestrutura é criada por **arquivos de código** (Terraform, CloudFormation), não por cliques. Traz **consistência, versionamento, velocidade e repetibilidade**, e três [riscos](../../glossario/#risco): **modelo adulterado, segredos no código e [deriva](../../glossario/#deriva-de-configuração-drift)**.
+- **[Microsserviços](../../glossario/#microsserviços):** muitos serviços pequenos e independentes, em vez de um **monolito**. Escalam melhor, mas **ampliam a [superfície de ataque](../../glossario/#superfície-de-ataque)**.
+- **OT:** tecnologia que controla o **mundo físico** (rede elétrica, água, fábrica). Prioriza **segurança e [disponibilidade](../../glossario/#disponibilidade)**, e muitas vezes não pode receber [patches](../../glossario/#patch).
+- **[Air gap](../../glossario/#air-gap):** isolamento físico total. Forte, mas **não infalível** (Stuxnet).
+
+</Caixa>
 
 ## 7. Quiz deste assunto
 

@@ -13,15 +13,8 @@ import QuizLink from '../../../components/QuizLink.astro';
 
 <Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/third-party-risk-assessment-sy0-701/" nota="Vídeo do SY0-701 (o V8 não tem vídeo deste tema), o mesmo da página anterior; a teoria é a mesma." />
 
-<Caixa tipo="resumo">
-
-- **Assinar é a linha de largada**, não a de chegada: fornecedores são comprados, perdem pessoas, subcontratam e sofrem violações. O **monitoramento** é contínuo.
-- Ferramentas: **direito de auditar**, **monitoramento de nível de serviço**, **cadastro de fornecedores**, **avaliações** periódicas, **atestados de conformidade** e **testes de intrusão**.
-- As **restrições** (pessoal, jurisdição, *lock-in*, custo) limitam o que se consegue, e as **regras de engajamento** definem o que um fornecedor pode ou não fazer.
-
-</Caixa>
-
-## Antes de começar: termos usados nesta página
+<details class="termos-pagina">
+<summary>Termos usados nesta página e onde estudar cada um</summary>
 
 | Termo | Em uma frase | Onde estudar |
 |---|---|---|
@@ -31,6 +24,8 @@ import QuizLink from '../../../components/QuizLink.astro';
 | **SOC 2 e ISO 27001** | Relatório de auditoria de controles e norma de gestão de segurança | [Auditoria: testes de intrusão e referenciais](../auditoria-pentest-frameworks/) |
 | **[Engenharia social](../../glossario/#engenharia-social) e DoS** | Enganar pessoas e derrubar serviços | [Engenharia social](../../ameacas/ataques-engenharia-social/), [ataques de rede](../../ameacas/ataques-fisicos-e-rede/) |
 | **[LGPD](../../glossario/#lgpd), [GDPR](../../glossario/#hipaa-gdpr-e-pci-dss) e HIPAA** | Leis sobre dados pessoais e de saúde | [Ciclo de vida e conformidade de dados](../../arquitetura/dados-ciclo-vida-conformidade/) |
+
+</details>
 
 ## 1. Monitoramento de fornecedores
 
@@ -95,6 +90,14 @@ Uma boa ROE também indica **contatos** dos dois lados, **início e fim**, trata
 | Atestados e auditorias independentes | [Auditoria: coleta, escopo e tipos](../auditoria-coleta-escopo-tipos/) |
 | Leis de proteção de dados e transferência internacional | [Conformidade: privacidade e obrigações legais](../conformidade-privacidade-legal/) |
 | Ataques à [cadeia de suprimentos](../../glossario/#ataque-à-cadeia-de-suprimentos) | [Vetores: cadeia de suprimentos, mídia e pessoas](../../ameacas/vetores-cadeia-midia-humano/) |
+
+<Caixa tipo="resumo">
+
+- **Assinar é a linha de largada**, não a de chegada: fornecedores são comprados, perdem pessoas, subcontratam e sofrem violações. O **monitoramento** é contínuo.
+- Ferramentas: **direito de auditar**, **monitoramento de nível de serviço**, **cadastro de fornecedores**, **avaliações** periódicas, **atestados de conformidade** e **testes de intrusão**.
+- As **restrições** (pessoal, jurisdição, *lock-in*, custo) limitam o que se consegue, e as **regras de engajamento** definem o que um fornecedor pode ou não fazer.
+
+</Caixa>
 
 ## 5. Quiz deste assunto
 

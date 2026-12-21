@@ -13,15 +13,6 @@ import QuizLink from '../../../components/QuizLink.astro';
 
 <Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/protecting-data-sy0-701/" nota="Vídeo do SY0-701; a teoria é equivalente." />
 
-<Caixa tipo="resumo">
-
-- **[Mascaramento](../../glossario/#mascaramento)** e **[tokenização](../../glossario/#tokenização)** reduzem a exposição mantendo o dado **útil**, mas de formas diferentes.
-- **[Criptografia](../../glossario/#criptografia)** é **reversível** e protege a **[confidencialidade](../../glossario/#confidencialidade)**; **[hash](../../glossario/#hash)** é **unidirecional** e protege a **[integridade](../../glossario/#integridade)**.
-- **Anonimização** (filtragem, desidentificação, ofuscação, transposição) remove ou embaralha identificadores para analisar, testar e pesquisar sem expor pessoas.
-- Os métodos **se combinam**, e a anonimização verdadeira é difícil.
-
-</Caixa>
-
 ## 1. Mascaramento e tokenização
 
 | | **Mascaramento** (*masking*) | **Tokenização** (*tokenization*) |
@@ -114,6 +105,15 @@ Um hospital quer entregar dados a pesquisadores. Aplica **filtragem** (remove no
 - Aplicam-se aos [estados dos dados](../dados-tipos-estados-classificacao/): criptografia em repouso e trânsito, mascaramento na exibição.
 - Reduzem o escopo da [conformidade](../dados-ciclo-vida-conformidade/) (PCI DSS) e apoiam a privacidade.
 - O hash de senhas e a salga estão em [hash, salting e ofuscação](../../fundamentos/cripto-hash-salting-ofuscacao/); a [IA e a privacidade](../../ameacas/ia-riscos-de-uso/) também dependem desses métodos.
+
+<Caixa tipo="resumo">
+
+- **[Mascaramento](../../glossario/#mascaramento)** e **[tokenização](../../glossario/#tokenização)** reduzem a exposição mantendo o dado **útil**, mas de formas diferentes.
+- **[Criptografia](../../glossario/#criptografia)** é **reversível** e protege a **[confidencialidade](../../glossario/#confidencialidade)**; **[hash](../../glossario/#hash)** é **unidirecional** e protege a **[integridade](../../glossario/#integridade)**.
+- **Anonimização** (filtragem, desidentificação, ofuscação, transposição) remove ou embaralha identificadores para analisar, testar e pesquisar sem expor pessoas.
+- Os métodos **se combinam**, e a anonimização verdadeira é difícil.
+
+</Caixa>
 
 ## 6. Quiz deste assunto
 

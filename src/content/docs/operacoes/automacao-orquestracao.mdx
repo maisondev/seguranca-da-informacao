@@ -14,14 +14,6 @@ import DiagramaOrquestracao from '../../../components/DiagramaOrquestracao.astro
 
 <Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/scripting-and-automation-sy0-701/" nota="Vídeo do SY0-701 (objetivo 4.7 de lá); a teoria é a mesma." />
 
-<Caixa tipo="resumo">
-
-- **Automação** executa uma tarefa com pouca ou nenhuma intervenção humana, em geral uma regra para um evento. **Orquestração** coordena várias automações, ferramentas e sistemas em um **fluxo maior**.
-- O fluxo se constrói com **automação** (o *quando isso, então aquilo*) mais **integrações** (APIs, *webhooks*, conectores). A categoria de ferramenta é o **[SOAR](../../glossario/#soar)**.
-- Automatizar traz ganhos, mas exige **barreiras de proteção**: uma regra ruim, rodando na velocidade da máquina, erra em escala.
-
-</Caixa>
-
 ## 1. Automação × orquestração
 
 Um analista que, a cada alerta de *[phishing](../../glossario/#phishing)*, abre o e-mail, consulta a reputação do link, apaga a mensagem das caixas postais e registra um chamado repete as mesmas etapas centenas de vezes. Cada etapa isolada pode virar uma **automação**; ligar todas, de ponta a ponta, é **orquestração**.
@@ -202,6 +194,14 @@ A IA pode **alucinar**, errar a classificação ou ser enganada por entradas adv
 - A automação **consome** o que o [monitoramento](../monitoramento-ferramentas-protocolos/) produz e **executa** os *playbooks* da resposta a incidentes (objetivo 4.7, ainda sem página).
 - O provisionamento automático depende dos [modelos de acesso](../iam-modelos-acesso-revisao/); o estado desejado reforça o [hardening](../controles-acesso-hardening-sandbox/).
 - Toda automação tem de respeitar o [gerenciamento de mudanças](../../fundamentos/mudancas-processo/): fluxo novo é mudança.
+
+<Caixa tipo="resumo">
+
+- **Automação** executa uma tarefa com pouca ou nenhuma intervenção humana, em geral uma regra para um evento. **Orquestração** coordena várias automações, ferramentas e sistemas em um **fluxo maior**.
+- O fluxo se constrói com **automação** (o *quando isso, então aquilo*) mais **integrações** (APIs, *webhooks*, conectores). A categoria de ferramenta é o **[SOAR](../../glossario/#soar)**.
+- Automatizar traz ganhos, mas exige **barreiras de proteção**: uma regra ruim, rodando na velocidade da máquina, erra em escala.
+
+</Caixa>
 
 ## 9. Quiz deste assunto
 

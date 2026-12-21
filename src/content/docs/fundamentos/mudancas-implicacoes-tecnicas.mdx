@@ -13,19 +13,6 @@ import QuizLink from '../../../components/QuizLink.astro';
 
 <Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/technical-change-management-sy0-701/" />
 
-<Caixa tipo="resumo">
-
-Toda mudança tem **consequências técnicas** que precisam ser previstas:
-
-- **Lista de permissão / lista de negação:** mudar a lista muda o que é permitido ou bloqueado.
-- **Atividades restritas:** operações sensíveis (como tirar do ar o controlador de domínio) que exigem aprovação e cuidado extras.
-- **Indisponibilidade (*downtime*):** o serviço pode ficar fora do ar.
-- **Reinício de serviço ou de aplicação:** muitas mudanças só valem depois de reiniciar.
-- **Sistemas legados:** antigos, frágeis e muitas vezes sem suporte.
-- **Dependências:** mexer em um componente pode afetar outros.
-
-</Caixa>
-
 Estas são as consequências que o [CAB](../../glossario/#cab) e o [executor](../mudancas-visao-geral/) precisam considerar durante a [análise de impacto](../mudancas-processo/).
 
 ## 1. Listas de permissão e de negação
@@ -167,6 +154,19 @@ Sem a análise das dependências, o sistema legado deixaria de funcionar logo ap
 <Caixa tipo="prova">
 
 Em cenários, a pergunta costuma ser **o que a mudança afeta** ou **por que ela é arriscada**. Identifique no enunciado a palavra-chave: "lista" (permissão ou negação), "reiniciar" (indisponibilidade), "antigo, sem suporte" (legado) ou "outro sistema precisa" (dependência). Também é comum perguntar qual das listas é **mais restritiva**.
+
+</Caixa>
+
+<Caixa tipo="resumo">
+
+Toda mudança tem **consequências técnicas** que precisam ser previstas:
+
+- **Lista de permissão / lista de negação:** mudar a lista muda o que é permitido ou bloqueado.
+- **Atividades restritas:** operações sensíveis (como tirar do ar o controlador de domínio) que exigem aprovação e cuidado extras.
+- **Indisponibilidade (*downtime*):** o serviço pode ficar fora do ar.
+- **Reinício de serviço ou de aplicação:** muitas mudanças só valem depois de reiniciar.
+- **Sistemas legados:** antigos, frágeis e muitas vezes sem suporte.
+- **Dependências:** mexer em um componente pode afetar outros.
 
 </Caixa>
 

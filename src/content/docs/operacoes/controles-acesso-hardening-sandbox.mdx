@@ -13,13 +13,6 @@ import QuizLink from '../../../components/QuizLink.astro';
 
 <Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/hardening-targets-sy0-701/" nota="Vídeo do SY0-701 (objetivo 4.1); a teoria é a mesma." />
 
-<Caixa tipo="resumo">
-
-- **[Segmentação](../../glossario/#segmentação-de-rede)** limita o movimento lateral; **controles de acesso** decidem quem faz o quê; **[hardening](../../glossario/#hardening)** remove o que não precisa existir; **[sandboxing](../../glossario/#sandboxing)** executa o que não é confiável em uma caixa isolada.
-- Todos servem a uma ideia só: **reduzir a [superfície de ataque](../../glossario/#superfície-de-ataque)** e **conter o dano** quando algo der errado.
-
-</Caixa>
-
 ## 1. Segmentação como controle de mitigação
 
 A segmentação já foi explicada na arquitetura ([segmentação de rede](../../arquitetura/segmentacao/)). Aqui ela aparece como **controle de mitigação**: depois que o atacante entra, a rede dividida em zonas o prende numa área pequena.
@@ -97,6 +90,13 @@ Em produção, o SELinux deve estar em modo ***enforcing***. A **Política de Gr
 - A **segmentação** vem da [arquitetura](../../arquitetura/segmentacao/) e sustenta o [Zero Trust](../../fundamentos/zero-trust/).
 - O **hardening** é a aplicação prática da [defesa em profundidade](../../fundamentos/defesa-em-profundidade/).
 - Os **controles de engano**, o **monitoramento** e a **proteção de endpoints** continuam nas próximas páginas deste objetivo.
+
+<Caixa tipo="resumo">
+
+- **[Segmentação](../../glossario/#segmentação-de-rede)** limita o movimento lateral; **controles de acesso** decidem quem faz o quê; **[hardening](../../glossario/#hardening)** remove o que não precisa existir; **[sandboxing](../../glossario/#sandboxing)** executa o que não é confiável em uma caixa isolada.
+- Todos servem a uma ideia só: **reduzir a [superfície de ataque](../../glossario/#superfície-de-ataque)** e **conter o dano** quando algo der errado.
+
+</Caixa>
 
 ## 6. Quiz deste assunto
 

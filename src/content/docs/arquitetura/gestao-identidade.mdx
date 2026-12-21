@@ -13,15 +13,6 @@ import QuizLink from '../../../components/QuizLink.astro';
 
 <Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/identity-and-access-management-sy0-701/" nota="Vídeo do SY0-701 (objetivo 4.6), de IAM em geral." />
 
-<Caixa tipo="resumo">
-
-- **Gestão de identidade** decide **quem ou o quê** pode se autenticar e **o que pode fazer** depois. Identidades modernas incluem **serviços, scripts, tarefas agendadas, contêineres, robôs e APIs**, não só pessoas.
-- **[gMSA](../../glossario/#gmsa):** conta de serviço do Active Directory cuja **senha é gerada e trocada automaticamente**, sem que nenhum humano a conheça.
-- **Conta de menor privilégio:** só as permissões necessárias ([RBAC](../../glossario/#rbac), elevação *[just-in-time](../../glossario/#acesso-just-in-time-jit)*, [PAM](../../glossario/#pam)).
-- ***[Privilege creep](../../glossario/#privilege-creep)*:** acúmulo silencioso de permissões ao longo do tempo.
-
-</Caixa>
-
 ## 1. gMSA (contas de serviço gerenciadas por grupo)
 
 O problema: contas de serviço com **senhas estáticas**, escondidas em *scripts* e arquivos de configuração, raramente trocadas e conhecidas por várias pessoas.
@@ -89,6 +80,15 @@ Marta entrou no financeiro, passou a RH, depois à auditoria. Em cada mudança g
 - É o [menor privilégio](../../fundamentos/menor-privilegio/) aplicado a contas; o [AAA](../../fundamentos/aaa/) é a base.
 - Alimenta o [Zero Trust](../zero-trust-arquitetura/) e o [acesso remoto seguro](../comunicacao-acesso-seguro/).
 - A escalada de privilégio em [ataques a aplicações e credenciais](../../ameacas/ataques-aplicacao-credenciais/) é o que essa gestão limita; o IAM completo é o objetivo 4.5.
+
+<Caixa tipo="resumo">
+
+- **Gestão de identidade** decide **quem ou o quê** pode se autenticar e **o que pode fazer** depois. Identidades modernas incluem **serviços, scripts, tarefas agendadas, contêineres, robôs e APIs**, não só pessoas.
+- **[gMSA](../../glossario/#gmsa):** conta de serviço do Active Directory cuja **senha é gerada e trocada automaticamente**, sem que nenhum humano a conheça.
+- **Conta de menor privilégio:** só as permissões necessárias ([RBAC](../../glossario/#rbac), elevação *[just-in-time](../../glossario/#acesso-just-in-time-jit)*, [PAM](../../glossario/#pam)).
+- ***[Privilege creep](../../glossario/#privilege-creep)*:** acúmulo silencioso de permissões ao longo do tempo.
+
+</Caixa>
 
 ## 6. Quiz deste assunto
 

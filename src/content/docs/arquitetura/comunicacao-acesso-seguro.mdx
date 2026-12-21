@@ -14,15 +14,6 @@ import Figura from '../../../components/Figura.astro';
 
 <Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/secure-communication-sy0-701/" nota="Vídeo do SY0-701; a teoria é equivalente." />
 
-<Caixa tipo="resumo">
-
-- **[VPN](../../glossario/#vpn)** cria uma conexão criptografada por uma rede não confiável; o **túnel** encapsula o pacote original em outro. Três protocolos: **IPsec**, **TLS** e **SSH**.
-- **Acesso remoto:** **[RDP](../../glossario/#rdp-e-vnc)** (3389), **VNC** (5900), **SSH** (22). RDP **nunca** deve ficar exposto à internet.
-- **Mensagens E2E:** só os dispositivos de ponta têm as chaves. **Fora de banda:** administração por canal **separado** da produção.
-- **Transferência:** nada de FTP puro; use **SFTP, FTPS, SCP** ou **MFT**. **[SSE](../../glossario/#sse-sase-swg-e-casb)** = **SWG + CASB + [ZTNA](../../glossario/#ztna)**, na nuvem.
-
-</Caixa>
-
 ## 1. VPN e tunelamento
 
 Uma **VPN** cria uma conexão segura e **criptografada** por uma rede **não confiável**, para que dois pontos conversem como se estivessem na mesma rede privada. O **tunelamento** é o mecanismo que **encapsula** o pacote original dentro de outro; a **[criptografia](../../glossario/#criptografia)** por cima mantém o conteúdo sigiloso.
@@ -166,6 +157,15 @@ Uma consultoria com equipe remota usa o **SSE**: o **SWG** filtra a navegação,
 - A [criptografia em trânsito](../../fundamentos/cripto-niveis-transporte/) sustenta VPN, TLS, SSH e E2EE.
 - O [Zero Trust](../zero-trust-arquitetura/) e o SSE substituem a confiança no perímetro.
 - A [segmentação](../segmentacao/) separa a rede de gerência; as [vulnerabilidades](../../ameacas/vetores-navegador-rede-acesso-endpoint/) de RDP e VPN são vetores de entrada.
+
+<Caixa tipo="resumo">
+
+- **[VPN](../../glossario/#vpn)** cria uma conexão criptografada por uma rede não confiável; o **túnel** encapsula o pacote original em outro. Três protocolos: **IPsec**, **TLS** e **SSH**.
+- **Acesso remoto:** **[RDP](../../glossario/#rdp-e-vnc)** (3389), **VNC** (5900), **SSH** (22). RDP **nunca** deve ficar exposto à internet.
+- **Mensagens E2E:** só os dispositivos de ponta têm as chaves. **Fora de banda:** administração por canal **separado** da produção.
+- **Transferência:** nada de FTP puro; use **SFTP, FTPS, SCP** ou **MFT**. **[SSE](../../glossario/#sse-sase-swg-e-casb)** = **SWG + CASB + [ZTNA](../../glossario/#ztna)**, na nuvem.
+
+</Caixa>
 
 ## 9. Quiz deste assunto
 

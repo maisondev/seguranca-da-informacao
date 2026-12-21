@@ -14,14 +14,6 @@ import DiagramaPosicaoControles from '../../../components/DiagramaPosicaoControl
 
 <Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/firewalls-sy0-701/" nota="Vídeo do SY0-701 (objetivo 4.5); a teoria é a mesma." />
 
-<Caixa tipo="resumo">
-
-- **[IDS](../../glossario/#ids-e-ips)** é passivo (detecta e alerta); **IPS** é **em linha** (detecta e bloqueia). Cada um existe em versão de **rede** (NIDS/NIPS), de **host** (HIDS/HIPS) e **sem fio** (WIPS).
-- **[Firewall](../../glossario/#firewall)** decide permitir ou negar por regras: sem estado × com estado, camada 4 × camada 7, e ainda **[WAF](../../glossario/#waf)** e **UTM**.
-- **Filtro de conteúdo** controla o que entra e sai; **[DLP](../../glossario/#dlp)** impede que **dados sensíveis saiam**.
-
-</Caixa>
-
 ## 1. IDS e IPS
 
 | | **IDS** (detecção) | **IPS** (prevenção) |
@@ -94,6 +86,14 @@ WAF **não substitui código seguro**. Invasores contornam regras com truques de
 | **Proxy centralizado** | Todo o tráfego passa por um ponto de inspeção ([SWG](../../glossario/#sse-sase-swg-e-casb), CASB em nuvem) que decifra TLS | Inspeção ampla, inclusive de dispositivos não gerenciados |
 
 Organizações maduras usam **as duas**, empacotadas no **SSE** (*Secure Service Edge*), a metade de segurança do SASE (ver [comunicação segura](../../arquitetura/comunicacao-acesso-seguro/)). DLP e filtros ajudam a provar controle sobre dados exigido por [LGPD](../../glossario/#lgpd), [HIPAA](../../glossario/#hipaa-gdpr-e-pci-dss), PCI DSS e GDPR.
+
+<Caixa tipo="resumo">
+
+- **[IDS](../../glossario/#ids-e-ips)** é passivo (detecta e alerta); **IPS** é **em linha** (detecta e bloqueia). Cada um existe em versão de **rede** (NIDS/NIPS), de **host** (HIDS/HIPS) e **sem fio** (WIPS).
+- **[Firewall](../../glossario/#firewall)** decide permitir ou negar por regras: sem estado × com estado, camada 4 × camada 7, e ainda **[WAF](../../glossario/#waf)** e **UTM**.
+- **Filtro de conteúdo** controla o que entra e sai; **[DLP](../../glossario/#dlp)** impede que **dados sensíveis saiam**.
+
+</Caixa>
 
 ## 4. Quiz deste assunto
 

@@ -14,19 +14,12 @@ import DiagramaDefesa from '../../../components/DiagramaDefesa.astro';
 
 <Video url="https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/defense-in-depth-sy0-801/" nota="Vídeo do SY0-801 (V8), o mesmo objetivo desta página." />
 
-<Caixa tipo="resumo">
-
-- **Defesa em profundidade** (*defense in depth*): usar **várias camadas** de proteção, de modo que, se uma falhar, as outras continuem protegendo.
-- Não existe controle perfeito. A segurança vem da **combinação** de [controles](../../glossario/#controle) de [tipos e categorias](../controles/) diferentes.
-- Convive com o [menor privilégio](../menor-privilegio/) e com o [Zero Trust](../zero-trust/).
-
-</Caixa>
-
 A [Figura 1](#fig-defesa) resume o conteúdo desta seção: Círculos concêntricos: do exterior para o interior, física e pessoas, rede, host, aplicação e dados.
 
 <DiagramaDefesa />
 
-## Antes de começar: termos usados nesta página
+<details class="termos-pagina">
+<summary>Termos usados nesta página e onde estudar cada um</summary>
 
 Esta é a primeira página do site e já usa alguns termos-base. Cada um é explicado em outra página; use a tabela para saber onde.
 
@@ -37,6 +30,8 @@ Esta é a primeira página do site e já usa alguns termos-base. Cada um é expl
 | **Atacante** ([ator de ameaça](../../glossario/#ator-de-ameaça)) | Quem tenta violar a segurança: criminosos, hacktivistas, Estados, funcionários descontentes | [Atores de ameaça](../../ameacas/atores-de-ameaca/) e [motivações](../../ameacas/motivacoes/) |
 | **Controle** | Medida que previne, detecta ou corrige um problema de segurança | [Categorias e tipos de controles](../controles/) |
 | **CID** ([confidencialidade](../../glossario/#confidencialidade), [integridade](../../glossario/#integridade), [disponibilidade](../../glossario/#disponibilidade)) | O que as camadas, no fim, protegem | [Tríade CID](../cia/) |
+
+</details>
 
 ## 1. De onde vem a ideia
 
@@ -162,6 +157,14 @@ A defesa em profundidade é a **visão geral**. Cada camada tem páginas própri
 | **Detecção e resposta** | Quando uma camada falha, o monitoramento percebe | [Monitoramento e alertas](../../operacoes/monitoramento-atividades/) |
 
 Duas ligações para guardar: o **[Zero Trust](../zero-trust/)** leva a defesa em profundidade ao extremo (nenhuma camada é confiável por padrão), e o **[menor privilégio](../menor-privilegio/)** limita o estrago quando uma camada de identidade falha.
+
+<Caixa tipo="resumo">
+
+- **Defesa em profundidade** (*defense in depth*): usar **várias camadas** de proteção, de modo que, se uma falhar, as outras continuem protegendo.
+- Não existe controle perfeito. A segurança vem da **combinação** de [controles](../../glossario/#controle) de [tipos e categorias](../controles/) diferentes.
+- Convive com o [menor privilégio](../menor-privilegio/) e com o [Zero Trust](../zero-trust/).
+
+</Caixa>
 
 ## 7. Quiz deste assunto
 

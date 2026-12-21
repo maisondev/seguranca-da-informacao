@@ -19,15 +19,6 @@ import QuizLink from '../../../components/QuizLink.astro';
 
 <Video url="https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/endpoint-threat-vectors-sy0-801/" nota="Vídeo do SY0-801 (V8)." />
 
-<Caixa tipo="resumo">
-
-- **Navegador:** extensões, JavaScript, gerenciadores de senha, **cookies** e **[tokens de sessão](../../glossario/#token-de-sessão)**. Roubar a sessão **contorna o [MFA](../../glossario/#mfa)**.
-- **Rede:** roteadores, *switches* e *[firewalls](../../glossario/#firewall)*, máquinas virtuais e as **chaves de sessão** que cifram a comunicação.
-- **Acesso remoto:** **[RDP](../../glossario/#rdp-e-vnc)**, **VNC** e **[VPN](../../glossario/#vpn)** são a "porta da frente". Nunca exponha sem MFA.
-- **[Endpoint](../../glossario/#endpoint):** celulares, estações, servidores, *tablets*, dispositivos confiáveis e as **ferramentas nativas** do sistema (*[living off the land](../../glossario/#living-off-the-land-lolbins)*).
-
-</Caixa>
-
 ## 1. Navegador
 
 O navegador é o aplicativo mais usado: e-mail, banco, sistemas internos e [SaaS](../../glossario/#iaas-paas-e-saas) rodam dentro dele. Por isso é uma **[superfície de ataque](../../glossario/#superfície-de-ataque) enorme**.
@@ -119,6 +110,15 @@ Um analista clica em um link e a estação é comprometida (**endpoint**). O ata
 - O [menor privilégio](../../fundamentos/menor-privilegio/) e a [defesa em profundidade](../../fundamentos/defesa-em-profundidade/) limitam o estrago de cada um.
 - A autenticação multifator e a gestão de sessões são aprofundadas no objetivo 4.5.
 - Próxima página: [cadeia de suprimentos, mídia externa e pessoas](../vetores-cadeia-midia-humano/).
+
+<Caixa tipo="resumo">
+
+- **Navegador:** extensões, JavaScript, gerenciadores de senha, **cookies** e **[tokens de sessão](../../glossario/#token-de-sessão)**. Roubar a sessão **contorna o [MFA](../../glossario/#mfa)**.
+- **Rede:** roteadores, *switches* e *[firewalls](../../glossario/#firewall)*, máquinas virtuais e as **chaves de sessão** que cifram a comunicação.
+- **Acesso remoto:** **[RDP](../../glossario/#rdp-e-vnc)**, **VNC** e **[VPN](../../glossario/#vpn)** são a "porta da frente". Nunca exponha sem MFA.
+- **[Endpoint](../../glossario/#endpoint):** celulares, estações, servidores, *tablets*, dispositivos confiáveis e as **ferramentas nativas** do sistema (*[living off the land](../../glossario/#living-off-the-land-lolbins)*).
+
+</Caixa>
 
 ## 7. Quiz deste assunto
 

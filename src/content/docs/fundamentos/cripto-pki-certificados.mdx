@@ -14,16 +14,6 @@ import DiagramaCadeiaCertificados from '../../../components/DiagramaCadeiaCertif
 
 <Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/public-key-infrastructure-sy0-701/" />
 
-<Caixa tipo="resumo">
-
-- **PKI** é o conjunto de **pessoas, políticas, hardware e software** que emite, distribui, usa e revoga certificados.
-- O **certificado digital** liga uma **[chave pública](../../glossario/#chave-pública-e-chave-privada)** a uma **identidade** e é **assinado por uma AC** (autoridade certificadora).
-- A confiança vem da **cadeia**: raiz → intermediárias → certificado final.
-- **CSR** é o pedido de certificado. A chave privada **nunca** vai para a AC.
-- **Revogação:** **CRL** (lista) ou **OCSP** (consulta em tempo real).
-
-</Caixa>
-
 ## 1. O problema que a PKI resolve
 
 A [criptografia assimétrica](../cripto-fundamentos/) funciona com chaves públicas. Mas, ao receber uma chave pública, como saber **de quem ela é**? Sem resposta, um atacante poderia se passar pelo seu banco.
@@ -167,6 +157,16 @@ Se o enunciado fala em **vincular chave pública à identidade**: **certificado 
 - Viabiliza a [assinatura digital](../cripto-assinatura-digital/) e o [TLS](../cripto-niveis-transporte/).
 - As chaves das ACs devem estar em [HSM e ser bem gerenciadas](../cripto-gestao-chaves/).
 - Usa os [algoritmos e tamanhos de chave](../cripto-algoritmos-chaves/) do certificado e o [hash](../cripto-hash-salting-ofuscacao/) para assinar.
+
+<Caixa tipo="resumo">
+
+- **PKI** é o conjunto de **pessoas, políticas, hardware e software** que emite, distribui, usa e revoga certificados.
+- O **certificado digital** liga uma **[chave pública](../../glossario/#chave-pública-e-chave-privada)** a uma **identidade** e é **assinado por uma AC** (autoridade certificadora).
+- A confiança vem da **cadeia**: raiz → intermediárias → certificado final.
+- **CSR** é o pedido de certificado. A chave privada **nunca** vai para a AC.
+- **Revogação:** **CRL** (lista) ou **OCSP** (consulta em tempo real).
+
+</Caixa>
 
 ## 10. Quiz deste assunto
 

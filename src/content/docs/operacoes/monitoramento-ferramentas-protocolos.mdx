@@ -14,14 +14,6 @@ import DiagramaPipelineSIEM from '../../../components/DiagramaPipelineSIEM.astro
 
 <Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/security-tools-sy0-701/" nota="Vídeo do SY0-701 (objetivo 4.4); a teoria é a mesma." />
 
-<Caixa tipo="resumo">
-
-- **[SIEM](../../glossario/#siem):** plataforma central que **coleta, normaliza, correlaciona e analisa** [logs](../../glossario/#log). Seu valor está na **correlação** entre fontes.
-- **Protocolos:** **[NetFlow](../../glossario/#netflow-snmp-e-syslog)** (quem falou com quem), **SNMP** (gerência de dispositivos), **syslog** (mensagens de log) e **SCAP** (conformidade automatizada).
-- **Coleta:** com **agente** (profundo) ou **sem agente** (simples); **[espelhamento de porta](../../glossario/#espelhamento-de-porta-span)** entrega uma cópia do tráfego sem interromper.
-
-</Caixa>
-
 ## 1. SIEM
 
 Um ***Security Information and Event Management*** é uma plataforma central que **coleta** logs de todo o ambiente, **normaliza**, **correlaciona** eventos entre fontes e analisa alertas em tempo (quase) real. É o "cérebro de segurança" por cima dos logs.
@@ -125,6 +117,14 @@ Há versões virtuais (VMware, Hyper-V) e em nuvem (AWS VPC Traffic Mirroring, A
 
 - O SIEM recebe [logs, alertas e ajustes](../monitoramento-atividades/) e alimenta a [resposta a incidentes](../controles-engano-monitoramento/).
 - O NetFlow e o espelhamento de porta sustentam [IDS/IPS](../controles-ids-firewall-filtro/); o SCAP e os *benchmarks* medem o [hardening](../controles-acesso-hardening-sandbox/).
+
+<Caixa tipo="resumo">
+
+- **[SIEM](../../glossario/#siem):** plataforma central que **coleta, normaliza, correlaciona e analisa** [logs](../../glossario/#log). Seu valor está na **correlação** entre fontes.
+- **Protocolos:** **[NetFlow](../../glossario/#netflow-snmp-e-syslog)** (quem falou com quem), **SNMP** (gerência de dispositivos), **syslog** (mensagens de log) e **SCAP** (conformidade automatizada).
+- **Coleta:** com **agente** (profundo) ou **sem agente** (simples); **[espelhamento de porta](../../glossario/#espelhamento-de-porta-span)** entrega uma cópia do tráfego sem interromper.
+
+</Caixa>
 
 ## 7. Quiz deste assunto
 

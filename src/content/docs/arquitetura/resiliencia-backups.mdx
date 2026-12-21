@@ -15,14 +15,6 @@ import Figura from '../../../components/Figura.astro';
 
 <Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/backups-sy0-701/" nota="Vídeo do SY0-701; a teoria é equivalente." />
 
-<Caixa tipo="resumo">
-
-- **[Backup](../../glossario/#backup)** é uma **cópia** dos dados, guardada em lugar seguro, para restaurar se o original for perdido, corrompido ou sequestrado.
-- Quatro dimensões: **retenção** (por quanto tempo), **[imutabilidade](../../glossario/#backup-imutável)** (não pode ser alterado nem apagado), **escopo** (quanto se copia) e **teste de restauração**.
-- **[Regra 3-2-1](../../glossario/#regra-3-2-1):** 3 cópias, 2 tipos de mídia, 1 fora do local. **3-2-1-1-0:** + 1 imutável + 0 erros na restauração.
-
-</Caixa>
-
 ## 1. Retenção
 
 **Retenção** é **por quanto tempo** o backup é mantido antes de ser apagado ou sobrescrito, definida por **leis, contratos e tolerância a [risco](../../glossario/#risco)**. Um padrão clássico é o esquema **avô-pai-filho** (*grandfather-father-son*): **diários** por pouco tempo, **semanais** por mais tempo e **mensais ou anuais** por muito tempo. Veja a [retenção no ciclo de vida dos dados](../dados-ciclo-vida-conformidade/).
@@ -110,6 +102,14 @@ A [Figura 2](#fig-regra-321) resume o conteúdo desta seção: Regra 3-2-1-1-0 d
 - O backup cobre o que o [RAID e a redundância](../resiliencia-sites-redundancia/) não cobrem: exclusão, ransomware e desastre.
 - O **[RPO](../../glossario/#rto-e-rpo)** dita a frequência do backup, e o **RTO**, a velocidade da restauração; veja as [métricas](../resiliencia-metricas/).
 - A restauração é validada nos [testes de resiliência](../resiliencia-testes-dr-bc/); o ransomware está em [ataques de malware](../../ameacas/ataques-malware/).
+
+<Caixa tipo="resumo">
+
+- **[Backup](../../glossario/#backup)** é uma **cópia** dos dados, guardada em lugar seguro, para restaurar se o original for perdido, corrompido ou sequestrado.
+- Quatro dimensões: **retenção** (por quanto tempo), **[imutabilidade](../../glossario/#backup-imutável)** (não pode ser alterado nem apagado), **escopo** (quanto se copia) e **teste de restauração**.
+- **[Regra 3-2-1](../../glossario/#regra-3-2-1):** 3 cópias, 2 tipos de mídia, 1 fora do local. **3-2-1-1-0:** + 1 imutável + 0 erros na restauração.
+
+</Caixa>
 
 ## 8. Quiz deste assunto
 

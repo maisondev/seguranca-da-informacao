@@ -13,15 +13,6 @@ import QuizLink from '../../../components/QuizLink.astro';
 
 <Video url="https://www.youtube.com/watch?v=JENUuD1RjoE" nota="Foco em injeção de prompt; os demais ataques desta página não estão no vídeo." />
 
-<Caixa tipo="resumo">
-
-- A IA tem **[superfície de ataque](../../glossario/#superfície-de-ataque) própria**: os **dados de treinamento**, o **modelo**, as **entradas (prompts)** e as **ferramentas** que ele aciona.
-- **Antes e durante o treino:** **[envenenamento de dados](../../glossario/#envenenamento-de-dados)** e **manipulação do modelo** (roubo, inversão, inferência de pertencimento).
-- **Em produção:** **[injeção de prompt](../../glossario/#prompt-injection)**, **[jailbreak](../../glossario/#jailbreak-e-root)**, **evasão**, **execução de código** e **sequestro de sessão**.
-- Princípio-chave: **toda entrada e toda saída do modelo são não confiáveis**; aplique o **menor privilégio** e **revisão humana**.
-
-</Caixa>
-
 ## 1. O mapa: onde a IA é atacada
 
 | Fase | O que é atacado | Ataques |
@@ -130,6 +121,15 @@ Defesas: **treinamento adversarial**, validação de entradas, monitoramento de 
 - A injeção de prompt é irmã da [injeção de SQL](../ataques-aplicacao-credenciais/); o sequestro de sessão liga-se aos [vetores de navegador](../vetores-navegador-rede-acesso-endpoint/).
 - O *[deepfake](../../glossario/#deepfake)* é um ataque de [engenharia social](../ataques-engenharia-social/) feito com IA.
 - Próxima página: [IA: riscos de uso](../ia-riscos-de-uso/).
+
+<Caixa tipo="resumo">
+
+- A IA tem **[superfície de ataque](../../glossario/#superfície-de-ataque) própria**: os **dados de treinamento**, o **modelo**, as **entradas (prompts)** e as **ferramentas** que ele aciona.
+- **Antes e durante o treino:** **[envenenamento de dados](../../glossario/#envenenamento-de-dados)** e **manipulação do modelo** (roubo, inversão, inferência de pertencimento).
+- **Em produção:** **[injeção de prompt](../../glossario/#prompt-injection)**, **[jailbreak](../../glossario/#jailbreak-e-root)**, **evasão**, **execução de código** e **sequestro de sessão**.
+- Princípio-chave: **toda entrada e toda saída do modelo são não confiáveis**; aplique o **menor privilégio** e **revisão humana**.
+
+</Caixa>
 
 ## 9. Quiz deste assunto
 
