@@ -510,5 +510,61 @@ export const VIDEOS = {
   "id": "_jt_Cp1f49A",
   "titulo": "Dominando o NIST Cybersecurity Framework 2.0: o que mudou e como aplicar",
   "canal": "Blue Team Academy"
+ },
+ "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/authentication-authorization-and-accounting-sy0-801/": {
+  "id": "MwEY32PWy0c",
+  "titulo": "Authentication, Authorization, and Accounting"
+ },
+ "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/non-repudiation-sy0-801/": {
+  "id": "CYaG_clGRgU",
+  "titulo": "Non-repudiation"
+ },
+ "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/public-key-infrastructure-sy0-801/": {
+  "id": "2byIgTsN4xw",
+  "titulo": "Public Key Infrastructure"
+ },
+ "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/hashing-and-digital-signatures-sy0-801/": {
+  "id": "x_yGRSG3q4A",
+  "titulo": "Hashing and Digital Signatures"
+ },
+ "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/key-exchange-sy0-801/": {
+  "id": "4URhGAVRfqQ",
+  "titulo": "Key Exchange"
+ },
+ "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/change-management-sy0-801/": {
+  "id": "ZVpqdcbDC0Y",
+  "titulo": "Change Management"
+ },
+ "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/technical-change-management-sy0-801/": {
+  "id": "xTfMWuvoRCA",
+  "titulo": "Technical Change Management"
+ },
+ "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/security-controls-sy0-801/": {
+  "id": "yrE0fEEChu4",
+  "titulo": "Security Controls"
+ },
+ "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/threat-actors-sy0-801/": {
+  "id": "KQjXBidMuKY",
+  "titulo": "Threat Actors"
+ },
+ "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/threat-intelligence-sy0-801/": {
+  "id": "CbPscRvoOJg",
+  "titulo": "Threat Intelligence"
+ },
+ "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/message-threat-vectors-sy0-801/": {
+  "id": "uJ8VQs5NPCk",
+  "titulo": "Message Threat Vectors"
+ },
+ "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/image-threat-vectors-sy0-801/": {
+  "id": "iMvuT2aBTR0",
+  "titulo": "Image Threat Vectors"
+ },
+ "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/attachment-threat-vectors-sy0-801/": {
+  "id": "rUrvTQ7sL0Q",
+  "titulo": "Attachment Threat Vectors"
+ },
+ "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/analyzing-vulnerabilities-sy0-801/": {
+  "id": "VcjEJScs-Rg",
+  "titulo": "Analyzing Vulnerabilities"
  }
 };

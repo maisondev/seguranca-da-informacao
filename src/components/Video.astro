@@ -28,7 +28,7 @@ if (!v) throw new Error(`Vídeo sem ID em src/data/videos-messer.mjs: ${url}`);
 				</>
 			) : (
 				<>
-					<strong>Assista antes de ler:</strong> {v.titulo}, do Professor Messer (em inglês). {nota ?? 'Vídeo do SY0-701; a teoria é equivalente.'}
+					<strong>Assista antes de ler:</strong> {v.titulo}, do Professor Messer (em inglês). {nota ?? (url.includes('sy0-801') ? 'Vídeo do SY0-801, a versão atual do exame.' : 'Vídeo do SY0-701; a teoria é equivalente.')}
 					<a href={url}>Abrir na página do curso</a>
 					<br /><small>No player, clique na engrenagem: <em>Faixa de áudio → Português (BR)</em>, quando existir; senão, <em>Legendas → Tradução automática → Português</em>.</small>
 				</>
