@@ -1,0 +1,196 @@
+---
+title: Ataques físicos e de rede
+description: "Tailgating, shoulder surfing, skimming e entrada forçada; DDoS, downgrade de protocolo, dispositivos não autorizados, sniffing, spoofing, ataque on-path, ataques a DNS e envenenamento de cache."
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Video from '../../../components/Video.astro';
+import Referencias from '../../../components/Referencias.astro';
+import Teste from '../../../components/Teste.astro';
+
+<Foco objetivo="2.5" item="Physical attacks: Tailgating, Shoulder surfing, Skimming, Forced entry; Network attacks: DDoS, Protocol downgrade, Rogue, Sniffing, Spoofing, On-path, DNS attacks, Cache poisoning" concursos="DDoS ataca a disponibilidade; on-path é o novo nome do man-in-the-middle; defesa de spoofing é autenticar a origem; envenenamento de cache DNS" />
+
+<Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/on-path-attacks-sy0-701/" nota="O vídeo trata de ataques on-path; os demais estão no texto desta página." />
+
+<Caixa tipo="resumo">
+
+- **Físicos:** *[tailgating](../../glossario/#tailgating)* (seguir alguém pela porta), *shoulder surfing* (espiar por cima do ombro), *skimming* (copiar dados de cartão) e **entrada forçada**.
+- **Rede:** **[DDoS](../../glossario/#ddos)** ([disponibilidade](../../glossario/#disponibilidade)), **downgrade de protocolo**, dispositivos **não autorizados**, **[sniffing](../../glossario/#sniffing)**, **[spoofing](../../glossario/#spoofing)**, ataque **[on-path](../../glossario/#on-path)** e **ataques a DNS** (com **[envenenamento de cache](../../glossario/#envenenamento-de-cache-dns)**).
+- A defesa geral: **criptografar em trânsito**, **autenticar a origem** e **segmentar**.
+
+</Caixa>
+
+## 1. Ataques físicos
+
+| Ataque | O que é | Controle |
+|---|---|---|
+| ***Tailgating*** | Passar por uma porta controlada **seguindo uma pessoa autorizada**, sem que ela perceba | [Vestíbulo de acesso](../vetores-iot-ot-fisico-sinal/), sensores anti-*tailgating*, cultura de "pergunte e confira o crachá" |
+| ***Piggybacking*** | Parecido, mas o funcionário autorizado é **convencido a segurar a porta** ([engenharia social](../../glossario/#engenharia-social)) | Treinamento e política de não deixar entrar sem crachá |
+| ***Shoulder surfing*** | **Observar** tela, teclado ou dispositivo para capturar informação sensível (por cima do ombro, ou com câmera) | Película de privacidade, cuidado em locais públicos, posicionamento das telas |
+| ***Skimming*** | **Copiar os dados** da tarja ou do chip de um cartão com um dispositivo escondido (caixa eletrônico, bomba de combustível, leitor) | Inspeção dos leitores, cartão com chip e pagamento por aproximação com [token](../../glossario/#token), capas que bloqueiam RFID |
+| **Entrada forçada** | Arrombar portas, janelas ou fechaduras | Portas e ferragens reforçadas, alarmes, câmeras, rondas |
+
+<Caixa tipo="pegadinha">
+
+**Tailgating ≠ piggybacking.** No *tailgating* o atacante **segue sem ser percebido**. No *piggybacking* o funcionário **sabe e deixa entrar**, convencido pelo atacante. Os dois derrotam controles de porta.
+
+</Caixa>
+
+## 2. DDoS (negação de serviço distribuída)
+
+O **DoS** ataca a **disponibilidade**, a terceira perna da [tríade CID](../../fundamentos/cia/). No **DDoS**, o tráfego vem de **muitas fontes ao mesmo tempo**, em geral uma **botnet** (rede de dispositivos comprometidos, os *bots* ou "zumbis", comandados por um servidor de **comando e controle**).
+
+| Categoria | Alvo | Como funciona | Medida típica |
+|---|---|---|---|
+| **Volumétrico** | A **banda** | Inunda com tráfego (UDP, amplificação) | **bits por segundo** |
+| **De protocolo** | Recursos de **rede e servidor** | Ex.: ***SYN flood***, que envia pedidos TCP SYN e **nunca completa** o aperto de mão de três vias | **pacotes por segundo** |
+| **De camada de aplicação** | A **aplicação** | Requisições que **parecem normais** (HTTP), difíceis de distinguir de usuários reais | **requisições por segundo** |
+
+- **Reflexão e amplificação:** o atacante **falsifica o IP da vítima** como origem e envia pedidos pequenos a servidores de terceiros, que respondem com algo **muito maior** para a vítima. Exemplos: resolvedores DNS abertos e servidores *memcached*.
+- **Defesa em camadas:** serviço de **limpeza de tráfego** na origem (*scrubbing*), limitação de taxa, WAF, filtragem na borda e um **plano testado**.
+- Para não virar parte de uma botnet: corrigir os dispositivos, usar [EDR](../../glossario/#edr), bloquear endereços de C2, [segmentar o IoT](../vetores-iot-ot-fisico-sinal/) e trocar credenciais padrão.
+
+## 3. Sniffing, spoofing e on-path
+
+| Ataque | O que é | Pistas e defesas |
+|---|---|---|
+| ***Sniffing*** | **Capturar e ler** tráfego da rede. Em rede comutada é mais difícil, pois o *switch* só entrega ao destinatário | Ferramentas: **Wireshark** (gráfica) e **tcpdump** (linha de comando). Protocolos sem [criptografia](../../glossario/#criptografia) (HTTP, FTP, Telnet) vazam tudo. **Defesa: criptografar em trânsito** (TLS, SSH, IPsec, [VPN](../../glossario/#vpn)) |
+| ***Spoofing*** | **Forjar identidade** (a origem) para o tráfego ou a mensagem parecer legítima | Veja abaixo os tipos. **Defesa geral: autenticar a origem** |
+| **On-path** | O atacante se **posiciona entre duas partes**, lê e às vezes altera a comunicação. É o **novo nome** do *[man-in-the-middle](../../glossario/#man-in-the-middle-mitm)* | Defesa: criptografia ponta a ponta, validação rigorosa de certificados |
+
+Tipos de *spoofing*:
+
+| Tipo | O que forja | Observação |
+|---|---|---|
+| **IP** | O endereço de origem no cabeçalho do pacote | Base dos ataques de reflexão |
+| **MAC** | O endereço físico da interface | Contorna filtros por MAC |
+| **E-mail** | O remetente (campo "De") | O SMTP nasceu sem autenticação do remetente. Defesa: **SPF** (quem pode enviar pelo domínio), **DKIM** (assinatura) e **DMARC** (política que une os dois) |
+
+Como funciona um ataque **on-path** em uma rede local: o ***ARP poisoning*** (envenenamento de ARP) faz a vítima associar o IP do gateway ao MAC do atacante. Outras técnicas relacionadas: ***SSL stripping*** (mantém a conexão em HTTP simples; defesa: **HSTS**) e **sequestro de sessão** (roubo do cookie ou token válido). Kits modernos de [phishing](../../glossario/#phishing) atuam como **proxies on-path** para capturar sessões e contornar o [MFA](../../glossario/#mfa).
+
+<Caixa tipo="analogia">
+
+O ataque **on-path** é o **carteiro desonesto**: ele recebe sua carta, **lê (e talvez reescreve)** e a entrega ao destinatário como se nada tivesse acontecido, e nenhuma das duas pontas percebe.
+
+</Caixa>
+
+## 4. Ataques a DNS
+
+O **DNS** converte nomes em endereços IP, e quase toda conexão começa por ele, o que o torna um alvo valioso.
+
+| Ataque | O que faz | Defesa |
+|---|---|---|
+| **Envenenamento de cache** (*cache poisoning* ou *DNS spoofing*) | Insere **respostas falsas** no cache de um resolvedor, levando todos os usuários dele ao site do atacante | **DNSSEC** (assinatura das respostas), resolvedores atualizados |
+| ***DNS hijacking*** | Toma o **caminho de resolução**: altera o DNS de roteadores, compromete a conta do registrador ou age no provedor | Bloqueio no registro (*registry lock*), MFA nas contas do registrador, DNS sobre HTTPS ou TLS |
+| **Amplificação de DNS** | DDoS refletido que usa **resolvedores abertos** | Não manter resolvedores abertos, limitar a taxa de respostas |
+| ***DNS tunneling*** | Esconde **dados de outros protocolos** (como C2 ou arquivos roubados) dentro de consultas DNS | Monitorar volume e tamanho anormais das consultas |
+
+## 5. Downgrade de protocolo
+
+Obriga duas partes a **recuar para um protocolo mais antigo e fraco**, que o atacante sabe quebrar. É frequente contra o **TLS**: versões antigas (SSL 2.0/3.0, TLS 1.0/1.1) têm falhas conhecidas.
+
+| Ataque | Como lembrar |
+|---|---|
+| ***SSL stripping*** | Mantém o usuário em **HTTP simples**. Defesa: **HSTS** |
+| ***POODLE*** | Explora o SSL 3.0 após forçar o recuo |
+| **KRACK** e ***Dragonblood*** | Fraquezas do WPA2 (2017) e do WPA3 (2019) |
+| ***STARTTLS stripping*** | Em SMTP, força o envio **em texto claro** |
+
+Defesa: **desativar versões e cifras antigas**, exigir versões mínimas de protocolo e usar HSTS. Veja [vulnerabilidades criptográficas](../vulnerabilidades-cripto-credenciais-identidade/).
+
+## 6. Dispositivos não autorizados (*rogue*)
+
+**Infraestrutura não autorizada**, instalada para interceptar tráfego ou roubar credenciais:
+
+| Tipo | O que é |
+|---|---|
+| ***Rogue access point*** | AP sem aprovação ligado à rede corporativa |
+| ***[Evil twin](../../glossario/#evil-twin)*** | AP que **imita um legítimo** (mesmo SSID, sinal mais forte) para as vítimas se conectarem a ele |
+| ***Rogue DHCP*** | Servidor DHCP falso que entrega ao cliente um gateway ou DNS do atacante |
+| **Implantes** | Pequenos dispositivos plugados na rede, como o LAN Turtle |
+
+Defesas em camadas: **802.1X/NAC** em cada porta, **DHCP snooping** (pré-requisito para a inspeção dinâmica de ARP), sistema de prevenção de intrusão sem fio e inspeção física. Veja [vulnerabilidades sem fio](../vulnerabilidades-semfio-movel-llm/).
+
+<Caixa tipo="exemplo">
+
+Em um aeroporto, o celular de um executivo se conecta à rede "Aeroporto_Free" com sinal forte (***evil twin***). O atacante, no meio do caminho (**on-path**), vê o tráfego sem criptografia e usa o cookie de sessão capturado. **Controles que teriam evitado:** VPN corporativa, HTTPS com HSTS e MFA resistente a phishing.
+
+</Caixa>
+
+## 7. Pegadinhas
+
+<Caixa tipo="pegadinha">
+
+- **On-path = man-in-the-middle** (o nome atual é on-path).
+- **DDoS × DoS:** no DDoS, o tráfego vem de **muitas** fontes.
+- **Volumétrico** mede-se em **bits/s**; **protocolo**, em **pacotes/s**; **aplicação**, em **requisições/s**.
+- **Spoofing** forja a **origem**; **sniffing** só **escuta**.
+- **Cache poisoning** corrompe o **resolvedor**; **DNS hijacking** toma o **caminho** de resolução.
+- **Rogue AP × evil twin:** o primeiro é um AP não autorizado; o segundo se **passa por outro**.
+- **Tailgating × piggybacking × shoulder surfing × skimming**: seguir, convencer a abrir, espiar, copiar o cartão.
+
+</Caixa>
+
+<Caixa tipo="prova">
+
+**Serviço indisponível por excesso de tráfego**: **DDoS** (defesa: *scrubbing*, limitação de taxa, WAF). **Atacante no meio da comunicação**: **on-path** (defesa: criptografia ponta a ponta, certificados). **Remetente falsificado**: ***spoofing*** (defesa: **SPF/DKIM/DMARC**). **Usuários levados ao site errado por DNS**: **envenenamento de cache** (defesa: **DNSSEC**). **Recuo para versão antiga**: ***downgrade*** (defesa: desativar versões antigas, HSTS). **Cópia de dados do cartão em leitor adulterado**: ***skimming***.
+
+</Caixa>
+
+## 8. Como isso se liga
+
+- O DDoS é o ataque típico a **disponibilidade** e usa botnets formadas por [IoT](../vetores-iot-ot-fisico-sinal/) comprometido.
+- O ataque on-path e o sniffing são evitados pela [criptografia em trânsito](../../fundamentos/cripto-niveis-transporte/).
+- O *skimming* e o *tailgating* são os ataques de quem tem [acesso físico](../vetores-iot-ot-fisico-sinal/).
+- Os rastros desses ataques aparecem nos [indicadores de comprometimento](../ataques-indicadores-comprometimento/).
+
+## 9. Teste rápido
+
+<Teste pergunta="Qual a diferença entre tailgating e piggybacking?">
+
+No **tailgating**, o atacante **segue sem ser percebido**. No **piggybacking**, o funcionário **é convencido a deixá-lo entrar**.
+
+</Teste>
+
+<Teste pergunta="Certo ou errado: um ataque on-path é o mesmo que o antigo man-in-the-middle.">
+
+**Certo.** *On-path* é o termo atual para o atacante posicionado entre duas partes.
+
+</Teste>
+
+<Teste pergunta="Como o envenenamento de cache DNS afeta os usuários?">
+
+O resolvedor passa a devolver **respostas falsas**, e todos que o usam são levados ao endereço do atacante. O **DNSSEC** ajuda a evitar isso.
+
+</Teste>
+
+<Teste pergunta="Qual a defesa geral contra spoofing e sniffing?">
+
+Contra o **spoofing**: **autenticar a origem** (SPF/DKIM/DMARC, filtragem de entrada). Contra o **sniffing**: **criptografar o tráfego em trânsito**.
+
+</Teste>
+
+<Referencias
+	videos={[
+		{
+			titulo: 'Professor Messer — On-path Attacks (SY0-701)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/on-path-attacks-sy0-701/',
+			nota: 'em inglês; vídeo do SY0-701, teoria equivalente',
+		},
+		{
+			titulo: 'Professor Messer — DNS Attacks (SY0-701)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/dns-attacks-sy0-701/',
+			nota: 'em inglês; vídeo do SY0-701, teoria equivalente',
+		},
+		{
+			titulo: 'Professor Messer — Denial of Service (SY0-701)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/denial-of-service-sy0-701/',
+			nota: 'em inglês; vídeo do SY0-701, teoria equivalente',
+		},
+	]}
+	links={[
+		{ titulo: 'CISA — Entendendo ataques de negação de serviço', url: 'https://www.cisa.gov/news-events/news/understanding-denial-service-attacks' },
+		{ titulo: 'RFC 4033 — Introdução à segurança do DNS (DNSSEC)', url: 'https://www.rfc-editor.org/rfc/rfc4033' },
+	]}
+/>

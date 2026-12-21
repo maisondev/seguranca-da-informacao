@@ -1,0 +1,174 @@
+---
+title: Ataques de engenharia social
+description: "Gatilhos psicológicos; phishing, spear phishing, whaling, smishing, vishing e quishing; falsa identidade e pretexto; deepfake e BEC."
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Video from '../../../components/Video.astro';
+import Referencias from '../../../components/Referencias.astro';
+import Teste from '../../../components/Teste.astro';
+
+<Foco objetivo="2.5" item="Social engineering attacks: Smishing, Vishing, Phishing, Whaling, Spear phishing, Quishing, Impersonation, Deepfake" concursos="Ligar o canal ao termo (SMS, voz, QR code); phishing × spear × whaling; falsa identidade × pretexto; a defesa é conscientização e verificação" />
+
+<Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/phishing-sy0-701/" nota="O vídeo trata de phishing e variações; falsa identidade e deepfake estão no texto." />
+
+<Caixa tipo="resumo">
+
+- **[Engenharia social](../../glossario/#engenharia-social)** explora a **psicologia**, e não falhas técnicas, para obter acesso, dados ou ações indevidas.
+- Funciona com **gatilhos** previsíveis: **autoridade**, **urgência**, **escassez**, **prova social**, **medo** e **familiaridade**.
+- **[Phishing](../../glossario/#phishing)** (amplo) → **[spear phishing](../../glossario/#spear-phishing-e-whaling)** (alvo específico) → **whaling** (executivos). Por canal: **[smishing](../../glossario/#smishing-vishing-e-quishing)** (SMS), **vishing** (voz), **quishing** (QR code).
+- **Falsa identidade** é a fantasia; o **pretexto** é o roteiro. **[Deepfake](../../glossario/#deepfake)** é a falsa identidade com voz e rosto sintéticos.
+- A melhor defesa é **treinamento e verificação**: nenhum [patch](../../glossario/#patch) elimina o fator humano.
+
+</Caixa>
+
+## 1. Os seis gatilhos psicológicos
+
+Os ataques de engenharia social pressionam o alvo para que ele aja **antes de pensar**. Seis gatilhos se repetem:
+
+| Gatilho | Como funciona | Exemplo |
+|---|---|---|
+| **Autoridade** | Parecer alguém com poder (diretor, auditor, órgão público) | "Sou o diretor financeiro e preciso agora..." |
+| **Urgência** | Pressão de tempo para impedir a reflexão | "Sua conta será suspensa em 60 minutos" |
+| **Escassez** | [Disponibilidade](../../glossario/#disponibilidade) limitada gera medo de perder | "Restam 3 vagas na oferta" |
+| **Prova social** | Seguir o comportamento dos outros | Avaliações e seguidores falsos |
+| **Medo** | [Ameaça](../../glossario/#ameaça) de consequências | Falso aviso de [vírus](../../glossario/#vírus), notificação policial falsa |
+| **Familiaridade** | Simpatia e relacionamento fazem a vítima querer ajudar | Atacante caloroso, que "conhece" colegas do alvo |
+
+Os gatilhos **se somam**: os ataques mais eficazes combinam dois ou três. Um golpe de falso órgão público junta **autoridade e medo**; uma fraude contra o diretor (*whaling*) pode somar **autoridade, urgência e familiaridade**.
+
+## 2. Phishing e suas variações
+
+**Phishing** é a comunicação digital fraudulenta que busca fazer o alvo **revelar dados, clicar em links ou abrir anexos maliciosos**. Quanto mais **amplo** o alvo, **menos esforço por vítima** e **menor a taxa de sucesso**; quanto mais **específico**, mais pesquisa e **maior o retorno**.
+
+| Termo | Alvo | Como lembrar |
+|---|---|---|
+| **Phishing** | Massa, sem personalização (marcas conhecidas como banco, entregadora) | **Rede larga** |
+| **Spear phishing** | Pessoa ou organização **específica**, com dados reais (colegas, projetos, fornecedores) | **Arpão**: um alvo só |
+| **Whaling** | **Executivos** e alta liderança | **Baleia**: o peixe grande |
+
+Um desdobramento conhecido é o **[BEC](../../glossario/#bec-business-email-compromise)** (*business email compromise*): o atacante **falsifica ou assume** o e-mail de um executivo ou fornecedor para pedir pagamentos ou dados. É uma das fraudes mais caras do mundo, justamente por não depender de malware.
+
+Defesas: gateway de e-mail moderno, **[MFA](../../glossario/#mfa)**, autenticação do domínio com **SPF, DKIM e DMARC**, simulações periódicas com treinamento e **botão único de denúncia**.
+
+### Phishing em dispositivos móveis
+
+O celular é um alvo atraente: está sempre ligado, sempre à mão, e a tela pequena esconde os sinais de alerta.
+
+| Termo | Canal | Como funciona |
+|---|---|---|
+| **Smishing** | **SMS** | Link ou número falso, muito usado em golpes de entrega. Em geral o filtro de spam é mais fraco que o do e-mail |
+| **Vishing** | **Voz** (ligação ou recado) | Muitas vezes com **identificador de chamada falsificado**. Exemplo: o "agente do banco" que pede o código de uso único |
+| **Quishing** | **QR code** | O link fica dentro de uma **imagem**, e o gateway de e-mail não o enxerga; o escaneamento ocorre no celular pessoal |
+
+<Caixa tipo="pegadinha">
+
+**Identificador de chamada não prova identidade**: falsificá-lo é trivial. A resposta correta a um pedido urgente por telefone é **desligar e ligar de volta** para um número que você já conhece.
+
+</Caixa>
+
+Defesas: desconfiar de textos, ligações e QR codes; **conferir o endereço** do QR antes de abrir; gestão de dispositivos móveis em celulares corporativos; **MFA resistente a phishing** (como chaves FIDO2). Veja também os [vetores de mensagem e imagem](../vetores-mensagem-imagem-anexo/).
+
+## 3. Falsa identidade e pretexto
+
+| Termo | O que é | Analogia |
+|---|---|---|
+| **Falsa identidade** (*impersonation*) | Fingir ser outra pessoa, papel ou entidade confiável | A **fantasia** |
+| **Pretexto** (*pretexting*) | A **história inventada** que torna a fantasia crível | O **roteiro** |
+
+Um bom pretexto explica **quem é o atacante**, **por que ele procura a vítima agora** e **por que a vítima deve ajudar**. O atacante pesquisa antes (redes profissionais, site da empresa, vagas de emprego) para citar pessoas e projetos reais.
+
+A falsa identidade ocorre em qualquer canal: por **telefone** (como fornecedor ou colega), por **e-mail** (remetente falsificado ou domínio parecido) ou **pessoalmente** (de uniforme, para ser levado a uma área restrita).
+
+Defesas: **cultura de verificação** (confirmar pedidos incomuns por **outro canal confiável**, o chamado **canal fora de banda**), política clara do que pode ser informado por telefone e treinamento contínuo.
+
+<Caixa tipo="exemplo">
+
+Um e-mail do "diretor" pede uma transferência urgente e sigilosa (**falsa identidade + urgência + autoridade**). A resposta correta é **ligar de volta usando o número do diretório da empresa** (verificação fora de banda), e não responder ao e-mail.
+
+</Caixa>
+
+## 4. Deepfake
+
+**Deepfake** é áudio, vídeo ou imagem **sintéticos gerados por IA** para se passar por alguém confiável. O nome junta *deep learning* (a técnica) e *fake* (falso). O modelo aprende com fotos, vídeos ou áudios reais do alvo e gera conteúdo em que ele **diz ou faz o que nunca disse ou fez**, às vezes em tempo real.
+
+| Tipo | O que é | [Risco](../../glossario/#risco) |
+|---|---|---|
+| **Áudio** (clonagem de voz) | Voz sintética | Particularmente perigoso, porque poucos segundos de áudio podem bastar |
+| **Vídeo** | Rosto que fala e reage | Chamadas de vídeo falsas de "executivos" |
+| **Imagem** | Fotos sintéticas | Perfis falsos |
+
+A consequência prática: **ver ou ouvir alguém deixou de ser prova de identidade**. A defesa é a mesma da falsa identidade: **procedimentos de verificação** para pedidos sensíveis (como transferências), palavras-código e dupla aprovação.
+
+## 5. Pegadinhas
+
+<Caixa tipo="pegadinha">
+
+- **Phishing × spear phishing × whaling**: amplo, direcionado e dirigido a executivos.
+- **Smishing = SMS; vishing = voz; quishing = QR code.**
+- **Falsa identidade ≠ pretexto**: uma é a identidade alegada, o outro é a história.
+- **O alvo é a pessoa**, então a melhor resposta quase sempre é **treinamento e verificação**, e não um controle técnico.
+- **Quishing escapa do gateway** porque o link está em uma imagem.
+- **Pedido urgente de "executivo"** = verificação fora de banda.
+- **Deepfake** torna voz e vídeo **insuficientes** como prova de identidade.
+
+</Caixa>
+
+<Caixa tipo="prova">
+
+**Tempo curto e ameaça de bloqueio**: **urgência** (e **medo**). **Texto com link de entrega**: **smishing**. **Ligação de falso banco pedindo código**: **vishing**. **QR code em e-mail ou cartaz**: **quishing**. **E-mail personalizado ao financeiro**: **spear phishing**; **ao diretor**: **whaling**. **Voz clonada**: **deepfake**. Melhor resposta: **treinamento e verificação por outro canal**. Controles de e-mail: **SPF, DKIM e DMARC**.
+
+</Caixa>
+
+## 6. Como isso se liga
+
+- Os canais são os [vetores](../vetores-mensagem-imagem-anexo/) de mensagem, imagem e [pessoas](../vetores-cadeia-midia-humano/).
+- O [ator acidental](../atores-de-ameaca/) é quem mais cai, e o treinamento reduz esse risco.
+- Os [ataques físicos](../ataques-fisicos-e-rede/) (como *[tailgating](../../glossario/#tailgating)* e *shoulder surfing*) são a face presencial da engenharia social.
+- A engenharia social entrega as credenciais usadas em [ataques a credenciais](../ataques-aplicacao-credenciais/).
+
+## 7. Teste rápido
+
+<Teste pergunta="Qual a diferença entre phishing, spear phishing e whaling?">
+
+O **phishing** é amplo e genérico. O **spear phishing** é personalizado para uma pessoa ou organização. O **whaling** é um spear phishing dirigido a **executivos**.
+
+</Teste>
+
+<Teste pergunta="Certo ou errado: o identificador de chamada exibido no celular comprova quem está ligando.">
+
+**Errado.** Ele pode ser **falsificado** com facilidade. A verificação correta é ligar de volta para um número conhecido.
+
+</Teste>
+
+<Teste pergunta="Por que o quishing contorna o gateway de e-mail?">
+
+Porque o link malicioso está **dentro de uma imagem** (o QR code), que o gateway não consegue ler, e o escaneamento ocorre em um celular fora dos controles corporativos.
+
+</Teste>
+
+<Teste pergunta="Qual a melhor defesa geral contra a engenharia social?">
+
+**Conscientização e verificação** por canal confiável. Por atingir pessoas, nenhum patch ou dispositivo a elimina sozinho.
+
+</Teste>
+
+<Referencias
+	videos={[
+		{
+			titulo: 'Professor Messer — Phishing (SY0-701, objetivo 2.2)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/phishing-sy0-701/',
+			nota: 'em inglês; vídeo do SY0-701, teoria equivalente',
+		},
+		{
+			titulo: 'Professor Messer — Impersonation (SY0-701, objetivo 2.2)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/impersonation-sy0-701/',
+			nota: 'em inglês; vídeo do SY0-701, teoria equivalente',
+		},
+	]}
+	links={[
+		{ titulo: 'MITRE ATT&CK — Phishing (T1566)', url: 'https://attack.mitre.org/techniques/T1566/' },
+		{ titulo: 'CISA — Ameaças e alertas cibernéticos', url: 'https://www.cisa.gov/topics/cyber-threats-and-advisories' },
+	]}
+/>

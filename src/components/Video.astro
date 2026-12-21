@@ -7,17 +7,38 @@ if (!v) throw new Error(`Vídeo sem ID em src/data/videos-messer.mjs: ${url}`);
 ---
 
 <figure class="video-messer">
-	<div class="video-messer__quadro">
-		<iframe
-			src={`https://www.youtube-nocookie.com/embed/${v.id}`}
-			title={`Vídeo: ${v.titulo} (Professor Messer)`}
-			loading="lazy"
-			allow="encrypted-media; picture-in-picture; fullscreen"
-			referrerpolicy="strict-origin-when-cross-origin"
-			allowfullscreen></iframe>
+	<div class="video-messer__quadro" data-video-id={v.id} data-video-titulo={`Vídeo: ${v.titulo} (Professor Messer)`}>
+		<button type="button" class="video-messer__play" aria-label={`Reproduzir o vídeo: ${v.titulo}`}>
+			<svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">
+				<circle cx="32" cy="32" r="30" fill="currentColor" opacity="0.18"></circle>
+				<circle cx="32" cy="32" r="30" fill="none" stroke="currentColor" stroke-width="2"></circle>
+				<path d="M26 20v24l20-12z" fill="currentColor"></path>
+			</svg>
+			<span class="video-messer__titulo">{v.titulo}</span>
+			<span class="video-messer__dica">Toque para carregar o vídeo (YouTube, modo de privacidade reforçada)</span>
+		</button>
+		<noscript><a href={url}>Abrir o vídeo na página do curso</a></noscript>
 	</div>
 	<figcaption>
 		<strong>Assista antes de ler:</strong> {v.titulo}, do Professor Messer (em inglês). {nota ?? 'Vídeo do SY0-701; a teoria é equivalente.'}
 		<a href={url}>Abrir na página do curso</a>
 	</figcaption>
 </figure>
+
+<script>
+	// Fachada: o player do YouTube só é carregado depois do toque.
+	document.addEventListener('click', (e) => {
+		const botao = (e.target as HTMLElement).closest('.video-messer__play');
+		if (!botao) return;
+		const quadro = botao.closest('.video-messer__quadro') as HTMLElement | null;
+		if (!quadro || quadro.dataset.carregado) return;
+		quadro.dataset.carregado = '1';
+		const iframe = document.createElement('iframe');
+		iframe.src = `https://www.youtube-nocookie.com/embed/${quadro.dataset.videoId}?autoplay=1`;
+		iframe.title = quadro.dataset.videoTitulo ?? 'Vídeo';
+		iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+		iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+		iframe.allowFullscreen = true;
+		quadro.replaceChildren(iframe);
+	});
+</script>

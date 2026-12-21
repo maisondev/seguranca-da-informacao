@@ -1,0 +1,141 @@
+---
+title: Indicadores de comprometimento
+description: "Como reconhecer um ataque pelos rastros: hash, IP, domínio, processos maliciosos, artefatos no sistema de arquivos, timestamp, manipulação de logs, consumo excessivo, strings, bloqueio de conta, viagem impossível e sessões simultâneas."
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Video from '../../../components/Video.astro';
+import Referencias from '../../../components/Referencias.astro';
+import Teste from '../../../components/Teste.astro';
+
+<Foco objetivo="2.5" item="Indicators of compromise: Hash, IP address, Domain, Malicious processes, File system artifacts, Timestamp, Log manipulation, Excessive resource consumption, Plaintext strings, Account lockout, Impossible travel, Concurrent sessions" concursos="Ligar o rastro à causa (pico de rede = exfiltração; Word abrindo PowerShell = processo malicioso); logs fora da máquina; viagem impossível" />
+
+<Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/indicators-of-compromise-sy0-701/" nota="Vídeo do SY0-701; a teoria é equivalente." />
+
+<Caixa tipo="resumo">
+
+- Um **[indicador de comprometimento](../../glossario/#indicador-de-comprometimento-ioc)** (IoC) é uma **evidência forense**, um "farelo" digital que sugere que houve ou há um ataque.
+- Os **12 itens** se agrupam em **rastros de arquivo e rede** ([hash](../../glossario/#hash), IP, domínio), **rastros no sistema** (processos, artefatos, timestamp, [logs](../../glossario/#log), strings, recursos) e **rastros de conta** (bloqueio, viagem impossível, sessões simultâneas).
+- IoCs são distribuídos por CISA, [ISACs](../../glossario/#isac) e fornecedores, em [feeds de ameaça](../ameacas-probabilidade-inteligencia/).
+- **Nenhum IoC isolado confirma** um comprometimento: investigue antes de concluir.
+
+</Caixa>
+
+## 1. Arquivos e rede
+
+| IoC | O que é | Uso e limite |
+|---|---|---|
+| **Hash** | "Impressão digital" criptográfica de um arquivo (MD5 tem 32 caracteres hexadecimais; SHA-256, 64) | Pesquisadores publicam o hash de uma amostra de malware, e você procura o mesmo hash no ambiente. **Limite:** malware **polimórfico** muda a cada infecção, e o hash deixa de servir. O hash também valida a **[integridade](../../glossario/#integridade)** de um arquivo legítimo |
+| **Endereço IP** | Endereços de servidores de **comando e controle**, de distribuição de malware ou de exfiltração | **Vida curta**: atacantes trocam de IP. Procure em logs de [firewall](../../glossario/#firewall), proxy, DNS e NetFlow |
+| **Domínio** | Nomes usados na infraestrutura do ataque (incluindo domínios parecidos com os legítimos) | Também rotativo. Consultas a domínios recém-registrados ou suspeitos são sinal de alerta |
+
+<Caixa tipo="pegadinha">
+
+**IP e domínio de IoC precisam de investigação**: um endereço pode ter sido reaproveitado por um serviço legítimo. Não trate como comprometimento confirmado antes de verificar o contexto.
+
+</Caixa>
+
+## 2. Rastros no sistema
+
+| IoC | O que procurar | Exemplo |
+|---|---|---|
+| **Processos maliciosos** | Programas em execução sem razão de negócio, **relações pai-filho incomuns** e nomes imitando os legítimos | O **Word** abrindo o **PowerShell**; `scvhost.exe` (com "c" e "v" trocados) imitando `svchost.exe`. Olhe além do nome: **caminho completo**, linha de comando e assinatura |
+| **Artefatos no sistema de arquivos** | Arquivos ou pastas que **não deveriam existir**, arquivos de sistema **modificados** (o hash não bate mais) e **caminhos suspeitos** | `update.exe` em uma pasta temporária; uso de pastas graváveis (Public, ProgramData, Temp, AppData). Ferramentas como SFC, Tripwire e AIDE comparam com uma linha de base |
+| **Timestamp** | Datas de criação e modificação **incoerentes**, resultado de ***timestomping*** (manipulação para esconder a atividade) | Arquivo "criado" anos antes do sistema existir |
+| **Manipulação de logs** | **Lacunas** sem eventos, **eventos apagados** e **registro desativado**. É um dos indicadores de **maior confiança**, porque adulterar logs é, por si só, suspeito | Limpar o log de segurança do Windows; parar o serviço de log |
+| **Strings em texto claro** | Texto legível em binários, dumps de memória ou capturas de rede | URL de C2, carteira de criptomoeda, portal de resgate, credenciais expostas |
+| **Consumo excessivo de recursos** | **CPU**, **rede**, **memória** ou **disco** muito acima do normal | Pico de CPU: **cryptojacking**. Pico de **saída de rede**: **exfiltração**. Memória alta: [malware sem arquivo](../../glossario/#malware-sem-arquivo-fileless) ou dados guardados antes da fuga |
+
+Dois pontos para lembrar:
+
+- **Logs devem ser enviados para fora da máquina**, quase em tempo real, para um **[SIEM](../../glossario/#siem)** central: assim a cópia central sobrevive mesmo que o atacante apague o log local.
+- Detectar consumo excessivo exige uma **linha de base** do comportamento normal, para que o desvio seja percebido.
+
+## 3. Rastros de conta
+
+| IoC | O que é | O que sugere |
+|---|---|---|
+| **Bloqueio de conta** (*account lockout*) | Muitas contas bloqueadas em pouco tempo, ou uma conta bloqueada repetidamente | [Ataque de força bruta ou *password spraying*](../ataques-aplicacao-credenciais/) |
+| **Viagem impossível** (*impossible travel*) | Logins do **mesmo usuário** em locais **distantes** em tempo fisicamente impossível | Credencial roubada em uso por outra pessoa |
+| **Sessões simultâneas** (*concurrent sessions*) | A mesma conta ativa em **vários lugares ou dispositivos** ao mesmo tempo | Credencial ou [token de sessão](../vetores-navegador-rede-acesso-endpoint/) compartilhado ou roubado |
+
+<Caixa tipo="exemplo">
+
+Às 9h um funcionário entra pelo escritório em São Paulo. Às 9h20, a **mesma conta** faz login a partir de outro continente (**viagem impossível**), enquanto o servidor de arquivos tem **muito tráfego de saída** à noite (**consumo excessivo de rede**) e o log de segurança tem uma **lacuna** de duas horas (**manipulação de logs**). Juntos, os indicadores apontam para credencial roubada, exfiltração e tentativa de esconder rastros.
+
+</Caixa>
+
+## 4. Como correlacionar
+
+Um IoC raramente basta. A força está em **combinar**:
+
+1. **Detecte** ([EDR](../../glossario/#edr), SIEM, alertas de comportamento).
+2. **Confirme** (contexto, caminho, hash, quem fez, quando).
+3. **Contenha** (isole o equipamento, bloqueie o IP e o domínio, desative a conta).
+4. **Registre** novos indicadores para os próximos casos (e compartilhe, se houver um ISAC).
+
+## 5. Pegadinhas
+
+<Caixa tipo="pegadinha">
+
+- **Hash não detecta malware polimórfico** (cada cópia tem um hash diferente).
+- **IP e domínio mudam rápido**: o indicador envelhece.
+- **Log apagado ou desativado é, por si, um forte indicador.** A defesa é enviar logs para um SIEM.
+- **Pico de CPU** sugere **cryptojacking**; **pico de rede de saída** sugere **exfiltração**.
+- **Viagem impossível** não prova ataque: uma [VPN](../../glossario/#vpn) pode explicá-la. Investigue.
+- **Nome de processo igual** não basta: veja o **caminho, a linha de comando e a assinatura**.
+
+</Caixa>
+
+<Caixa tipo="prova">
+
+**Word abrindo PowerShell**: **processo malicioso**. **Arquivo de sistema com hash diferente do original**: **artefato** (modificação). **Logs com lacuna**: **manipulação de logs** (defesa: **SIEM** fora da máquina). **Muito tráfego de saída**: **consumo excessivo de rede** (exfiltração). **Logins em dois países em minutos**: **viagem impossível**. **Muitos bloqueios de conta**: força bruta ou *spraying*. **URL de C2 em um binário**: **strings em texto claro**.
+
+</Caixa>
+
+## 6. Como isso se liga
+
+- Os IoCs de **hash, IP e domínio** vêm dos [feeds de ameaça](../ameacas-probabilidade-inteligencia/) e são o nível **tático** da inteligência.
+- Os rastros de [malware](../ataques-malware/), de [ataques de rede](../ataques-fisicos-e-rede/) e de [credenciais](../ataques-aplicacao-credenciais/) aparecem aqui.
+- A coleta e a análise de logs (SIEM, EDR) são aprofundadas no objetivo 4.4, e a resposta a [incidentes](../../glossario/#incidente) no 4.8.
+
+## 7. Teste rápido
+
+<Teste pergunta="Por que o hash de um arquivo nem sempre detecta um malware?">
+
+Porque malware **polimórfico** muda a cada infecção, e cada cópia tem um **hash diferente**. O hash só reconhece cópias idênticas.
+
+</Teste>
+
+<Teste pergunta="Por que enviar os logs para um SIEM ajuda contra a manipulação de logs?">
+
+Porque a **cópia central** sobrevive mesmo que o atacante **apague ou desative** o log local.
+
+</Teste>
+
+<Teste pergunta="O mesmo usuário aparece logado no Brasil e na Rússia com 10 minutos de diferença. Que indicador é esse?">
+
+**Viagem impossível**, que sugere credencial roubada em uso por outra pessoa (embora uma VPN possa explicá-lo, e por isso se investiga).
+
+</Teste>
+
+<Teste pergunta="Um servidor mostra tráfego de saída muito acima do normal durante a madrugada. O que isso sugere?">
+
+**Exfiltração de dados** (consumo excessivo de rede). É um dos indicadores mais confiáveis, e exige uma **linha de base** para ser percebido.
+
+</Teste>
+
+<Referencias
+	videos={[
+		{
+			titulo: 'Professor Messer — Indicators of Compromise (SY0-701)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/indicators-of-compromise-sy0-701/',
+			nota: 'em inglês; vídeo do SY0-701, teoria equivalente',
+		},
+	]}
+	links={[
+		{ titulo: 'CISA — Ameaças e alertas cibernéticos', url: 'https://www.cisa.gov/topics/cyber-threats-and-advisories' },
+		{ titulo: 'MITRE ATT&CK — Matriz Enterprise', url: 'https://attack.mitre.org/matrices/enterprise/' },
+	]}
+/>

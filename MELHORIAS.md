@@ -287,7 +287,23 @@ Fonte: Exam Objectives 2.0 (máx. 90 questões, múltipla escolha e **baseadas e
 - [ ] Vídeos do **SY0-801** do Messer, quando saírem (hoje só existe o curso do SY0-701): trocar os IDs.
 - [x] 2.4 escrito (4 páginas, 25 itens oficiais). Casos reais (Capital One, SolarWinds, Log4Shell, Dirty COW, Heartbleed) vindos do guia: validar e linkar fontes primárias.
 - [ ] Datas e prazos de algoritmos (3DES descontinuado pelo NIST; TLS 1.0/1.1 em 2021; padrões pós-quânticos de 2024): conferir em NIST SP 800-131A e RFC 8996.
-- [ ] Próximas páginas: 2.5 (ataques), 2.6 (IA).
+- [x] 2.5 escrito (5 páginas, 57 itens oficiais).
+- [ ] Phishing e engenharia social são **página-mãe** do tema transversal; revisar os outros pontos que citam phishing (2.3, 5.6) quando forem escritos.
+- [ ] Conferir números de casos (WannaCry, NotPetya) antes de citar valores; hoje o texto evita cifras.
+- [ ] Próxima página: 2.6 (IA).
+
+## Leitura no celular e desempenho (auditoria de 21/12/2026)
+
+Medido em viewport de 390 px: sem estouro horizontal de página; figuras se ajustam; texto de 16 px com entrelinha de 28 px; tempo de leitura, busca, tema claro/escuro, índice "Nesta página", anterior/próximo e *prefetch* já existem.
+
+- [ ] **Tabelas largas** rolam na horizontal dentro da própria tabela, sem dica visual: avaliar sombra lateral ou transformar tabelas de 5+ colunas em cartões no celular.
+- [x] **Player do YouTube em fachada** (sem miniatura, sem requisição ao Google até o toque).
+- [ ] **Barra de progresso de leitura** e botão "voltar ao topo".
+- [ ] **Marcar página como lida** (localStorage) e mostrar o progresso no sumário.
+- [ ] **Modo offline (PWA)** para ler sem internet no celular.
+- [ ] Rodar **Lighthouse** (desempenho, acessibilidade) em 3 páginas e registrar as notas.
+- [ ] Data de **última atualização** por página (exige `fetch-depth: 0` no workflow para as datas do git serem corretas).
+- [ ] Testar em aparelho real (iOS e Android), pois a medição foi por viewport simulado.
 
 ## Granularidade das páginas (21/12/2026)
 

@@ -23,8 +23,9 @@ const ehCripto = entry.id.startsWith('fundamentos/cripto-');
 const ehCaracteristicas = entry.id.startsWith('ameacas/ameacas-') || entry.id === 'ameacas/vulnerabilidades-pontuacao';
 const ehTipoVuln = entry.id.startsWith('ameacas/vulnerabilidades-') && !ehCaracteristicas;
 const ehVetor = entry.id.startsWith('ameacas/vetores-');
+const ehAtaque = entry.id.startsWith('ameacas/ataques-');
 const secao = SECOES[pasta]
-	? { slug: pasta, ...SECOES[pasta], grupo: ehMudanca ? '1.2 Gerenciamento de mudanças' : ehCripto ? '1.3 Soluções criptográficas' : ehCaracteristicas ? '2.1 Características de ameaças e vulnerabilidades' : ehVetor ? '2.3 Vetores de ameaça' : ehTipoVuln ? '2.4 Tipos de vulnerabilidade' : SECOES[pasta].grupo }
+	? { slug: pasta, ...SECOES[pasta], grupo: ehMudanca ? '1.2 Gerenciamento de mudanças' : ehCripto ? '1.3 Soluções criptográficas' : ehCaracteristicas ? '2.1 Características de ameaças e vulnerabilidades' : ehVetor ? '2.3 Vetores de ameaça' : ehTipoVuln ? '2.4 Tipos de vulnerabilidade' : ehAtaque ? '2.5 Ataques e indicadores' : SECOES[pasta].grupo }
 	: null;
 const ehIndice = entry.id === `${pasta}/index` || entry.id === `${pasta}/index.mdx`;
 ---

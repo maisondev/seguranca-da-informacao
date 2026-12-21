@@ -1147,42 +1147,53 @@ export const DOMINIOS = [
       "f": [
        {
         "t": "Ransomware (sequestro de dados)",
-        "en": "Ransomware"
+        "en": "Ransomware",
+        "p": "ameacas/ataques-malware"
        },
        {
         "t": "Cavalo de Troia (trojan)",
-        "en": "Trojan"
+        "en": "Trojan",
+        "p": "ameacas/ataques-malware"
        },
        {
         "t": "Verme (worm)",
-        "en": "Worm"
+        "en": "Worm",
+        "p": "ameacas/ataques-malware"
        },
        {
-        "t": "Spyware"
+        "t": "Spyware",
+        "p": "ameacas/ataques-malware"
        },
        {
-        "t": "Adware"
+        "t": "Adware",
+        "p": "ameacas/ataques-malware"
        },
        {
         "t": "Vírus",
-        "en": "Virus"
+        "en": "Virus",
+        "p": "ameacas/ataques-malware"
        },
        {
-        "t": "Rootkit"
+        "t": "Rootkit",
+        "p": "ameacas/ataques-malware"
        },
        {
         "t": "Keylogger (registrador de teclas)",
-        "en": "Keylogger"
+        "en": "Keylogger",
+        "p": "ameacas/ataques-malware"
        },
        {
         "t": "Bomba lógica",
-        "en": "Logic bomb"
+        "en": "Logic bomb",
+        "p": "ameacas/ataques-malware"
        },
        {
         "t": "Malware sem arquivo (fileless)",
-        "en": "Fileless malware"
+        "en": "Fileless malware",
+        "p": "ameacas/ataques-malware"
        }
-      ]
+      ],
+      "p": "ameacas/ataques-malware"
      },
      {
       "t": "Ataques físicos",
@@ -1190,21 +1201,26 @@ export const DOMINIOS = [
       "f": [
        {
         "t": "Carona na entrada (tailgating)",
-        "en": "Tailgating"
+        "en": "Tailgating",
+        "p": "ameacas/ataques-fisicos-e-rede"
        },
        {
         "t": "Espiar por cima do ombro (shoulder surfing)",
-        "en": "Shoulder surfing"
+        "en": "Shoulder surfing",
+        "p": "ameacas/ataques-fisicos-e-rede"
        },
        {
         "t": "Clonagem de cartão (skimming)",
-        "en": "Skimming"
+        "en": "Skimming",
+        "p": "ameacas/ataques-fisicos-e-rede"
        },
        {
         "t": "Arrombamento",
-        "en": "Forced entry"
+        "en": "Forced entry",
+        "p": "ameacas/ataques-fisicos-e-rede"
        }
-      ]
+      ],
+      "p": "ameacas/ataques-fisicos-e-rede"
      },
      {
       "t": "Ataques de rede",
@@ -1212,37 +1228,46 @@ export const DOMINIOS = [
       "f": [
        {
         "t": "Negação de serviço distribuída (DDoS)",
-        "en": "Distributed denial of service (DDoS)"
+        "en": "Distributed denial of service (DDoS)",
+        "p": "ameacas/ataques-fisicos-e-rede"
        },
        {
         "t": "Rebaixamento de protocolo (downgrade)",
-        "en": "Protocol downgrade"
+        "en": "Protocol downgrade",
+        "p": "ameacas/ataques-fisicos-e-rede"
        },
        {
         "t": "Não autorizado (rogue)",
-        "en": "Rogue"
+        "en": "Rogue",
+        "p": "ameacas/ataques-fisicos-e-rede"
        },
        {
         "t": "Interceptação de tráfego (sniffing)",
-        "en": "Sniffing"
+        "en": "Sniffing",
+        "p": "ameacas/ataques-fisicos-e-rede"
        },
        {
         "t": "Falsificação (spoofing)",
-        "en": "Spoofing"
+        "en": "Spoofing",
+        "p": "ameacas/ataques-fisicos-e-rede"
        },
        {
         "t": "No caminho (on-path)",
-        "en": "On-path"
+        "en": "On-path",
+        "p": "ameacas/ataques-fisicos-e-rede"
        },
        {
         "t": "Ataques ao DNS (sistema de nomes de domínio)",
-        "en": "Domain Name System (DNS) attacks"
+        "en": "Domain Name System (DNS) attacks",
+        "p": "ameacas/ataques-fisicos-e-rede"
        },
        {
         "t": "Envenenamento de cache",
-        "en": "Cache poisoning"
+        "en": "Cache poisoning",
+        "p": "ameacas/ataques-fisicos-e-rede"
        }
-      ]
+      ],
+      "p": "ameacas/ataques-fisicos-e-rede"
      },
      {
       "t": "Ataques de engenharia social",
@@ -1250,88 +1275,110 @@ export const DOMINIOS = [
       "f": [
        {
         "t": "Smishing (phishing por SMS)",
-        "en": "Smishing"
+        "en": "Smishing",
+        "p": "ameacas/ataques-engenharia-social"
        },
        {
         "t": "Vishing (phishing por voz)",
-        "en": "Vishing"
+        "en": "Vishing",
+        "p": "ameacas/ataques-engenharia-social"
        },
        {
-        "t": "Phishing"
+        "t": "Phishing",
+        "p": "ameacas/ataques-engenharia-social"
        },
        {
         "t": "Whaling (alvo: executivos)",
-        "en": "Whaling"
+        "en": "Whaling",
+        "p": "ameacas/ataques-engenharia-social"
        },
        {
         "t": "Spear phishing (phishing direcionado)",
-        "en": "Spear phishing"
+        "en": "Spear phishing",
+        "p": "ameacas/ataques-engenharia-social"
        },
        {
         "t": "Quishing (phishing por QR code)",
-        "en": "Quishing"
+        "en": "Quishing",
+        "p": "ameacas/ataques-engenharia-social"
        },
        {
         "t": "Falsa identidade (impersonation)",
-        "en": "Impersonation"
+        "en": "Impersonation",
+        "p": "ameacas/ataques-engenharia-social"
        },
        {
-        "t": "Deepfake"
+        "t": "Deepfake",
+        "p": "ameacas/ataques-engenharia-social"
        }
-      ]
+      ],
+      "p": "ameacas/ataques-engenharia-social"
      },
      {
       "t": "Indicadores de comprometimento",
       "en": "Indicators of compromise",
       "f": [
        {
-        "t": "Hash"
+        "t": "Hash",
+        "p": "ameacas/ataques-indicadores-comprometimento"
        },
        {
         "t": "Endereço IP (Internet Protocol)",
-        "en": "Internet Protocol (IP) address"
+        "en": "Internet Protocol (IP) address",
+        "p": "ameacas/ataques-indicadores-comprometimento"
        },
        {
         "t": "Domínio",
-        "en": "Domain"
+        "en": "Domain",
+        "p": "ameacas/ataques-indicadores-comprometimento"
        },
        {
         "t": "Processos maliciosos",
-        "en": "Malicious processes"
+        "en": "Malicious processes",
+        "p": "ameacas/ataques-indicadores-comprometimento"
        },
        {
         "t": "Artefatos do sistema de arquivos",
-        "en": "File system artifacts"
+        "en": "File system artifacts",
+        "p": "ameacas/ataques-indicadores-comprometimento"
        },
        {
         "t": "Carimbo de data e hora (timestamp)",
-        "en": "Timestamp"
+        "en": "Timestamp",
+        "p": "ameacas/ataques-indicadores-comprometimento"
        },
        {
         "t": "Manipulação de logs",
-        "en": "Log manipulation"
+        "en": "Log manipulation",
+        "p": "ameacas/ataques-indicadores-comprometimento"
        },
        {
         "t": "Consumo excessivo de recursos",
-        "en": "Excessive resource consumption"
+        "en": "Excessive resource consumption",
+        "p": "ameacas/ataques-indicadores-comprometimento"
        },
        {
         "t": "Textos em claro (plaintext)",
-        "en": "Plaintext strings"
+        "en": "Plaintext strings",
+        "p": "ameacas/ataques-indicadores-comprometimento"
        },
        {
         "t": "Bloqueio de conta",
-        "en": "Account lockout"
+        "en": "Account lockout",
+        "p": "ameacas/ataques-indicadores-comprometimento"
        },
        {
         "t": "Viagem impossível",
-        "en": "Impossible travel"
+        "en": "Impossible travel",
+        "p": "ameacas/ataques-indicadores-comprometimento"
        },
        {
         "t": "Sessões simultâneas",
-        "en": "Concurrent sessions"
+        "en": "Concurrent sessions",
+        "p": "ameacas/ataques-indicadores-comprometimento"
        }
-      ]
+      ],
+      "p": "ameacas/ataques-indicadores-comprometimento"
      },
      {
       "t": "Ataques a aplicações",
@@ -1339,29 +1386,36 @@ export const DOMINIOS = [
       "f": [
        {
         "t": "Injeção",
-        "en": "Injection"
+        "en": "Injection",
+        "p": "ameacas/ataques-aplicacao-credenciais"
        },
        {
         "t": "Estouro de buffer",
-        "en": "Buffer overflow"
+        "en": "Buffer overflow",
+        "p": "ameacas/ataques-aplicacao-credenciais"
        },
        {
         "t": "Repetição (replay)",
-        "en": "Replay"
+        "en": "Replay",
+        "p": "ameacas/ataques-aplicacao-credenciais"
        },
        {
         "t": "Escalada de privilégios",
-        "en": "Privilege escalation"
+        "en": "Privilege escalation",
+        "p": "ameacas/ataques-aplicacao-credenciais"
        },
        {
         "t": "Falsificação de requisição (forgery)",
-        "en": "Forgery"
+        "en": "Forgery",
+        "p": "ameacas/ataques-aplicacao-credenciais"
        },
        {
         "t": "Travessia de diretórios",
-        "en": "Directory traversal"
+        "en": "Directory traversal",
+        "p": "ameacas/ataques-aplicacao-credenciais"
        }
-      ]
+      ],
+      "p": "ameacas/ataques-aplicacao-credenciais"
      },
      {
       "t": "Ataques a credenciais",
@@ -1369,25 +1423,31 @@ export const DOMINIOS = [
       "f": [
        {
         "t": "Pulverização de senhas (password spraying)",
-        "en": "Password spraying"
+        "en": "Password spraying",
+        "p": "ameacas/ataques-aplicacao-credenciais"
        },
        {
         "t": "Força bruta",
-        "en": "Brute force"
+        "en": "Brute force",
+        "p": "ameacas/ataques-aplicacao-credenciais"
        },
        {
         "t": "Enumeração de usuários",
-        "en": "User enumeration"
+        "en": "User enumeration",
+        "p": "ameacas/ataques-aplicacao-credenciais"
        },
        {
         "t": "Repetição (replay)",
-        "en": "Replay"
+        "en": "Replay",
+        "p": "ameacas/ataques-aplicacao-credenciais"
        },
        {
         "t": "Contorno da autenticação multifator (MFA)",
-        "en": "Multifactor authentication (MFA) bypass"
+        "en": "Multifactor authentication (MFA) bypass",
+        "p": "ameacas/ataques-aplicacao-credenciais"
        }
-      ]
+      ],
+      "p": "ameacas/ataques-aplicacao-credenciais"
      }
     ]
    },

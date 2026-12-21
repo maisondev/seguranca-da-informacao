@@ -80,5 +80,53 @@ export const VIDEOS = {
  "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/physical-attacks-sy0-701/": {
   "id": "oIpOuTX2HRs",
   "titulo": "Physical Attacks"
+ },
+ "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/viruses-and-worms-sy0-701/": {
+  "id": "Su8ANmAoerU",
+  "titulo": "Viruses and Worms"
+ },
+ "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/dns-attacks-sy0-701/": {
+  "id": "BoxeL5ybOXI",
+  "titulo": "DNS Attacks"
+ },
+ "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/on-path-attacks-sy0-701/": {
+  "id": "M_Af6_8JTuo",
+  "titulo": "On-path Attacks"
+ },
+ "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/replay-attacks-sy0-701/": {
+  "id": "ai6qS13gKRo",
+  "titulo": "Replay Attacks"
+ },
+ "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/buffer-overflows-sy0-701/": {
+  "id": "0-qeeI5jTqU",
+  "titulo": "Buffer Overflows"
+ },
+ "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/sql-injection-sy0-701/": {
+  "id": "qFUOLkEk8AQ",
+  "titulo": "SQL Injection"
+ },
+ "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/cross-site-scripting-sy0-701/": {
+  "id": "PKgw0CLZIhE",
+  "titulo": "Cross-site Scripting"
+ },
+ "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/password-attacks-sy0-701/": {
+  "id": "-ZfbifHwEVE",
+  "titulo": "Password Attacks"
+ },
+ "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/indicators-of-compromise-sy0-701/": {
+  "id": "x72hG9GvkaQ",
+  "titulo": "Indicators of Compromise"
+ },
+ "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/wireless-attacks-sy0-701/": {
+  "id": "tSLqrKhUvts",
+  "titulo": "Wireless Attacks"
+ },
+ "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/application-attacks-sy0-701/": {
+  "id": "yRSqIGjeb7s",
+  "titulo": "Application Attacks"
+ },
+ "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/denial-of-service-sy0-701/": {
+  "id": "Z7OntvK--PQ",
+  "titulo": "Denial of Service"
  }
 };

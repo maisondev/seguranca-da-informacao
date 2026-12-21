@@ -123,6 +123,11 @@ Conferência dupla: bullets do PDF oficial e seção do guia da Dion (atores de 
 | 2.4 | Applications (race conditions TOC/TOU, malicious update), Code (hardcoded secrets, unsafe exception handling), OS-based, Virtualization, Zero-day | `ameacas/vulnerabilidades-aplicacao-codigo-so` | ✅ |
 | 2.4 | Cryptographic vulnerabilities, Unmanaged/stale credentials, Identity providers | `ameacas/vulnerabilidades-cripto-credenciais-identidade` | ✅ |
 | 2.4 | Wireless and low-powered communications, Mobile devices, LLMs | `ameacas/vulnerabilidades-semfio-movel-llm` | ✅ |
-| 2.5 e 2.6 | Ataques e IA | — | ⏳ |
+| 2.5 | Malware attacks (10) | `ameacas/ataques-malware` | ✅ |
+| 2.5 | Social engineering attacks (8) | `ameacas/ataques-engenharia-social` | ✅ |
+| 2.5 | Physical attacks (4), Network attacks (8) | `ameacas/ataques-fisicos-e-rede` | ✅ |
+| 2.5 | Indicators of compromise (12) | `ameacas/ataques-indicadores-comprometimento` | ✅ |
+| 2.5 | Application attacks (6), Credential attacks (5) | `ameacas/ataques-aplicacao-credenciais` | ✅ |
+| 2.6 | Ameaças e vulnerabilidades da IA | — | ⏳ |
 
 Divergências a registrar: o guia numera os atores como 2.1 e o PDF os coloca no 2.2 (vale o PDF); a Cyber Kill Chain original tem 7 etapas e o guia a resume em 5.

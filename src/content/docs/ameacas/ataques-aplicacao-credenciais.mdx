@@ -1,0 +1,174 @@
+---
+title: Ataques a aplicações e a credenciais
+description: "Injeção (SQL, comandos e XSS), estouro de buffer, replay, escalada de privilégio, falsificação (CSRF e SSRF), directory traversal; password spraying, força bruta, enumeração de usuários, replay e contorno de MFA."
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Video from '../../../components/Video.astro';
+import Referencias from '../../../components/Referencias.astro';
+import Teste from '../../../components/Teste.astro';
+
+<Foco objetivo="2.5" item="Application attacks: Injection, Buffer overflow, Replay, Privilege escalation, Forgery, Directory traversal; Credential attacks: Password spraying, Brute force, User enumeration, Replay, Multifactor authentication (MFA) bypass" concursos="Injeção = entrada tratada como instrução (valide e parametrize); spraying × força bruta; replay × MFA; escalada vertical × horizontal" />
+
+<Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/application-attacks-sy0-701/" nota="O vídeo trata de ataques a aplicações; os ataques a credenciais estão no texto." />
+
+<Caixa tipo="resumo">
+
+- **Aplicações:** **injeção** (SQL, comandos, XSS), **[estouro de buffer](../../glossario/#estouro-de-buffer)**, **replay**, **escalada de privilégio**, **falsificação** (CSRF/SSRF) e **directory traversal**.
+- **Credenciais:** **[password spraying](../../glossario/#password-spraying)** (uma senha, muitas contas), **força bruta** (muitas senhas, uma conta), **enumeração de usuários**, **replay** e **contorno de [MFA](../../glossario/#mfa)**.
+- A raiz comum dos ataques a aplicações: **confiar na entrada do usuário**. A defesa é **validar** e **parametrizar**.
+
+</Caixa>
+
+## 1. Ataques a aplicações
+
+| Ataque | O que é | Defesa-chave |
+|---|---|---|
+| **Injeção** | O atacante insere **instruções** em um campo de entrada, e a aplicação as executa como se fossem código | **Validar e sanear** a entrada; **consultas parametrizadas**; menor privilégio |
+| **Estouro de buffer** | Escrever mais dados do que a área de memória comporta, **sobrescrevendo** memória vizinha e podendo executar código | Validar o tamanho, linguagens com memória segura, ASLR e proteções do compilador |
+| **Replay** | **Capturar** uma mensagem válida (por exemplo, uma autenticação) e **reenviá-la** depois | [Tokens](../../glossario/#token) de uso único, **marca de tempo** e números de sequência, [criptografia](../../glossario/#criptografia) |
+| **Escalada de privilégio** | Obter **mais permissões** que as concedidas | Menor privilégio, correções e hardening |
+| **Falsificação** (*forgery*) | Fazer o servidor ou o navegador **realizar uma ação em nome da vítima** | Tokens anti-CSRF; validar as URLs que o servidor consulta |
+| ***Directory traversal*** | Usar sequências como `../` para **sair da pasta permitida** e ler arquivos do servidor | Validar caminhos, restringir o acesso a arquivos |
+
+### Injeção: os tipos
+
+| Tipo | Onde injeta | Efeito |
+|---|---|---|
+| **SQL** | Campos usados em **consultas ao banco de dados** | Ler, alterar ou apagar dados; contornar o login |
+| **Comando** (*command*) e **código** | Entradas que chegam ao **sistema operacional** ou ao interpretador da aplicação | Executar comandos no servidor |
+| **XSS** (*cross-site scripting*) | Páginas web que exibem a entrada sem tratamento | Executa **script no navegador de outro usuário** (roubo de sessão, redirecionamento) |
+
+<Caixa tipo="analogia">
+
+A injeção é como **entregar um bilhete a um atendente que lê qualquer texto como ordem**. Em vez do pedido, você escreve "e entregue o cofre a quem apresentar este bilhete", e ele obedece. A defesa é o atendente **tratar o bilhete como dado**, e nunca como instrução, e só atender a pedidos no formato permitido.
+
+</Caixa>
+
+### Escalada de privilégio
+
+| Tipo | O que é |
+|---|---|
+| **Vertical** | De uma conta comum para **uma de maior privilégio** (administrador, root) |
+| **Horizontal** | Acessar **dados de outro usuário do mesmo nível** |
+
+### Falsificação
+
+| Tipo | O que faz |
+|---|---|
+| **CSRF** (*cross-site request forgery*) | Induz o **navegador** da vítima, já autenticada, a enviar uma requisição indesejada ao site |
+| **SSRF** (*server-side request forgery*) | Induz o **servidor** a fazer requisições a destinos internos ou arbitrários |
+
+## 2. Ataques a credenciais
+
+| Ataque | Como funciona | Sinal | Defesa |
+|---|---|---|---|
+| **Força bruta** | **Muitas senhas** contra **uma conta** (ou tentativas de todas as combinações) | Muitas falhas de uma só conta, **bloqueios** | Bloqueio por tentativas, atraso progressivo, MFA, senhas longas |
+| ***Password spraying*** | **Uma senha comum** (ou poucas) contra **muitas contas**, para não disparar o bloqueio | Falhas distribuídas em **muitas contas**, no mesmo intervalo | Detecção por origem, MFA, proibir senhas comuns |
+| ***Credential stuffing*** | Usa pares **usuário e senha vazados** em outros serviços | Logins vindos de botnets, com credenciais válidas de outro vazamento | MFA, não reutilizar senhas, verificar vazamentos |
+| **Enumeração de usuários** | Descobrir **quais contas existem** por diferenças nas respostas (mensagens, tempos, páginas de recuperação) | "Usuário não encontrado" × "senha incorreta" | **Mensagens genéricas** e iguais para qualquer caso |
+| **Replay** | Reenviar credenciais ou **hashes/tokens capturados** | Mesma credencial reaparecendo | Tokens de uso único, expiração curta, criptografia |
+| **Contorno de MFA** | Burlar o segundo fator | Veja abaixo | MFA **resistente a [phishing](../../glossario/#phishing)** |
+
+<Caixa tipo="pegadinha">
+
+**Força bruta × spraying:** a força bruta testa **muitas senhas em uma conta**; o *spraying* testa **uma senha em muitas contas**, e por isso **evita o bloqueio** por tentativas.
+
+</Caixa>
+
+### Como o MFA é contornado
+
+| Técnica | Como funciona |
+|---|---|
+| **Fadiga de MFA** (*MFA fatigue* ou *push bombing*) | Enviar **notificações em excesso** até a vítima aprovar para parar o incômodo |
+| **Proxy [on-path](../../glossario/#on-path)** (kits como Evilginx) | O site falso repassa o login real e **captura a sessão** já autenticada. Veja [ataques on-path](../ataques-fisicos-e-rede/) |
+| **Roubo de cookie ou [token de sessão](../../glossario/#token-de-sessão)** | Reutiliza a sessão sem passar pelo MFA. Veja [vetores de navegador](../vetores-navegador-rede-acesso-endpoint/) |
+| **Troca de SIM** (*SIM swapping*) | Transfere o número da vítima para capturar o SMS |
+| **[Engenharia social](../../glossario/#engenharia-social)** | Convence a pessoa (ou o suporte) a entregar ou redefinir o código |
+
+A resposta mais forte é o **MFA resistente a phishing**, como **chaves FIDO2/passkeys**, que ligam a autenticação ao site legítimo. Códigos por SMS e notificações simples são os mais fracos.
+
+<Caixa tipo="exemplo">
+
+Um atacante tem a lista de funcionários e tenta a senha "Verao2026!" em cada conta (***spraying***), sem acionar o bloqueio. Uma conta cede, mas há MFA. Ele bombardeia o celular com notificações até a pessoa aprovar (**fadiga de MFA**). **Controles que teriam evitado:** proibir senhas comuns, detectar muitas falhas em contas diferentes, MFA resistente a phishing e limite de notificações.
+
+</Caixa>
+
+## 3. Pegadinhas
+
+<Caixa tipo="pegadinha">
+
+- **Injeção:** o problema é a entrada tratada como instrução; a defesa é **validar, sanear e parametrizar**.
+- **XSS executa no navegador da vítima**; **[SQL injection](../../glossario/#injeção-de-sql) atinge o banco**.
+- **CSRF** abusa do **navegador** autenticado; **SSRF** abusa do **servidor**.
+- **Replay** reutiliza algo **capturado**; **a defesa é tornar o dado válido uma única vez**.
+- **Vertical × horizontal** na escalada: **mais poder** × **dados de colega**.
+- **Mensagens de erro diferentes** ("usuário não existe") permitem **enumerar usuários**.
+- **MFA não é à prova de tudo**: fadiga, proxy on-path e roubo de sessão o contornam.
+
+</Caixa>
+
+<Caixa tipo="prova">
+
+**Campo de busca que devolve dados do banco**: **injeção de SQL** (defesa: **consultas parametrizadas**). **Script rodando no navegador de outros usuários**: **XSS**. **Entrada gigante que trava e executa código**: **estouro de buffer**. **`../../etc/passwd` na URL**: ***directory traversal***. **Uma senha em muitas contas**: ***password spraying***. **Muitas senhas em uma conta**: **força bruta**. **Notificações de MFA em excesso**: **fadiga de MFA**. Defesa forte de MFA: **resistente a phishing (FIDO2)**.
+
+</Caixa>
+
+## 4. Como isso se liga
+
+- Os ataques a aplicações exploram [vulnerabilidades de código](../vulnerabilidades-aplicacao-codigo-so/) (como o tratamento inseguro de exceções) e erros de validação.
+- A escalada de privilégio é o que o [menor privilégio](../../fundamentos/menor-privilegio/) limita.
+- Os ataques a credenciais deixam [rastros de conta](../ataques-indicadores-comprometimento/): bloqueios, viagem impossível e sessões simultâneas.
+- A autenticação ([AAA](../../fundamentos/aaa/)), o MFA e a gestão de senhas são aprofundados no objetivo 4.5.
+- Voltar a [engenharia social](../ataques-engenharia-social/), que muitas vezes fornece as credenciais.
+
+## 5. Teste rápido
+
+<Teste pergunta="Qual a diferença entre força bruta e password spraying?">
+
+A **força bruta** testa **muitas senhas contra uma conta**. O **spraying** testa **uma senha comum contra muitas contas**, o que evita o bloqueio por tentativas.
+
+</Teste>
+
+<Teste pergunta="Qual é a principal defesa contra a injeção de SQL?">
+
+**Validar e sanear a entrada** e usar **consultas parametrizadas**, com o menor privilégio no banco de dados.
+
+</Teste>
+
+<Teste pergunta="Certo ou errado: ativar o MFA torna uma conta imune a qualquer ataque de credenciais.">
+
+**Errado.** O MFA pode ser contornado por **fadiga de notificações**, **proxy on-path**, **roubo de sessão** e **troca de SIM**. O mais forte é o MFA **resistente a phishing**.
+
+</Teste>
+
+<Teste pergunta="Por que as mensagens de erro de login devem ser genéricas?">
+
+Para **impedir a enumeração de usuários**: se a resposta varia entre "usuário inexistente" e "senha incorreta", o atacante descobre quais contas existem.
+
+</Teste>
+
+<Referencias
+	videos={[
+		{
+			titulo: 'Professor Messer — Application Attacks (SY0-701)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/application-attacks-sy0-701/',
+			nota: 'em inglês; vídeo do SY0-701, teoria equivalente',
+		},
+		{
+			titulo: 'Professor Messer — SQL Injection (SY0-701)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/sql-injection-sy0-701/',
+			nota: 'em inglês; vídeo do SY0-701, teoria equivalente',
+		},
+		{
+			titulo: 'Professor Messer — Password Attacks (SY0-701)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/password-attacks-sy0-701/',
+			nota: 'em inglês; vídeo do SY0-701, teoria equivalente',
+		},
+	]}
+	links={[
+		{ titulo: 'OWASP — Top 10 (riscos em aplicações web)', url: 'https://owasp.org/www-project-top-ten/' },
+		{ titulo: 'OWASP — Prevenção de injeção de SQL (cheat sheet)', url: 'https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html' },
+	]}
+/>

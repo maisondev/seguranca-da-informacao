@@ -97,6 +97,16 @@ export default defineConfig({
 								{ label: '4. Sem fio, móveis e LLM', slug: 'ameacas/vulnerabilidades-semfio-movel-llm' },
 							],
 						},
+						{
+							label: '2.5 Ataques e indicadores',
+							items: [
+								{ label: '1. Malware', slug: 'ameacas/ataques-malware' },
+								{ label: '2. Engenharia social', slug: 'ameacas/ataques-engenharia-social' },
+								{ label: '3. Ataques físicos e de rede', slug: 'ameacas/ataques-fisicos-e-rede' },
+								{ label: '4. Indicadores de comprometimento', slug: 'ameacas/ataques-indicadores-comprometimento' },
+								{ label: '5. Aplicações e credenciais', slug: 'ameacas/ataques-aplicacao-credenciais' },
+							],
+						},
 					],
 				},
 				{ label: 'Como estudar e fazer a prova', slug: 'como-estudar' },

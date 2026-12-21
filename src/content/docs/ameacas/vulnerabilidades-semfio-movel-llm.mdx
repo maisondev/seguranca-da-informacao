@@ -45,7 +45,7 @@ O celular concentra e-mail, avisos de [MFA](../../glossario/#mfa), documentos e 
 | Vulnerabilidade | O que é | Defesa |
 |---|---|---|
 | **BYOD** (*Bring Your Own Device*) | O funcionário usa o aparelho **pessoal** para o trabalho. A organização não controla totalmente o dispositivo, e é difícil remover os dados da empresa no desligamento | **MDM** (gestão do dispositivo) **+ MAM** (gestão de aplicativos), criando um **contêiner de trabalho** que pode ser apagado sem tocar nos dados pessoais |
-| **Malware móvel** | Trojans bancários, programas espiões (*spyware*), adware e [ransomware](../../glossario/#ransomware). Pode capturar SMS de MFA, registrar teclas, extrair arquivos e ligar câmera e microfone | Defesa contra [ameaças](../../glossario/#ameaça) móveis e uso só de lojas oficiais |
+| **Malware móvel** | [Trojans](../../glossario/#trojan-rat-e-backdoor) bancários, programas espiões (*spyware*), adware e [ransomware](../../glossario/#ransomware). Pode capturar SMS de MFA, registrar teclas, extrair arquivos e ligar câmera e microfone | Defesa contra [ameaças](../../glossario/#ameaça) móveis e uso só de lojas oficiais |
 | ***Jailbreak*** (iOS) e ***root*** (Android) | Contornam as restrições de segurança do fabricante para obter acesso administrativo | **Bloquear** esses aparelhos no acesso corporativo, pois o MDM os detecta |
 | ***Sideloading*** | Instalar aplicativos **fora da loja oficial**, sem a revisão dela | Desabilitar por MDM; treinar o usuário; golpes por SMS fingindo entregas ou alertas do banco incentivam essa instalação |
 
@@ -72,7 +72,7 @@ Mitigações: tratar toda **entrada do LLM como não confiável**, manter os **p
 
 <Caixa tipo="analogia">
 
-A injeção de prompt para LLMs é o que a **injeção de SQL** é para bancos de dados: a entrada que deveria ser **dado** é tratada como **instrução**. E, como em SQL, a defesa passa por **não confiar na entrada** e dar **o menor privilégio**.
+A injeção de prompt para LLMs é o que a **[injeção de SQL](../../glossario/#injeção-de-sql)** é para bancos de dados: a entrada que deveria ser **dado** é tratada como **instrução**. E, como em SQL, a defesa passa por **não confiar na entrada** e dar **o menor privilégio**.
 
 </Caixa>
 

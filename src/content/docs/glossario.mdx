@@ -57,9 +57,17 @@ Entidade de confiança que **emite, assina e revoga** [certificados digitais](#c
 
 Cópia dos dados guardada em outro local ou mídia para permitir a restauração após perda, falha ou ataque. Contribui principalmente para a **[disponibilidade](#disponibilidade)**. Veja [tríade CID](../fundamentos/cia/).
 
+## BEC (business email compromise)
+
+Fraude em que o atacante **falsifica ou assume o e-mail** de um executivo ou fornecedor para pedir pagamentos ou dados. Veja [engenharia social](../ameacas/ataques-engenharia-social/).
+
 ## Biometria
 
 Autenticação por característica física ou comportamental (impressão digital, íris, face). É o fator "algo que você é". Veja [AAA](../fundamentos/aaa/).
+
+## Bomba lógica
+
+Código **dormente** que só dispara quando uma condição é cumprida (data, evento, ausência de uma conta). Comum em [ameaças](#ameaça) internas. Veja [malware](../ameacas/ataques-malware/).
 
 ## CAB
 
@@ -137,6 +145,10 @@ Modelo da Lockheed Martin que descreve o ataque em etapas: reconhecimento, armam
 
 Ataque de negação de serviço **distribuído**: muitos dispositivos enviam requisições ao mesmo tempo e esgotam o serviço. No DoS comum, a origem é uma só. Compromete a **[disponibilidade](#disponibilidade)**.
 
+## Deepfake
+
+Áudio, vídeo ou imagem **sintéticos gerados por IA** para se passar por alguém. Ver ou ouvir deixou de ser prova de identidade. Veja [engenharia social](../ameacas/ataques-engenharia-social/).
+
 ## Dependência
 
 Sistema, serviço ou componente de que outro precisa para funcionar. Mudar um pode quebrar o outro, e por isso a ordem das mudanças importa. Veja [implicações técnicas](../fundamentos/mudancas-implicacoes-tecnicas/).
@@ -153,6 +165,10 @@ Garantia de que a informação e os sistemas estão acessíveis quando são nece
 
 Período de indisponibilidade de um serviço, planejado (como numa mudança) ou não planejado (como numa falha). Veja [implicações técnicas](../fundamentos/mudancas-implicacoes-tecnicas/).
 
+## Dupla extorsão
+
+Tática de [ransomware](#ransomware): **roubar os dados antes de cifrar** e ameaçar publicá-los, além de negar a chave. A tripla extorsão soma outra pressão, como [DDoS](#ddos). Veja [malware](../ameacas/ataques-malware/).
+
 ## ECAB
 
 *Emergency Change Advisory Board*. Grupo reduzido, acionado com pouca antecedência, que aprova **mudanças emergenciais** sem esperar a reunião regular do [CAB](#cab). Veja [visão geral do gerenciamento de mudanças](../fundamentos/mudancas-visao-geral/).
@@ -168,6 +184,14 @@ Dispositivo na ponta da rede que interage com usuários ou sistemas: estação, 
 ## Engenharia social
 
 Manipulação de pessoas para obter informação ou acesso, em vez de atacar a tecnologia. Exemplo: ligar para o suporte fingindo ser um diretor.
+
+## Envenenamento de cache DNS
+
+Inserir **respostas falsas** no cache de um resolvedor DNS para levar os usuários a sites do atacante. Defesa: DNSSEC. Veja [ataques de rede](../ameacas/ataques-fisicos-e-rede/).
+
+## Estouro de buffer
+
+Escrever mais dados do que a área de memória comporta, sobrescrevendo a memória vizinha e podendo executar código. Veja [ataques a aplicações](../ameacas/ataques-aplicacao-credenciais/).
 
 ## Evil twin
 
@@ -221,9 +245,17 @@ Consequência (financeira, legal, operacional ou de reputação) quando um [risc
 
 Evento que compromete, ou [ameaça](#ameaça) comprometer, a [confidencialidade](#confidencialidade), a [integridade](#integridade) ou a [disponibilidade](#disponibilidade) de um ativo.
 
+## Indicador de comprometimento (IoC)
+
+Evidência forense de que houve ou há um ataque: [hash](#hash), IP, domínio, processo suspeito, [log](#log) adulterado, viagem impossível. Veja [indicadores](../ameacas/ataques-indicadores-comprometimento/).
+
 ## Infraestrutura como código (IaC)
 
 Prática de descrever servidores, redes e configurações em **arquivos**, guardados em [controle de versão](#controle-de-versão), de modo que toda alteração passe por revisão, teste e aprovação. Veja [documentação e controle de versão](../fundamentos/mudancas-documentacao/).
+
+## Injeção de SQL
+
+Ataque que insere **instruções SQL** em um campo de entrada para ler ou alterar o banco. Defesa: validar a entrada e usar consultas parametrizadas. Veja [ataques a aplicações](../ameacas/ataques-aplicacao-credenciais/).
 
 ## Integridade
 
@@ -231,7 +263,7 @@ Garantia de que a informação é exata e só muda por quem tem autorização. S
 
 ## IOC
 
-*Indicator of Compromise* (indicador de comprometimento). Sinal observável de que há ou houve um ataque, como um IP malicioso, um *[hash](#hash)* de arquivo ou um domínio. Veja [ameaças](../ameacas/ameacas-probabilidade-inteligencia/).
+*Indicator of Compromise* ([indicador de comprometimento](#indicador-de-comprometimento-ioc)). Sinal observável de que há ou houve um ataque, como um IP malicioso, um *[hash](#hash)* de arquivo ou um domínio. Veja [ameaças](../ameacas/ameacas-probabilidade-inteligencia/).
 
 ## IoT
 
@@ -277,9 +309,13 @@ Registro cronológico de eventos (quem fez o quê e quando). Sustenta a contabil
 
 Código (normalmente VBA) embutido em documentos do Office, que roda quando o usuário clica em **Habilitar conteúdo**. Controle principal: bloquear macros de arquivos da internet. Veja [vetores de anexo](../ameacas/vetores-mensagem-imagem-anexo/).
 
+## Malware sem arquivo (fileless)
+
+Malware que vive **só na memória** e abusa de ferramentas legítimas (PowerShell, WMI), escapando de antivírus que olham arquivos. Veja [malware](../ameacas/ataques-malware/).
+
 ## Man-in-the-middle (MITM)
 
-*Man-in-the-middle*, também chamado de **MITM**, **ataque no meio** ou *on-path attack* (termo usado pela CompTIA na V8 em lugar de *man-in-the-middle*). Ataque em que o invasor se posiciona entre duas partes, escuta e, às vezes, altera a comunicação. Pode comprometer [confidencialidade](#confidencialidade) e [integridade](#integridade).
+*Man-in-the-middle*, também chamado de **MITM**, **ataque no meio** ou *[on-path](#on-path) attack* (termo usado pela CompTIA na V8 em lugar de *man-in-the-middle*). Ataque em que o invasor se posiciona entre duas partes, escuta e, às vezes, altera a comunicação. Pode comprometer [confidencialidade](#confidencialidade) e [integridade](#integridade).
 
 ## MDM e MAM
 
@@ -309,6 +345,10 @@ Qualquer alteração em um sistema, configuração, processo ou documento. Veja 
 
 *National Vulnerability Database*. Base do NIST que **enriquece** cada [CVE](#cve) com nota [CVSS](#cvss), produtos afetados e referências. Veja [vulnerabilidades](../ameacas/vulnerabilidades-pontuacao/).
 
+## On-path
+
+Atacante posicionado **entre duas partes** que lê e às vezes altera a comunicação. É o nome atual do *[man-in-the-middle](#man-in-the-middle-mitm)*. Veja [ataques de rede](../ameacas/ataques-fisicos-e-rede/).
+
 ## OSINT
 
 *Open-Source Intelligence*. Inteligência obtida de **fontes públicas** (sites, redes sociais, registros de domínio). Usada por defensores e também por atacantes no reconhecimento. Veja [ameaças](../ameacas/ameacas-probabilidade-inteligencia/).
@@ -321,13 +361,17 @@ Qualquer alteração em um sistema, configuração, processo ou documento. Veja 
 
 *Stakeholders*. Pessoas ou áreas afetadas por uma mudança, que costumam querer opinar sobre ela e sobre quando acontece. Veja [visão geral do gerenciamento de mudanças](../fundamentos/mudancas-visao-geral/).
 
+## Password spraying
+
+Testar **uma senha comum contra muitas contas** para evitar o bloqueio por tentativas. Difere da força bruta (muitas senhas contra uma conta). Veja [ataques a credenciais](../ameacas/ataques-aplicacao-credenciais/).
+
 ## Patch
 
 Correção publicada pelo fabricante para uma falha ou [vulnerabilidade](#vulnerabilidade).
 
 ## Phishing
 
-Golpe que usa mensagens falsas (e-mail, SMS, chat) para induzir a vítima a clicar, informar dados ou abrir um arquivo. Variações: *smishing* (SMS), *vishing* (voz) e *quishing* (QR code). Veja [vetores de mensagem](../ameacas/vetores-mensagem-imagem-anexo/).
+Golpe que usa mensagens falsas (e-mail, SMS, chat) para induzir a vítima a clicar, informar dados ou abrir um arquivo. Variações: *[smishing](#smishing-vishing-e-quishing)* (SMS), *vishing* (voz) e *quishing* (QR code). Veja [vetores de mensagem](../ameacas/vetores-mensagem-imagem-anexo/).
 
 ## PKI
 
@@ -343,7 +387,7 @@ Procedimento operacional padrão (*standard operating procedure*): instruções 
 
 ## Prompt injection
 
-Injeção de prompt: o atacante insere **instruções maliciosas** na entrada de um LLM para sobrepor seu comportamento. É o equivalente da injeção de SQL para modelos de linguagem. Veja [LLM](../ameacas/vulnerabilidades-semfio-movel-llm/).
+Injeção de prompt: o atacante insere **instruções maliciosas** na entrada de um LLM para sobrepor seu comportamento. É o equivalente da [injeção de SQL](#injeção-de-sql) para modelos de linguagem. Veja [LLM](../ameacas/vulnerabilidades-semfio-movel-llm/).
 
 ## Proprietário (owner)
 
@@ -385,6 +429,10 @@ Possibilidade de uma [ameaça](#ameaça) explorar uma [vulnerabilidade](#vulnera
 
 Equipamento **ligado à rede sem autorização**, burlando a integração normal. Não confundir com [shadow IT](#shadow-it). Veja [sistemas fora de gestão](../ameacas/vulnerabilidades-sistemas-configuracao/).
 
+## Rootkit
+
+Malware que obtém **privilégio máximo** e **esconde** processos, arquivos e conexões do sistema e das ferramentas de segurança. Veja [malware](../ameacas/ataques-malware/).
+
 ## Salt
 
 Valor **aleatório e único** por senha, misturado a ela antes do [hash](#hash). Faz senhas iguais gerarem hashes diferentes e inutiliza as *rainbow tables*. Não é segredo. Veja [hash, salting e ofuscação](../fundamentos/cripto-hash-salting-ofuscacao/).
@@ -409,9 +457,21 @@ TI paralela: tecnologia, software ou serviço de nuvem usados **sem o conhecimen
 
 Sistema antigo, muitas vezes sem suporte do fabricante e sem previsão de troca, mas que ainda sustenta processos importantes. Mudanças nele são arriscadas. Veja [implicações técnicas](../fundamentos/mudancas-implicacoes-tecnicas/).
 
+## Smishing, vishing e quishing
+
+[Phishing](#phishing) por canal: **smishing** (SMS), **vishing** (voz) e **quishing** (QR code). Veja [engenharia social](../ameacas/ataques-engenharia-social/).
+
 ## Sniffing
 
 Captura e leitura do tráfego de rede. Em redes sem [criptografia](#criptografia), expõe o conteúdo.
+
+## Spear phishing e whaling
+
+**Spear [phishing](#phishing)** é o phishing personalizado para um alvo específico; **whaling** é o spear phishing dirigido a executivos. Veja [engenharia social](../ameacas/ataques-engenharia-social/).
+
+## Spoofing
+
+**Forjar a identidade** da origem (IP, MAC, e-mail) para parecer legítimo. A defesa geral é autenticar a origem (SPF, DKIM, DMARC, filtragem). Veja [ataques de rede](../ameacas/ataques-fisicos-e-rede/).
 
 ## Superfície de ataque
 
@@ -441,9 +501,17 @@ Credencial emitida a um usuário já autenticado (OAuth, OpenID Connect, SAML). 
 
 Registro cronológico, com data e hora, das ações atribuídas a pessoas ou sistemas e protegido contra alteração. Sustenta auditorias, conformidade e análise forense. Veja [AAA](../fundamentos/aaa/).
 
+## Trojan, RAT e backdoor
+
+**Trojan** é malware disfarçado de programa útil, instalado pelo próprio usuário. **RAT** é o trojan que dá controle remoto; **backdoor** é qualquer acesso oculto que burla a autenticação. Veja [malware](../ameacas/ataques-malware/).
+
 ## Vestíbulo de acesso
 
 Espaço de duas portas que trava a primeira antes de abrir a segunda, para impedir o [tailgating](#tailgating). Antes chamado de *mantrap*. Veja [vetores físicos](../ameacas/vetores-iot-ot-fisico-sinal/).
+
+## Vírus
+
+Código malicioso que se **anexa a um arquivo hospedeiro** e só se ativa quando o usuário o executa. Difere do [worm](#worm), que se espalha sozinho. Veja [malware](../ameacas/ataques-malware/).
 
 ## VM escape
 
@@ -460,4 +528,8 @@ Fraqueza em um ativo ou em um controle que pode ser explorada por uma [ameaça](
 
 Ataque que compromete **um site que o grupo-alvo já visita** e espera as vítimas chegarem. Difere do [phishing](#phishing), em que a mensagem vai até a vítima. Veja [vetores humanos](../ameacas/vetores-cadeia-midia-humano/).
 
+
+## Worm
+
+Malware que **se espalha sozinho pela rede**, explorando falhas, sem arquivo hospedeiro nem ação do usuário. Difere do [vírus](#vírus), que precisa de um hospedeiro e do usuário. Veja [malware](../ameacas/ataques-malware/).
 
