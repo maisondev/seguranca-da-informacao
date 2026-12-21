@@ -4,6 +4,7 @@ description: "Câmeras, sensores e impressoras (IoT); sistemas industriais (OT, 
 ---
 
 import Caixa from '../../../components/Caixa.astro';
+import Figura from '../../../components/Figura.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
@@ -26,6 +27,20 @@ IoT é o nome genérico para dispositivos conectados que **não são computadore
 Um IoT comprometido serve de **ponto de apoio persistente** e de ponto de partida para DDoS, espionagem e coleta de credenciais.
 
 Defesas em ordem de rendimento: **nunca implantar com credencial padrão**, **segmentar o IoT em uma [VLAN](../../glossario/#vlan) própria** (assim um comprometimento não alcança os servidores), **atualizar** conforme o fabricante e monitorar tráfego estranho (por exemplo, uma câmera conectando-se a destinos desconhecidos). Prefira fornecedores que ofereçam atualizações durante todo o ciclo de vida.
+
+A [Figura 1](#fig-botnet) mostra como uma *botnet* é montada e usada, o mecanismo por trás do caso Mirai.
+
+<Figura
+	id="fig-botnet"
+	arquivo="botnet.svg"
+	alt="Tirinha em quatro quadros: o atacante infecta máquinas com um cavalo de Troia, passa a controlá-las, vende o acesso e usa a rede para ataques em massa"
+	legenda="Ciclo de vida de uma <em>botnet</em>, em quatro quadros. <strong>1.</strong> O atacante infecta máquinas com um programa malicioso disfarçado (um «cavalo de Troia»). <strong>2.</strong> As máquinas infectadas passam a obedecer a ele, mesmo sem o dono saber. <strong>3.</strong> O controle do conjunto pode ser <strong>vendido ou alugado</strong> a terceiros. <strong>4.</strong> A rede é usada para disparar ataques em massa, como <strong>DDoS</strong> e envio de spam. Com câmeras e outros dispositivos IoT de senha padrão, foi assim que a Mirai ganhou escala."
+	autor="Tom-b"
+	licenca="CC BY-SA 3.0"
+	fonteUrl="https://commons.wikimedia.org/wiki/File:Botnet.svg"
+	licencaUrl="https://creativecommons.org/licenses/by-sa/3.0/deed.pt_BR"
+	idioma=""
+/>
 
 ## 2. OT (tecnologia operacional)
 

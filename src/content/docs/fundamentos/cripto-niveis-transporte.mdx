@@ -4,6 +4,7 @@ description: "Onde aplicar a criptografia (disco, partição, volume, arquivo, b
 ---
 
 import Caixa from '../../../components/Caixa.astro';
+import Figura from '../../../components/Figura.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
@@ -67,6 +68,18 @@ O objetivo 1.3 chama esse item de **"Protocols"** e de **"Transport/communicatio
 | **TLS 1.0 e 1.1** | Aposentados pela **RFC 8996** (2021) |
 | **TLS 1.2** | Ainda aceito |
 | **TLS 1.3** | **Atual.** Remove cifras fracas (RC4, 3DES), abandona a troca por RSA em favor do Diffie-Hellman efêmero (sigilo futuro) e reduz o início da conexão a **uma ida e volta** |
+
+A [Figura 1](#fig-tls-handshake) mostra o início de uma conexão TLS 1.3, a ordem das mensagens (*handshake*) antes de qualquer dado da aplicação.
+
+<Figura
+	id="fig-tls-handshake"
+	arquivo="tls-1-3-handshake.svg"
+	alt="Diagrama de sequência do aperto de mão do TLS 1.3 entre cliente e servidor"
+	legenda="Início de uma conexão TLS 1.3, em ordem de tempo. Primeiro vem o aperto de mão do <strong>TCP</strong> (<em>Connection Request</em> e <em>Connection Acknowledged</em>). Depois, o do <strong>TLS</strong>: o cliente envia o <em>ClientHello</em> com a sua parte da troca de chaves (<em>KeyShare</em>); o servidor responde com <em>ServerHello</em>, a sua parte da troca de chaves, o <strong>certificado</strong> e o <em>Finished</em>; o cliente conclui com o seu <em>Finished</em> e já envia dados da aplicação (<em>Application Data</em>). As duas partes calculam a mesma chave de sessão (Diffie-Hellman efêmero) e passam a usar [criptografia](../../glossario/#criptografia) <strong>simétrica</strong>."
+	autor="Fleshgrinder e The People from the Tango! Desktop Project (ícones)"
+	licenca="domínio público"
+	fonteUrl="https://commons.wikimedia.org/wiki/File:Full_TLS_1.3_Handshake.svg"
+/>
 
 ### IPsec: modos
 
