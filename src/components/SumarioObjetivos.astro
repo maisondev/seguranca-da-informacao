@@ -71,7 +71,7 @@ const pct = Math.round((feitos / total) * 100);
 						<span class="sum-meta">{e.itens.length} páginas</span>
 					</summary>
 					<p class="sum-extra-nota">{e.resumo}</p>
-					<ul class="sum-arvore" set:html={e.itens.map((i) => `<li class="ok"><span><a href="${base}/${i.p}/">${esc(i.t)}</a></span></li>`).join('')} />
+					<ul class="sum-arvore" set:html={e.itens.map((i) => `<li class="ok"><span><a href="${base}/${i.p}/">${esc(i.t)}</a> <span class="badge-extra">Extra</span></span></li>`).join('')} />
 				</details>
 			))
 		}

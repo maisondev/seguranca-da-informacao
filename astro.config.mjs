@@ -39,9 +39,9 @@ export default defineConfig({
 							label: '1.1 Conceitos e controles',
 							items: [
 								{ label: '1. Defesa em profundidade', slug: 'fundamentos/defesa-em-profundidade' },
-								{ label: '2. O que é segurança da informação', slug: 'fundamentos/o-que-e-seguranca-da-informacao', attrs: { 'data-extra': 'true' } },
+								{ label: '2. O que é segurança da informação', slug: 'fundamentos/o-que-e-seguranca-da-informacao', attrs: { 'data-extra': 'true' }, badge: { text: 'Extra', variant: 'tip' } },
 								{ label: '3. Tríade CID', slug: 'fundamentos/cia' },
-								{ label: '4. Hexagrama Parkeriano', slug: 'fundamentos/hexagrama-parkeriano', attrs: { 'data-extra': 'true' } },
+								{ label: '4. Hexagrama Parkeriano', slug: 'fundamentos/hexagrama-parkeriano', attrs: { 'data-extra': 'true' }, badge: { text: 'Extra', variant: 'tip' } },
 								{ label: '5. AAA', slug: 'fundamentos/aaa' },
 								{ label: '6. Não repúdio', slug: 'fundamentos/nao-repudio' },
 								{ label: '7. Menor privilégio', slug: 'fundamentos/menor-privilegio' },
@@ -277,20 +277,20 @@ export default defineConfig({
 				{
 					label: 'Extras: além da CompTIA',
 					items: [
-						{ label: 'Visão geral dos extras', slug: 'extras' },
+						{ label: 'Visão geral dos extras', slug: 'extras', badge: { text: 'Extra', variant: 'tip' } },
 						{
 							label: 'E1 ISO/IEC 27000 e família',
 							items: [
-								{ label: '1. A família: mapa das normas', slug: 'extras/iso-27000-familia' },
-								{ label: '2. ISO/IEC 27001: SGSI e certificação', slug: 'extras/iso-27001-sgsi' },
-								{ label: '3. ISO/IEC 27002: 93 controles', slug: 'extras/iso-27002-controles' },
+								{ label: '1. A família: mapa das normas', slug: 'extras/iso-27000-familia', badge: { text: 'Extra', variant: 'tip' } },
+								{ label: '2. ISO/IEC 27001: SGSI e certificação', slug: 'extras/iso-27001-sgsi', badge: { text: 'Extra', variant: 'tip' } },
+								{ label: '3. ISO/IEC 27002: 93 controles', slug: 'extras/iso-27002-controles', badge: { text: 'Extra', variant: 'tip' } },
 							],
 						},
 						{
 							label: 'E2 NIST CSF 2.0',
 							items: [
-								{ label: '1. Funções e categorias', slug: 'extras/nist-csf-funcoes' },
-								{ label: '2. Perfis, níveis e como usar', slug: 'extras/nist-csf-perfis-tiers' },
+								{ label: '1. Funções e categorias', slug: 'extras/nist-csf-funcoes', badge: { text: 'Extra', variant: 'tip' } },
+								{ label: '2. Perfis, níveis e como usar', slug: 'extras/nist-csf-perfis-tiers', badge: { text: 'Extra', variant: 'tip' } },
 							],
 						},
 					],
