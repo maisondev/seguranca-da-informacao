@@ -1,0 +1,31 @@
+<figure class="figura" id="fig-versoes-ramos">
+	<svg class="dg" viewBox="0 0 760 190" role="img" aria-label="Linha principal com quatro versões, um ramo de alteração que é mesclado de volta e uma seta de reversão para a versão anterior.">
+		<defs>
+			<marker id="seta-fig-versoes-ramos" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+				<path d="M0 0 10 5 0 10z" class="seta"></path>
+			</marker>
+		</defs>
+		<line x1="50" y1="50" x2="715" y2="50" class="linha" marker-end="url(#seta-fig-versoes-ramos)"></line>
+		<path d="M200 50 L300 120" class="linha"></path>
+		<line x1="300" y1="120" x2="420" y2="120" class="linha"></line>
+		<path d="M420 120 L520 50" class="linha" marker-end="url(#seta-fig-versoes-ramos)"></path>
+		<circle cx="50" cy="50" r="16" class="verde"></circle>
+		<text x="50" y="55" text-anchor="middle" class="t" style="font-size:13px">v1</text>
+		<circle cx="200" cy="50" r="16" class="verde"></circle>
+		<text x="200" y="55" text-anchor="middle" class="t" style="font-size:13px">v2</text>
+		<circle cx="520" cy="50" r="16" class="verde"></circle>
+		<text x="520" y="55" text-anchor="middle" class="t" style="font-size:13px">v3</text>
+		<circle cx="690" cy="50" r="16" class="verde"></circle>
+		<text x="690" y="55" text-anchor="middle" class="t" style="font-size:13px">v4</text>
+		<circle cx="300" cy="120" r="14" class="ambar"></circle>
+		<text x="300" y="125" text-anchor="middle" class="t" style="font-size:12px">1</text>
+		<circle cx="420" cy="120" r="14" class="ambar"></circle>
+		<text x="420" y="125" text-anchor="middle" class="t" style="font-size:12px">2</text>
+		<text x="360" y="154" text-anchor="middle" class="s" style="font-size:12px">ramo: a alteração é feita e revisada à parte</text>
+		<path d="M690 68 Q607 104 525 68" class="linha tracejado" marker-end="url(#seta-fig-versoes-ramos)"></path>
+		<text x="607" y="112" text-anchor="middle" class="s" style="font-size:12px">reversão: voltar à v3</text>
+		<text x="125" y="90" text-anchor="middle" class="s" style="font-size:12px">cada alteração guarda</text>
+		<text x="125" y="106" text-anchor="middle" class="s" style="font-size:12px">quem, o quê e quando</text>
+	</svg>
+	<figcaption>Controle de versão. Cada círculo é um registro com <strong>quem, o quê e quando</strong> (rastreabilidade). Uma alteração arriscada nasce em um <strong>ramo</strong>, é revisada e <strong>mesclada</strong>; se algo der errado, a <strong>reversão</strong> volta à versão anterior.<span class="fonte"> Fonte: elaboração própria, a partir do conteúdo desta página.</span></figcaption>
+</figure>

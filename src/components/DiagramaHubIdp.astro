@@ -1,0 +1,33 @@
+<figure class="figura" id="fig-hub-idp">
+	<svg class="dg" viewBox="0 0 760 232" role="img" aria-label="Um provedor de identidade no centro, ligado a várias aplicações; o atacante que o compromete ou forja asserções chega a todas.">
+		<defs>
+			<marker id="seta-fig-hub-idp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+				<path d="M0 0 10 5 0 10z" class="seta"></path>
+			</marker>
+		</defs>
+		<rect x="5" y="70" width="150" height="62" rx="10" class="roxo"></rect>
+		<text x="80" y="96" text-anchor="middle" class="t" style="font-size:14px">Atacante</text>
+		<text x="80" y="116" text-anchor="middle" class="s" style="font-size:12px">chave SAML ou token</text>
+		<line x1="157" y1="101" x2="283" y2="101" class="linha" marker-end="url(#seta-fig-hub-idp)"></line>
+		<text x="220" y="92" text-anchor="middle" class="s" style="font-size:12px">compromete</text>
+		<rect x="285" y="60" width="190" height="82" rx="10" class="ambar"></rect>
+		<text x="380" y="92" text-anchor="middle" class="t" style="font-size:15px">Provedor de identidade</text>
+		<text x="380" y="114" text-anchor="middle" class="s" style="font-size:12px">SSO: emite tokens e asserções</text>
+		<text x="380" y="130" text-anchor="middle" class="s" style="font-size:12px">em que todos confiam</text>
+		<rect x="500" y="12" width="120" height="50" rx="8" class="azul"></rect>
+		<text x="560" y="42" text-anchor="middle" class="t" style="font-size:13px">E-mail</text>
+		<rect x="630" y="12" width="120" height="50" rx="8" class="azul"></rect>
+		<text x="690" y="42" text-anchor="middle" class="t" style="font-size:13px">RH</text>
+		<rect x="500" y="162" width="120" height="50" rx="8" class="azul"></rect>
+		<text x="560" y="192" text-anchor="middle" class="t" style="font-size:13px">Nuvem</text>
+		<rect x="630" y="162" width="120" height="50" rx="8" class="azul"></rect>
+		<text x="690" y="192" text-anchor="middle" class="t" style="font-size:13px">ERP</text>
+		<line x1="477" y1="90" x2="498" y2="52" class="linha" marker-end="url(#seta-fig-hub-idp)"></line>
+		<line x1="477" y1="100" x2="628" y2="52" class="linha" marker-end="url(#seta-fig-hub-idp)"></line>
+		<line x1="477" y1="112" x2="498" y2="170" class="linha" marker-end="url(#seta-fig-hub-idp)"></line>
+		<line x1="477" y1="122" x2="628" y2="170" class="linha" marker-end="url(#seta-fig-hub-idp)"></line>
+		<rect x="5" y="190" width="460" height="36" rx="10" class="plano"></rect>
+		<text x="235" y="213" text-anchor="middle" class="s" style="font-size:12px">Golden SAML: quem tem a chave de assinatura forja asserções para todas.</text>
+	</svg>
+	<figcaption>O provedor de identidade como <strong>ponto único</strong>. Como todas as aplicações confiam nele, quem o compromete (ou rouba a chave de assinatura SAML) salta para <strong>todas</strong> as aplicações conectadas.<span class="fonte"> Fonte: elaboração própria, a partir do conteúdo desta página.</span></figcaption>
+</figure>

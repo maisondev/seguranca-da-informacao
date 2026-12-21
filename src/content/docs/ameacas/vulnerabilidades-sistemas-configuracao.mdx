@@ -5,6 +5,7 @@ description: "Produtos sem suporte, sem correção, obsoletos e não gerenciados
 
 import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
+import DiagramaCategoriasForaDeGestao from '../../../components/DiagramaCategoriasForaDeGestao.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
 import QuizLink from '../../../components/QuizLink.astro';
@@ -41,6 +42,10 @@ São dispositivos e programas que **escaparam do ciclo de vida** de TI: velhos d
 </Caixa>
 
 Controles: **inventário de [ativos](../../glossario/#ativo)** preciso, **[controle de acesso](../../glossario/#controle-de-acesso) à rede** ([NAC](../../glossario/#8021x-e-nac)) para barrar equipamentos não autorizados, detecção de *rogue*, política clara de TI paralela **com caminho fácil de aprovação** (proibir sem oferecer alternativa só empurra o uso para fora) e **[segmentação](../../glossario/#segmentação-de-rede)** para isolar sistemas legados e limitar o [raio de impacto](../../glossario/#raio-de-impacto). No gerenciamento de mudanças, veja os [sistemas legados](../../fundamentos/mudancas-implicacoes-tecnicas/).
+
+A [Figura 1](#fig-categorias-fora-de-gestao) resume a diferença-chave entre as seis categorias.
+
+<DiagramaCategoriasForaDeGestao />
 
 ## 3. Vulnerabilidades de configuração
 

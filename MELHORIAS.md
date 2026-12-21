@@ -476,3 +476,7 @@ Avaliação franca do que foi construído hoje (domínio 2 completo, player de v
 ### Figuras próprias, 5ª rodada (21/12/2026): +10 diagramas SVG
 - Cadeia do vocabulário de risco (`o-que-e-seguranca-da-informacao`), ciclo de vida dos dados, controlador × operador × suboperador, ambientes de mudança, lista de permissão × negação, escada da extorsão, cadeia de suprimentos, decisão do Zero Trust, ciclo de gestão de vulnerabilidades e disponibilidade em «noves» (barras em escala logarítmica).
 - Ainda sem figura: `ia-riscos-de-uso`, `vetores-navegador-rede-acesso-endpoint`, `vulnerabilidades-cripto-credenciais-identidade`, `vulnerabilidades-semfio-movel-llm`, `vulnerabilidades-sistemas-configuracao`, `mudancas-documentacao`, as quatro páginas de `programa/` (auditoria, conformidade, governança, terceiros).
+
+### Figuras próprias, 6ª rodada (21/12/2026): +10 diagramas SVG
+- Riscos de uso de IA, portas de entrada (navegador, rede, acesso remoto, endpoint), IdP como ponto único (Golden SAML), mapa sem fio/Bluetooth/NFC/RFID, categorias de sistemas fora de gestão, controle de versão (ramo, mesclagem, reversão), auditorias internas × externas, seis consequências da não conformidade, mapa de políticas (PSI) e componentes das ROE.
+- Com isso **todas as páginas de conteúdo têm ao menos uma figura**.

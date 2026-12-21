@@ -5,6 +5,7 @@ description: "Algoritmos fracos, chaves curtas, implementação imprópria e pro
 
 import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
+import DiagramaHubIdp from '../../../components/DiagramaHubIdp.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
 import QuizLink from '../../../components/QuizLink.astro';
@@ -68,6 +69,10 @@ Defesas: **MFA resistente a phishing** em toda conta administrativa, vínculo do
 Uma conta de serviço criada para uma migração em 2019 nunca foi desativada. Ela tem senha fixa, privilégio alto e nenhum dono (**credencial obsoleta e não gerenciada**). Um atacante a encontra em um vazamento e entra sem disparar alerta. **Controles que teriam evitado:** inventário de contas de serviço, rotação automática, revisão de acesso e desativação de contas dormentes.
 
 </Caixa>
+
+A [Figura 1](#fig-hub-idp) mostra por que o provedor de identidade é um ponto único de falha.
+
+<DiagramaHubIdp />
 
 ## 4. Pegadinhas
 
