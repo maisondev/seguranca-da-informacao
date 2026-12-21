@@ -19,7 +19,8 @@ Ordem = prioridade. Critério: **risco de perder trabalho** > **correção de er
 | 3 | ~~Revisar a linkagem do glossário e verificá-la no CI~~ (sem falsos positivos; `npm run glossario:verificar`) | P | 2 | **concluído** |
 | 4 | ~~Lacunas de 1.1~~ (modelos DAC/MAC/RBAC/ABAC, contabilização e SIEM, JIT, sete camadas, princípios do Zero Trust, superfície de ataque, tipo "mitigador") | M | 2 | **concluído** |
 | 5 | **Objetivo 1.3** (criptografia): 14 tópicos do guia, na ordem lógica simétrica → hash → PKI → certificados → assinatura | G | 4 | ✅ concluído |
-| 6 | **Validador do banco de questões** (`npm run validar`) e ampliar as questões de 1.1 a 1.3 | M | 4, 5 | pendente |
+| 5a | **Sumário da home organizado pelos 27 objetivos oficiais** (domínios, objetivos e status), com títulos do PDF; atualizar a cada página nova | P | 5 | ✅ concluído em 21/12/2026 |
+| 6 | **Validador do banco de questões** (`npm run validar`) e ampliar as questões de 1.1 a 1.3 | M | 4, 5 | 🟡 validador criado; falta corrigir o viés da certa mais longa (59%, máx. 45%) e escrever as questões de 1.3. Depois, incluir `validar` em `npm run verificar` |
 | 7 | **Páginas Quiz e Flashcards** (filtros, níveis, correção comentada, revisão espaçada no navegador) | G | 6 | pendente |
 | 8 | Figuras e tabelas que faltam nas 13 páginas + seção "Como isso se liga" | M | 2 | pendente |
 | 9 | Grupos **Frameworks** e **Legislação** no menu e primeiras páginas (LGPD, NIST CSF, MITRE ATT&CK, OWASP) | G | 2 | pendente |
@@ -196,7 +197,7 @@ Fonte: Exam Objectives 2.0 (máx. 90 questões, múltipla escolha e **baseadas e
 - [x] Página de visão geral com **trilha de estudo** e pré-requisitos
 - [x] Breadcrumb no topo de cada página
 - [x] Anterior/próximo no rodapé (segue a ordem da sidebar)
-- [ ] Indicar na sidebar o que está "em breve" (1.2, 1.3 e domínios 2–5)
+- [ ] Organizar também a **sidebar** pelos objetivos oficiais (hoje só o sumário da home segue o PDF) e indicar o que está "em breve" (1.2, 1.3 e domínios 2–5)
 - [ ] Links "Veja também" no fim de cada página (conceitos relacionados)
 - [ ] Botão "voltar ao topo" e âncoras compartilháveis nos títulos
 

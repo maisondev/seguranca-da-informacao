@@ -12,6 +12,7 @@
     "glossario": "node scripts/linkar-glossario.mjs",
     "glossario:verificar": "node scripts/linkar-glossario.mjs --verificar",
     "internos": "node scripts/verificar-internos.mjs dist",
+    "validar": "node scripts/validar-questoes.mjs",
     "verificar": "npm run glossario:verificar && npm run build && npm run internos"
   },
   "dependencies": {
