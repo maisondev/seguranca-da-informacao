@@ -5,14 +5,11 @@ description: Dar a cada pessoa e sistema apenas o acesso necessário, e a difere
 
 import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
-import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
 import QuizLink from '../../../components/QuizLink.astro';
 import DiagramaMenorPrivilegio from '../../../components/DiagramaMenorPrivilegio.astro';
 
 <Foco objetivo="1.1" item="Least privilege" concursos="Violação de menor privilégio e de segregação de funções em cenários" />
-
-<Video url="https://www.youtube.com/watch?v=PRQBKgpEZcg" nota="Trata o privilégio mínimo dentro do Controle 06 do CIS." />
 
 <Caixa tipo="definicao">
 
@@ -111,13 +108,6 @@ Como lembrar: menor privilégio limita **o quanto**, necessidade de conhecer lim
 <QuizLink objetivo="1.1" />
 
 <Referencias
-	videos={[
-		{
-			titulo: 'Cyber Shield Brasil — CIS Controls v8, Controle 06: controle de acesso, privilégio mínimo e MFA',
-			url: 'https://www.youtube.com/watch?v=PRQBKgpEZcg',
-			nota: 'em português; CIS Controls v8',
-		},
-	]}
 	links={[
 		{ titulo: 'NIST — glossário: least privilege', url: 'https://csrc.nist.gov/glossary/term/least_privilege' },
 		{ titulo: 'CompTIA — Security+ V8 e objetivos do exame', url: 'https://www.comptia.org/en-us/certifications/security/v8/' },
