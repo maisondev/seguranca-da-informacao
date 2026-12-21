@@ -1,0 +1,137 @@
+---
+title: Vulnerabilidades — criptografia, credenciais e provedores de identidade
+description: "Algoritmos fracos, chaves curtas, implementação imprópria e protocolos quebrados; credenciais não gerenciadas ou obsoletas; falhas em provedores de identidade (SAML, OAuth, SSO)."
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Referencias from '../../../components/Referencias.astro';
+import Teste from '../../../components/Teste.astro';
+
+<Foco objetivo="2.4" item="Cryptographic vulnerabilities; Unmanaged/stale credentials; Identity providers" concursos="Pares fraco × forte (DES→AES, MD5/SHA-1→SHA-2, SSL/TLS antigo→TLS 1.2/1.3, WEP→WPA3); credencial obsoleta e conta de serviço; IdP comprometido afeta tudo" />
+
+<Caixa tipo="resumo">
+
+- **[Criptografia](../../glossario/#criptografia):** um detalhe errado derruba o sistema todo. As quatro fontes de fraqueza são **algoritmo fraco**, **chave curta**, **implementação imprópria** e **protocolo quebrado**.
+- **Credenciais:** as **não gerenciadas** (sem dono nem rotação) e as **obsoletas** (antigas, de ex-funcionários ou contas de serviço esquecidas) permitem ao atacante simplesmente **entrar**.
+- **[Provedor de identidade](../../glossario/#provedor-de-identidade-idp) (IdP):** comprometê-lo compromete **tudo em que ele é confiável** (SSO).
+- A defesa central: **governança de identidade** e **[MFA](../../glossario/#mfa) resistente a [phishing](../../glossario/#phishing)**.
+
+</Caixa>
+
+## 1. Vulnerabilidades criptográficas
+
+A criptografia protege [confidencialidade](../../glossario/#confidencialidade), [integridade](../../glossario/#integridade) e autenticação, mas **uma só camada fraca compromete a cadeia inteira**. As fraquezas vêm de quatro lugares:
+
+| Fonte | O que é | Exemplo | Substituto ou correção |
+|---|---|---|---|
+| **Algoritmo fraco** | Quebrado matematicamente ou com ataques práticos | **DES** (chave de 56 bits, quebrada por força bruta em pouco tempo); **3DES**, descontinuado pelo NIST; **MD5** e **SHA-1**, quebrados por colisões | **AES** (128 bits ou mais); **SHA-256, SHA-384, SHA-512** |
+| **Chave curta** | Mesmo um algoritmo forte cai se dá para testar todas as chaves | AES com chave pequena; RSA abaixo de 2048 bits | AES com 128 bits (256 preferível); RSA com 2048 bits ou mais (3072 ou 4096 recomendados); curvas elípticas como P-256 e Curve25519 |
+| **Implementação imprópria** | O algoritmo é bom, a aplicação dele é ruim | Gerador de números aleatórios previsível, vetor de inicialização reutilizado, canais laterais de tempo ou energia, modo **ECB**; a falha **Heartbleed** do OpenSSL deixava ler até 64 KB da memória do servidor, inclusive chaves privadas | Bibliotecas **auditadas** (nunca criptografia "caseira") |
+| **Protocolo quebrado** | O protocolo falha mesmo com bons algoritmos | **SSL 2.0 e 3.0** (o POODLE atacou o 3.0); **TLS 1.0 e 1.1**, depreciados em 2021; **WEP**, quebrado em minutos | **TLS 1.2 e 1.3**; **WPA3** |
+
+Mais dois pontos de atenção:
+
+- O NIST padronizou, em 2024, os três primeiros algoritmos de **criptografia pós-quântica**, o que reforça a ideia de **agilidade criptográfica**: conseguir trocar algoritmos sem reconstruir o sistema.
+- Controles gerais: seguir orientações atuais do NIST sobre algoritmos e tamanhos de chave, impor **versões mínimas de protocolo** e **varrer** em busca de algoritmos obsoletos.
+
+Os conceitos de base estão em [fundamentos da criptografia](../../fundamentos/cripto-fundamentos/), [algoritmos e tamanho de chave](../../fundamentos/cripto-algoritmos-chaves/) e [hash](../../fundamentos/cripto-hash-salting-ofuscacao/).
+
+<Caixa tipo="analogia">
+
+É uma **corrente**: ela só é tão forte quanto o elo mais fraco. De nada adianta um cofre de aço (algoritmo forte) com a chave sob o capacho (implementação ruim) ou uma porta de papelão (protocolo quebrado).
+
+</Caixa>
+
+## 2. Credenciais não gerenciadas ou obsoletas
+
+Hoje a **identidade é o novo perímetro**: se uma credencial está esquecida, o atacante não precisa arrombar, e simplesmente **faz login**.
+
+| Tipo | O que é | Exemplos |
+|---|---|---|
+| **Credencial não gerenciada** | Não é rastreada, rotacionada nem monitorada pela governança de identidade | Contas criadas à parte, sem dono |
+| **Credencial obsoleta** (*stale*) | Existe há **tempo demais** sem atualização, muitas vezes de quem já saiu | Ex-funcionário, prestador antigo, conta de serviço abandonada, aplicação aposentada |
+
+As maiores fontes de [risco](../../glossario/#risco) são **contas de serviço**, **chaves de API**, **[tokens](../../glossario/#token) de acesso pessoal**, *refresh tokens* OAuth e **chaves SSH**: têm privilégio alto, quase nunca são rotacionadas e muitas vezes **não têm dono**. Um caso conhecido (2024) envolveu credenciais válidas roubadas em contas sem MFA de um serviço de dados em nuvem.
+
+Controles: **governança de identidade**, **revisões periódicas de acesso**, **desativação automática de contas dormentes**, **desligamento imediato** no offboarding, rotação de segredos e MFA. Veja [menor privilégio](../../fundamentos/menor-privilegio/).
+
+## 3. Provedores de identidade (IdP)
+
+Um **provedor de identidade** autentica usuários e emite **tokens ou asserções** em que outras aplicações confiam (Microsoft Entra ID, Okta, Ping, AWS IAM Identity Center), geralmente com **SAML** e **OAuth 2.0 / OpenID Connect** no *login* único (**SSO**). Quem compromete o IdP compromete **tudo em que ele é confiável**.
+
+| [Vulnerabilidade](../../glossario/#vulnerabilidade) | O que acontece |
+|---|---|
+| **Falhas de SAML e OAuth** | URIs de redirecionamento mal configuradas, roubo de *refresh tokens*, enganar o usuário para dar acesso de longa duração a um aplicativo malicioso |
+| ***[Golden SAML](../../glossario/#golden-saml)*** | Quem tem a **chave de assinatura SAML** forja asserções que parecem legítimas a **todas** as aplicações |
+| **Fraqueza na federação de confiança** | Confiar em um IdP parceiro sem controle forte: se o parceiro cai, o atacante entra como confiável |
+| **Comprometimento do SSO** | O pior caso: o atacante salta para **todas** as aplicações conectadas. Exemplo: o [incidente](../../glossario/#incidente) de 2023 de um fornecedor de identidade, em que *tokens* de sessão apareceram em arquivos de captura de tráfego (HAR) |
+
+Defesas: **MFA resistente a phishing** em toda conta administrativa, vínculo do token ao dispositivo e acesso condicional, monitorar "viagem impossível", **limpar tokens de arquivos HAR** antes de compartilhá-los, revisar as federações, rotacionar as chaves de assinatura SAML e manter a governança de identidade.
+
+<Caixa tipo="exemplo">
+
+Uma conta de serviço criada para uma migração em 2019 nunca foi desativada. Ela tem senha fixa, privilégio alto e nenhum dono (**credencial obsoleta e não gerenciada**). Um atacante a encontra em um vazamento e entra sem disparar alerta. **Controles que teriam evitado:** inventário de contas de serviço, rotação automática, revisão de acesso e desativação de contas dormentes.
+
+</Caixa>
+
+## 4. Pegadinhas
+
+<Caixa tipo="pegadinha">
+
+- **Algoritmo forte não basta**: chave curta, implementação ruim ou protocolo quebrado também derrubam o sistema.
+- **Não invente a própria criptografia**: use bibliotecas auditadas.
+- **WPA3** é o padrão atual do Wi-Fi; **WEP** e **WPA** estão quebrados, e o WPA2 teve o ataque KRACK.
+- **Credencial obsoleta ≠ credencial fraca.** Pode ser forte, mas ninguém a gerencia.
+- **Conta de serviço** costuma ser a mais esquecida e a mais privilegiada.
+- **Compromisso do IdP** se espalha por **todas** as aplicações confiantes, e por isso o foco em MFA resistente a phishing.
+- **SSO** é conveniente e, ao mesmo tempo, um ponto único de falha.
+
+</Caixa>
+
+<Caixa tipo="prova">
+
+**Pares fraco → forte:** DES/3DES → **AES**; MD5/SHA-1 → **SHA-256/384/512**; SSL e TLS 1.0/1.1 → **TLS 1.2/1.3**; WEP/WPA → **WPA3**. **Conta de ex-funcionário ou serviço esquecida**: **credencial obsoleta** (defesa: **governança de identidade**, revisão de acesso, desligamento imediato). **Chave de assinatura SAML roubada**: ***Golden SAML***. **IdP comprometido**: afeta todas as aplicações (defesa: **MFA resistente a phishing**).
+
+</Caixa>
+
+## 5. Como isso se liga
+
+- Um **protocolo quebrado** ou chave curta é o que a [criptografia](../../fundamentos/cripto-niveis-transporte/) em trânsito precisa evitar.
+- Credenciais e tokens se ligam ao **roubo de sessão** dos [vetores de navegador](../vetores-navegador-rede-acesso-endpoint/) e às contas de [agentes internos](../atores-de-ameaca/).
+- A [autenticação](../../fundamentos/aaa/) e o MFA são aprofundados no objetivo 4.5, e a identidade federada no 3.2.
+- Anterior: [aplicação, código, SO e dia zero](../vulnerabilidades-aplicacao-codigo-so/). Próxima: [sem fio, dispositivos móveis e LLM](../vulnerabilidades-semfio-movel-llm/).
+
+## 6. Teste rápido
+
+<Teste pergunta="Certo ou errado: usar AES garante que o sistema é seguro, qualquer que seja o resto da implementação.">
+
+**Errado.** A cadeia é tão forte quanto o elo mais fraco: chave curta, implementação com falha (como um gerador de números aleatórios previsível) ou protocolo quebrado a comprometem.
+
+</Teste>
+
+<Teste pergunta="Qual a diferença entre credencial não gerenciada e credencial obsoleta?">
+
+**Não gerenciada** não é rastreada nem rotacionada pela governança de identidade. **Obsoleta** existe há tempo demais sem atualização, frequentemente de quem já saiu ou de contas de serviço abandonadas.
+
+</Teste>
+
+<Teste pergunta="O que é um ataque Golden SAML?">
+
+O atacante obtém a **chave de assinatura SAML** e **forja asserções** que parecem legítimas para todas as aplicações que confiam no IdP.
+
+</Teste>
+
+<Teste pergunta="Qual é a melhor defesa para contas administrativas de um IdP?">
+
+**MFA resistente a phishing**, junto de acesso condicional, vínculo do token ao dispositivo e monitoramento de comportamento anormal.
+
+</Teste>
+
+<Referencias
+	videos={[]}
+	links={[
+		{ titulo: 'RFC 8996 — Depreciação do TLS 1.0 e 1.1', url: 'https://www.rfc-editor.org/rfc/rfc8996' },
+		{ titulo: 'NIST — FIPS 197 (AES)', url: 'https://csrc.nist.gov/pubs/fips/197/final' },
+	]}
+/>

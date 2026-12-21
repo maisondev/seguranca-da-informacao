@@ -9,6 +9,18 @@ const GLOSSARIO = join(RAIZ, 'glossario.mdx');
 
 // Variantes de escrita de cada termo. cs = diferencia maiúsculas de minúsculas (siglas).
 const ALIASES = {
+	'condição-de-corrida-toctou': { v: ['condição de corrida', 'condições de corrida', 'TOCTOU'] },
+	'fail-open-e-fail-closed': { v: ['fail open', 'fail closed', 'fail-open', 'fail-closed'] },
+	'vm-escape': { v: ['VM escape'] },
+	'rogue-device': { v: ['rogue device', 'rogue devices', 'dispositivo não autorizado'] },
+	'shadow-it': { v: ['shadow IT', 'TI paralela'] },
+	'hardcoded-secret': { v: ['segredos fixos', 'segredo fixo', 'hardcoded secrets', 'hardcoded secret'] },
+	'golden-saml': { v: ['Golden SAML'] },
+	'provedor-de-identidade-idp': { v: ['provedor de identidade', 'provedores de identidade', 'IdP'] },
+	'evil-twin': { v: ['evil twin'] },
+	'jailbreak-e-root': { v: ['jailbreak'] },
+	'prompt-injection': { v: ['injeção de prompt', 'prompt injection'] },
+	'mdm-e-mam': { cs: true, v: ['MDM', 'MAM'] },
 	phishing: { v: ['phishing', 'smishing', 'quishing', 'vishing'] },
 	macro: { v: ['macros', 'macro'] },
 	'token-de-sessão': { v: ['tokens de sessão', 'token de sessão'] },

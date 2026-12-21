@@ -88,6 +88,15 @@ export default defineConfig({
 								{ label: '4. IoT, OT, físico e sinal', slug: 'ameacas/vetores-iot-ot-fisico-sinal' },
 							],
 						},
+						{
+							label: '2.4 Tipos de vulnerabilidade',
+							items: [
+								{ label: '1. Sistemas fora de gestão e configuração', slug: 'ameacas/vulnerabilidades-sistemas-configuracao' },
+								{ label: '2. Aplicação, código, SO, virtualização e dia zero', slug: 'ameacas/vulnerabilidades-aplicacao-codigo-so' },
+								{ label: '3. Criptografia, credenciais e identidade', slug: 'ameacas/vulnerabilidades-cripto-credenciais-identidade' },
+								{ label: '4. Sem fio, móveis e LLM', slug: 'ameacas/vulnerabilidades-semfio-movel-llm' },
+							],
+						},
 					],
 				},
 				{ label: 'Como estudar e fazer a prova', slug: 'como-estudar' },

@@ -285,7 +285,9 @@ Fonte: Exam Objectives 2.0 (máx. 90 questões, múltipla escolha e **baseadas e
 - [x] **Player de vídeo no início da página** (`<Video url="…" />`, YouTube em modo de privacidade) nas páginas com vídeo do Messer; IDs verificados em `src/data/videos-messer.mjs`.
 - [ ] Para temas **sem vídeo do Messer**, incluir outra referência em português, ou em inglês com legenda (pedido do usuário): escolher canal confiável, conferir legenda e registrar o ID.
 - [ ] Vídeos do **SY0-801** do Messer, quando saírem (hoje só existe o curso do SY0-701): trocar os IDs.
-- [ ] Próximas páginas: 2.4 (vulnerabilidades), 2.5 (ataques), 2.6 (IA).
+- [x] 2.4 escrito (4 páginas, 25 itens oficiais). Casos reais (Capital One, SolarWinds, Log4Shell, Dirty COW, Heartbleed) vindos do guia: validar e linkar fontes primárias.
+- [ ] Datas e prazos de algoritmos (3DES descontinuado pelo NIST; TLS 1.0/1.1 em 2021; padrões pós-quânticos de 2024): conferir em NIST SP 800-131A e RFC 8996.
+- [ ] Próximas páginas: 2.5 (ataques), 2.6 (IA).
 
 ## Granularidade das páginas (21/12/2026)
 

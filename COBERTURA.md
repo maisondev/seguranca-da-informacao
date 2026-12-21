@@ -119,6 +119,10 @@ Conferência dupla: bullets do PDF oficial e seção do guia da Dion (atores de 
 | 2.3 | Browser-based (5), Network-based (3), Remote access (3), Endpoint-based (7) | `ameacas/vetores-navegador-rede-acesso-endpoint` | ✅ |
 | 2.3 | Supply chain-based (4), External media (USB), Human-based (5) | `ameacas/vetores-cadeia-midia-humano` | ✅ |
 | 2.3 | IoT (3), OT, Physical (3), Signal-based (3) | `ameacas/vetores-iot-ot-fisico-sinal` | ✅ |
-| 2.4 a 2.6 | Vulnerabilidades, ataques e IA | — | ⏳ |
+| 2.4 | Unsupported, Unpatched, Obsolete, Unmanaged, Rogue devices, Shadow IT; Ports and services, Misconfiguration, Public repositories, Public object storage | `ameacas/vulnerabilidades-sistemas-configuracao` | ✅ |
+| 2.4 | Applications (race conditions TOC/TOU, malicious update), Code (hardcoded secrets, unsafe exception handling), OS-based, Virtualization, Zero-day | `ameacas/vulnerabilidades-aplicacao-codigo-so` | ✅ |
+| 2.4 | Cryptographic vulnerabilities, Unmanaged/stale credentials, Identity providers | `ameacas/vulnerabilidades-cripto-credenciais-identidade` | ✅ |
+| 2.4 | Wireless and low-powered communications, Mobile devices, LLMs | `ameacas/vulnerabilidades-semfio-movel-llm` | ✅ |
+| 2.5 e 2.6 | Ataques e IA | — | ⏳ |
 
 Divergências a registrar: o guia numera os atores como 2.1 e o PDF os coloca no 2.2 (vale o PDF); a Cyber Kill Chain original tem 7 etapas e o guia a resume em 5.

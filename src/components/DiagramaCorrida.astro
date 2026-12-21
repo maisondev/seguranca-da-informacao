@@ -1,0 +1,34 @@
+<figure class="figura">
+	<svg class="dg" viewBox="0 0 760 230" role="img" aria-label="Condição de corrida: a aplicação verifica o saldo (momento da verificação, TOC), o atacante insere outra transação na janela de tempo, e a aplicação usa o dado antigo (momento do uso, TOU).">
+		<defs>
+			<marker id="seta-cc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+				<path d="M0 0 10 5 0 10z" class="seta"></path>
+			</marker>
+		</defs>
+
+		<text x="60" y="52" class="s">Aplicação</text>
+		<line x1="130" y1="48" x2="740" y2="48" class="linha" marker-end="url(#seta-cc)"></line>
+		<text x="60" y="152" class="s">Atacante</text>
+		<line x1="130" y1="148" x2="740" y2="148" class="linha" marker-end="url(#seta-cc)"></line>
+
+		<rect x="150" y="26" width="150" height="44" rx="8" class="azul"></rect>
+		<text x="225" y="46" text-anchor="middle" class="t" style="font-size:12px">TOC: verifica</text>
+		<text x="225" y="62" text-anchor="middle" class="s">"há saldo de R$ 100?"</text>
+
+		<rect x="530" y="26" width="170" height="44" rx="8" class="ambar"></rect>
+		<text x="615" y="46" text-anchor="middle" class="t" style="font-size:12px">TOU: usa</text>
+		<text x="615" y="62" text-anchor="middle" class="s">transfere com o dado antigo</text>
+
+		<rect x="300" y="86" width="230" height="124" rx="10" class="plano tracejado"></rect>
+		<text x="415" y="106" text-anchor="middle" class="s">Janela de vulnerabilidade</text>
+
+		<rect x="330" y="126" width="170" height="44" rx="8" class="roxo"></rect>
+		<text x="415" y="146" text-anchor="middle" class="t" style="font-size:12px">Insere outra transação</text>
+		<text x="415" y="162" text-anchor="middle" class="s">o saldo muda, a checagem é velha</text>
+
+		<text x="415" y="196" text-anchor="middle" class="s">Correção: travar o recurso do TOC ao TOU</text>
+	</svg>
+	<figcaption>
+		Condição de corrida (<em>race condition</em>, também chamada TOCTOU): o atacante age entre a verificação e o uso.
+	</figcaption>
+</figure>

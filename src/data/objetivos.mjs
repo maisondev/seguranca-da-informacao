@@ -995,23 +995,28 @@ export const DOMINIOS = [
     "itens": [
      {
       "t": "Produtos sem suporte",
-      "en": "Unsupported products"
+      "en": "Unsupported products",
+      "p": "ameacas/vulnerabilidades-sistemas-configuracao"
      },
      {
       "t": "Sistemas sem correções (patches)",
-      "en": "Unpatched systems"
+      "en": "Unpatched systems",
+      "p": "ameacas/vulnerabilidades-sistemas-configuracao"
      },
      {
       "t": "Sistemas obsoletos",
-      "en": "Obsolete systems"
+      "en": "Obsolete systems",
+      "p": "ameacas/vulnerabilidades-sistemas-configuracao"
      },
      {
       "t": "Sistemas não gerenciados",
-      "en": "Unmanaged systems"
+      "en": "Unmanaged systems",
+      "p": "ameacas/vulnerabilidades-sistemas-configuracao"
      },
      {
       "t": "Portas e serviços",
-      "en": "Ports and services"
+      "en": "Ports and services",
+      "p": "ameacas/vulnerabilidades-sistemas-configuracao"
      },
      {
       "t": "Aplicações",
@@ -1023,19 +1028,24 @@ export const DOMINIOS = [
         "f": [
          {
           "t": "Momento da verificação (TOC)",
-          "en": "Time-of-check (TOC)"
+          "en": "Time-of-check (TOC)",
+          "p": "ameacas/vulnerabilidades-aplicacao-codigo-so"
          },
          {
           "t": "Momento do uso (TOU)",
-          "en": "Time-of-use (TOU)"
+          "en": "Time-of-use (TOU)",
+          "p": "ameacas/vulnerabilidades-aplicacao-codigo-so"
          }
-        ]
+        ],
+        "p": "ameacas/vulnerabilidades-aplicacao-codigo-so"
        },
        {
         "t": "Atualização maliciosa",
-        "en": "Malicious update"
+        "en": "Malicious update",
+        "p": "ameacas/vulnerabilidades-aplicacao-codigo-so"
        }
-      ]
+      ],
+      "p": "ameacas/vulnerabilidades-aplicacao-codigo-so"
      },
      {
       "t": "Código",
@@ -1043,69 +1053,86 @@ export const DOMINIOS = [
       "f": [
        {
         "t": "Segredos fixos no código (hardcoded)",
-        "en": "Hardcoded secrets"
+        "en": "Hardcoded secrets",
+        "p": "ameacas/vulnerabilidades-aplicacao-codigo-so"
        },
        {
         "t": "Tratamento inseguro de exceções",
-        "en": "Unsafe exception handling"
+        "en": "Unsafe exception handling",
+        "p": "ameacas/vulnerabilidades-aplicacao-codigo-so"
        }
-      ]
+      ],
+      "p": "ameacas/vulnerabilidades-aplicacao-codigo-so"
      },
      {
       "t": "Baseadas no sistema operacional (SO)",
-      "en": "Operating system (OS)-based"
+      "en": "Operating system (OS)-based",
+      "p": "ameacas/vulnerabilidades-aplicacao-codigo-so"
      },
      {
       "t": "Virtualização",
-      "en": "Virtualization"
+      "en": "Virtualization",
+      "p": "ameacas/vulnerabilidades-aplicacao-codigo-so"
      },
      {
       "t": "Dia zero (zero-day)",
-      "en": "Zero-day"
+      "en": "Zero-day",
+      "p": "ameacas/vulnerabilidades-aplicacao-codigo-so"
      },
      {
       "t": "Vulnerabilidades criptográficas",
-      "en": "Cryptographic vulnerabilities"
+      "en": "Cryptographic vulnerabilities",
+      "p": "ameacas/vulnerabilidades-cripto-credenciais-identidade"
      },
      {
       "t": "Credenciais não gerenciadas ou obsoletas",
-      "en": "Unmanaged/stale credentials"
+      "en": "Unmanaged/stale credentials",
+      "p": "ameacas/vulnerabilidades-cripto-credenciais-identidade"
      },
      {
       "t": "Dispositivos não autorizados (rogue)",
-      "en": "Rogue devices"
+      "en": "Rogue devices",
+      "p": "ameacas/vulnerabilidades-sistemas-configuracao"
      },
      {
       "t": "TI paralela (shadow IT)",
-      "en": "Shadow IT"
+      "en": "Shadow IT",
+      "p": "ameacas/vulnerabilidades-sistemas-configuracao"
      },
      {
       "t": "Comunicações sem fio e de baixa potência",
-      "en": "Wireless and low-powered communications"
+      "en": "Wireless and low-powered communications",
+      "p": "ameacas/vulnerabilidades-semfio-movel-llm"
      },
      {
       "t": "Grandes modelos de linguagem (LLMs)",
-      "en": "Large language models (LLMs)"
+      "en": "Large language models (LLMs)",
+      "p": "ameacas/vulnerabilidades-semfio-movel-llm"
      },
      {
       "t": "Provedores de identidade",
-      "en": "Identity providers"
+      "en": "Identity providers",
+      "p": "ameacas/vulnerabilidades-cripto-credenciais-identidade"
      },
      {
       "t": "Dispositivos móveis",
-      "en": "Mobile devices"
+      "en": "Mobile devices",
+      "p": "ameacas/vulnerabilidades-semfio-movel-llm"
      },
      {
       "t": "Configuração incorreta",
-      "en": "Misconfiguration"
+      "en": "Misconfiguration",
+      "p": "ameacas/vulnerabilidades-sistemas-configuracao"
      },
      {
       "t": "Repositórios públicos",
-      "en": "Public repositories"
+      "en": "Public repositories",
+      "p": "ameacas/vulnerabilidades-sistemas-configuracao"
      },
      {
       "t": "Armazenamento de objetos público",
-      "en": "Public object storage"
+      "en": "Public object storage",
+      "p": "ameacas/vulnerabilidades-sistemas-configuracao"
      }
     ]
    },

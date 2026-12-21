@@ -1,0 +1,140 @@
+---
+title: Vulnerabilidades — comunicações sem fio, dispositivos móveis e LLM
+description: "Wi-Fi, Bluetooth, Zigbee, Z-Wave, NFC e RFID; BYOD, malware móvel, jailbreak, root e sideloading; exposição de dados de treinamento, injeção de prompt, alucinação e vazamento de dados em LLMs."
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Referencias from '../../../components/Referencias.astro';
+import Teste from '../../../components/Teste.astro';
+
+<Foco objetivo="2.4" item="Wireless and low-powered communications; Mobile devices; Large language models (LLMs)" concursos="Rogue AP × evil twin; WEP→WPA3; jailbreak (iOS) × root (Android); MDM + MAM no BYOD; injeção de prompt é o 'SQL injection' dos LLMs" />
+
+<Caixa tipo="resumo">
+
+- **Sem fio:** o sinal viaja pelo ar, e qualquer um no alcance pode interceptá-lo. Seis tecnologias: **Wi-Fi**, **Bluetooth**, **Zigbee**, **Z-Wave**, **NFC** e **RFID**.
+- **Móveis:** [riscos](../../glossario/#risco) de **BYOD**, **malware móvel**, **[jailbreak](../../glossario/#jailbreak-e-root)/root** e **sideloading**. Resposta: **[MDM](../../glossario/#mdm-e-mam)** (e **MAM**).
+- **LLM:** **exposição de dados de treinamento**, **[injeção de prompt](../../glossario/#prompt-injection)**, **alucinação** e **vazamento de dados**.
+
+</Caixa>
+
+## 1. Comunicações sem fio e de baixa potência
+
+Como o sinal atravessa o ar, **quem está no alcance, com a antena certa, pode interceptá-lo**, e muitos protocolos nasceram com pouca segurança.
+
+| Tecnologia | Alcance e uso | [Vulnerabilidades](../../glossario/#vulnerabilidade) | Defesa |
+|---|---|---|---|
+| **Wi-Fi** | Redes locais | [Criptografia](../../glossario/#criptografia) fraca, ***rogue access point*** (AP não autorizado na rede) e ***[evil twin](../../glossario/#evil-twin)*** (AP que imita uma rede legítima para roubar credenciais). **WEP** é quebrado em minutos; **WPA2** teve o ataque **KRACK** (2017); até o **WPA3** teve falhas (*Dragonblood*, 2019) | **WPA3**, autenticação corporativa **802.1X** e prevenção de intrusão sem fio |
+| **Bluetooth** | Curto alcance (fones, teclados, fechaduras) | Pareamento inseguro e escuta. Ataques nomeados: ***bluejacking*** (mensagens não solicitadas), ***bluesnarfing*** (roubo de dados), ***bluebugging*** (controle do aparelho), **BlueBorne** | Manter desligado quando não usa, modo **não detectável**, parear só com dispositivos confiáveis e em locais seguros |
+| **Zigbee e Z-Wave** | Malhas de baixa potência para automação residencial e [IoT](../../glossario/#iot) | Falhas na troca de chaves e na proteção contra repetição no Zigbee; o **Z-Wave** antigo usa o framework **S0**, fraco (o novo usa **S2**) | Dispositivos modernos com criptografia forte, **segmentar** o IoT, atualizar o firmware |
+| **NFC** | **Poucos centímetros** (pagamento por aproximação, cartões de identificação) | *Skimming* e **ataques de retransmissão** | Capas blindadas e **tokenização** (como na carteira móvel, que não envia o número do cartão) |
+| **RFID** | Estoque, crachás, passaportes; alcance de alguns metros | Sistemas antigos sem criptografia permitem **clonar crachás** a distância | Credenciais **cifradas**, capas que bloqueiam RFID, crachá **+ PIN ou [biometria](../../glossario/#biometria)** |
+
+<Caixa tipo="pegadinha">
+
+**Rogue access point ≠ evil twin.** O *rogue* é um AP **não autorizado** ligado à **sua** rede. O *evil twin* é um AP que **se passa por uma rede legítima** para capturar credenciais de quem se conecta.
+
+</Caixa>
+
+Os vetores sem fio (a **forma** do ataque) estão em [IoT, OT, físico e sinal](../vetores-iot-ot-fisico-sinal/). Aqui são as **fraquezas** de cada tecnologia.
+
+## 2. Dispositivos móveis
+
+O celular concentra e-mail, avisos de [MFA](../../glossario/#mfa), documentos e acesso à nuvem, e por isso é um **alvo de alto valor**.
+
+| Vulnerabilidade | O que é | Defesa |
+|---|---|---|
+| **BYOD** (*Bring Your Own Device*) | O funcionário usa o aparelho **pessoal** para o trabalho. A organização não controla totalmente o dispositivo, e é difícil remover os dados da empresa no desligamento | **MDM** (gestão do dispositivo) **+ MAM** (gestão de aplicativos), criando um **contêiner de trabalho** que pode ser apagado sem tocar nos dados pessoais |
+| **Malware móvel** | Trojans bancários, programas espiões (*spyware*), adware e [ransomware](../../glossario/#ransomware). Pode capturar SMS de MFA, registrar teclas, extrair arquivos e ligar câmera e microfone | Defesa contra [ameaças](../../glossario/#ameaça) móveis e uso só de lojas oficiais |
+| ***Jailbreak*** (iOS) e ***root*** (Android) | Contornam as restrições de segurança do fabricante para obter acesso administrativo | **Bloquear** esses aparelhos no acesso corporativo, pois o MDM os detecta |
+| ***Sideloading*** | Instalar aplicativos **fora da loja oficial**, sem a revisão dela | Desabilitar por MDM; treinar o usuário; golpes por SMS fingindo entregas ou alertas do banco incentivam essa instalação |
+
+Um programa de segurança móvel efetivo combina **MDM** (linhas de base e apagamento remoto), **defesa contra ameaças móveis**, **acesso condicional** conforme o estado do aparelho, **criptografia obrigatória**, correções automáticas, bloqueio de tela forte e política de uso aceitável.
+
+<Caixa tipo="exemplo">
+
+Um gerente usa o celular pessoal para ler o e-mail corporativo. Ele instala, fora da loja oficial, um "aplicativo de entregas" recebido por SMS (***sideloading***). O aplicativo é um trojan que lê os SMS de verificação. **Controles que teriam evitado:** MDM bloqueando a instalação de fora da loja, contêiner de trabalho (MAM) e MFA que não dependa de SMS.
+
+</Caixa>
+
+## 3. Modelos de linguagem (LLM)
+
+Os **grandes modelos de linguagem** são os sistemas por trás de assistentes e ferramentas de código. A adoção rápida criou uma **[superfície de ataque](../../glossario/#superfície-de-ataque) nova**. Quatro conceitos:
+
+| Conceito | O que é | Exemplo |
+|---|---|---|
+| **Exposição de dados de treinamento** | O modelo aprendeu com dados que podem incluir informação sensível, e fragmentos podem ser extraídos por instruções específicas | Modelo ajustado com dados confidenciais, sem [controle de acesso](../../glossario/#controle-de-acesso) |
+| **Injeção de prompt** (*prompt injection*) | O atacante insere **instruções maliciosas** na entrada para **sobrepor o comportamento** do modelo. Pode ser **direta** (do usuário) ou **indireta** (em conteúdo que o modelo lê, como uma página ou e-mail) | Texto escondido em uma página que manda o assistente revelar dados |
+| **Alucinação** | O modelo gera, com confiança, informação **falsa ou inventada**. Atacantes registram nomes de pacotes que os modelos "inventam", num risco chamado ***slopsquatting*** | Desenvolvedor instala um pacote que não existia e agora contém malware |
+| **Vazamento de dados** | Informação sensível sai por causa **da forma de integrar** o modelo | Funcionário cola código ou dados confidenciais em um chatbot público |
+
+Mitigações: tratar toda **entrada do LLM como não confiável**, manter os **privilégios do LLM os mais restritos possível**, filtrar e higienizar entradas e saídas, monitorar padrões anômalos, orientar sobre o que não colar em ferramentas públicas e escolher ofertas corporativas com proteção contratual contra o uso dos seus dados no treinamento.
+
+<Caixa tipo="analogia">
+
+A injeção de prompt para LLMs é o que a **injeção de SQL** é para bancos de dados: a entrada que deveria ser **dado** é tratada como **instrução**. E, como em SQL, a defesa passa por **não confiar na entrada** e dar **o menor privilégio**.
+
+</Caixa>
+
+O tema reaparece no objetivo 2.6, que trata das ameaças e vulnerabilidades da inteligência artificial em profundidade.
+
+## 4. Pegadinhas
+
+<Caixa tipo="pegadinha">
+
+- **Jailbreak é iOS; root é Android.** Os dois contornam a segurança do fabricante.
+- **MDM gerencia o aparelho; MAM gerencia os aplicativos** (e o contêiner de trabalho). No BYOD, a resposta é **MDM + MAM**.
+- **NFC tem alcance de centímetros**; o risco é o **relay**. **RFID de crachá** pode ser clonado a distância.
+- **Bluejacking** (mensagens), **bluesnarfing** (roubo de dados), **bluebugging** (controle): os três nomes se confundem.
+- **Alucinação ≠ vazamento ≠ exposição de treinamento.** Alucinação é invenção; exposição de treinamento é o modelo devolver o que aprendeu; vazamento vem da integração e do uso.
+- **Injeção de prompt** é o equivalente da injeção de SQL e é a vulnerabilidade de LLM mais cobrada.
+
+</Caixa>
+
+<Caixa tipo="prova">
+
+**AP falso imitando a rede para roubar credenciais**: ***evil twin***. **AP não autorizado ligado à rede**: ***rogue***. **Wi-Fi:** WEP/WPA quebrados, WPA2 com KRACK, **WPA3** atual. **Aparelho pessoal no trabalho**: **BYOD** (**MDM + MAM**). **Instalar app fora da loja**: ***sideloading***. **Instruções maliciosas na entrada do modelo**: **injeção de prompt** (defesa: entrada não confiável e menor privilégio).
+
+</Caixa>
+
+## 5. Como isso se liga
+
+- Os dispositivos móveis são [endpoints](../vetores-navegador-rede-acesso-endpoint/), e as tecnologias sem fio têm seu lado de [vetor](../vetores-iot-ot-fisico-sinal/).
+- O MDM e a segurança de redes sem fio são aprofundados no objetivo 4.1.
+- A injeção de prompt aplica o princípio do [menor privilégio](../../fundamentos/menor-privilegio/) e conecta-se ao objetivo 2.6.
+- Anterior: [criptografia, credenciais e identidade](../vulnerabilidades-cripto-credenciais-identidade/).
+
+## 6. Teste rápido
+
+<Teste pergunta="Qual a diferença entre rogue access point e evil twin?">
+
+O **rogue** é um AP **não autorizado** conectado à rede da organização. O **evil twin** **imita uma rede legítima** para capturar credenciais.
+
+</Teste>
+
+<Teste pergunta="Como proteger dados corporativos em celulares pessoais (BYOD)?">
+
+Com **MDM + MAM**, que criam um **contêiner de trabalho** que pode ser apagado sem afetar os dados pessoais, além de acesso condicional e bloqueio de aparelhos com jailbreak ou root.
+
+</Teste>
+
+<Teste pergunta="Certo ou errado: a alucinação de um LLM é o mesmo que o vazamento de dados.">
+
+**Errado.** A alucinação é a **invenção** de informação falsa. O vazamento é a saída de dados sensíveis pela **forma de uso ou integração** do modelo.
+
+</Teste>
+
+<Teste pergunta="Por que a injeção de prompt é comparada à injeção de SQL?">
+
+Porque em ambas a **entrada que deveria ser dado vira instrução**. A defesa é tratar a entrada como **não confiável** e aplicar o **menor privilégio**.
+
+</Teste>
+
+<Referencias
+	videos={[]}
+	links={[
+		{ titulo: 'OWASP — Top 10 para aplicações com LLM', url: 'https://owasp.org/www-project-top-10-for-large-language-model-applications/' },
+		{ titulo: 'NIST SP 800-153 — Segurança de redes locais sem fio', url: 'https://csrc.nist.gov/pubs/sp/800/153/final' },
+		{ titulo: 'CISA — Protegendo redes sem fio', url: 'https://www.cisa.gov/news-events/news/securing-wireless-networks' },
+	]}
+/>

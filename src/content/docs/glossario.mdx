@@ -77,6 +77,10 @@ Par de chaves da [criptografia](#criptografia) assimétrica. O que uma chave cif
 
 Atribuição de um nível de sensibilidade (por exemplo, pública, interna, confidencial, restrita) para definir como cada informação deve ser protegida. Apoia a **[confidencialidade](#confidencialidade)**.
 
+## Condição de corrida (TOCTOU)
+
+Falha em que o resultado depende do momento dos eventos: o atacante age na janela entre a **verificação** (*time-of-check*) e o **uso** (*time-of-use*) de um recurso. Também chamada [TOCTOU](#condição-de-corrida-toctou). Veja [aplicação e código](../ameacas/vulnerabilidades-aplicacao-codigo-so/).
+
 ## Confidencialidade
 
 Garantia de que a informação só chega a quem tem autorização. Primeiro pilar da [tríade CID](../fundamentos/cia/).
@@ -165,9 +169,17 @@ Dispositivo na ponta da rede que interage com usuários ou sistemas: estação, 
 
 Manipulação de pessoas para obter informação ou acesso, em vez de atacar a tecnologia. Exemplo: ligar para o suporte fingindo ser um diretor.
 
+## Evil twin
+
+Ponto de acesso que **imita uma rede Wi-Fi legítima** para capturar credenciais. Difere do *rogue access point*, que é um AP não autorizado ligado à rede da organização. Veja [sem fio](../ameacas/vulnerabilidades-semfio-movel-llm/).
+
 ## Fail forward
 
 Em vez de desfazer uma mudança que deu errado, **corrigir o problema e seguir em frente**. Contraponto do [plano de retorno](#plano-de-retorno-backout). Veja [o processo de mudança](../fundamentos/mudancas-processo/).
+
+## Fail open e fail closed
+
+*Fail open*: diante de um erro, o sistema **concede** o acesso. *Fail closed*: diante de um erro, **nega**. Em segurança, o correto é falhar fechado. Veja [aplicação e código](../ameacas/vulnerabilidades-aplicacao-codigo-so/).
 
 ## Failover
 
@@ -180,6 +192,14 @@ Fluxo contínuo de [indicadores de comprometimento](#ioc) (IPs, domínios, *hash
 ## Firewall
 
 Equipamento ou software que filtra o tráfego de rede conforme regras. É um controle técnico preventivo.
+
+## Golden SAML
+
+Ataque em que quem obtém a **chave de assinatura SAML** forja asserções que parecem legítimas a todas as aplicações que confiam no [provedor de identidade](#provedor-de-identidade-idp). Veja [identidade](../ameacas/vulnerabilidades-cripto-credenciais-identidade/).
+
+## Hardcoded secret
+
+Credencial (senha, chave de API, [token](#token)) escrita **direto no código-fonte**. Deve ser tratada como comprometida e rotacionada; a solução é um gerenciador de segredos. Veja [aplicação e código](../ameacas/vulnerabilidades-aplicacao-codigo-so/).
 
 ## Hash
 
@@ -221,6 +241,10 @@ Garantia de que a informação é exata e só muda por quem tem autorização. S
 
 *Information Sharing and Analysis Center*. Organização que compartilha inteligência de [ameaças](#ameaça) **entre os membros de um mesmo setor** (por exemplo, o financeiro). Veja [ameaças](../ameacas/ameacas-probabilidade-inteligencia/).
 
+## Jailbreak e root
+
+Contornar as restrições de segurança do fabricante para obter acesso administrativo: *jailbreak* no iOS, *root* no Android. Aparelhos assim devem ser bloqueados pelo [MDM](#mdm-e-mam). Veja [móveis](../ameacas/vulnerabilidades-semfio-movel-llm/).
+
 ## Janela de manutenção
 
 Período previamente combinado, geralmente de baixo uso, para executar mudanças com o menor [impacto](#impacto) possível. Veja [o processo de mudança](../fundamentos/mudancas-processo/).
@@ -256,6 +280,10 @@ Código (normalmente VBA) embutido em documentos do Office, que roda quando o us
 ## Man-in-the-middle (MITM)
 
 *Man-in-the-middle*, também chamado de **MITM**, **ataque no meio** ou *on-path attack* (termo usado pela CompTIA na V8 em lugar de *man-in-the-middle*). Ataque em que o invasor se posiciona entre duas partes, escuta e, às vezes, altera a comunicação. Pode comprometer [confidencialidade](#confidencialidade) e [integridade](#integridade).
+
+## MDM e MAM
+
+*Mobile Device Management* gerencia o aparelho; *Mobile Application Management* gerencia aplicativos e o contêiner de trabalho. No BYOD, usam-se os dois. Veja [móveis](../ameacas/vulnerabilidades-semfio-movel-llm/).
 
 ## MFA
 
@@ -313,9 +341,17 @@ Procedimento documentado para **desfazer** uma mudança e voltar ao estado anter
 
 Procedimento operacional padrão (*standard operating procedure*): instruções passo a passo, documentadas, para executar uma tarefa sempre do mesmo jeito. Veja [o processo de mudança](../fundamentos/mudancas-processo/).
 
+## Prompt injection
+
+Injeção de prompt: o atacante insere **instruções maliciosas** na entrada de um LLM para sobrepor seu comportamento. É o equivalente da injeção de SQL para modelos de linguagem. Veja [LLM](../ameacas/vulnerabilidades-semfio-movel-llm/).
+
 ## Proprietário (owner)
 
 Responsável por um sistema, aplicação ou dado. Em geral é quem **pede** a mudança e acompanha o processo, mas não necessariamente quem a executa. Veja [visão geral do gerenciamento de mudanças](../fundamentos/mudancas-visao-geral/).
+
+## Provedor de identidade (IdP)
+
+Serviço que autentica usuários e emite [tokens](#token) ou asserções (SAML, OAuth/OpenID Connect) em que outras aplicações confiam, base do SSO. Comprometê-lo afeta tudo o que ele sustenta. Veja [identidade](../ameacas/vulnerabilidades-cripto-credenciais-identidade/).
 
 ## Raio de impacto
 
@@ -345,6 +381,10 @@ Duplicação de componentes críticos (discos, servidores, links) para que a fal
 
 Possibilidade de uma [ameaça](#ameaça) explorar uma [vulnerabilidade](#vulnerabilidade) e causar [impacto](#impacto). Depende da probabilidade e da gravidade. Veja [o que é segurança da informação](../fundamentos/o-que-e-seguranca-da-informacao/).
 
+## Rogue device
+
+Equipamento **ligado à rede sem autorização**, burlando a integração normal. Não confundir com [shadow IT](#shadow-it). Veja [sistemas fora de gestão](../ameacas/vulnerabilidades-sistemas-configuracao/).
+
 ## Salt
 
 Valor **aleatório e único** por senha, misturado a ela antes do [hash](#hash). Faz senhas iguais gerarem hashes diferentes e inutiliza as *rainbow tables*. Não é segredo. Veja [hash, salting e ofuscação](../fundamentos/cripto-hash-salting-ofuscacao/).
@@ -356,6 +396,10 @@ Valor **aleatório e único** por senha, misturado a ela antes do [hash](#hash).
 ## Segregação de funções
 
 Divisão de tarefas críticas entre pessoas diferentes, para que ninguém execute sozinho todas as etapas de uma operação sensível. Veja [menor privilégio](../fundamentos/menor-privilegio/).
+
+## Shadow IT
+
+TI paralela: tecnologia, software ou serviço de nuvem usados **sem o conhecimento ou a aprovação** da TI. Veja [sistemas fora de gestão](../ameacas/vulnerabilidades-sistemas-configuracao/).
 
 ## SIEM
 
@@ -400,6 +444,10 @@ Registro cronológico, com data e hora, das ações atribuídas a pessoas ou sis
 ## Vestíbulo de acesso
 
 Espaço de duas portas que trava a primeira antes de abrir a segunda, para impedir o [tailgating](#tailgating). Antes chamado de *mantrap*. Veja [vetores físicos](../ameacas/vetores-iot-ot-fisico-sinal/).
+
+## VM escape
+
+Ataque em que o invasor **sai da máquina virtual** e alcança o *hypervisor* ou outras VMs do mesmo servidor, quebrando o isolamento. Veja [virtualização](../ameacas/vulnerabilidades-aplicacao-codigo-so/).
 
 ## VPN
 
