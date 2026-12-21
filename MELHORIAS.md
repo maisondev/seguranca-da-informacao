@@ -485,3 +485,6 @@ Avaliação franca do que foi construído hoje (domínio 2 completo, player de v
 - 9 páginas novas em Extras (E1): conceitos da 27000, cláusulas 4–7 e 8–10 da 27001, SoA e certificação, 27002 (organizacionais, pessoas e físicos, tecnológicos), 27005 (processo; abordagens e cenários).
 - 9 diagramas próprios; quiz E1 passou de 9 para 25 questões; vídeo da 27005 (TIexames).
 - Pendente: conferir edição vigente da 27000 (2026) e da versão ABNT da 27005.
+
+## Rodada 8: "Segundo o NIST"
+- Definições do glossário do CSRC (tradução livre, com a fonte) em 34 páginas de conceito, somando 40 páginas com a caixa. Páginas sem termo adequado no NIST (atores, motivações, malware etc.) ficaram sem.
