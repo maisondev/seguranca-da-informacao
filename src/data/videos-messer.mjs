@@ -480,5 +480,10 @@ export const VIDEOS = {
  "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/user-training-sy0-701/": {
   "id": "WQRZMMLUkGE",
   "titulo": "User Training"
+ },
+ "https://www.youtube.com/watch?v=ZFJsA8uh84g": {
+  "id": "ZFJsA8uh84g",
+  "titulo": "Hexagrama Parkeriano: questões de T.I.",
+  "canal": "Estudando T.I. - Questões comentadas"
  }
 };
