@@ -15,7 +15,7 @@ Ordem = prioridade. Critério: **risco de perder trabalho** > **correção de er
 | # | Tarefa | Esforço | Depende de | Status |
 |---|---|---|---|---|
 | 1 | ~~Corrigir "atividades restritas" e preencher as lacunas de 1.2~~ (feito em 20/12/2026; falta só verificar os casos CrowdStrike e Fastly) | M | nada | **concluído** |
-| 2 | **Validar e publicar**: build, links internos, `npm run links`, commit e push do 1.2, do glossário linkado e do mapa (nada disso está no GitHub ainda) | P | 1 | pendente |
+| 2 | ~~Validar e publicar~~ (commit `2fb1344`, 36 links externos OK, deploy com sucesso em 20/12/2026) | P | 1 | **concluído** |
 | 3 | ~~Revisar a linkagem do glossário e verificá-la no CI~~ (sem falsos positivos; `npm run glossario:verificar`) | P | 2 | **concluído** |
 | 4 | Preencher as lacunas de **1.1** (DAC/MAC/RBAC/ABAC, contabilização e SIEM, JIT, camadas, Zero Trust) | M | 2 | pendente |
 | 5 | **Objetivo 1.3** (criptografia): 14 tópicos do guia, na ordem lógica simétrica → hash → PKI → certificados → assinatura | G | 4 | pendente |
