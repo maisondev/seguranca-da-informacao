@@ -1,0 +1,110 @@
+---
+title: "Governança: políticas de segurança, de dados e de privacidade"
+description: "As políticas que a organização adota: BYOD, uso aceitável, mesa limpa, segurança da informação, resposta a incidentes, classificação e retenção de dados, controle de acesso, descarte, divulgação de vulnerabilidades e privacidade."
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Video from '../../../components/Video.astro';
+import Referencias from '../../../components/Referencias.astro';
+import QuizLink from '../../../components/QuizLink.astro';
+
+<Foco objetivo="5.1" item="Policies: BYOD, AUP, Clean desk, Information security, Incident response, Data classification and retention, Access control, Data disposal, Vulnerability disclosure, Privacy" concursos="Associar o cenário à política certa; política é o documento mais geral e aprovado pela alta direção; SSD não se desmagnetiza (apagamento criptográfico ou destruição); a PSI é a política guarda-chuva." />
+
+<Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/security-policies-sy0-701/" nota="Vídeo do SY0-701 (o V8 não tem vídeo deste tema); a teoria é a mesma." />
+
+<Caixa tipo="resumo">
+
+- **Política** é o documento de **alto nível** que declara a intenção da organização, **aprovado pela alta direção** e do qual derivam padrões, procedimentos e diretrizes.
+- Cinco políticas **de segurança**: **BYOD**, **uso aceitável (AUP)**, **mesa limpa**, **segurança da informação** (a guarda-chuva) e **resposta a [incidentes](../../glossario/#incidente)**.
+- Cinco políticas **de dados e privacidade**: **classificação e retenção**, **[controle de acesso](../../glossario/#controle-de-acesso)**, **descarte**, **divulgação de [vulnerabilidades](../../glossario/#vulnerabilidade)** e **privacidade**.
+
+</Caixa>
+
+## Antes de começar: termos usados nesta página
+
+| Termo | Em uma frase | Onde estudar |
+|---|---|---|
+| **Padrão, procedimento e diretriz** | Os outros documentos de governança | [Diretrizes, padrões, procedimentos e planos](../governanca-diretrizes-padroes-planos/) |
+| **[MDM](../../glossario/#mdm-e-mam)** | Ferramenta que gerencia e protege dispositivos móveis | [Endpoints, MDM e NAC](../../operacoes/controles-endpoint-nac-mdm/) |
+| **[Engenharia social](../../glossario/#engenharia-social) e *shoulder surfing*** | Enganar pessoas e espiar telas ou papéis | [Engenharia social](../../ameacas/ataques-engenharia-social/) |
+| **Classificação de dados** | Categorizar dados pela sensibilidade | [Tipos, estados e classificação](../../arquitetura/dados-tipos-estados-classificacao/) |
+| **Menor privilégio e [segregação de funções](../../glossario/#segregação-de-funções)** | Acesso mínimo e divisão de tarefas | [Menor privilégio](../../fundamentos/menor-privilegio/) |
+| **[LGPD](../../glossario/#lgpd) e [GDPR](../../glossario/#hipaa-gdpr-e-pci-dss)** | Leis de proteção de dados pessoais | [Ciclo de vida e conformidade de dados](../../arquitetura/dados-ciclo-vida-conformidade/) |
+| **Resposta a incidentes** | O processo de tratar um incidente | [Preparação e identificação](../../operacoes/incidentes-preparacao-deteccao/) |
+
+## 1. O que é e para que serve
+
+A política é a **voz da direção**: diz o que a organização se compromete a fazer e a exigir. Sem ela, os padrões e procedimentos ficam sem autoridade; com ela, há **base para cobrar** e **para punir** o descumprimento.
+
+| Para que serve | Exemplo |
+|---|---|
+| **Dar autoridade às regras** | O padrão de senhas existe porque a política exige proteger contas |
+| **Definir responsabilidades** | Quem decide, quem executa, quem fiscaliza |
+| **Dar base legal à cobrança** | A AUP assinada no primeiro dia fundamenta uma ação disciplinar |
+| **Atender a auditorias e leis** | Reguladores pedem a política primeiro |
+
+## 2. Políticas de segurança
+
+| Política | O que define | Cenário típico |
+|---|---|---|
+| **BYOD** (*bring your own device*) | **Se e como** dispositivos pessoais podem ser usados no trabalho: versão mínima do sistema, inscrição no MDM, [criptografia](../../glossario/#criptografia), bloqueio de tela | "Quero ler e-mail no meu celular pessoal" |
+| **Uso aceitável** (AUP) | O que os usuários **podem e não podem** fazer com sistemas, redes e contas da empresa | A assinatura da AUP, muitas vezes antes de liberar o computador, é a base legal para medidas futuras |
+| **Mesa limpa** (*clean desk*) | Documentos sensíveis, mídias e senhas **não ficam à vista** quando a pessoa se afasta | Evita *shoulder surfing*, engenharia social e furto; deixar um prontuário visível já pode violar leis |
+| **Segurança da informação** (PSI) | A política **guarda-chuva**: protege [confidencialidade](../../glossario/#confidencialidade), [integridade](../../glossario/#integridade) e [disponibilidade](../../glossario/#disponibilidade) e referencia as outras (as "filhas") | É a primeira que auditores pedem |
+| **Resposta a incidentes** | Como detectar, conter, erradicar, recuperar e aprender com incidentes | Deve prever os prazos de notificação (ex.: relatório à SEC em 4 dias úteis, nos EUA) |
+
+## 3. Políticas de dados e de privacidade
+
+Focam **o dado em si**: como é classificado, guardado, acessado, destruído e como a privacidade é protegida.
+
+| Política | O que define | Observação |
+|---|---|---|
+| **Classificação e retenção de dados** | Categorias (ex.: pública, interna, confidencial, restrita), regras de manuseio e **por quanto tempo** guardar | Reter dados que não são mais necessários é **[risco](../../glossario/#risco)**: o que existe pode ser roubado |
+| **Controle de acesso** | Como identidades e permissões são concedidas e **revisadas** | Menor privilégio, segregação de funções, recertificação periódica |
+| **Descarte de dados** | Destruição segura quando o dado não é mais necessário (digital e físico) | Apagamento criptográfico, sobrescrita (NIST SP 800-88), [desmagnetização](../../glossario/#sanitização-de-mídias-clear-purge-e-destroy) (discos magnéticos); trituração, pulverização, incineração (mídia física) |
+| **Divulgação de vulnerabilidades** (VDP) | Como pesquisadores de fora **relatam falhas com segurança** | Dá um contato, promete **não processar** pesquisa de boa-fé e fixa prazos de correção; é a base de programas de recompensa (*[bug bounty](../../glossario/#bug-bounty-e-divulgação-responsável)*) |
+| **Privacidade** | Como a organização **coleta, usa, compartilha e protege dados pessoais** | É o texto linkado no rodapé dos sites; moldada pela LGPD, pelo GDPR e leis como a CCPA/CPRA |
+
+<Caixa tipo="pegadinha">
+
+**SSD não se desmagnetiza.** Para discos de estado sólido, use **apagamento criptográfico** ou **destruição física**; a desmagnetização só vale para mídia magnética. E uma VDP costuma ser publicada em um arquivo `security.txt` no site.
+
+</Caixa>
+
+<Caixa tipo="prova">
+
+Associe o cenário: celular pessoal para e-mail = **BYOD**; o que se pode fazer nos sistemas da empresa = **AUP**; guardar papéis sensíveis = **mesa limpa**; documento mais amplo sobre CID = **PSI**; como tratar um vazamento = **resposta a incidentes**; documento mais geral e de mais alto nível = **política**.
+
+</Caixa>
+
+## 4. Conceitos relacionados: onde estudar cada um
+
+| Conceito | Onde estudar |
+|---|---|
+| Padrões e procedimentos que derivam das políticas | [Diretrizes, padrões, procedimentos e planos](../governanca-diretrizes-padroes-planos/) |
+| Dispositivos pessoais e MDM | [Endpoints, MDM e NAC](../../operacoes/controles-endpoint-nac-mdm/) |
+| Classificação, retenção e descarte de dados | [Tipos, estados e classificação](../../arquitetura/dados-tipos-estados-classificacao/), [ciclo de vida e conformidade](../../arquitetura/dados-ciclo-vida-conformidade/), [ciclo de vida de ativos](../../operacoes/ativos-ciclo-de-vida/) |
+| Controle de acesso e revisão | [Modelos de acesso e revisão](../../operacoes/iam-modelos-acesso-revisao/) |
+| Divulgação de vulnerabilidades | [Remediação e relatórios](../../operacoes/vulnerabilidades-remediacao-relatorio/) |
+| Direitos de privacidade e retenção legal | [Conformidade: privacidade e obrigações legais](../conformidade-privacidade-legal/) |
+| Treinamento sobre as políticas | [Conscientização de segurança](../conscientizacao-treinamento/) |
+
+## 5. Quiz deste assunto
+
+<QuizLink objetivo="5.1" />
+
+<Referencias
+	videos={[
+		{
+			titulo: 'Professor Messer — Security Policies (SY0-701)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/security-policies-sy0-701/',
+			nota: 'em inglês; o V8 não tem vídeo deste tema',
+		},
+	]}
+	links={[
+		{ titulo: 'NIST SP 800-88 Rev. 1 — Guidelines for Media Sanitization', url: 'https://csrc.nist.gov/pubs/sp/800/88/r1/final', nota: 'em inglês; descarte seguro de mídias' },
+		{ titulo: 'ANPD — Autoridade Nacional de Proteção de Dados', url: 'https://www.gov.br/anpd/pt-br', nota: 'em português; orientações sobre a LGPD' },
+		{ titulo: 'CompTIA — Security+ V8 e objetivos do exame', url: 'https://www.comptia.org/en-us/certifications/security/v8/', nota: 'em inglês' },
+	]}
+/>

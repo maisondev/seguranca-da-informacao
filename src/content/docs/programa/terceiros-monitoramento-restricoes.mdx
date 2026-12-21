@@ -1,0 +1,116 @@
+---
+title: "Terceiros: monitoramento, restrições e regras de engajamento"
+description: "Monitoramento de fornecedores (direito de auditar, monitoramento de nível de serviço, cadastro, avaliação, atestado de conformidade, teste de intrusão), limitações e restrições (pessoal, jurisdição, lock-in, ROI, garantias) e regras de engajamento."
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Video from '../../../components/Video.astro';
+import Referencias from '../../../components/Referencias.astro';
+import QuizLink from '../../../components/QuizLink.astro';
+
+<Foco objetivo="5.3" item="Vendor monitoring: Right to audit, Service-level monitoring, Vendor registry, Vendor assessment, Compliance attestation, Penetration testing; Limitations/constraints; Rules of engagement" concursos="Direito de auditar = autoridade para inspecionar; cadastro de fornecedores = inventário; atestado (SOC 2, ISO 27001) = prova assinada de terceiro; geografia × jurisdição; vendor lock-in; as quatro partes das regras de engajamento e a carta de autorização." />
+
+<Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/third-party-risk-assessment-sy0-701/" nota="Vídeo do SY0-701 (o V8 não tem vídeo deste tema), o mesmo da página anterior; a teoria é a mesma." />
+
+<Caixa tipo="resumo">
+
+- **Assinar é a linha de largada**, não a de chegada: fornecedores são comprados, perdem pessoas, subcontratam e sofrem violações. O **monitoramento** é contínuo.
+- Ferramentas: **direito de auditar**, **monitoramento de nível de serviço**, **cadastro de fornecedores**, **avaliações** periódicas, **atestados de conformidade** e **testes de intrusão**.
+- As **restrições** (pessoal, jurisdição, *lock-in*, custo) limitam o que se consegue, e as **regras de engajamento** definem o que um fornecedor pode ou não fazer.
+
+</Caixa>
+
+## Antes de começar: termos usados nesta página
+
+| Termo | Em uma frase | Onde estudar |
+|---|---|---|
+| **SLA e SLO** | O acordo de nível de serviço e suas metas | [Terceiros: seleção e acordos](../terceiros-selecao-acordos/) |
+| **MSA, NDA e SOW** | Contrato-mestre, sigilo e projeto | [Terceiros: seleção e acordos](../terceiros-selecao-acordos/) |
+| **Teste de intrusão** | Simulação autorizada de um ataque para validar defesas | [Auditoria: testes de intrusão e referenciais](../auditoria-pentest-frameworks/) |
+| **SOC 2 e ISO 27001** | Relatório de auditoria de controles e norma de gestão de segurança | [Auditoria: testes de intrusão e referenciais](../auditoria-pentest-frameworks/) |
+| **[Engenharia social](../../glossario/#engenharia-social) e DoS** | Enganar pessoas e derrubar serviços | [Engenharia social](../../ameacas/ataques-engenharia-social/), [ataques de rede](../../ameacas/ataques-fisicos-e-rede/) |
+| **[LGPD](../../glossario/#lgpd), [GDPR](../../glossario/#hipaa-gdpr-e-pci-dss) e HIPAA** | Leis sobre dados pessoais e de saúde | [Ciclo de vida e conformidade de dados](../../arquitetura/dados-ciclo-vida-conformidade/) |
+
+## 1. Monitoramento de fornecedores
+
+O que se contrata muda com o tempo: o fornecedor é adquirido, corta equipe, adiciona subcontratados ou sofre um [incidente](../../glossario/#incidente). Por isso o acompanhamento é contínuo.
+
+| Ferramenta | O que é | Para que serve |
+|---|---|---|
+| **Direito de auditar** | **Cláusula contratual** que dá autoridade legal para inspecionar ambiente, controles e registros do fornecedor | Sem ela o fornecedor pode recusar; só a existência da cláusula já o mantém honesto. Deve ser negociada **antes** de assinar |
+| **Monitoramento de nível de serviço** | Medição **independente** do desempenho contra os SLOs, reconciliada com os relatórios do fornecedor | Para pedir créditos de serviço e cobrar metas descumpridas; sem isso o fornecedor "corrige a própria prova" |
+| **Cadastro de fornecedores** (*vendor registry*) | **Inventário central** de todos os terceiros: responsável interno, dados e sistemas acessados, normas aplicáveis, vencimentos, última avaliação e nota de [risco](../../glossario/#risco) | Não se defende o que não se sabe que existe |
+| **Avaliação de fornecedores** | **Reavaliação periódica** da postura de segurança, com questionários (SIG, CAIQ) | Fornecedores de alto risco são avaliados com mais frequência |
+| **Atestado de conformidade** | Declaração formal **assinada** por um diretor ou auditor independente de que o fornecedor cumpre uma norma (SOC 2 Tipo 2, ISO 27001, PCI DSS, HIPAA, FedRAMP) | Prova **de terceiro** de que os controles existem |
+| **Teste de intrusão** | Ataque autorizado para provar, **adversarialmente**, que os controles resistem | Confirma na prática o que o papel promete |
+
+<Caixa tipo="prova">
+
+"O que dá **autoridade legal para inspecionar** os registros e o ambiente do fornecedor?" = **direito de auditar**. **Monitoramento de nível de serviço** mede o SLA; o **cadastro** é o inventário; a **avaliação** é periódica; o **atestado** (SOC 2, ISO 27001) é prova assinada de terceiro; o **teste de intrusão** é validação adversarial.
+
+</Caixa>
+
+## 2. Limitações e restrições
+
+Nem tudo o que se quer é possível. Oito fatores limitam a gestão de terceiros:
+
+| Fator | O que significa |
+|---|---|
+| **Limitações de pessoal** | Uma equipe pequena não avalia centenas de fornecedores |
+| **[Disponibilidade](../../glossario/#disponibilidade) de recursos** | O fornecedor pode não ter equipe, hardware ou licenças para o que promete (como monitorar 24 horas) |
+| **Ambiente** | Onde e como o fornecedor opera (legado local ou nativo de nuvem) define [ameaças](../../glossario/#ameaça) realistas e controles adequados |
+| **Fatores legais e regulatórios** | Quem trata dados regulados em seu nome **herda** parte da obrigação (HIPAA, PCI DSS, LGPD, GDPR); o contrato precisa dizer isso |
+| **Geografia e jurisdição** | **Geografia** é onde fornecedor e dados **ficam fisicamente**; **jurisdição** é **qual lei se aplica**. Podem divergir (dados em Dublin ainda sujeitos a leis de outro país) |
+| **Aspectos financeiros e ROI** | O benefício de segurança supera o custo? Trocar de fornecedor custa mais que ficar? Conta o custo total, não só o preço |
+| ***Vendor lock-in*** ([dependência](../../glossario/#dependência)) | Trocar é tão caro, demorado e doloroso que você fica preso e perde poder de negociação. Mitiga-se com arquitetura portátil, padrões abertos, multinuvem, cláusulas de saída e portabilidade de dados |
+| **Mecanismos de garantia** | O que dá confiança: direito de auditar, atestados, testes de intrusão, ***source-code escrow*** (custódia do código-fonte, que protege o cliente se o fornecedor falir), seguro cibernético e indenização |
+
+## 3. Regras de engajamento (ROE)
+
+As **regras de engajamento** (*rules of engagement*) são o conjunto **escrito** de regras sobre o que um fornecedor pode fazer, o que **não** pode, quando e como se comunica. O termo vem do meio militar e aparece sobretudo em **testes de intrusão**, mas vale para qualquer atividade de terceiro.
+
+| Componente | O que define | Exemplo |
+|---|---|---|
+| **Atividades permitidas** | O que pode e o que é **proibido** | Pode varrer e explorar; é proibido negação de serviço destrutiva, apagar dados, atacar outros clientes ou agir fora da janela |
+| **Limites de escopo** | As fronteiras: faixas de IP, URLs, aplicações, unidades de negócio e **janelas de tempo** | Impede que o teste de um sistema "vaze" para o banco de dados de RH |
+| **Metodologias** | Como o trabalho é feito: padrões (PTES, OWASP WSTG, NIST SP 800-115) e tipo de teste (ambiente conhecido, parcial ou desconhecido; anunciado ou não) | Define técnicas e ferramentas |
+| **Requisitos de relatório** | Quando e a quem comunicar: cadência, canais, formato do relatório final, escalonamento de achados graves e tratamento seguro dos dados | Falha crítica: **parar e avisar na hora**, sem esperar o relatório |
+
+Uma boa ROE também indica **contatos** dos dois lados, **início e fim**, tratamento e destruição dos dados e referência ao NDA e ao MSA. Exige a **carta de autorização** assinada por um executivo, a "carta do livra-te-da-cadeia" (*get-out-of-jail-free*): é ela que permite legalmente o teste e protege o testador.
+
+<Caixa tipo="pegadinha">
+
+**Geografia ≠ jurisdição.** Onde os dados estão fisicamente (geografia) pode ser diferente de qual lei os alcança (jurisdição). E a **carta de autorização** vem **antes** de qualquer teste: sem ela, o mesmo ato seria crime.
+
+</Caixa>
+
+## 4. Conceitos relacionados: onde estudar cada um
+
+| Conceito | Onde estudar |
+|---|---|
+| Seleção e acordos | [Terceiros: seleção e tipos de acordo](../terceiros-selecao-acordos/) |
+| Testes de intrusão, metodologias e tipos de ambiente | [Auditoria: testes de intrusão e referenciais](../auditoria-pentest-frameworks/) |
+| [Responsabilidade compartilhada](../../glossario/#responsabilidade-compartilhada) e multinuvem | [Modelos de nuvem](../../arquitetura/modelos-nuvem/) |
+| Atestados e auditorias independentes | [Auditoria: coleta, escopo e tipos](../auditoria-coleta-escopo-tipos/) |
+| Leis de proteção de dados e transferência internacional | [Conformidade: privacidade e obrigações legais](../conformidade-privacidade-legal/) |
+| Ataques à [cadeia de suprimentos](../../glossario/#ataque-à-cadeia-de-suprimentos) | [Vetores: cadeia de suprimentos, mídia e pessoas](../../ameacas/vetores-cadeia-midia-humano/) |
+
+## 5. Quiz deste assunto
+
+<QuizLink objetivo="5.3" />
+
+<Referencias
+	videos={[
+		{
+			titulo: 'Professor Messer — Third-party Risk Assessment (SY0-701)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/third-party-risk-assessment-sy0-701/',
+			nota: 'em inglês; o V8 não tem vídeo deste tema',
+		},
+	]}
+	links={[
+		{ titulo: 'NIST SP 800-115 — Technical Guide to Information Security Testing and Assessment', url: 'https://csrc.nist.gov/pubs/sp/800/115/final', nota: 'em inglês; metodologia de testes' },
+		{ titulo: 'NIST — Cybersecurity Supply Chain Risk Management (C-SCRM)', url: 'https://csrc.nist.gov/projects/cyber-supply-chain-risk-management', nota: 'em inglês' },
+		{ titulo: 'CompTIA — Security+ V8 e objetivos do exame', url: 'https://www.comptia.org/en-us/certifications/security/v8/', nota: 'em inglês' },
+	]}
+/>

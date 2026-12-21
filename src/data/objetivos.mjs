@@ -3744,7 +3744,8 @@ export const DOMINIOS = [
         "t": "Arquitetura de referência",
         "en": "Reference architecture"
        }
-      ]
+      ],
+      "p": "programa/governanca-diretrizes-padroes-planos"
      },
      {
       "t": "Padrões",
@@ -3770,7 +3771,8 @@ export const DOMINIOS = [
         "t": "Criptografia",
         "en": "Encryption"
        }
-      ]
+      ],
+      "p": "programa/governanca-diretrizes-padroes-planos"
      },
      {
       "t": "Procedimentos",
@@ -3784,7 +3786,8 @@ export const DOMINIOS = [
         "t": "Runbooks (manuais operacionais)",
         "en": "Runbooks"
        }
-      ]
+      ],
+      "p": "programa/governanca-diretrizes-padroes-planos"
      },
      {
       "t": "Planos",
@@ -3798,7 +3801,8 @@ export const DOMINIOS = [
         "t": "Recuperação de desastres",
         "en": "Disaster recovery"
        }
-      ]
+      ],
+      "p": "programa/governanca-diretrizes-padroes-planos"
      },
      {
       "t": "Políticas",
@@ -3844,7 +3848,8 @@ export const DOMINIOS = [
         "t": "Privacidade",
         "en": "Privacy"
        }
-      ]
+      ],
+      "p": "programa/governanca-politicas"
      }
     ]
    },
@@ -3865,7 +3870,8 @@ export const DOMINIOS = [
         "t": "Responsabilidade das partes interessadas",
         "en": "Stakeholder ownership"
        }
-      ]
+      ],
+      "p": "programa/risco-identificacao-analise"
      },
      {
       "t": "Avaliação de riscos",
@@ -3879,7 +3885,8 @@ export const DOMINIOS = [
         "t": "Categorização",
         "en": "Categorization"
        }
-      ]
+      ],
+      "p": "programa/risco-identificacao-analise"
      },
      {
       "t": "Análise de riscos",
@@ -3905,7 +3912,8 @@ export const DOMINIOS = [
         "t": "Qualitativa × quantitativa",
         "en": "Qualitative vs. quantitative"
        }
-      ]
+      ],
+      "p": "programa/risco-identificacao-analise"
      },
      {
       "t": "Registro de riscos",
@@ -3919,7 +3927,8 @@ export const DOMINIOS = [
         "t": "Revisões",
         "en": "Reviews"
        }
-      ]
+      ],
+      "p": "programa/risco-tratamento-registro"
      },
      {
       "t": "Tratamento de riscos",
@@ -3941,7 +3950,8 @@ export const DOMINIOS = [
         "t": "Mitigar",
         "en": "Mitigating"
        }
-      ]
+      ],
+      "p": "programa/risco-tratamento-registro"
      },
      {
       "t": "Considerações em nível de negócio",
@@ -3987,7 +3997,8 @@ export const DOMINIOS = [
         "t": "Taxa anualizada de ocorrência (ARO)",
         "en": "Annualized rate of occurrence (ARO)"
        }
-      ]
+      ],
+      "p": "programa/risco-tratamento-registro"
      }
     ]
    },
@@ -4024,7 +4035,8 @@ export const DOMINIOS = [
         "t": "Conflito de interesses",
         "en": "Conflict of interest"
        }
-      ]
+      ],
+      "p": "programa/terceiros-selecao-acordos"
      },
      {
       "t": "Tipos de acordo",
@@ -4058,7 +4070,8 @@ export const DOMINIOS = [
         "t": "Declaração de trabalho (SOW)",
         "en": "Statement of work (SOW)"
        }
-      ]
+      ],
+      "p": "programa/terceiros-selecao-acordos"
      },
      {
       "t": "Monitoramento de fornecedores",
@@ -4088,7 +4101,8 @@ export const DOMINIOS = [
         "t": "Teste de intrusão (pentest)",
         "en": "Penetration testing"
        }
-      ]
+      ],
+      "p": "programa/terceiros-monitoramento-restricoes"
      },
      {
       "t": "Limitações e restrições",
@@ -4126,11 +4140,13 @@ export const DOMINIOS = [
         "t": "Mecanismos de garantia",
         "en": "Assurance mechanisms"
        }
-      ]
+      ],
+      "p": "programa/terceiros-monitoramento-restricoes"
      },
      {
       "t": "Regras de engajamento",
-      "en": "Rules of engagement"
+      "en": "Rules of engagement",
+      "p": "programa/terceiros-monitoramento-restricoes"
      }
     ]
    },
@@ -4155,7 +4171,8 @@ export const DOMINIOS = [
         "t": "Anticorrupção (antissuborno)",
         "en": "Anti-bribery"
        }
-      ]
+      ],
+      "p": "programa/conformidade-monitoramento-consequencias"
      },
      {
       "t": "Monitoramento de conformidade",
@@ -4169,7 +4186,8 @@ export const DOMINIOS = [
         "t": "Ciências formais (acknowledgements)",
         "en": "Acknowledgements"
        }
-      ]
+      ],
+      "p": "programa/conformidade-monitoramento-consequencias"
      },
      {
       "t": "Consequências da não conformidade",
@@ -4199,7 +4217,8 @@ export const DOMINIOS = [
         "t": "Perda de licença",
         "en": "Loss of license"
        }
-      ]
+      ],
+      "p": "programa/conformidade-monitoramento-consequencias"
      },
      {
       "t": "Privacidade",
@@ -4233,7 +4252,8 @@ export const DOMINIOS = [
         "t": "Propriedade (responsável)",
         "en": "Ownership"
        }
-      ]
+      ],
+      "p": "programa/conformidade-privacidade-legal"
      },
      {
       "t": "Conformidade legal",
@@ -4251,7 +4271,8 @@ export const DOMINIOS = [
         "t": "Requisitos de retenção de dados",
         "en": "Data retention requirements"
        }
-      ]
+      ],
+      "p": "programa/conformidade-privacidade-legal"
      }
     ]
    },
@@ -4296,7 +4317,8 @@ export const DOMINIOS = [
          }
         ]
        }
-      ]
+      ],
+      "p": "programa/auditoria-coleta-escopo-tipos"
      },
      {
       "t": "Definição de escopo",
@@ -4310,7 +4332,8 @@ export const DOMINIOS = [
         "t": "Frequência",
         "en": "Frequency"
        }
-      ]
+      ],
+      "p": "programa/auditoria-coleta-escopo-tipos"
      },
      {
       "t": "Tipos de trabalho",
@@ -4364,7 +4387,8 @@ export const DOMINIOS = [
         "t": "Comparação com referenciais (benchmarking)",
         "en": "Benchmarking"
        }
-      ]
+      ],
+      "p": "programa/auditoria-coleta-escopo-tipos"
      },
      {
       "t": "Teste de intrusão (pentest)",
@@ -4412,7 +4436,8 @@ export const DOMINIOS = [
          }
         ]
        }
-      ]
+      ],
+      "p": "programa/auditoria-pentest-frameworks"
      },
      {
       "t": "Frameworks e normas",
@@ -4430,15 +4455,18 @@ export const DOMINIOS = [
         "t": "Normas regionais",
         "en": "Region-specific standards"
        }
-      ]
+      ],
+      "p": "programa/auditoria-pentest-frameworks"
      },
      {
       "t": "Testes funcionais",
-      "en": "Functional testing"
+      "en": "Functional testing",
+      "p": "programa/auditoria-pentest-frameworks"
      },
      {
       "t": "Testes comportamentais",
-      "en": "Behavioral testing"
+      "en": "Behavioral testing",
+      "p": "programa/auditoria-pentest-frameworks"
      }
     ]
    },
@@ -4467,7 +4495,8 @@ export const DOMINIOS = [
         "t": "Corretivo",
         "en": "Corrective"
        }
-      ]
+      ],
+      "p": "programa/conscientizacao-treinamento"
      },
      {
       "t": "Formas de entrega",
@@ -4489,7 +4518,8 @@ export const DOMINIOS = [
         "t": "Coletivo (um para muitos)",
         "en": "One-to-many"
        }
-      ]
+      ],
+      "p": "programa/conscientizacao-treinamento"
      },
      {
       "t": "Relato e monitoramento da eficácia",
@@ -4507,7 +4537,8 @@ export const DOMINIOS = [
         "t": "Pontuação de risco do comportamento das pessoas",
         "en": "Personnel behavior risk scoring"
        }
-      ]
+      ],
+      "p": "programa/conscientizacao-treinamento"
      },
      {
       "t": "Temas comuns de treinamento",
@@ -4549,7 +4580,8 @@ export const DOMINIOS = [
         "t": "Segurança operacional (OPSEC)",
         "en": "Operational security"
        }
-      ]
+      ],
+      "p": "programa/conscientizacao-treinamento"
      }
     ]
    }

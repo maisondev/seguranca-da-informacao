@@ -1,0 +1,138 @@
+---
+title: "Conformidade: privacidade e obrigações legais"
+description: "Direitos de privacidade e titulares de dados (esquecimento, adesão e recusa, correção, restrição e impedimento de tratamento, controlador e operador, propriedade) e conformidade legal (retenção legal, ordens judiciais, requisitos de retenção)."
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Video from '../../../components/Video.astro';
+import Referencias from '../../../components/Referencias.astro';
+import QuizLink from '../../../components/QuizLink.astro';
+import DiagramaPapeisPrivacidade from '../../../components/DiagramaPapeisPrivacidade.astro';
+
+<Foco objetivo="5.4" item="Privacy: Right to be forgotten, Opt-in or opt-out, Data correction, Processing restrictions, Processing prevention, Controller vs. processor, Ownership; Legal compliance: Legal hold, Legal orders, Data retention requirements" concursos="Titular × controlador × operador; direito ao esquecimento = eliminação; adesão (opt-in) × recusa (opt-out); retenção legal suspende o descarte (senão há spoliação); prazos mínimos de retenção × minimização da LGPD/GDPR." />
+
+<Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/privacy-sy0-701/" nota="Vídeo do SY0-701 (o V8 não tem vídeo deste tema); a teoria é a mesma." />
+
+<Caixa tipo="resumo">
+
+- O **titular** é a pessoa dona dos dados; o **controlador** decide por que e como tratá-los; o **operador** (processador) trata em nome do controlador. Os titulares têm **direitos executáveis**: eliminação (esquecimento), correção, restrição, oposição e controle do consentimento.
+- A **conformidade legal** é seguir leis e ordens de tribunais e reguladores: **retenção legal** (*legal hold*), **ordens judiciais** e **prazos de retenção**.
+- Há uma tensão: leis de privacidade mandam **apagar o que não é mais necessário**, enquanto outras leis mandam **guardar por anos** e a retenção legal manda **não apagar nada**.
+
+</Caixa>
+
+## Antes de começar: termos usados nesta página
+
+| Termo | Em uma frase | Onde estudar |
+|---|---|---|
+| **Dado pessoal e sensível** | Informação sobre pessoa identificável, e a de proteção reforçada (saúde, [biometria](../../glossario/#biometria), origem racial) | [Ciclo de vida e conformidade de dados](../../arquitetura/dados-ciclo-vida-conformidade/) |
+| **[LGPD](../../glossario/#lgpd) e [GDPR](../../glossario/#hipaa-gdpr-e-pci-dss)** | Leis brasileira e europeia de proteção de dados | [Ciclo de vida e conformidade de dados](../../arquitetura/dados-ciclo-vida-conformidade/) |
+| **Papéis dos dados ([proprietário](../../glossario/#proprietário-owner) e custodiante)** | Quem responde pelos dados e quem os guarda no dia a dia | [Papéis e manuseio dos dados](../../arquitetura/dados-papeis-manuseio/) |
+| **Retenção e descarte** | Por quanto tempo guardar e como destruir | [Políticas](../governanca-politicas/) |
+| ***E-discovery* e preservação** | Produzir e proteger evidência eletrônica | [Investigação e contenção](../../operacoes/incidentes-contencao-recuperacao-pos/) |
+| **Consequências da não conformidade** | Multas, sanções e outras penalidades | [Conformidade: monitoramento e consequências](../conformidade-monitoramento-consequencias/) |
+
+## 1. O que é e para que serve
+
+Dados pessoais pertencem às pessoas, e as organizações apenas os **tratam sob regras**. As leis de privacidade dão aos titulares **direitos** e impõem **deveres** a quem trata. Conhecer os papéis e os direitos serve para **tratar dados legalmente**, **responder a pedidos** de titulares e **evitar multas**.
+
+<DiagramaPapeisPrivacidade />
+
+## 2. Direitos de privacidade e titulares
+
+| Conceito | O que é | Onde aparece |
+|---|---|---|
+| **Direito de ser esquecido** (apagamento) | Pedir a **eliminação** dos dados quando não há motivo legal para mantê-los | GDPR art. 17; na LGPD, a eliminação dos dados tratados com consentimento |
+| **Adesão** (*opt-in*) × **recusa** (*opt-out*) | *Opt-in* exige **ação positiva** antes do uso; *opt-out* permite o uso até o titular recusar | O GDPR e a LGPD pendem para o consentimento prévio; leis como a CCPA/CPRA são em geral *opt-out* para venda e compartilhamento |
+| **Correção de dados** (retificação) | Pedir que dados **incorretos ou incompletos** sejam corrigidos | GDPR e LGPD |
+| **Restrição de tratamento** | **Limitar o uso** dos dados, mesmo que a organização possa guardá-los | GDPR |
+| **Impedimento de tratamento** (oposição) | **Opor-se** a um tratamento, como *marketing* direto e decisões automatizadas (perfilamento) | GDPR art. 22; LGPD (revisão de decisões automatizadas) |
+| **Controlador × operador** | Quem **decide** por que e como tratar × quem **trata em nome do** controlador | O controlador carrega a maior parte da responsabilidade, mas o operador responde por falhas de segurança ou por agir fora das instruções; a relação é regida por contrato (DPA) |
+| **Propriedade** (responsabilidade pelos dados) | Quem responde pelo conjunto de dados | Dentro da empresa: **proprietário dos dados** (executivo que aprova classificação, retenção e acesso) e **custodiante/*steward*** (gestão diária de qualidade e acesso) |
+
+Na **LGPD**, os papéis são **titular**, **controlador**, **operador** e o **encarregado** (canal de comunicação com titulares e com a ANPD). O consentimento é só uma das bases legais; há outras, como cumprimento de obrigação legal e execução de contrato.
+
+<Caixa tipo="exemplo">
+
+Uma **rede de lojas** com programa de fidelidade é a **controladora**: decide coletar compras para oferecer descontos. A **empresa de nuvem** que guarda os dados e a **consultoria de análise** são **operadoras**. O **cliente** é o **titular** e pode pedir cópia, correção ou eliminação dos seus dados.
+
+</Caixa>
+
+<Caixa tipo="prova">
+
+**Titular** = a pessoa; **controlador** = decide por que e como (maior responsabilidade); **operador** = age em nome do controlador; **contrato (DPA)** rege essa relação. Direito ao **esquecimento** = eliminação; **retificação** = correção; **oposição** = impedimento de tratamento. **GDPR/LGPD** pendem para o *opt-in*; **CCPA/CPRA**, para o *opt-out*.
+
+</Caixa>
+
+## 3. Conformidade legal
+
+É a obrigação de seguir **leis e determinações** de tribunais, promotores e reguladores. Diferente da conformidade regulatória (cumprir uma regra publicada), vem muitas vezes como **ordem específica**, para um caso e com prazo.
+
+### Retenção legal (*legal hold*)
+
+Instrução para **preservar todos os dados** possivelmente relevantes a um processo em curso ou previsível; **suspende** os prazos normais de retenção e descarte daqueles dados. Não preservar é **spoliação de provas**: o tribunal pode presumir que a prova destruída era desfavorável, aplicar multas, extinguir pedidos ou decidir à revelia.
+
+### Ordens judiciais
+
+| Instrumento | O que faz |
+|---|---|
+| **Intimação** (*subpoena*) | Obriga a produzir documentos ou depor |
+| **Mandado de busca** | Autoriza a polícia a apreender provas específicas |
+| **Ordem judicial** | Pode exigir quase qualquer ação que o tribunal determine |
+| **Pedido de preservação** | O provedor preserva registros enquanto o processo legal avança |
+| **Ordens internacionais** | Leis que alcançam dados em outros países (como o CLOUD Act, dos EUA) |
+
+Quando chega uma ordem, **não se negocia**: valida-se com o jurídico, **preserva-se** e **produz-se**.
+
+### Requisitos de retenção de dados
+
+Definem **por quanto tempo** certas categorias de dados **têm** de ser guardadas e são o **oposto** do direito de ser esquecido.
+
+| Norma | Prazo mínimo |
+|---|---|
+| **SOX** (EUA) | Papéis de trabalho de auditoria: 7 anos |
+| **HIPAA** (EUA) | Documentação (por exemplo, de registros médicos): pelo menos 6 anos |
+| **Bank Secrecy Act** (EUA) | Certos registros: 5 anos |
+| **PCI DSS** | [Logs](../../glossario/#log) de auditoria: pelo menos 1 ano, com 3 meses imediatamente acessíveis |
+| **Marco Civil da Internet** (Brasil) | Registros de conexão: 1 ano (provedores de conexão); registros de acesso a aplicações: 6 meses (provedores de aplicações) |
+| **GDPR / LGPD** | O contrário: **não guardar mais que o necessário** (princípio da necessidade) |
+
+A política de retenção precisa **conciliar** quatro forças: guardar tempo suficiente para as leis de retenção, apagar rápido o bastante para as leis de privacidade, **suspender** o cronograma sob retenção legal e estar pronta para **entregar** registros a ordens judiciais.
+
+<Caixa tipo="pegadinha">
+
+**Retenção legal vence o descarte rotineiro.** Se há um processo previsível, continuar rodando a rotina que apaga e-mails antigos pode configurar spoliação. E os prazos mínimos (7, 6, 5 anos, 1 ano) **não valem para o GDPR/LGPD**, que mandam minimizar.
+
+</Caixa>
+
+## 4. Conceitos relacionados: onde estudar cada um
+
+| Conceito | Onde estudar |
+|---|---|
+| Consequências e treinamento | [Conformidade: monitoramento e consequências](../conformidade-monitoramento-consequencias/) |
+| Políticas de privacidade, retenção e descarte | [Governança: políticas](../governanca-politicas/) |
+| Ciclo de vida e classificação dos dados | [Ciclo de vida e conformidade de dados](../../arquitetura/dados-ciclo-vida-conformidade/), [papéis e manuseio](../../arquitetura/dados-papeis-manuseio/) |
+| *E-discovery*, preservação e cadeia de custódia | [Investigação e contenção](../../operacoes/incidentes-contencao-recuperacao-pos/), [evidências e forense](../../operacoes/investigacao-forense-evidencias/) |
+| Notificação de [incidentes](../../glossario/#incidente) à ANPD | [Investigação e contenção](../../operacoes/incidentes-contencao-recuperacao-pos/) |
+| Operadores e fornecedores | [Terceiros: seleção e acordos](../terceiros-selecao-acordos/) |
+
+## 5. Quiz deste assunto
+
+<QuizLink objetivo="5.4" />
+
+<Referencias
+	videos={[
+		{
+			titulo: 'Professor Messer — Privacy (SY0-701)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/privacy-sy0-701/',
+			nota: 'em inglês; o V8 não tem vídeo deste tema',
+		},
+	]}
+	links={[
+		{ titulo: 'ANPD — Autoridade Nacional de Proteção de Dados', url: 'https://www.gov.br/anpd/pt-br', nota: 'em português; direitos dos titulares e guias da LGPD' },
+		{ titulo: 'ANPD — Comunicação de incidente de segurança', url: 'https://www.gov.br/anpd/pt-br/assuntos/incidente-de-seguranca', nota: 'em português' },
+		{ titulo: 'GDPR, art. 17 — Direito ao apagamento ("direito de ser esquecido")', url: 'https://gdpr-info.eu/art-17-gdpr/', nota: 'em inglês' },
+		{ titulo: 'CompTIA — Security+ V8 e objetivos do exame', url: 'https://www.comptia.org/en-us/certifications/security/v8/', nota: 'em inglês' },
+	]}
+/>

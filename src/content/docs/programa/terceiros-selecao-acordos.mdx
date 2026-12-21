@@ -1,0 +1,133 @@
+---
+title: "Terceiros: seleção de fornecedores e tipos de acordo"
+description: "Riscos de terceiros e seleção de fornecedores (RFP, RFI, RFQ, EOI, due diligence, conflito de interesses) e os acordos: SLA, SLO, MOU, MOA, NDA, MSA e SOW."
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Video from '../../../components/Video.astro';
+import Referencias from '../../../components/Referencias.astro';
+import QuizLink from '../../../components/QuizLink.astro';
+import DiagramaAcordosTerceiros from '../../../components/DiagramaAcordosTerceiros.astro';
+
+<Foco objetivo="5.3" item="Vendor selection: RFP, RFI, RFQ, EOI, Due diligence, Conflict of interest; Agreement types: SLA, SLO, MOU, MOA, NDA, MSA, SOW" concursos="Casar o documento de compra com a intenção (RFP, RFI, RFQ, EOI); due diligence × conflito de interesses; SLA (documento) × SLO (meta); MOU (sem força) × MOA (formal); MSA (guarda-chuva) × SOW (projeto)." />
+
+<Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/third-party-risk-assessment-sy0-701/" nota="Vídeo do SY0-701 (o V8 não tem vídeo deste tema); a teoria é a mesma." />
+
+<Caixa tipo="resumo">
+
+- Cada fornecedor **amplia a [superfície de ataque](../../glossario/#superfície-de-ataque)**: ao entrar no seu ambiente, vira parte do seu perímetro. Grandes violações recentes começaram em fornecedores confiáveis.
+- A **seleção** usa documentos de compra (**RFP**, **RFI**, **RFQ**, **EOI**), a **due diligence** (investigação antes de assinar) e o controle de **conflito de interesses**.
+- Os **acordos** formalizam a relação: **NDA** (sigilo), **MOU** e **MOA** (intenção e papéis), **MSA** (contrato-mestre), **SOW** (projeto) e **SLA** com seus **SLOs** (nível de serviço).
+
+</Caixa>
+
+## Antes de começar: termos usados nesta página
+
+| Termo | Em uma frase | Onde estudar |
+|---|---|---|
+| **Superfície de ataque** | Tudo o que um atacante pode tentar explorar | [Zonas e superfície de ataque](../../arquitetura/infraestrutura-zonas/) |
+| **[Cadeia de suprimentos](../../glossario/#ataque-à-cadeia-de-suprimentos)** | O encadeamento de fornecedores de que depende a organização | [Vetores: cadeia de suprimentos](../../ameacas/vetores-cadeia-midia-humano/) |
+| **[Risco](../../glossario/#risco)** | Chance e tamanho de um dano | [Risco: identificação e análise](../risco-identificacao-analise/) |
+| **[Disponibilidade](../../glossario/#disponibilidade)** | O sistema estar acessível quando necessário | [Tríade CID](../../fundamentos/cia/) |
+| **Governança e políticas** | As regras da organização | [Diretrizes, padrões, procedimentos e planos](../governanca-diretrizes-padroes-planos/) |
+| **Conformidade** | Cumprir leis, normas e contratos | [Conformidade: monitoramento e consequências](../conformidade-monitoramento-consequencias/) |
+
+## 1. O que é e para que serve
+
+Quando você contrata um fornecedor de nuvem, folha de pagamento ou suporte, entrega a ele **dados, acesso ou processos**. A segurança dele passa a ser a sua. A gestão de risco de terceiros serve para **escolher bem, formalizar bem e acompanhar** quem entra no seu ambiente.
+
+| Para que serve | Exemplo |
+|---|---|
+| **Evitar herdar riscos desconhecidos** | Descobrir antes de assinar que o fornecedor já sofreu vazamentos |
+| **Dar base contratual à segurança** | Exigir notificação de violações em 72 horas |
+| **Medir o serviço** | Comparar o uptime contratado com o realmente entregue |
+| **Reduzir o dano de um fornecedor comprometido** | Cláusulas de auditoria, saída e indenização |
+
+## 2. Seleção de fornecedores
+
+O fornecedor escolhido passa a **fazer parte do seu perímetro**, então o processo precisa ser deliberado, documentado e defensável.
+
+| Documento / etapa | Quando se usa | Como lembrar |
+|---|---|---|
+| **RFP** (solicitação de proposta) | Compra **complexa**; o comprador descreve o problema e os fornecedores propõem a solução completa (abordagem, equipe, prazo, custo) | A **solução completa** |
+| **RFI** (solicitação de informações) | Fase de **pesquisa**: reunir dados gerais de capacidade e conhecer o mercado; exploratória | **Informação** geral |
+| **RFQ** (solicitação de cotação) | Você já sabe **exatamente o que quer** e só precisa do preço (itens padronizados) | O **preço** |
+| **EOI** (manifestação de interesse) | Convite **inicial e informal** para ver quem quer competir; filtro para a lista curta | O **interesse** |
+| ***Due diligence*** | Investigação profunda **antes de assinar**: saúde financeira, propriedade, litígios, certificações (SOC 2, ISO 27001), histórico de violações, subcontratados | A **checagem de antecedentes** |
+| **Conflito de interesses** | Alguém do processo tem relação pessoal ou financeira que pode **influenciar indevidamente** a escolha | Tratar com **declaração por escrito** e **afastamento** (recusa) |
+
+<Caixa tipo="prova">
+
+Verificar **certificações, finanças ou histórico de violações** antes de assinar = ***due diligence***. Um comprador **parente** do fornecedor vencedor = **conflito de interesses**. **RFP** = solução completa; **RFI** = informação na pesquisa; **RFQ** = preço de especificação conhecida; **EOI** = lista curta.
+
+</Caixa>
+
+## 3. SLA e SLO
+
+Um **SLA** (acordo de nível de serviço) é o compromisso **formal e escrito** entre provedor e cliente sobre o nível de serviço esperado: transforma promessas vagas em **números mensuráveis**, com **remédios** em caso de falha. Um bom SLA traz as partes, os serviços, as métricas, a frequência de relatórios, os remédios (créditos de serviço, descontos ou rescisão) e as exclusões (manutenção programada, força maior).
+
+O **SLO** (objetivo de nível de serviço) é a **meta mensurável** dentro do SLA. **O SLA é o documento; os SLOs são os itens dele.**
+
+| SLO | Exemplo |
+|---|---|
+| **Disponibilidade** | 99,9% (cerca de 43 min de parada por mês), 99,99% (cerca de 4 min), 99,999% (cerca de 26 s) |
+| **Tempo de resposta** | Em quanto tempo o fornecedor reconhece um chamado |
+| **Tempo de resolução** | Em quanto tempo resolve o problema |
+| **Desempenho** | Latência máxima de 50 ms |
+| **Segurança** | Notificação de violação em 72 horas; aplicar *[patch](../../glossario/#patch)* em 15 dias |
+
+Um SLA só vale tanto quanto o **monitoramento** por trás dele (veja a [próxima página](../terceiros-monitoramento-restricoes/)).
+
+## 4. Tipos de acordo
+
+<DiagramaAcordosTerceiros />
+
+| Acordo | O que é | Força |
+|---|---|---|
+| **NDA** (acordo de [confidencialidade](../../glossario/#confidencialidade)) | Promessa de **manter sigilo**; costuma ser assinado primeiro, antes de conversas sensíveis; pode ser **mútuo** ou **unilateral** | **Vinculante** (contrato) |
+| **MOU** (memorando de entendimento) | Declaração de **intenção mútua** de trabalhar por um objetivo comum; o "aperto de mão" por escrito | Em geral **não vinculante** |
+| **MOA** (memorando de acordo) | Primo mais formal do MOU: descreve **papéis, responsabilidades e obrigações** específicos | Mais **formal**, próximo de um contrato |
+| **MSA** (contrato-mestre de serviços) | **Estrutura de longo prazo** da relação: pagamento, propriedade intelectual, limites de responsabilidade, indenização, disputas, rescisão | Vinculante; assinado uma vez, **sob todos os projetos** |
+| **SOW** (declaração de trabalho) | **Um projeto** sob o MSA: entregas, prazo, marcos, critérios de aceitação, equipe e preço | Vinculante; um MSA tem **muitos** SOWs |
+| **SLA** (acordo de nível de serviço) | Padrões de desempenho e remédios | Vinculante, em paralelo |
+
+<Caixa tipo="pegadinha">
+
+**MOU não vincula; MOA e NDA são mais formais.** O **MSA** é o guarda-chuva; o **SOW** é o projeto individual: se a pergunta é "qual documento define entregas e preço de **um** projeto?", é o **SOW**.
+
+</Caixa>
+
+## 5. Conceitos relacionados: onde estudar cada um
+
+| Conceito | Onde estudar |
+|---|---|
+| Monitoramento de fornecedores, restrições e regras de engajamento | [Terceiros: monitoramento, restrições e regras de engajamento](../terceiros-monitoramento-restricoes/) |
+| Ataques à cadeia de suprimentos | [Vetores: cadeia de suprimentos, mídia e pessoas](../../ameacas/vetores-cadeia-midia-humano/) |
+| Risco e seu tratamento (transferir por seguro ou contrato) | [Risco: identificação e análise](../risco-identificacao-analise/), [tratamento e registro](../risco-tratamento-registro/) |
+| Disponibilidade e métricas | [Métricas de resiliência](../../arquitetura/resiliencia-metricas/) |
+| [Responsabilidade compartilhada](../../glossario/#responsabilidade-compartilhada) na nuvem | [Modelos de nuvem](../../arquitetura/modelos-nuvem/) |
+| Proteção de dados pessoais com operadores | [Conformidade: privacidade e obrigações legais](../conformidade-privacidade-legal/) |
+
+## 6. Quiz deste assunto
+
+<QuizLink objetivo="5.3" />
+
+<Referencias
+	videos={[
+		{
+			titulo: 'Professor Messer — Third-party Risk Assessment (SY0-701)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/third-party-risk-assessment-sy0-701/',
+			nota: 'em inglês; o V8 não tem vídeo deste tema',
+		},
+		{
+			titulo: 'Professor Messer — Agreement Types (SY0-701)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/agreement-types-sy0-701/',
+			nota: 'em inglês',
+		},
+	]}
+	links={[
+		{ titulo: 'NIST — Cybersecurity Supply Chain Risk Management (C-SCRM)', url: 'https://csrc.nist.gov/projects/cyber-supply-chain-risk-management', nota: 'em inglês' },
+		{ titulo: 'CompTIA — Security+ V8 e objetivos do exame', url: 'https://www.comptia.org/en-us/certifications/security/v8/', nota: 'em inglês' },
+	]}
+/>

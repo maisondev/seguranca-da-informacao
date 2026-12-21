@@ -1,0 +1,31 @@
+<figure class="figura">
+	<svg class="dg" viewBox="0 0 760 250" role="img" aria-label="Abordagens de teste: equipe vermelha ataca (ofensivo), equipe azul detecta e responde (defensivo) e equipe roxa junta as duas para ajustar detecções (integrado).">
+		<defs>
+			<marker id="seta-eq" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+				<path d="M0 0 10 5 0 10z" class="seta"></path>
+			</marker>
+		</defs>
+		<rect x="5" y="30" width="215" height="110" rx="12" class="roxo"></rect>
+		<text x="112" y="62" text-anchor="middle" class="t" style="font-size:14px">Equipe vermelha</text>
+		<text x="112" y="86" text-anchor="middle" class="s">ofensivo: ataca com</text>
+		<text x="112" y="104" text-anchor="middle" class="s">técnicas reais de adversários</text>
+
+		<rect x="272" y="30" width="215" height="110" rx="12" class="azul"></rect>
+		<text x="380" y="62" text-anchor="middle" class="t" style="font-size:14px">Equipe azul</text>
+		<text x="380" y="86" text-anchor="middle" class="s">defensivo: detecta, responde</text>
+		<text x="380" y="104" text-anchor="middle" class="s">e contém (SIEM, EDR)</text>
+
+		<rect x="540" y="30" width="215" height="110" rx="12" class="ambar"></rect>
+		<text x="647" y="62" text-anchor="middle" class="t" style="font-size:14px">Equipe roxa</text>
+		<text x="647" y="86" text-anchor="middle" class="s">integrado: vermelha e azul</text>
+		<text x="647" y="104" text-anchor="middle" class="s">juntas, ajustando detecções</text>
+
+		<line x1="222" y1="85" x2="270" y2="85" class="linha tracejado" marker-end="url(#seta-eq)"></line>
+		<line x1="489" y1="85" x2="538" y2="85" class="linha tracejado" marker-end="url(#seta-eq)"></line>
+
+		<rect x="5" y="170" width="750" height="60" rx="10" class="plano"></rect>
+		<text x="380" y="195" text-anchor="middle" class="s" style="font-size:12px">Ambiente: conhecido (caixa branca, mais eficiente) · parcialmente conhecido (caixa cinza, mais comum)</text>
+		<text x="380" y="215" text-anchor="middle" class="s" style="font-size:12px">desconhecido (caixa preta, mais realista, mais caro) · e testes físicos (entrada em instalações)</text>
+	</svg>
+	<figcaption>Cada cor responde a uma pergunta: <strong>vermelha</strong> = "conseguimos ser invadidos?"; <strong>azul</strong> = "conseguimos perceber e reagir?"; <strong>roxa</strong> = "como melhorar a detecção juntos?".</figcaption>
+</figure>

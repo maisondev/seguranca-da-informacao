@@ -1,0 +1,141 @@
+---
+title: "Governança: diretrizes, padrões, procedimentos e planos"
+description: "Governança, risco e conformidade (GRC) e os documentos que a operacionalizam: diretrizes (benchmarks, avisos, guias, arquitetura de referência), padrões, procedimentos (POP e runbook) e planos (continuidade e recuperação de desastres)."
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Video from '../../../components/Video.astro';
+import Referencias from '../../../components/Referencias.astro';
+import QuizLink from '../../../components/QuizLink.astro';
+import DiagramaHierarquiaGovernanca from '../../../components/DiagramaHierarquiaGovernanca.astro';
+
+<Foco objetivo="5.1" item="Guidelines: Benchmarks, Advisories, Implementation guides, Reference architecture; Standards: Baselines, Passwords, Physical security, RFC, Encryption; Procedures: SOP, Runbooks; Plans: Business continuity, Disaster recovery" concursos="Diretriz = recomendado, padrão = obrigatório; qual órgão publica qual documento (CIS, CISA, IETF, NIST); POP × runbook; BCP (negócio) × DRP (tecnologia)." />
+
+<Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/security-standards-sy0-701/" nota="Vídeo do SY0-701 (o V8 não tem vídeo deste tema); a teoria é a mesma." />
+
+<Caixa tipo="resumo">
+
+- **Governança** é como a organização se conduz: regras, papéis e decisões com que a liderança dirige a segurança e a alinha ao negócio. **Conformidade** é a prova de que se cumpre o que foi definido. Com o **[risco](../../glossario/#risco)**, formam o **GRC**.
+- O GRC se materializa em **documentos**: **diretrizes** (recomendam), **padrões** (obrigam), **procedimentos** (dizem como, passo a passo) e **planos** (respondem a eventos graves). As **políticas** ficam na [página seguinte](../governanca-politicas/).
+- Pistas de prova: *deve* = padrão; *convém* = diretriz.
+
+</Caixa>
+
+## Antes de começar: termos usados nesta página
+
+| Termo | Em uma frase | Onde estudar |
+|---|---|---|
+| **[Controle](../../glossario/#controle)** | Medida que previne, detecta ou corrige um problema | [Categorias e tipos de controles](../../fundamentos/controles/) |
+| **Risco** | Chance de um dano e seu tamanho | [Risco: identificação e análise](../risco-identificacao-analise/) |
+| **[Hardening](../../glossario/#hardening) e linha de base** | Reduzir a [superfície de ataque](../../glossario/#superfície-de-ataque) e fixar a configuração mínima aceitável | [Acesso, hardening e sandbox](../../operacoes/controles-acesso-hardening-sandbox/) |
+| **[Criptografia](../../glossario/#criptografia)** | Proteger dados tornando-os ilegíveis sem a chave | [Fundamentos da criptografia](../../fundamentos/cripto-fundamentos/) |
+| **[Backup](../../glossario/#backup), [RTO](../../glossario/#rto-e-rpo) e RPO** | Cópia para restaurar e metas de tempo e de perda aceitável | [Backups](../../arquitetura/resiliencia-backups/), [métricas](../../arquitetura/resiliencia-metricas/) |
+| **Resposta a [incidentes](../../glossario/#incidente)** | O processo para tratar um incidente | [Preparação e identificação](../../operacoes/incidentes-preparacao-deteccao/) |
+| **[Zero Trust](../../glossario/#zero-trust)** | Modelo que não confia em nada por padrão | [Zero Trust](../../fundamentos/zero-trust/) |
+
+## 1. O que é e para que serve
+
+Sem regras escritas, cada pessoa decide por conta própria como proteger a informação: uns usam senhas fortes, outros não; uns guardam *backup*, outros esquecem. A **governança** transforma intenção em **regras claras, com responsáveis**, e a **conformidade** verifica se foram seguidas.
+
+| Para que serve | Como |
+|---|---|
+| **Alinhar a segurança ao negócio** | A direção define o que proteger e quanto investir |
+| **Padronizar o comportamento** | Todos seguem a mesma regra, sem depender de interpretação |
+| **Dar base legal à cobrança** | Quem assinou a política pode ser responsabilizado |
+| **Provar o cumprimento** | Auditoria e reguladores pedem os documentos |
+| **Acelerar a resposta** | Em uma crise, o passo a passo já existe |
+
+<Caixa tipo="analogia">
+
+A governança é o **volante** (define a direção); a conformidade é o **GPS** (mostra se você ficou nas estradas certas).
+
+</Caixa>
+
+<DiagramaHierarquiaGovernanca />
+
+## 2. Diretrizes: o que é recomendado
+
+**Diretrizes** (*guidelines*) **aconselham** e deixam espaço para julgamento. Não são obrigatórias. Quatro tipos:
+
+| Tipo | O que é | Exemplo |
+|---|---|---|
+| ***Benchmarks*** | Configurações de referência publicadas, para comparar seus sistemas | **CIS Benchmarks** para sistemas operacionais, navegadores e nuvem |
+| **Avisos** (*advisories*) | Alertas sobre uma [ameaça](../../glossario/#ameaça), [vulnerabilidade](../../glossario/#vulnerabilidade) ou má configuração específica | Avisos da **CISA**; no Brasil, alertas do **CTIR Gov** |
+| **Guias de implementação** | Instruções de como implantar um controle ou tecnologia | Guia do fabricante para ativar o [MFA](../../glossario/#mfa) |
+| **Arquitetura de referência** | Modelo de projeto recomendado | NIST SP 800-207 (arquitetura de Zero Trust) |
+
+## 3. Padrões: o que é obrigatório
+
+**Padrões** (*standards*) definem os **controles exigidos** para cumprir uma política, lei ou contrato. Cinco categorias:
+
+| Categoria | O que fixa | Exemplo |
+|---|---|---|
+| **Linhas de base** (*baselines*) | Configuração **mínima** aceitável de um sistema | Todo servidor sai do inventário com [firewall](../../glossario/#firewall) ativo e contas padrão removidas |
+| **Senhas** | Tamanho, complexidade, histórico, validade, reutilização | O NIST SP 800-63B desencoraja trocas periódicas forçadas e recomenda senhas longas (frases) e checagem contra vazamentos |
+| **Segurança física** | Controles de acesso e vigilância | Leitores de crachá, vestíbulos de segurança (*mantraps*), câmeras, cercas, escolta de visitantes |
+| **RFC** (*Request for Comments*) | Padrões técnicos da IETF que definem protocolos | TLS, HTTP, DNS |
+| **Criptografia** | Algoritmos, tamanhos de chave e modos exigidos | AES-256 em repouso, TLS 1.2 ou superior em trânsito, SHA-256 ou mais forte para [hash](../../glossario/#hash) |
+
+<Caixa tipo="prova">
+
+Palavras-gatilho: **diretriz** = recomendado, aconselhável, *deveria*; **padrão** = obrigatório, *deve*. Se a pergunta é o que os funcionários **devem** cumprir, a resposta é um **padrão**. Associe a fonte ao documento: **CIS** = *benchmarks*; **CISA** = avisos; **IETF** = RFC; **NIST** = arquiteturas de referência e padrões de criptografia e senhas.
+
+</Caixa>
+
+## 4. Procedimentos: o passo a passo
+
+Um **procedimento** é um conjunto de instruções para realizar uma tarefa de modo **repetível**, para que qualquer pessoa qualificada a faça sempre igual. É o nível do **dia a dia**.
+
+| Tipo | Foco | Exemplo |
+|---|---|---|
+| **[POP](../../glossario/#pop-e-sop)** (procedimento operacional padrão, *SOP*) | Tarefa **rotineira** de negócio ou técnica | Passos de entrada de um novo funcionário |
+| ***Runbook*** | Resposta **técnica e operacional** a sistemas e incidentes; muitas vezes automatizado | Isolar um equipamento no [EDR](../../glossario/#edr-xdr-e-antivírus); reiniciar um serviço (veja [automação e orquestração](../../operacoes/automacao-orquestracao/)) |
+
+## 5. Planos: a resposta a eventos graves
+
+Um **plano** é um documento estratégico de **como a organização responde** a um evento significativo; não detalha cada passo técnico. São para situações disruptivas.
+
+| Plano | Foco | Exemplo |
+|---|---|---|
+| **Continuidade de negócios** (BCP) | Manter as **funções críticas do negócio** funcionando durante a interrupção | Enfermeiros passam a registrar em papel enquanto o sistema está fora |
+| **Recuperação de desastres** (DRP) | **Restaurar a TI** (sistemas e dados) depois do desastre | Restaurar *backups* e acionar o site alternativo |
+
+**BCP = negócio. DRP = tecnologia.** Veja os testes desses planos em [testes de DR e BC](../../arquitetura/resiliencia-testes-dr-bc/) e os sites alternativos em [sites e redundância](../../arquitetura/resiliencia-sites-redundancia/).
+
+## 6. Conceitos relacionados: onde estudar cada um
+
+| Conceito | Onde estudar |
+|---|---|
+| Políticas (BYOD, uso aceitável, mesa limpa etc.) | [Governança: políticas](../governanca-politicas/) |
+| Risco e sua gestão | [Risco: identificação e análise](../risco-identificacao-analise/), [tratamento e registro](../risco-tratamento-registro/) |
+| Conformidade e auditoria | [Conformidade: monitoramento e consequências](../conformidade-monitoramento-consequencias/), [auditoria](../auditoria-coleta-escopo-tipos/) |
+| *Benchmarks* e verificação automática (CIS, SCAP) | [SIEM, protocolos e ferramentas](../../operacoes/monitoramento-ferramentas-protocolos/) |
+| Backups, RTO e RPO | [Backups](../../arquitetura/resiliencia-backups/), [métricas](../../arquitetura/resiliencia-metricas/) |
+| Resposta a incidentes | [Preparação e identificação](../../operacoes/incidentes-preparacao-deteccao/) |
+| Documentação e mudanças | [Documentação e controle de versão](../../fundamentos/mudancas-documentacao/) |
+
+## 7. Quiz deste assunto
+
+<QuizLink objetivo="5.1" />
+
+<Referencias
+	videos={[
+		{
+			titulo: 'Professor Messer — Security Standards (SY0-701)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/security-standards-sy0-701/',
+			nota: 'em inglês; o V8 não tem vídeo deste tema',
+		},
+		{
+			titulo: 'Professor Messer — Security Procedures (SY0-701)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/security-procedures-sy0-701/',
+			nota: 'em inglês',
+		},
+	]}
+	links={[
+		{ titulo: 'CIS Benchmarks', url: 'https://www.cisecurity.org/cis-benchmarks', nota: 'em inglês; configurações de referência' },
+		{ titulo: 'NIST SP 800-207 — Zero Trust Architecture', url: 'https://csrc.nist.gov/pubs/sp/800/207/final', nota: 'em inglês; arquitetura de referência' },
+		{ titulo: 'NIST SP 800-63B — Digital Identity Guidelines: Authentication', url: 'https://csrc.nist.gov/pubs/sp/800/63/b/final', nota: 'em inglês; padrão de senhas e autenticação' },
+		{ titulo: 'CompTIA — Security+ V8 e objetivos do exame', url: 'https://www.comptia.org/en-us/certifications/security/v8/', nota: 'em inglês' },
+	]}
+/>

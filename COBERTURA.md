@@ -183,3 +183,16 @@ Divergências a registrar: no guia, o 3.1 enumera IaaS/PaaS/SaaS (o PDF lista s�
 | 4.8 | Tipos de log (11), Fontes de dados (7), Integridade, Imagem do sistema (3), Partes interessadas (3), Análise de logs | `operacoes/investigacao-logs-fontes`, `operacoes/investigacao-forense-evidencias` | ✅ |
 
 Guia da Dion: seções de hardening a deception, ativos (4.2), gestão de vulnerabilidades (4.3), monitoramento (4.4), IAM (4.5) e automação (4.6) lidas por inteiro. Pendentes: nenhum no domínio 4.
+
+## Domínio 5: Gestão e Supervisão do Programa de Segurança
+
+| Obj. | Itens | Páginas | Status |
+|---|---|---|---|
+| 5.1 | Diretrizes, padrões, procedimentos, planos, políticas | `programa/governanca-diretrizes-padroes-planos`, `programa/governanca-politicas` | ✅ |
+| 5.2 | Identificação, avaliação, análise (SLE/ARO/ALE), registro, tratamento, considerações de negócio | `programa/risco-identificacao-analise`, `programa/risco-tratamento-registro` | ✅ |
+| 5.3 | Seleção, acordos, monitoramento, limitações, regras de engajamento | `programa/terceiros-selecao-acordos`, `programa/terceiros-monitoramento-restricoes` | ✅ |
+| 5.4 | Treinamento, monitoramento, consequências, privacidade, conformidade legal | `programa/conformidade-monitoramento-consequencias`, `programa/conformidade-privacidade-legal` | ✅ |
+| 5.5 | Coleta, escopo, tipos, pentest, frameworks, testes funcionais e comportamentais | `programa/auditoria-coleta-escopo-tipos`, `programa/auditoria-pentest-frameworks` | ✅ |
+| 5.6 | Tipos, entrega, temas, BEC, campanhas antiphishing, métricas | `programa/conscientizacao-treinamento` | ✅ |
+
+Guia da Dion: seções 5.1 a 5.6 lidas. Pendentes: nenhum no domínio 5.

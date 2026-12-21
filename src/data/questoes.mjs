@@ -3,8 +3,9 @@ import { D1 } from './questoes/d1.mjs';
 import { D2 } from './questoes/d2.mjs';
 import { D3 } from './questoes/d3.mjs';
 import { D4 } from './questoes/d4.mjs';
+import { D5 } from './questoes/d5.mjs';
 
-const brutas = { ...D1, ...D2, ...D3, ...D4 };
+const brutas = { ...D1, ...D2, ...D3, ...D4, ...D5 };
 
 export const QUESTOES = Object.fromEntries(
  Object.entries(brutas).map(([cod, qs]) => [

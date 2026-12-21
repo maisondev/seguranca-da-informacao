@@ -1,0 +1,144 @@
+---
+title: "Risco: tratamento, registro e visão de negócio"
+description: "Registro de riscos, as quatro estratégias de tratamento (transferir, aceitar, evitar, mitigar), risco inerente e residual, análise de impacto nos negócios (BIA), apetite e tolerância a risco, supervisão e pressões regulatórias e jurídicas."
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Video from '../../../components/Video.astro';
+import Referencias from '../../../components/Referencias.astro';
+import QuizLink from '../../../components/QuizLink.astro';
+
+<Foco objetivo="5.2" item="Risk register: Communication, Reviews; Risk treatment: Transferring, Accepting, Avoiding, Mitigating; Business-level considerations: BIA, Risk appetite, Residual risk, Stakeholder involvement, Management oversight, Regulatory, Legal" concursos="Casar o cenário com a estratégia (seguro = transferir; não agir = aceitar; parar a atividade = evitar; controles = mitigar); inerente × residual; apetite (estratégico) × tolerância (limite operacional); RTO × RPO." />
+
+<Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/risk-management-strategies-sy0-701/" nota="Vídeo do SY0-701 (o V8 não tem vídeo deste tema); a teoria é a mesma." />
+
+<Caixa tipo="resumo">
+
+- O **registro de [riscos](../../glossario/#risco)** é a lista viva, com **uma linha por risco**, que comunica os riscos à direção, auditores e reguladores.
+- Quatro estratégias de **tratamento**: **transferir** (seguro, contrato), **aceitar** (consciente e documentado), **evitar** (parar a atividade) e **mitigar** (reduzir probabilidade ou [impacto](../../glossario/#impacto)). Sempre sobra **risco residual**.
+- O **apetite a risco** (quanto a organização aceita) é decisão de **liderança**; a **BIA** mostra o que mais dói se parar; leis e contratos impõem um **piso** que o apetite não pode ultrapassar.
+
+</Caixa>
+
+## Antes de começar: termos usados nesta página
+
+| Termo | Em uma frase | Onde estudar |
+|---|---|---|
+| **Identificação, avaliação e análise de riscos** | As etapas anteriores do ciclo | [Risco: identificação, avaliação, análise e cálculo](../risco-identificacao-analise/) |
+| **SLE, ARO e ALE** | As perdas esperadas em dinheiro | [Risco: identificação, avaliação, análise e cálculo](../risco-identificacao-analise/) |
+| **[RTO](../../glossario/#rto-e-rpo) e RPO** | Tempo máximo parado e perda máxima de dados | [Métricas de resiliência](../../arquitetura/resiliencia-metricas/) |
+| **BCP e DRP** | Planos de continuidade e de recuperação | [Diretrizes, padrões, procedimentos e planos](../governanca-diretrizes-padroes-planos/) |
+| **Controle** | Medida que reduz um risco | [Categorias e tipos de controles](../../fundamentos/controles/) |
+| **SLA** | Acordo de nível de serviço com um fornecedor | [Terceiros: seleção e acordos](../terceiros-selecao-acordos/) |
+
+## 1. Registro de riscos
+
+O **registro de riscos** (*risk register*, ou *risk [log](../../glossario/#log)*) é um documento **vivo** com **uma linha por risco** e as informações para gerenciá-lo. É a ferramenta central de comunicação do ciclo e a **evidência** de que o processo existe.
+
+| Campo típico | Para que serve |
+|---|---|
+| **Identificador** e **descrição** | Nomear o risco |
+| **Categoria** | Agrupar e atribuir responsável |
+| **Impacto e probabilidade** | Base da pontuação |
+| **Risco inerente** | Gravidade **antes** de qualquer controle |
+| **Mitigações atuais** | O que já reduz o risco |
+| **Risco residual** | Gravidade **depois** das mitigações |
+| **Plano de tratamento** e **responsável** | O que será feito e por quem |
+| **Data de revisão** e **situação** | Aberto, em mitigação, aceito, transferido ou encerrado |
+
+**Comunicação:** com **níveis de detalhe** diferentes: registro completo para a equipe de segurança, seções relevantes para chefias, **mapa de calor** resumido para executivos e conselho, e evidência de existência e manutenção para reguladores. Painéis mostram riscos abertos por categoria, situação dos tratamentos e **indicadores-chave de risco** (alertas precoces).
+
+**Revisões:** o registro envelhece rápido. Monitoramento contínuo dos maiores riscos, revisões mensais ou trimestrais com os responsáveis, revisão anual da direção e revisões extras após grandes eventos.
+
+## 2. Tratamento de riscos
+
+Depois de identificar, avaliar, analisar e calcular, decide-se **o que fazer**. Quatro estratégias:
+
+| Estratégia | O que é | Exemplo |
+|---|---|---|
+| **Transferir** | Passa o **impacto financeiro** a um terceiro | Seguro cibernético, cláusula de indenização, terceirizar a um fornecedor em conformidade com o PCI |
+| **Aceitar** | Reconhece o risco e **decide não agir**, com documentação e assinatura do responsável | Custo do controle maior que a perda esperada |
+| **Evitar** | Muda ou elimina a atividade, e o risco deixa de existir | Deixar de guardar números de cartão |
+| **Mitigar** | Age para **reduzir a probabilidade, o impacto ou ambos** | [EDR](../../glossario/#edr-xdr-e-antivírus), [MFA](../../glossario/#mfa), [segmentação](../../glossario/#segmentação-de-rede), *[backups](../../glossario/#backup)* imutáveis |
+
+Pontos que caem em prova:
+
+- **Transferir** não elimina a [ameaça](../../glossario/#ameaça) e em geral **não transfere o dano à reputação**: seu nome continua na manchete.
+- **Aceitar** tem de ser **consciente e registrado**. Os mecanismos formais são a **isenção** (exclui uma parte de uma regra) e a **exceção** (desvio sob condições, com prazo e [controle compensatório](../../glossario/#controle-compensatório)). Evite a aceitação silenciosa.
+- **Mitigar** é a mais comum, mas **nunca zera** o risco: sempre sobra **risco residual**.
+- **Evitar** é a mais limpa, mas costuma significar **abrir mão de uma oportunidade** de negócio.
+- É comum **combinar** as quatro para um mesmo risco.
+
+## 3. Considerações em nível de negócio
+
+### Análise de impacto nos negócios (BIA)
+
+A **BIA** identifica os **processos críticos** e mede o que acontece se pararem. Para cada processo responde: qual é, quem é o dono, qual o impacto da parada e **em quanto tempo precisa voltar**.
+
+| Dimensão de impacto | Exemplos |
+|---|---|
+| **Financeiro** | Receita perdida, multas contratuais e regulatórias, custo de recuperação |
+| **Operacional** | Fluxos parados, SLAs descumpridos, atendimento degradado |
+| **Reputação** | Perda de confiança, clientes que saem, má imprensa |
+
+A BIA gera as **métricas de recuperação**: **RTO** (tempo máximo parado), **RPO** (perda máxima de dados, medida em tempo), **[MTTR](../../glossario/#mttr-e-mtbf)** (tempo médio de reparo; quanto menor, melhor) e **MTBF** (tempo médio entre falhas; quanto maior, mais confiável). O dono do processo assina esses números, que orientam *backups*, [redundância](../../glossario/#redundância), seguro e resposta a [incidentes](../../glossario/#incidente). Exemplo de MTBF: um servidor que falha 5 vezes em um ano tem MTBF de cerca de 73 dias (365 ÷ 5).
+
+### Apetite e tolerância a risco
+
+| Conceito | O que é |
+|---|---|
+| **Apetite a risco** | Quanto e que tipo de risco a organização **aceita** para atingir seus objetivos: a declaração **estratégica** e ampla |
+| **Tolerância a risco** | O **limite operacional** específico a partir do qual o risco exige ação |
+
+O apetite pode ser **expansionista** (aceita mais risco por mais retorno), **conservador** (mantém o risco baixo mesmo crescendo mais devagar) ou **neutro**/equilibrado.
+
+**Risco residual:** o que resta após mitigações, transferências e outros tratamentos. Se está **dentro** do apetite, segue-se; se está **fora**, a liderança adiciona mitigação, transfere mais, evita ou aceita formalmente, com assinatura executiva.
+
+| Fator | Papel |
+|---|---|
+| **Envolvimento das [partes interessadas](../../glossario/#partes-interessadas)** | O apetite é decisão da **liderança** (conselho, CEO, CFO, COO, CISO, jurídico, conformidade, áreas de negócio), não só da segurança |
+| **Supervisão da gestão** | Em geral um comitê de risco ou de segurança cibernética revisa o registro, os tratamentos, o mapa de calor e as exceções abertas |
+| **Regulatório** | Leis e normas ([HIPAA](../../glossario/#hipaa-gdpr-e-pci-dss), PCI DSS, [LGPD](../../glossario/#lgpd), GDPR, regras da SEC) criam um **piso**: o apetite não pode ficar abaixo do exigido |
+| **Jurídico** | Processos e contratos também apertam o apetite |
+
+<Caixa tipo="prova">
+
+Casar o cenário com a estratégia: **seguro ou contrato** = transferir; **documentar e decidir não agir** = aceitar; **recusar ou parar a atividade** = evitar; **implantar controles** = mitigar. **Apetite = disposição estratégica; tolerância = limite operacional.** O risco **residual** se julga contra o apetite. **Inerente** = antes dos controles. E nenhuma regulação pode ser "aceita" abaixo do mínimo legal.
+
+</Caixa>
+
+## 4. Conceitos relacionados: onde estudar cada um
+
+| Conceito | Onde estudar |
+|---|---|
+| Identificação, avaliação, análise e cálculo | [Risco: identificação, avaliação, análise e cálculo](../risco-identificacao-analise/) |
+| RTO, RPO, MTTR, MTBF | [Métricas de resiliência](../../arquitetura/resiliencia-metricas/) |
+| BCP, DRP e testes | [Diretrizes, padrões, procedimentos e planos](../governanca-diretrizes-padroes-planos/), [testes de DR e BC](../../arquitetura/resiliencia-testes-dr-bc/) |
+| Controles de mitigação | [Categorias e tipos de controles](../../fundamentos/controles/), [Domínio 4: operações](../../operacoes/) |
+| Seguro e contratos com fornecedores | [Terceiros: seleção e acordos](../terceiros-selecao-acordos/) |
+| Leis que impõem o piso | [Conformidade: privacidade e obrigações legais](../conformidade-privacidade-legal/), [consequências da não conformidade](../conformidade-monitoramento-consequencias/) |
+
+## 5. Quiz deste assunto
+
+<QuizLink objetivo="5.2" />
+
+<Referencias
+	videos={[
+		{
+			titulo: 'Professor Messer — Risk Management Strategies (SY0-701)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/risk-management-strategies-sy0-701/',
+			nota: 'em inglês; o V8 não tem vídeo deste tema',
+		},
+		{
+			titulo: 'Professor Messer — Business Impact Analysis (SY0-701)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/business-impact-analysis-sy0-701/',
+			nota: 'em inglês',
+		},
+	]}
+	links={[
+		{ titulo: 'NIST SP 800-37 Rev. 2 — Risk Management Framework', url: 'https://csrc.nist.gov/pubs/sp/800/37/r2/final', nota: 'em inglês' },
+		{ titulo: 'NIST SP 800-39 — Managing Information Security Risk', url: 'https://csrc.nist.gov/pubs/sp/800/39/final', nota: 'em inglês' },
+		{ titulo: 'CompTIA — Security+ V8 e objetivos do exame', url: 'https://www.comptia.org/en-us/certifications/security/v8/', nota: 'em inglês' },
+	]}
+/>

@@ -225,6 +225,53 @@ export default defineConfig({
 				},
 					],
 				},
+				{
+					label: '5. Gestão e Supervisão do Programa',
+					items: [
+						{ label: 'Visão geral do domínio', slug: 'programa' },
+						{
+							label: '5.1 Governança, risco e conformidade',
+							items: [
+								{ label: '1. Diretrizes, padrões, procedimentos e planos', slug: 'programa/governanca-diretrizes-padroes-planos' },
+								{ label: '2. Políticas', slug: 'programa/governanca-politicas' },
+							],
+						},
+						{
+							label: '5.2 Gerenciamento de riscos',
+							items: [
+								{ label: '1. Identificação, avaliação, análise e cálculo', slug: 'programa/risco-identificacao-analise' },
+								{ label: '2. Tratamento, registro e visão de negócio', slug: 'programa/risco-tratamento-registro' },
+							],
+						},
+						{
+							label: '5.3 Risco de terceiros',
+							items: [
+								{ label: '1. Seleção de fornecedores e acordos', slug: 'programa/terceiros-selecao-acordos' },
+								{ label: '2. Monitoramento, restrições e engajamento', slug: 'programa/terceiros-monitoramento-restricoes' },
+							],
+						},
+						{
+							label: '5.4 Conformidade eficaz',
+							items: [
+								{ label: '1. Treinamento, monitoramento e consequências', slug: 'programa/conformidade-monitoramento-consequencias' },
+								{ label: '2. Privacidade e obrigações legais', slug: 'programa/conformidade-privacidade-legal' },
+							],
+						},
+						{
+							label: '5.5 Auditoria e avaliação',
+							items: [
+								{ label: '1. Coleta, escopo, tipos e comparações', slug: 'programa/auditoria-coleta-escopo-tipos' },
+								{ label: '2. Testes de intrusão e referenciais', slug: 'programa/auditoria-pentest-frameworks' },
+							],
+						},
+						{
+							label: '5.6 Conscientização de segurança',
+							items: [
+								{ label: '1. Treinamento, campanhas e métricas', slug: 'programa/conscientizacao-treinamento' },
+							],
+						},
+					],
+				},
 				{ label: 'Quiz por tema', slug: 'quiz' },
 				{ label: 'Como estudar e fazer a prova', slug: 'como-estudar' },
 				{ label: 'Autores e fontes de referência', slug: 'autores' },

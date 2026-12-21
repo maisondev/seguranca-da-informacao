@@ -1,0 +1,173 @@
+---
+title: "Conscientização de segurança: treinamento, campanhas e métricas"
+description: "Programa de conscientização: tipos de treinamento (inicial, contínuo, direcionado, corretivo), meios de entrega (LMS, portal, um a um, um para muitos), temas comuns, fraude por e-mail corporativo (BEC), campanhas antiphishing e métricas de eficácia."
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Video from '../../../components/Video.astro';
+import Referencias from '../../../components/Referencias.astro';
+import QuizLink from '../../../components/QuizLink.astro';
+import DiagramaTiposTreinamento from '../../../components/DiagramaTiposTreinamento.astro';
+
+<Foco objetivo="5.6" item="Tipos de treinamento; Formas de entrega; Temas comuns de treinamento; Relato e monitoramento da eficácia" concursos="Os quatro tipos de treinamento; qual meio de entrega prova a conclusão (LMS); BEC: verificação fora de banda; taxa de cliques (diminuir) × taxa de denúncias (aumentar); treinamento corretivo logo após o erro." />
+
+<Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/security-awareness-sy0-701/" nota="Vídeo do SY0-701 (o V8 não tem vídeo deste tema); a teoria é a mesma." />
+
+<Caixa tipo="resumo">
+
+- O **elemento humano** esteve presente em cerca de 68% das violações (Verizon DBIR). Pessoas bem treinadas são o controle mais barato e eficaz.
+- O objetivo não é formar especialistas, e sim uma **cultura** em que as pessoas param antes de clicar, questionam pedidos estranhos e **denunciam sem medo**.
+- **Quatro tipos** de treinamento (inicial, contínuo, direcionado, corretivo); **quatro meios de entrega** (LMS, portal, um a um, um para muitos); **oito temas** comuns; **campanhas antiphishing**; e **métricas** para provar que o comportamento mudou.
+
+</Caixa>
+
+## Antes de começar: termos usados nesta página
+
+| Termo | Em uma frase | Onde estudar |
+|---|---|---|
+| **[Phishing](../../glossario/#phishing) e suas variantes** (*spear*, *[whaling](../../glossario/#spear-phishing-e-whaling)*, *[vishing](../../glossario/#smishing-vishing-e-quishing)*, *smishing*) | Fraudes por e-mail, voz e mensagem para enganar a vítima | [Engenharia social](../../ameacas/ataques-engenharia-social/), [vetores por mensagem](../../ameacas/vetores-mensagem-imagem-anexo/) |
+| **[Engenharia social](../../glossario/#engenharia-social)** | Manipular pessoas para obter acesso | [Engenharia social](../../ameacas/ataques-engenharia-social/) |
+| **[SPF](../../glossario/#spf-dkim-dmarc-e-bimi), DKIM e DMARC** | Autenticação de e-mail contra falsificação | [Segurança de e-mail](../../operacoes/) |
+| **[MFA](../../glossario/#mfa) e gerenciador de senhas** | Segundo fator e cofre de credenciais | [Gestão de identidade](../../arquitetura/gestao-identidade/) |
+| **BYOD e MDM** | Dispositivo pessoal no trabalho e sua gestão | [MDM e MAM](../../glossario/#mdm-e-mam) |
+| **[Ameaça](../../glossario/#ameaça) interna** | [Risco](../../glossario/#risco) que vem de dentro (mal-intencionada ou por descuido) | [Atores de ameaça](../../ameacas/atores-de-ameaca/) |
+| **Política de uso aceitável (AUP)** | Regras de uso dos recursos da empresa | [Governança: políticas](../governanca-politicas/) |
+
+## 1. O que é e para que serve
+
+A **conscientização de segurança** (*security awareness*) ensina as pessoas a **reconhecer ameaças, agir com segurança e reportar problemas** antes que virem [incidentes](../../glossario/#incidente). O NIST SP 800-50 Rev. 1 a trata como parte do dia a dia da organização.
+
+| Para que serve | Exemplo |
+|---|---|
+| **Reduzir o risco mais frequente** | Menos cliques em *phishing* |
+| **Criar detecção humana** | Funcionários denunciam o e-mail suspeito e o SOC o retira de todas as caixas |
+| **Cumprir exigências** | [HIPAA](../../glossario/#hipaa-gdpr-e-pci-dss), PCI DSS e outras pedem treinamento comprovado |
+| **Mudar a cultura** | Errar e avisar é aceito; esconder não |
+
+## 2. Tipos de treinamento
+
+<DiagramaTiposTreinamento />
+
+| Tipo | Quem e quando | Conteúdo |
+|---|---|---|
+| **Inicial** (integração) | Todo novo funcionário, terceiro ou fornecedor de longo prazo, na **primeira semana** | Uso aceitável, autenticação, reconhecer *phishing*, tratar dados sensíveis, reportar incidentes, segurança física; é quando se assinam a AUP e os NDAs |
+| **Contínuo** | Todos, de forma **recorrente** | Micromódulos mensais ou trimestrais, reciclagem anual, boletins e *phishing* simulado; combate o esquecimento |
+| **Direcionado** (por função) | Cargos com **riscos específicos** | [BEC](../../glossario/#bec-business-email-compromise) e fraude de pagamento para finanças; codificação segura e OWASP Top 10 para desenvolvedores; higiene de credenciais para administradores; *whaling* e viagens para executivos |
+| **Corretivo** (remediação) | Um usuário, **logo depois** de cair em um *phishing* simulado, clicar em link malicioso ou violar a política | Contextual, personalizado e entregue com o erro fresco: muito eficaz |
+
+<Caixa tipo="prova">
+
+**Corretivo** = logo após o erro; **direcionado** = risco do cargo (finanças × BEC); **inicial** = novos funcionários; **contínuo** = manter atualizado. Se o cenário descreve alguém que **acabou de clicar** em um *phishing* simulado, a resposta é treinamento **corretivo**.
+
+</Caixa>
+
+## 3. Meios de entrega
+
+| Meio | O que é | Quando usar |
+|---|---|---|
+| **LMS** (sistema de gestão de aprendizagem) | Plataforma que **entrega, acompanha e reporta**: atribui cursos, envia lembretes, registra conclusão e notas | Treinamento **obrigatório e rastreado**; gera **evidência de conformidade** para auditorias |
+| **Portal de autoatendimento** | Site, intranet ou base de conhecimento que o funcionário consulta **quando precisa** | Aprendizado "na hora certa", não obrigatório |
+| **Um a um** | Profissional, gestor ou mentor orienta uma pessoa | O mais caro, mas o mais pessoal: executivos, administradores e conversas corretivas |
+| **Um para muitos** | Um apresentador para uma plateia: reuniões gerais, *webinars*, palestras | Alcança muita gente rápido com mensagem única; **mais difícil confirmar atenção** |
+
+Programas maduros misturam os quatro. Se o cenário pede **prova documentada** de que o treinamento foi concluído, a resposta é o **LMS**.
+
+## 4. Temas comuns de treinamento
+
+| Tema | O que cobre |
+|---|---|
+| **Engenharia social** | *Phishing*, *spear phishing*, *whaling*, *vishing*, *smishing*, *pretexting*, *baiting*, *[tailgating](../../glossario/#tailgating)*, *quid pro quo*; hoje também conteúdo gerado por IA, voz e vídeo falsos (*[deepfake](../../glossario/#deepfake)*) e *phishing* assistido por LLM |
+| **Tópicos emergentes** | IA generativa, injeção de *prompt*, fraudes com *deepfake*, [cadeia de suprimentos](../../glossario/#ataque-à-cadeia-de-suprimentos), fadiga de MFA (bombardeio de notificações) |
+| **Senhas e credenciais** | Senhas longas, fortes e únicas em um gerenciador, MFA, reconhecer páginas falsas de login, *[passkeys](../../glossario/#passkey-e-autenticação-sem-senha)* |
+| **Trabalho remoto e híbrido** | [VPN](../../glossario/#vpn) ou acesso de confiança zero, Wi-Fi doméstico seguro, filtro de privacidade, bloqueio do dispositivo |
+| **BYOD** | Agente de MDM, atualizações, separação entre dados pessoais e corporativos, avisar sobre perda ou roubo para apagamento remoto |
+| **Mídia removível e cabos** | ***Baiting*** (*pen drives* deixados de isca), **cabos maliciosos** (como o O.MG, com rádio e injeção de teclas) e ***juice jacking*** (carregadores públicos adulterados) |
+| **Consciência situacional** | Atenção ao ambiente: *shoulder surfing*, *tailgating* em áreas restritas, pedidos apressados ou emocionais |
+| **Segurança operacional (OPSEC)** | Proteger pequenas informações que o atacante junta: excesso de exposição em redes sociais, conversas sensíveis em público, bloquear a tela, triturar papéis |
+
+## 5. Fraude por e-mail corporativo (BEC)
+
+***Business Email Compromise***: golpe **direcionado** em que o atacante se passa por alguém de confiança (executivo, fornecedor, parceiro, advogado) para levar o funcionário a **autorizar um pagamento fraudulento**, enviar dados ou comprar cartões-presente. Ao contrário do *phishing* em massa, é **pesquisado e personalizado**. O FBI estimou cerca de **US$ 2,9 bilhões** em perdas ajustadas nos EUA em um único ano (relatório IC3 de 2023).
+
+| Padrão | Como funciona |
+|---|---|
+| **Fraude do CEO** | Impersonação de executivo com urgência, sigilo e apelo à autoridade |
+| **Fraude de fornecedor** (fatura) | "Mudamos de banco": instruções bancárias trocadas |
+| **Impersonação de advogado** | Linguagem de sigilo profissional para pressionar |
+| **Desvio de folha** | Alterar o depósito do salário |
+| **Roubo de dados** | Pedir formulários fiscais ou dados pessoais de funcionários |
+
+Ataques atuais somam **clonagem de voz** e vídeo falso: em 2024, um funcionário em Hong Kong transferiu cerca de US$ 25 milhões após uma videoconferência com um falso diretor financeiro.
+
+**Defesa:** a melhor é a **verificação fora de banda**: ligar de volta para um número **conhecido e confiável**, não o do e-mail. Mais: desconfiar de **urgência e sigilo**, ter procedimento rígido para mudança de dados bancários, usar **SPF, DKIM e DMARC**, examinar domínios parecidos e incentivar a denúncia **sem culpa**.
+
+## 6. Campanhas antiphishing
+
+São exercícios de ***phishing* simulado** mais **reforço de treinamento**, feitos pela equipe de segurança (com plataformas como KnowBe4, Proofpoint ou Mimecast), para construir resiliência mensurável, **não para constranger**. Simular em condições reais é a única forma de treinar e medir o **comportamento**, e não só o conhecimento.
+
+| Etapa ou métrica | O que é |
+|---|---|
+| **Medição inicial** | Quem começa um programa costuma ter cerca de 30% ou mais de usuários que caem |
+| **Cadência** | Uma ou duas simulações por mês, com temas, dificuldades e vetores variados (e-mail, *smishing*, *vishing*) |
+| **Taxa de cliques** | Quem caiu; deve **cair** com o tempo (programas maduros chegam a 3% a 5%) |
+| **Taxa de denúncias** | Quem usou o botão de reportar; deve **subir**: baixa taxa de cliques com baixa taxa de denúncias significa que as pessoas só apagam o e-mail |
+| **Reforço** | Quem clica vê na hora uma **página de aprendizado**, sem repreensão |
+| **Escalonamento** | Primeiro clique: momento de ensino; segundo em 90 dias: módulo atribuído; terceiro: conversa com o gestor; equilibrando o risco de as pessoas esconderem erros por medo |
+
+<Caixa tipo="prova">
+
+**Taxa de cliques** mede quem caiu (diminuir); **taxa de denúncias** mede quem avisou (aumentar) e dá ao SOC inteligência para pegar campanhas reais mais cedo. O clique deve gerar **reforço imediato**, não punição.
+
+</Caixa>
+
+## 7. Relatórios e monitoramento da eficácia
+
+Um programa que não se mede não se defende. Principais métricas:
+
+| Métrica | O que prova |
+|---|---|
+| **Taxa de cliques** | Suscetibilidade (por departamento, cargo, local e tempo de casa) |
+| **Taxa de conclusão** | Conformidade (saudável: acima de 95% em 30 dias) |
+| **Avaliação de conhecimento** | Entendimento, e não só presença |
+| **Taxa de denúncia e tempo para reportar** | Defesa ativa (excelente: mediana abaixo de 5 minutos) |
+| **Reincidentes** | Se a remediação funciona (quem cai mais de uma vez em uma janela, em geral 90 dias) |
+| **Incidentes reais** | A medida definitiva de eficácia |
+
+As métricas viram **relatórios gerenciais** sob medida: painel executivo (percentual de usuários propensos e perda financeira), relatório para gerentes (comparar equipes), relatório de conformidade para auditores e relatório operacional para o SOC. A **pontuação de risco comportamental** dá a cada usuário uma nota (por exemplo, de 0 a 100) com base em cliques, denúncias, velocidade de treinamento, incidentes, privilégios e dados que manuseia, para **focar a orientação individual cara nos usuários de maior risco**.
+
+## 8. Conceitos relacionados: onde estudar cada um
+
+| Conceito | Onde estudar |
+|---|---|
+| Treinamento obrigatório por lei | [Conformidade: monitoramento e consequências](../conformidade-monitoramento-consequencias/) |
+| *Phishing* e engenharia social | [Engenharia social](../../ameacas/ataques-engenharia-social/) |
+| Fraude por falsificação de e-mail (SPF, DKIM, DMARC) | [Vetores por mensagem, imagem e anexo](../../ameacas/vetores-mensagem-imagem-anexo/) |
+| Mídia removível, cabos e *juice jacking* | [Vetores: cadeia de suprimentos, mídia e pessoas](../../ameacas/vetores-cadeia-midia-humano/) |
+| Políticas (AUP, trabalho remoto, BYOD) | [Governança: políticas](../governanca-politicas/) |
+| Resposta a e-mails denunciados | [Preparação e detecção de incidentes](../../operacoes/incidentes-preparacao-deteccao/) |
+| Ameaças internas | [Atores de ameaça](../../ameacas/atores-de-ameaca/) |
+
+## 9. Quiz deste assunto
+
+<QuizLink objetivo="5.6" />
+
+<Referencias
+	videos={[
+		{
+			titulo: 'Professor Messer — Security Awareness (SY0-701)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/security-awareness-sy0-701/',
+			nota: 'em inglês; o V8 não tem vídeo deste tema',
+		},
+		{
+			titulo: 'Professor Messer — User Training (SY0-701)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/user-training-sy0-701/',
+			nota: 'em inglês',
+		},
+	]}
+	links={[
+		{ titulo: 'NIST SP 800-50 Rev. 1 — Building a Cybersecurity and Privacy Awareness and Training Program', url: 'https://csrc.nist.gov/pubs/sp/800/50/r1/final', nota: 'em inglês' },
+		{ titulo: 'CERT.br — Cartilha de Segurança para Internet', url: 'https://cartilha.cert.br/', nota: 'em português' },
+		{ titulo: 'CompTIA — Security+ V8 e objetivos do exame', url: 'https://www.comptia.org/en-us/certifications/security/v8/', nota: 'em inglês' },
+	]}
+/>

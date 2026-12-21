@@ -1,0 +1,138 @@
+---
+title: "Auditoria: coleta de dados, escopo, tipos e comparações"
+description: "Auditorias e avaliações: técnicas de coleta (amostragem, questionários, entrevistas, asserção), fontes de referência (MITRE ATT&CK, Cyber Kill Chain, Modelo Diamante), escopo (estatuto e frequência), auditorias internas e externas, análise de lacunas e benchmarking."
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Video from '../../../components/Video.astro';
+import Referencias from '../../../components/Referencias.astro';
+import QuizLink from '../../../components/QuizLink.astro';
+
+<Foco objetivo="5.5" item="Attestation; Internal: Compliance, Audit committee, Self-assessments; External: Regulatory, Examinations, Assessment, Independent third-party audit; Gap analysis; Benchmarking; Data gathering; Reference sources; Audit scoping" concursos="As quatro técnicas de coleta; amostragem estatística × por julgamento; estatuto de auditoria (impede o desvio de escopo); frequência; interna × externa; análise de lacunas (atual × alvo) × benchmarking (você × pares)." />
+
+<Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/audits-and-assessments-sy0-701/" nota="Vídeo do SY0-701 (o V8 não tem vídeo deste tema); a teoria é a mesma." />
+
+<Caixa tipo="resumo">
+
+- **Auditorias e avaliações** produzem a **evidência** de que o programa de segurança funciona, perante clientes, reguladores e o conselho.
+- **Coleta de dados:** **amostragem**, **questionários**, **entrevistas** e **asserção**, em geral combinadas.
+- O **escopo** é definido no **estatuto de auditoria** (o que entra e o que fica de fora) e a **frequência** depende de exigência legal, [risco](../../glossario/#risco) e ritmo de mudança.
+- **Interna** (própria organização) × **externa** (de fora); **análise de lacunas** compara o **atual com o alvo**; ***benchmarking*** compara **você com os pares**.
+
+</Caixa>
+
+## Antes de começar: termos usados nesta página
+
+| Termo | Em uso | Onde estudar |
+|---|---|---|
+| **Controle** | Medida de segurança que a auditoria verifica | [Categorias e tipos de controles](../../fundamentos/controles/) |
+| **Conformidade** | Cumprir leis, normas e contratos | [Conformidade: monitoramento e consequências](../conformidade-monitoramento-consequencias/) |
+| **Atestado** | Declaração assinada de que um controle ou norma é cumprido | [Conformidade: monitoramento e consequências](../conformidade-monitoramento-consequencias/) |
+| **Risco** | Chance e [impacto](../../glossario/#impacto) de um dano | [Risco: identificação e análise](../risco-identificacao-analise/) |
+| **[SIEM](../../glossario/#siem), [EDR](../../glossario/#edr-xdr-e-antivírus) e [MFA](../../glossario/#mfa)** | Ferramentas que geram métricas de comparação | [Monitoramento e alertas](../../operacoes/) |
+| **Teste de intrusão** | Ataque simulado e autorizado | [Auditoria: testes de intrusão e referenciais](../auditoria-pentest-frameworks/) |
+
+## 1. O que é e para que serve
+
+Dizer "somos seguros" não basta: auditores, clientes e reguladores querem **evidência**. Auditorias e avaliações servem para **identificar lacunas**, **validar controles**, **demonstrar conformidade** e dar à direção uma visão independente. Pelas regras da SEC (EUA), empresas abertas divulgam [incidentes](../../glossario/#incidente) relevantes em quatro dias úteis e descrevem sua gestão de risco cibernético: a auditoria virou assunto de conselho.
+
+## 2. Coleta de dados
+
+| Técnica | O que é | Observação |
+|---|---|---|
+| **Amostragem** | Escolher um **subconjunto representativo** de dados, transações ou sistemas para concluir sobre o todo | **Estatística:** aleatória, projetável para a população com nível de confiança. **Por julgamento:** escolhe itens suspeitos (transações altas, contas alteradas fora do expediente) |
+| **Questionários e pesquisas** | Perguntas escritas estruturadas, enviadas em escala a funcionários, donos de sistemas ou fornecedores | São **autodeclaradas**: verifique as respostas críticas com outra evidência (exemplo: o questionário SIG) |
+| **Entrevistas** | Conversa direta, com perguntas de acompanhamento | Revela contexto e **incoerências** que um formulário perderia |
+| **Asserção** | **Declaração formal** da gestão ou do dono do processo de que algo é verdadeiro ou está conforme | Não é prova por si só, mas **põe um nome responsável** pela exatidão |
+
+Uma boa auditoria **combina as quatro**: parte das asserções, amplia com questionários, esclarece com entrevistas e **valida com amostras de registros**.
+
+## 3. Fontes de referência
+
+Três modelos dão ao setor um **vocabulário comum** sobre o comportamento de adversários:
+
+| Modelo | Estrutura | Para que serve |
+|---|---|---|
+| **MITRE ATT&CK** | **Matriz**: colunas são **táticas** (o porquê) e abaixo ficam **técnicas** e subtécnicas (o como): acesso inicial, execução, persistência, escalada de privilégio, evasão, acesso a credenciais, movimento lateral, exfiltração | Equipes azuis mapeiam a cobertura de detecção; vermelhas planejam testes realistas; analistas descrevem grupos |
+| **[Cyber Kill Chain](../../glossario/#cyber-kill-chain)** (Lockheed Martin) | **Sete etapas em sequência**: reconhecimento, armamento, entrega, exploração, instalação, comando e controle, ações sobre o objetivo | Interromper em qualquer etapa quebra a cadeia; limite: [ameaças](../../glossario/#ameaça) internas e de nuvem nem sempre seguem a linha reta |
+| **Modelo Diamante** de análise de intrusões | **Quatro vértices**: adversário, capacidade, infraestrutura e vítima | Permite **pivotar** entre os pontos (de um IP malicioso para o *malware* e para o grupo) |
+
+Um SOC moderno usa os três: ATT&CK para descrever as técnicas observadas, Kill Chain para dizer **em que ponto do ciclo** a atividade foi detectada e Diamante para **enriquecer** a investigação.
+
+## 4. Escopo da auditoria
+
+O escopo responde: **o que auditamos** e **com que frequência**. Tem dois componentes.
+
+**Estatuto de auditoria** (*audit charter*): documento aprovado pela alta direção ou pelo comitê de auditoria que **autoriza** a auditoria e define o **propósito e o escopo**: sistemas e locais dentro do escopo, normas usadas como critério, equipe e autoridade, prazos e entregas, e o que fica **explicitamente fora**. Seu principal benefício é impedir o ***scope creep*** (o escopo que cresce sem controle porque cada parte interessada acrescenta suas preocupações).
+
+**Frequência da auditoria:** definida por três fatores.
+
+| Fator | Efeito |
+|---|---|
+| **Exigências regulatórias** | Fixam o **mínimo** ([PCI DSS](../../glossario/#hipaa-gdpr-e-pci-dss) exige auditoria externa anual para comerciantes de nível 1; o SOC 2 Tipo 2 cobre um período contínuo de 6 a 12 meses) |
+| **Perfil de risco** | Sistemas de dados de cartão, saúde ou infraestrutura crítica são auditados com mais frequência |
+| **Ritmo de mudança** | Sistemas com implantações constantes podem pedir **auditoria contínua**, com ferramentas que coletam evidência quase em tempo real |
+
+Há também as auditorias **disparadas por evento**: fusão ou aquisição, incidente grave, nova regulamentação.
+
+## 5. Auditorias internas e externas
+
+| | Tipo | O que é |
+|---|---|---|
+| **Interna** | **Auditoria de conformidade** | Revisão própria para checar se se cumpre uma lei, norma ou contrato; trimestral ou anual |
+| | **Comitê de auditoria** | Subcomitê do conselho que supervisiona relatórios financeiros, controles internos e, desde as regras da SEC de 2024, a segurança cibernética; os auditores internos respondem a ele, **não aos executivos auditados**, o que garante independência |
+| | **Autoavaliação** | A equipe avalia os próprios controles contra um padrão, sem auditor externo; permite corrigir antes da auditoria formal |
+| **Externa** | **Exame** | Inspeção detalhada por um órgão regulador ou examinador autorizado (bancos, saúde, energia) |
+| | **Avaliação** (*assessment*) | Revisão externa menos formal da postura de segurança, sem necessariamente "aprovado/reprovado" (por exemplo, avaliação de [vulnerabilidades](../../glossario/#vulnerabilidade) por consultoria) |
+| | **Auditoria regulatória** | Feita por ou em nome de um regulador para verificar o cumprimento de uma lei; tem peso legal (multas, divulgação pública) |
+| | **Auditoria independente de terceiro** | Feita por empresa qualificada **sem outra relação** com a organização: SOC 2 Tipo 2 (firmas de contabilidade), ISO 27001 (certificadoras acreditadas), PCI DSS Relatório de Conformidade (avaliadores qualificados) |
+
+Quando a ênfase é **objetividade perante clientes e investidores**, a resposta é a **auditoria independente de terceiro**.
+
+## 6. Análise de lacunas e *benchmarking*
+
+| | Análise de lacunas (*gap analysis*) | *Benchmarking* |
+|---|---|---|
+| **Compara** | **Estado atual × estado-alvo** | **Seu desempenho × o de pares** ou de padrões reconhecidos |
+| **Pergunta** | "Quão longe estamos do que queremos?" | "Como estamos em relação ao mercado?" |
+
+**Análise de lacunas** em quatro passos: (1) definir o **alvo** (NIST CSF 2.0, ISO 27001, PCI DSS ou política interna); (2) avaliar o **estado atual** dos controles; (3) **identificar as lacunas**, controle a controle; (4) montar um **roteiro de remediação**, priorizado por risco, custo e esforço. É o primeiro passo para certificações como a ISO 27001 e costuma ser feita depois de uma mudança grande (nova lei, por exemplo).
+
+***Benchmarking*** pode ser **entre pares** (organizações do mesmo setor ou porte) ou **contra padrões** (CIS Controls, níveis do NIST CSF, modelos de maturidade). As métricas incluem tempo médio de detecção e de resposta, percentual de *[endpoints](../../glossario/#endpoint)* com [EDR](../../glossario/#edr), de usuários com MFA, taxa de falha em simulações de *[phishing](../../glossario/#phishing)* e tempo de ciclo de correções. Os dois se completam: o *benchmarking* mostra **o que é bom** no setor; a análise de lacunas mostra **onde você falha**.
+
+<Caixa tipo="prova">
+
+**Amostragem estatística = aleatória e projetável; por julgamento = itens de risco.** Documento que **autoriza a auditoria e define escopo** = **estatuto**; o benefício é evitar ***scope creep***. A frequência tem como **piso** a exigência regulatória. **Atual × alvo** = análise de lacunas; **você × pares** = *benchmarking*. **ATT&CK** = matriz de táticas e técnicas; **Kill Chain** = 7 etapas; **Diamante** = 4 vértices.
+
+</Caixa>
+
+## 7. Conceitos relacionados: onde estudar cada um
+
+| Conceito | Onde estudar |
+|---|---|
+| Teste de intrusão, ambientes, abordagens e reconhecimento | [Auditoria: testes de intrusão e referenciais](../auditoria-pentest-frameworks/) |
+| Atestado e ciência formal | [Conformidade: monitoramento e consequências](../conformidade-monitoramento-consequencias/) |
+| MITRE ATT&CK e *threat hunting* | [Indicadores de comprometimento](../../ameacas/ataques-indicadores-comprometimento/), [inteligência de ameaças](../../ameacas/ameacas-probabilidade-inteligencia/) |
+| Avaliação de vulnerabilidades | [Identificação e priorização](../../operacoes/vulnerabilidades-identificacao-priorizacao/) |
+| Auditoria de terceiros | [Terceiros: monitoramento e restrições](../terceiros-monitoramento-restricoes/) |
+| Risco e lacunas | [Risco: tratamento e registro](../risco-tratamento-registro/) |
+
+## 8. Quiz deste assunto
+
+<QuizLink objetivo="5.5" />
+
+<Referencias
+	videos={[
+		{
+			titulo: 'Professor Messer — Audits and Assessments (SY0-701)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/audits-and-assessments-sy0-701/',
+			nota: 'em inglês; o V8 não tem vídeo deste tema',
+		},
+	]}
+	links={[
+		{ titulo: 'MITRE ATT&CK', url: 'https://attack.mitre.org/', nota: 'em inglês' },
+		{ titulo: 'NIST Cybersecurity Framework 2.0', url: 'https://www.nist.gov/cyberframework', nota: 'em inglês' },
+		{ titulo: 'CompTIA — Security+ V8 e objetivos do exame', url: 'https://www.comptia.org/en-us/certifications/security/v8/', nota: 'em inglês' },
+	]}
+/>

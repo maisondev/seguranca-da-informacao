@@ -1,0 +1,115 @@
+---
+title: "Conformidade: treinamento, monitoramento e consequências"
+description: "Elementos de uma conformidade eficaz: treinamento de conformidade (tratamento de dados, AML/CTF, anticorrupção), monitoramento (atestados e ciências formais) e as consequências da não conformidade."
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Video from '../../../components/Video.astro';
+import Referencias from '../../../components/Referencias.astro';
+import QuizLink from '../../../components/QuizLink.astro';
+
+<Foco objetivo="5.4" item="Compliance training: Data handling, AML/CTF, Anti-bribery; Compliance monitoring: Attestations, Acknowledgements; Consequences of non-compliance: Reputational damage, Financial, Legal, Contractual, Sanctions, Loss of license" concursos="Atestado (sobre o sistema) × ciência formal (sobre a pessoa); associar lei ao treinamento; as seis consequências; pagar resgate a grupo sancionado pode ser violação." />
+
+<Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/compliance-sy0-701/" nota="Vídeo do SY0-701 (o V8 não tem vídeo deste tema); a teoria é a mesma." />
+
+<Caixa tipo="resumo">
+
+- **Conformidade** é cumprir leis, normas, contratos e políticas internas **e conseguir provar**. A prova pesa tanto quanto o cumprimento.
+- **Treinamento de conformidade** é obrigatório por lei ou norma e tem de ter registro: **tratamento de dados**, **AML/CTF** (lavagem de dinheiro e financiamento do terrorismo) e **anticorrupção**.
+- **Monitoramento:** o **atestado** garante que o **sistema** está em conformidade; a **ciência formal** (*acknowledgement*) mostra que a **pessoa** foi informada e aceitou a regra.
+- Seis **consequências** da não conformidade: reputação, multas, ação legal, quebra de contrato, sanções e perda de licença.
+
+</Caixa>
+
+## Antes de começar: termos usados nesta página
+
+| Termo | Em uma frase | Onde estudar |
+|---|---|---|
+| **Governança e políticas** | As regras que a conformidade verifica | [Diretrizes, padrões, procedimentos e planos](../governanca-diretrizes-padroes-planos/), [políticas](../governanca-politicas/) |
+| **Dados pessoais e sensíveis** | Informação sobre pessoas identificáveis, e a de proteção reforçada | [Ciclo de vida e conformidade de dados](../../arquitetura/dados-ciclo-vida-conformidade/) |
+| **[LGPD](../../glossario/#lgpd), [GDPR](../../glossario/#hipaa-gdpr-e-pci-dss), HIPAA e PCI DSS** | Leis e normas de proteção de dados | [Ciclo de vida e conformidade de dados](../../arquitetura/dados-ciclo-vida-conformidade/) |
+| **Conscientização de segurança** | Treinamento geral sobre [ameaças](../../glossario/#ameaça) | [Conscientização de segurança](../conscientizacao-treinamento/) |
+| **Auditoria** | Exame independente de controles | [Auditoria: coleta, escopo e tipos](../auditoria-coleta-escopo-tipos/) |
+| **[Ransomware](../../glossario/#ransomware)** | *Malware* que cifra dados e exige pagamento | [Ataques de *malware*](../../ameacas/ataques-malware/) |
+
+## 1. O que é e para que serve
+
+Conformidade não é "ter regras": é **cumpri-las e demonstrá-lo**. Serve para evitar punições, manter licenças e contratos e dar confiança a clientes, investidores e reguladores. Sem prova, o cumprimento não existe para o auditor.
+
+## 2. Treinamento de conformidade
+
+É treinamento **obrigatório** por lei, norma ou setor. Difere da conscientização geral porque está **ligado a uma obrigação legal** e a conclusão precisa ser **comprovável**.
+
+| Tema | O que ensina | Leis e normas ligadas |
+|---|---|---|
+| **Tratamento de dados** | Identificar, classificar, guardar, transmitir e descartar dados conforme a sensibilidade (dados pessoais, de saúde, de pagamento) | LGPD, GDPR, HIPAA, PCI DSS |
+| **AML/CTF** (combate à lavagem de dinheiro e ao financiamento do terrorismo) | Reconhecer e **reportar** transações que disfarçam dinheiro ilícito ou financiam o terrorismo (fracionamento, relatórios de operações suspeitas) | No Brasil, a Lei 9.613/1998; nos EUA, o Bank Secrecy Act e o USA PATRIOT Act |
+| **Anticorrupção** (antissuborno) | Não oferecer, dar, pedir nem aceitar algo de valor por vantagem indevida | No Brasil, a Lei 12.846/2013 (Lei Anticorrupção); FCPA (EUA) e UK Bribery Act |
+
+O **LMS** (sistema de gestão de aprendizagem) entrega e registra quem fez qual treinamento, quando e com qual nota. Com ciclos anuais de reciclagem, esse relatório é a **evidência** aceita por reguladores. Treinamento inadequado pode ser, em si, uma violação.
+
+## 3. Monitoramento de conformidade
+
+É a medição, revisão e documentação **contínuas** de que a organização cumpre suas obrigações, produzindo a evidência de que auditores e direção precisam.
+
+| Instrumento | O que é | Cobre | Exemplos |
+|---|---|---|---|
+| **Atestado** (*attestation*) | Declaração formal **assinada** por um responsável de que algo é verdadeiro; ele põe nome e autoridade em jogo | O **sistema** e seus controles | Relatório **SOC 2 Tipo 2**; assinatura do CEO e do CFO sob a lei **SOX** |
+| **Ciência formal** (*acknowledgement*) | Reconhecimento individual de que **leu, entendeu e concorda** em seguir uma política | A **pessoa** | AUP assinada; caixa de conclusão do treinamento |
+
+Pela **SOX**, o CEO e o CFO atestam pessoalmente a exatidão das demonstrações financeiras e a eficácia dos controles internos; atestado falso gera responsabilidade civil e criminal pessoal. As evidências vão para plataformas de GRC (ServiceNow GRC, Archer, OneTrust), e o **monitoramento contínuo de controles** verifica configurações contra os padrões e alerta sobre desvios; pessoas então atestam a exatidão.
+
+<Caixa tipo="prova">
+
+**Atestado** responde "quem garante que os controles funcionam?" (sistema). **Ciência formal** responde "como sei que o usuário conhecia a regra?" (pessoa). Associe: **HIPAA/PCI DSS** = tratamento de dados; **lei de lavagem** = AML/CTF; **lei anticorrupção/FCPA** = antissuborno. Auditores pedem primeiro os **registros de conclusão**.
+
+</Caixa>
+
+## 4. Consequências da não conformidade
+
+Descumprir não é só uma anotação de auditoria: pode custar milhões, acabar com carreiras e fechar o negócio. Seis categorias, e **um único [incidente](../../glossario/#incidente) grave pode disparar todas**.
+
+| Consequência | O que é | Exemplo |
+|---|---|---|
+| **Dano à reputação** | Perda de confiança de clientes, investidores e parceiros | Notícias de vazamento e saída de clientes |
+| **Financeiras** | Multas diretas de reguladores | A **LGPD** prevê multa de até **2% do faturamento**, limitada a **R$ 50 milhões por infração**; o GDPR chega a 4% do faturamento global |
+| **Legais** | Ações cíveis, coletivas e **criminais**, que podem atingir pessoas | Um ex-diretor de segurança foi condenado nos EUA por encobrir uma violação |
+| **Contratuais** | Quebrar compromisso de segurança ou privacidade em contrato | [SaaS](../../glossario/#iaas-paas-e-saas) promete SOC 2 no contrato e a certificação vence: o cliente pode rescindir, pedir reembolso e indenização |
+| **Sanções** | Restrições do governo a empresas, países ou pessoas | Pagar resgate a um grupo em **lista de sanções** (nos EUA, a OFAC) pode ser violação, **mesmo de boa-fé** |
+| **Perda de licença** | Revogação da licença necessária para operar | A mais **grave** em setores regulados (bancos, seguros, saúde): para o negócio |
+
+<Caixa tipo="pegadinha">
+
+A armadilha da OFAC: **pagar resgate de *ransomware* a uma entidade sancionada é violação** independentemente da intenção. E a **perda de licença** é a mais severa porque interrompe a operação.
+
+</Caixa>
+
+## 5. Conceitos relacionados: onde estudar cada um
+
+| Conceito | Onde estudar |
+|---|---|
+| Privacidade, controlador e operador, retenção e ordens legais | [Conformidade: privacidade e obrigações legais](../conformidade-privacidade-legal/) |
+| Documentos e políticas que se cumprem | [Diretrizes, padrões, procedimentos e planos](../governanca-diretrizes-padroes-planos/), [políticas](../governanca-politicas/) |
+| Treinamento geral de segurança | [Conscientização de segurança](../conscientizacao-treinamento/) |
+| Auditoria e avaliações | [Auditoria: coleta, escopo e tipos](../auditoria-coleta-escopo-tipos/) |
+| Pagamento de resgate e comunicação de incidentes | [Investigação, contenção e pós-incidente](../../operacoes/incidentes-contencao-recuperacao-pos/) |
+| [Risco](../../glossario/#risco) regulatório | [Risco: tratamento, registro e visão de negócio](../risco-tratamento-registro/) |
+
+## 6. Quiz deste assunto
+
+<QuizLink objetivo="5.4" />
+
+<Referencias
+	videos={[
+		{
+			titulo: 'Professor Messer — Compliance (SY0-701)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/compliance-sy0-701/',
+			nota: 'em inglês; o V8 não tem vídeo deste tema',
+		},
+	]}
+	links={[
+		{ titulo: 'ANPD — Autoridade Nacional de Proteção de Dados', url: 'https://www.gov.br/anpd/pt-br', nota: 'em português; orientações e sanções da LGPD' },
+		{ titulo: 'CompTIA — Security+ V8 e objetivos do exame', url: 'https://www.comptia.org/en-us/certifications/security/v8/', nota: 'em inglês' },
+	]}
+/>

@@ -1,0 +1,164 @@
+---
+title: "Risco: identificação, avaliação, análise e cálculo"
+description: "O ciclo de gestão de riscos: identificação de ativos e responsáveis, avaliação (pontuação e categorização), análise (impacto, probabilidade, responsável, mitigações atuais, qualitativa e quantitativa) e o cálculo com SLE, ARO e ALE."
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Video from '../../../components/Video.astro';
+import Referencias from '../../../components/Referencias.astro';
+import QuizLink from '../../../components/QuizLink.astro';
+import DiagramaMapaCalor from '../../../components/DiagramaMapaCalor.astro';
+
+<Foco objetivo="5.2" item="Risk identification: Asset identification, Stakeholder ownership; Risk assessment: Scoring, Categorization; Risk analysis: Impact, Likelihood/probability, Owner, Current mitigations, Qualitative vs. quantitative; SLE, ALE, ARO" concursos="A ordem do ciclo (identificar vem primeiro); qualitativa (palavras) × quantitativa (números); SLE = VA × FE; ARO = 1 ÷ anos entre eventos; ALE = SLE × ARO; compra-se o controle se custar menos que o ALE." />
+
+<Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/risk-management-sy0-701/" nota="Vídeo do SY0-701 (o V8 não tem vídeo deste tema); a teoria é a mesma." />
+
+<Caixa tipo="resumo">
+
+- **Gestão de riscos** é o processo contínuo de **identificar, analisar, tratar, monitorar e relatar** riscos que podem impedir a organização de atingir seus objetivos. Não é um evento único.
+- Ordem do ciclo: **identificação**, [análise de impacto](../../glossario/#análise-de-impacto) nos negócios (BIA), **avaliação**, **análise**, **cálculo**, **registro** e **tratamento** (as últimas etapas estão na [página seguinte](../risco-tratamento-registro/)).
+- A **análise** pode ser **qualitativa** (alto, médio, baixo; subjetiva) ou **quantitativa** (dinheiro e probabilidades; objetiva, com SLE, ARO e ALE).
+
+</Caixa>
+
+## Antes de começar: termos usados nesta página
+
+| Termo | Em uma frase | Onde estudar |
+|---|---|---|
+| **[Ativo](../../glossario/#ativo)** | Tudo o que tem valor e merece proteção | [Ciclo de vida dos ativos](../../operacoes/ativos-ciclo-de-vida/) |
+| **[Ameaça](../../glossario/#ameaça), [vulnerabilidade](../../glossario/#vulnerabilidade) e [risco](../../glossario/#risco)** | O que pode causar dano, a fraqueza que permite e a chance e o tamanho do dano | [O que é segurança da informação](../../fundamentos/o-que-e-seguranca-da-informacao/), [probabilidade e inteligência de ameaças](../../ameacas/ameacas-probabilidade-inteligencia/) |
+| **[Impacto](../../glossario/#impacto)** | A consequência (financeira, legal, operacional ou de reputação) se o risco ocorrer | Esta página |
+| **Controle** | Medida que previne, detecta ou corrige | [Categorias e tipos de controles](../../fundamentos/controles/) |
+| **[CVSS](../../glossario/#cvss)** | Nota de gravidade técnica de uma vulnerabilidade | [Pontuação de vulnerabilidades](../../ameacas/vulnerabilidades-pontuacao/) |
+| **Governança** | Como a direção conduz a segurança | [Diretrizes, padrões, procedimentos e planos](../governanca-diretrizes-padroes-planos/) |
+
+## 1. O que é e para que serve
+
+Uma organização tem recursos limitados e riscos infinitos. A gestão de riscos serve para **decidir, com critério, onde gastar tempo e dinheiro**: o que proteger primeiro, o que aceitar e o que não vale a pena proteger.
+
+| Para que serve | Exemplo |
+|---|---|
+| **Priorizar** | Tratar o risco "alto/alto" antes do "baixo/baixo" |
+| **Justificar investimentos** | Mostrar que um controle de R$ 10 mil evita uma perda anual esperada de R$ 50 mil |
+| **Dar responsáveis às decisões** | Cada risco tem dono e prazo |
+| **Falar a língua do negócio** | Dinheiro, probabilidade e impacto, e não só termos técnicos |
+| **Atender a leis e auditorias** | Reguladores exigem processo de risco documentado |
+
+## 2. Identificação de riscos
+
+É a **primeira etapa**, **proativa**: descobrir e documentar riscos **antes** de qualquer [incidente](../../glossario/#incidente). Você não gerencia o que nunca nomeou.
+
+**Identificação de ativos:** catalogar tudo o que tem valor.
+
+| Tipo | Exemplos |
+|---|---|
+| **Hardware** | Servidores, notebooks, equipamentos de rede, celulares |
+| **Software** | Sistemas operacionais, aplicações de negócio, plataformas de nuvem |
+| **Dados** | Cadastros de clientes, propriedade intelectual, dados financeiros e de saúde |
+| **Pessoas** | Funcionários e terceiros que detêm conhecimento e acesso |
+| **Intangíveis** | Reputação, posição regulatória, confiança do cliente |
+
+Técnicas de descoberta: inventários, banco de configuração ([CMDB](../../glossario/#cmdb)), varreduras de rede, diagramas de fluxo de dados, oficinas, entrevistas e *checklists* de normas como o **NIST SP 800-30** ou a **ISO 31000**.
+
+**Responsabilidade das [partes interessadas](../../glossario/#partes-interessadas)** (*stakeholder ownership*): todo ativo e risco recebe um **dono nomeado** e com autoridade, em geral um gestor ou líder do negócio (o diretor financeiro é dono do sistema de relatórios financeiros), e não um técnico júnior de TI. Dono único traz responsabilização; sem dono, os riscos "ficam à [deriva](../../glossario/#deriva-de-configuração-drift)".
+
+## 3. Avaliação de riscos
+
+Avaliar é **ordenar** os riscos identificados para focar o esforço. Duas atividades:
+
+**Pontuação** (*scoring*): classifica cada risco combinando **probabilidade** e **impacto**. Alta probabilidade com alto impacto dá nota alta e pede atenção imediata. O **mapa de calor** exibe isso numa grade.
+
+<DiagramaMapaCalor />
+
+A pontuação pode ser **qualitativa** (baixo, médio, alto), **quantitativa** (valores em dinheiro e probabilidades) ou **híbrida**.
+
+**Categorização:** agrupar os riscos por tipo para tratá-los de modo consistente e atribuir o dono certo.
+
+| Categoria | Exemplos | Dono típico |
+|---|---|---|
+| **Operacional** | Quedas, implantações que falham, má configuração | Diretor de operações |
+| **Financeiro** | Fraude, resgate de *[ransomware](../../glossario/#ransomware)*, multas, processos | Diretor financeiro |
+| **Estratégico** | Concorrente disruptivo, fusão que falha, perda de fornecedor | Alta direção |
+| **Conformidade e regulatório** | [LGPD](../../glossario/#lgpd), [PCI DSS](../../glossario/#hipaa-gdpr-e-pci-dss), HIPAA, divulgação à SEC | Responsável por conformidade |
+| **Reputação** | Vazamentos, incidentes em redes sociais | Comunicação e direção |
+| **Técnico e cibernético** | *Malware*, falhas sem *[patch](../../glossario/#patch)*, nuvem exposta | CISO |
+
+## 4. Análise de riscos
+
+A análise **aprofunda** cada risco para decidir como tratá-lo. Quatro elementos:
+
+| Elemento | O que é |
+|---|---|
+| **Impacto** | O tamanho do dano se o risco ocorrer: financeiro, operacional e de reputação |
+| **Probabilidade** (*likelihood*) | A chance de ocorrer em um período, em geral um ano |
+| **Responsável** (*owner*) | Quem responde por gerenciá-lo |
+| **Mitigações atuais** | Controles que **já existem** e reduzem o impacto, a probabilidade ou os dois; mostram quanto tratamento ainda falta |
+
+| | Qualitativa | Quantitativa |
+|---|---|---|
+| **Usa** | Escalas descritivas (baixo, médio, alto) e julgamento de especialistas | Números: dinheiro e probabilidades, com fórmulas |
+| **Vantagem** | Rápida e fácil de comunicar | Objetiva e precisa |
+| **Limite** | **Subjetiva** (defina o que cada nível significa) | Exige **dados reais** |
+
+A maioria das organizações usa um **modelo híbrido**: quantitativa para os riscos de maior impacto e qualitativa para o resto.
+
+## 5. Cálculo de riscos (análise quantitativa)
+
+Transforma o risco em **dinheiro**, para comparar o custo do risco com o custo do controle.
+
+| Sigla | Nome | Fórmula | Significado |
+|---|---|---|---|
+| **VA** (AV) | Valor do ativo | | Quanto vale o ativo |
+| **FE** (EF) | Fator de exposição | | % do valor perdido em **uma** ocorrência (0% a 100%) |
+| **SLE** | Expectativa de perda singular | **SLE = VA × FE** | Perda em **uma** ocorrência |
+| **ARO** | Taxa anualizada de ocorrência | **ARO = 1 ÷ anos entre eventos** | Quantas vezes por ano o evento ocorre (uma enchente a cada 10 anos: 0,1) |
+| **ALE** | Expectativa de perda anualizada | **ALE = SLE × ARO** | Perda esperada **por ano** |
+
+<Caixa tipo="exemplo">
+
+Um servidor de **R$ 50.000** perde **40%** do valor em uma sobrecarga elétrica, que ocorre uma vez a cada **4 anos**. **SLE** = 50.000 × 0,4 = **R$ 20.000**. **ARO** = 1 ÷ 4 = **0,25**. **ALE** = 20.000 × 0,25 = **R$ 5.000 por ano**. Esse é o teto do que vale gastar por ano em controles para esse risco: um estabilizador que custe R$ 800 por ano compensa; um que custe R$ 8.000, não.
+
+</Caixa>
+
+<Caixa tipo="prova">
+
+**SLE = VA × FE; ARO = 1 ÷ (anos entre eventos); ALE = SLE × ARO.** Compre o controle quando o **custo anual for menor que o ALE**. Se a questão traz "uma vez a cada N anos", o ARO é **1/N**. **Qualitativa = palavras e julgamento (subjetiva); quantitativa = números (objetiva).** E lembre: **identificar** é sempre o primeiro passo.
+
+</Caixa>
+
+## 6. Conceitos relacionados: onde estudar cada um
+
+| Conceito | Onde estudar |
+|---|---|
+| Registro, tratamento, apetite, risco residual, BIA | [Risco: tratamento, registro e visão de negócio](../risco-tratamento-registro/) |
+| [RTO](../../glossario/#rto-e-rpo), RPO, [MTTR](../../glossario/#mttr-e-mtbf) e MTBF | [Métricas de resiliência](../../arquitetura/resiliencia-metricas/) |
+| Ativos e responsáveis | [Ciclo de vida dos ativos](../../operacoes/ativos-ciclo-de-vida/) |
+| Priorização técnica de vulnerabilidades | [Identificação e priorização](../../operacoes/vulnerabilidades-identificacao-priorizacao/), [pontuação](../../ameacas/vulnerabilidades-pontuacao/) |
+| Probabilidade e inteligência de ameaças | [Probabilidade e inteligência de ameaças](../../ameacas/ameacas-probabilidade-inteligencia/) |
+| Risco de terceiros | [Terceiros: seleção e acordos](../terceiros-selecao-acordos/) |
+| Documentos de governança | [Diretrizes, padrões, procedimentos e planos](../governanca-diretrizes-padroes-planos/) |
+
+## 7. Quiz deste assunto
+
+<QuizLink objetivo="5.2" />
+
+<Referencias
+	videos={[
+		{
+			titulo: 'Professor Messer — Risk Management (SY0-701)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/risk-management-sy0-701/',
+			nota: 'em inglês; o V8 não tem vídeo deste tema',
+		},
+		{
+			titulo: 'Professor Messer — Risk Analysis (SY0-701)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/risk-analysis-sy0-701/',
+			nota: 'em inglês; análise qualitativa e quantitativa',
+		},
+	]}
+	links={[
+		{ titulo: 'NIST SP 800-30 Rev. 1 — Guide for Conducting Risk Assessments', url: 'https://csrc.nist.gov/pubs/sp/800/30/r1/final', nota: 'em inglês' },
+		{ titulo: 'NIST SP 800-39 — Managing Information Security Risk', url: 'https://csrc.nist.gov/pubs/sp/800/39/final', nota: 'em inglês' },
+		{ titulo: 'CompTIA — Security+ V8 e objetivos do exame', url: 'https://www.comptia.org/en-us/certifications/security/v8/', nota: 'em inglês' },
+	]}
+/>

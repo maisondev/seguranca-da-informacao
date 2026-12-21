@@ -433,3 +433,10 @@ Avaliação franca do que foi construído hoje (domínio 2 completo, player de v
 - Os vídeos do 4.7 são do Professor Messer **SY0-701** (o V8 não tem vídeo de resposta a incidentes): Incident Planning, Incident Response e Digital Forensics.
 - Prazo da LGPD (3 dias úteis) tirado do regulamento da ANPD (Resolução CD/ANPD nº 15/2024) segundo resultados de busca; conferir o texto da resolução. Prazos de HIPAA (60 dias) e SEC (4 dias úteis) vêm do guia da Dion; os sites hhs.gov e sec.gov bloqueiam verificação automática, então não foram linkados.
 - Pedidos novos do usuário ainda não atendidos: **quiz central** (ver memória `project-quiz-central`) e **figuras/imagens** em mais páginas (só 20 de 74 páginas têm figura), com busca de imagens livres na web.
+
+## Itens a validar do Domínio 5 (21/12/2026)
+
+- Vídeos do Domínio 5 são do Professor Messer **SY0-701** (o V8 não tem vídeos desse domínio), com nota nas páginas.
+- Valores e leis de fontes da Dion sem link primário: multas e prazos (GDPR, HIPAA, SOX, PCI DSS, SEC), caso Arup (US$ 25 mi) e estatísticas do FBI IC3/Verizon DBIR. Itens brasileiros acrescentados por mim (LGPD até 2% do faturamento e R$ 50 mi; Lei 9.613/1998; Lei 12.846/2013; Marco Civil: 1 ano e 6 meses de registros) vêm de conhecimento geral: conferir no texto da lei.
+- Questões do quiz do Domínio 5 escritas por mim; revisar.
+- Pendente: varredura de figuras e busca de imagens livres na web (regra salva).

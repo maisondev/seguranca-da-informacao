@@ -428,5 +428,57 @@ export const VIDEOS = {
   "id": "U1WXnhMBLp4",
   "titulo": "Prova digital na investigação criminal: cadeia de custódia, hash e erros que invalidam a prova",
   "canal": "Professor Eduardo Arcos"
+ },
+ "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/security-policies-sy0-701/": {
+  "id": "5kY9kvzeWjA",
+  "titulo": "Security Policies"
+ },
+ "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/security-standards-sy0-701/": {
+  "id": "jBvdRpXaomk",
+  "titulo": "Security Standards"
+ },
+ "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/security-procedures-sy0-701/": {
+  "id": "vJINnOZyQNg",
+  "titulo": "Security Procedures"
+ },
+ "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/risk-management-sy0-701/": {
+  "id": "cLhUMoQS1a8",
+  "titulo": "Risk Management"
+ },
+ "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/risk-analysis-sy0-701/": {
+  "id": "Ykx7t54y-oo",
+  "titulo": "Risk Analysis"
+ },
+ "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/risk-management-strategies-sy0-701/": {
+  "id": "pmyuWY7Pbag",
+  "titulo": "Risk Management Strategies"
+ },
+ "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/third-party-risk-assessment-sy0-701/": {
+  "id": "13KNjPexnEI",
+  "titulo": "Third-party Risk Assessment"
+ },
+ "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/agreement-types-sy0-701/": {
+  "id": "HSZxjj1YAh8",
+  "titulo": "Agreement Types"
+ },
+ "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/compliance-sy0-701/": {
+  "id": "IjJf4jLtONQ",
+  "titulo": "Compliance"
+ },
+ "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/audits-and-assessments-sy0-701/": {
+  "id": "uo2Yw720mv4",
+  "titulo": "Audits and Assessments"
+ },
+ "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/penetration-tests-sy0-701/": {
+  "id": "wEMzVfwBiWY",
+  "titulo": "Penetration Tests"
+ },
+ "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/security-awareness-sy0-701/": {
+  "id": "W_Npxwk4fbI",
+  "titulo": "Security Awareness"
+ },
+ "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/user-training-sy0-701/": {
+  "id": "WQRZMMLUkGE",
+  "titulo": "User Training"
  }
 };
