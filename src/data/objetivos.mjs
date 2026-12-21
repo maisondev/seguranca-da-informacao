@@ -2781,17 +2781,21 @@ export const DOMINIOS = [
       "f": [
        {
         "t": "Sistemas",
-        "en": "Systems"
+        "en": "Systems",
+        "p": "operacoes/monitoramento-atividades"
        },
        {
         "t": "Aplicação",
-        "en": "Application"
+        "en": "Application",
+        "p": "operacoes/monitoramento-atividades"
        },
        {
         "t": "Infraestrutura",
-        "en": "Infrastructure"
+        "en": "Infrastructure",
+        "p": "operacoes/monitoramento-atividades"
        }
-      ]
+      ],
+      "p": "operacoes/monitoramento-atividades"
      },
      {
       "t": "Atividades",
@@ -2799,29 +2803,36 @@ export const DOMINIOS = [
       "f": [
        {
         "t": "Agregação de logs",
-        "en": "Log aggregation"
+        "en": "Log aggregation",
+        "p": "operacoes/monitoramento-atividades"
        },
        {
         "t": "Alertas",
-        "en": "Alerting"
+        "en": "Alerting",
+        "p": "operacoes/monitoramento-atividades"
        },
        {
         "t": "Varredura (scanning)",
-        "en": "Scanning"
+        "en": "Scanning",
+        "p": "operacoes/monitoramento-atividades"
        },
        {
         "t": "Arquivamento",
-        "en": "Archiving"
+        "en": "Archiving",
+        "p": "operacoes/monitoramento-atividades"
        },
        {
         "t": "Relatórios",
-        "en": "Reporting"
+        "en": "Reporting",
+        "p": "operacoes/monitoramento-atividades"
        },
        {
         "t": "Ajuste de alertas",
-        "en": "Alert tuning"
+        "en": "Alert tuning",
+        "p": "operacoes/monitoramento-atividades"
        }
-      ]
+      ],
+      "p": "operacoes/monitoramento-atividades"
      },
      {
       "t": "Ferramentas",
@@ -2829,72 +2840,90 @@ export const DOMINIOS = [
       "f": [
        {
         "t": "Benchmarks (referenciais de comparação)",
-        "en": "Benchmarks"
+        "en": "Benchmarks",
+        "p": "operacoes/monitoramento-ferramentas-protocolos"
        },
        {
         "t": "Com agente / sem agente",
-        "en": "Agents/agentless"
+        "en": "Agents/agentless",
+        "p": "operacoes/monitoramento-ferramentas-protocolos"
        },
        {
         "t": "Gerenciamento de eventos e informações de segurança (SIEM)",
-        "en": "Security information and event management (SIEM)"
+        "en": "Security information and event management (SIEM)",
+        "p": "operacoes/monitoramento-ferramentas-protocolos"
        },
        {
         "t": "Antivírus",
-        "en": "Antivirus"
+        "en": "Antivirus",
+        "p": "operacoes/monitoramento-ferramentas-protocolos"
        },
        {
-        "t": "DLP"
+        "t": "DLP",
+        "p": "operacoes/monitoramento-ferramentas-protocolos"
        },
        {
         "t": "Scanners de vulnerabilidades",
-        "en": "Vulnerability scanners"
+        "en": "Vulnerability scanners",
+        "p": "operacoes/monitoramento-ferramentas-protocolos"
        },
        {
         "t": "Orquestração",
-        "en": "Orchestration"
+        "en": "Orchestration",
+        "p": "operacoes/monitoramento-ferramentas-protocolos"
        },
        {
         "t": "Analisador de pacotes",
-        "en": "Packet analyzer"
+        "en": "Packet analyzer",
+        "p": "operacoes/monitoramento-ferramentas-protocolos"
        }
-      ]
+      ],
+      "p": "operacoes/monitoramento-ferramentas-protocolos"
      },
      {
       "t": "Protocolos",
       "en": "Protocols",
       "f": [
        {
-        "t": "NetFlow"
+        "t": "NetFlow",
+        "p": "operacoes/monitoramento-ferramentas-protocolos"
        },
        {
         "t": "Protocolo simples de gerenciamento de rede (SNMP)",
-        "en": "Simple Network Management Protocol (SNMP)"
+        "en": "Simple Network Management Protocol (SNMP)",
+        "p": "operacoes/monitoramento-ferramentas-protocolos"
        },
        {
-        "t": "syslog"
+        "t": "syslog",
+        "p": "operacoes/monitoramento-ferramentas-protocolos"
        },
        {
         "t": "Protocolo de automação de conteúdo de segurança (SCAP)",
-        "en": "Security Content Automation Protocol (SCAP)"
+        "en": "Security Content Automation Protocol (SCAP)",
+        "p": "operacoes/monitoramento-ferramentas-protocolos"
        }
-      ]
+      ],
+      "p": "operacoes/monitoramento-ferramentas-protocolos"
      },
      {
       "t": "Alertas automatizados",
-      "en": "Automated alerts"
+      "en": "Automated alerts",
+      "p": "operacoes/monitoramento-atividades"
      },
      {
       "t": "Espelhamento de portas",
-      "en": "Port mirroring"
+      "en": "Port mirroring",
+      "p": "operacoes/monitoramento-ferramentas-protocolos"
      },
      {
       "t": "Painéis (dashboards)",
-      "en": "Dashboards"
+      "en": "Dashboards",
+      "p": "operacoes/monitoramento-ferramentas-protocolos"
      },
      {
       "t": "Sistemas de gerenciamento de rede",
-      "en": "Network management systems"
+      "en": "Network management systems",
+      "p": "operacoes/monitoramento-ferramentas-protocolos"
      }
     ]
    },
@@ -2905,19 +2934,23 @@ export const DOMINIOS = [
     "itens": [
      {
       "t": "Provisionamento e desprovisionamento de contas de usuário",
-      "en": "Provisioning/deprovisioning user accounts"
+      "en": "Provisioning/deprovisioning user accounts",
+      "p": "operacoes/iam-provisionamento-contas"
      },
      {
       "t": "Atribuição de permissões e suas implicações",
-      "en": "Permissions assignments and implications"
+      "en": "Permissions assignments and implications",
+      "p": "operacoes/iam-provisionamento-contas"
      },
      {
       "t": "Comprovação de identidade",
-      "en": "Identity proofing"
+      "en": "Identity proofing",
+      "p": "operacoes/iam-provisionamento-contas"
      },
      {
       "t": "Federação",
-      "en": "Federation"
+      "en": "Federation",
+      "p": "operacoes/iam-federacao-sso"
      },
      {
       "t": "Login único (SSO)",
@@ -2925,17 +2958,21 @@ export const DOMINIOS = [
       "f": [
        {
         "t": "SAML (linguagem de marcação de asserções de segurança)",
-        "en": "Security Assertions Markup Language (SAML)"
+        "en": "Security Assertions Markup Language (SAML)",
+        "p": "operacoes/iam-federacao-sso"
        },
        {
         "t": "Protocolo leve de acesso a diretórios (LDAP)",
-        "en": "Lightweight Directory Access Protocol (LDAP)"
+        "en": "Lightweight Directory Access Protocol (LDAP)",
+        "p": "operacoes/iam-federacao-sso"
        },
        {
         "t": "Autorização aberta (OAuth)",
-        "en": "Open authorization (OAuth)"
+        "en": "Open authorization (OAuth)",
+        "p": "operacoes/iam-federacao-sso"
        }
-      ]
+      ],
+      "p": "operacoes/iam-federacao-sso"
      },
      {
       "t": "Tipos de conta",
@@ -2943,33 +2980,41 @@ export const DOMINIOS = [
       "f": [
        {
         "t": "Usuário",
-        "en": "User"
+        "en": "User",
+        "p": "operacoes/iam-provisionamento-contas"
        },
        {
         "t": "Privilegiada",
         "en": "Privileged",
         "f": [
          {
-          "t": "Global"
+          "t": "Global",
+          "p": "operacoes/iam-provisionamento-contas"
          },
          {
-          "t": "Local"
+          "t": "Local",
+          "p": "operacoes/iam-provisionamento-contas"
          }
-        ]
+        ],
+        "p": "operacoes/iam-provisionamento-contas"
        },
        {
         "t": "De serviço",
-        "en": "Service"
+        "en": "Service",
+        "p": "operacoes/iam-provisionamento-contas"
        },
        {
         "t": "De terceiros",
-        "en": "Third-party"
+        "en": "Third-party",
+        "p": "operacoes/iam-provisionamento-contas"
        },
        {
         "t": "Acesso de emergência",
-        "en": "Emergency access"
+        "en": "Emergency access",
+        "p": "operacoes/iam-provisionamento-contas"
        }
-      ]
+      ],
+      "p": "operacoes/iam-provisionamento-contas"
      },
      {
       "t": "Autenticação multifator (MFA)",
@@ -2977,25 +3022,31 @@ export const DOMINIOS = [
       "f": [
        {
         "t": "Token físico (hard token)",
-        "en": "Hard token"
+        "en": "Hard token",
+        "p": "operacoes/iam-autenticacao-mfa-senhas"
        },
        {
         "t": "Token por software (soft token)",
-        "en": "Soft token"
+        "en": "Soft token",
+        "p": "operacoes/iam-autenticacao-mfa-senhas"
        },
        {
         "t": "Biometria",
-        "en": "Biometrics"
+        "en": "Biometrics",
+        "p": "operacoes/iam-autenticacao-mfa-senhas"
        },
        {
         "t": "Senha de uso único (OTP)",
-        "en": "One-time password (OTP)"
+        "en": "One-time password (OTP)",
+        "p": "operacoes/iam-autenticacao-mfa-senhas"
        },
        {
         "t": "Código de backup",
-        "en": "Backup code"
+        "en": "Backup code",
+        "p": "operacoes/iam-autenticacao-mfa-senhas"
        }
-      ]
+      ],
+      "p": "operacoes/iam-autenticacao-mfa-senhas"
      },
      {
       "t": "Modelos de controle de acesso",
@@ -3003,29 +3054,36 @@ export const DOMINIOS = [
       "f": [
        {
         "t": "Baseado em regras",
-        "en": "Rule-based"
+        "en": "Rule-based",
+        "p": "operacoes/iam-modelos-acesso-revisao"
        },
        {
         "t": "Baseado em papéis",
-        "en": "Role-based"
+        "en": "Role-based",
+        "p": "operacoes/iam-modelos-acesso-revisao"
        },
        {
         "t": "Baseado em tempo",
-        "en": "Time-based"
+        "en": "Time-based",
+        "p": "operacoes/iam-modelos-acesso-revisao"
        },
        {
         "t": "Mandatório",
-        "en": "Mandatory"
+        "en": "Mandatory",
+        "p": "operacoes/iam-modelos-acesso-revisao"
        },
        {
         "t": "Discricionário",
-        "en": "Discretionary"
+        "en": "Discretionary",
+        "p": "operacoes/iam-modelos-acesso-revisao"
        },
        {
         "t": "Just-in-time (acesso sob demanda)",
-        "en": "Just-in-time"
+        "en": "Just-in-time",
+        "p": "operacoes/iam-modelos-acesso-revisao"
        }
-      ]
+      ],
+      "p": "operacoes/iam-modelos-acesso-revisao"
      },
      {
       "t": "Gerenciamento de acesso",
@@ -3033,7 +3091,8 @@ export const DOMINIOS = [
       "f": [
        {
         "t": "Autenticação",
-        "en": "Authentication"
+        "en": "Authentication",
+        "p": "operacoes/iam-modelos-acesso-revisao"
        },
        {
         "t": "Políticas",
@@ -3041,19 +3100,24 @@ export const DOMINIOS = [
         "f": [
          {
           "t": "Lógicas/técnicas",
-          "en": "Logical/technical"
+          "en": "Logical/technical",
+          "p": "operacoes/iam-modelos-acesso-revisao"
          },
          {
           "t": "Administrativas/de negócio",
-          "en": "Administrative/business"
+          "en": "Administrative/business",
+          "p": "operacoes/iam-modelos-acesso-revisao"
          }
-        ]
+        ],
+        "p": "operacoes/iam-modelos-acesso-revisao"
        }
-      ]
+      ],
+      "p": "operacoes/iam-modelos-acesso-revisao"
      },
      {
       "t": "Revisão de acessos",
-      "en": "Access review"
+      "en": "Access review",
+      "p": "operacoes/iam-modelos-acesso-revisao"
      },
      {
       "t": "Conceitos de senha",
@@ -3061,15 +3125,18 @@ export const DOMINIOS = [
       "f": [
        {
         "t": "Passkey (chave de acesso)",
-        "en": "Passkey"
+        "en": "Passkey",
+        "p": "operacoes/iam-autenticacao-mfa-senhas"
        },
        {
         "t": "Gerenciadores de senhas",
-        "en": "Password managers"
+        "en": "Password managers",
+        "p": "operacoes/iam-autenticacao-mfa-senhas"
        },
        {
         "t": "Sem senha (passwordless)",
-        "en": "Passwordless"
+        "en": "Passwordless",
+        "p": "operacoes/iam-autenticacao-mfa-senhas"
        },
        {
         "t": "Boas práticas de senha",
@@ -3077,39 +3144,49 @@ export const DOMINIOS = [
         "f": [
          {
           "t": "Tamanho",
-          "en": "Length"
+          "en": "Length",
+          "p": "operacoes/iam-autenticacao-mfa-senhas"
          },
          {
           "t": "Complexidade",
-          "en": "Complexity"
+          "en": "Complexity",
+          "p": "operacoes/iam-autenticacao-mfa-senhas"
          },
          {
           "t": "Reutilização",
-          "en": "Reuse"
+          "en": "Reuse",
+          "p": "operacoes/iam-autenticacao-mfa-senhas"
          },
          {
           "t": "Expiração",
-          "en": "Expiration"
+          "en": "Expiration",
+          "p": "operacoes/iam-autenticacao-mfa-senhas"
          },
          {
           "t": "Idade da senha",
-          "en": "Age"
+          "en": "Age",
+          "p": "operacoes/iam-autenticacao-mfa-senhas"
          },
          {
           "t": "Monitoramento de credenciais comprometidas",
-          "en": "Compromised credential monitoring"
+          "en": "Compromised credential monitoring",
+          "p": "operacoes/iam-autenticacao-mfa-senhas"
          },
          {
           "t": "Auditoria de contas",
-          "en": "Account auditing"
+          "en": "Account auditing",
+          "p": "operacoes/iam-autenticacao-mfa-senhas"
          },
          {
           "t": "Relatório de política",
-          "en": "Policy report"
+          "en": "Policy report",
+          "p": "operacoes/iam-autenticacao-mfa-senhas"
          }
-        ]
+        ],
+        "p": "operacoes/iam-autenticacao-mfa-senhas"
        }
-      ]
+      ],
+      "p": "operacoes/iam-autenticacao-mfa-senhas"
      }
     ]
    },

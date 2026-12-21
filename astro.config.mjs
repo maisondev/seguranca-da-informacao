@@ -117,32 +117,6 @@ export default defineConfig({
 					],
 				},
 				{
-					label: '4. Operações de Segurança',
-					items: [
-						{
-							label: '4.1 Controles de mitigação',
-							items: [
-								{ label: '1. Acesso, hardening e sandbox', slug: 'operacoes/controles-acesso-hardening-sandbox' },
-								{ label: '2. Engano e monitoramento', slug: 'operacoes/controles-engano-monitoramento' },
-								{ label: '3. IDS/IPS, firewalls e DLP', slug: 'operacoes/controles-ids-firewall-filtro' },
-								{ label: '4. Endpoints, MDM e NAC', slug: 'operacoes/controles-endpoint-nac-mdm' },
-								{ label: '5. Aplicações, e-mail e SO', slug: 'operacoes/controles-aplicacao-email-so' },
-							],
-						},
-						{
-							label: '4.2 Gestão de ativos',
-							items: [{ label: '1. Ciclo de vida dos ativos', slug: 'operacoes/ativos-ciclo-de-vida' }],
-						},
-						{
-							label: '4.3 Gestão de vulnerabilidades',
-							items: [
-								{ label: '1. Identificação e priorização', slug: 'operacoes/vulnerabilidades-identificacao-priorizacao' },
-								{ label: '2. Remediação, verificação e relatórios', slug: 'operacoes/vulnerabilidades-remediacao-relatorio' },
-							],
-						},
-					],
-				},
-				{
 					label: '3. Arquitetura de Segurança',
 					items: [
 						{
@@ -181,6 +155,48 @@ export default defineConfig({
 								{ label: '4. Métricas: RTO, RPO, MTTR, MTBF', slug: 'arquitetura/resiliencia-metricas' },
 							],
 						},
+					],
+				},
+				{
+					label: '4. Operações de Segurança',
+					items: [
+						{
+							label: '4.1 Controles de mitigação',
+							items: [
+								{ label: '1. Acesso, hardening e sandbox', slug: 'operacoes/controles-acesso-hardening-sandbox' },
+								{ label: '2. Engano e monitoramento', slug: 'operacoes/controles-engano-monitoramento' },
+								{ label: '3. IDS/IPS, firewalls e DLP', slug: 'operacoes/controles-ids-firewall-filtro' },
+								{ label: '4. Endpoints, MDM e NAC', slug: 'operacoes/controles-endpoint-nac-mdm' },
+								{ label: '5. Aplicações, e-mail e SO', slug: 'operacoes/controles-aplicacao-email-so' },
+							],
+						},
+						{
+							label: '4.2 Gestão de ativos',
+							items: [{ label: '1. Ciclo de vida dos ativos', slug: 'operacoes/ativos-ciclo-de-vida' }],
+						},
+						{
+							label: '4.3 Gestão de vulnerabilidades',
+							items: [
+								{ label: '1. Identificação e priorização', slug: 'operacoes/vulnerabilidades-identificacao-priorizacao' },
+								{ label: '2. Remediação, verificação e relatórios', slug: 'operacoes/vulnerabilidades-remediacao-relatorio' },
+							],
+						},
+{
+					label: '4.4 Monitoramento e alertas',
+					items: [
+						{ label: '1. Recursos, logs e alertas', slug: 'operacoes/monitoramento-atividades' },
+						{ label: '2. SIEM, protocolos e ferramentas', slug: 'operacoes/monitoramento-ferramentas-protocolos' },
+					],
+				},
+{
+					label: '4.5 Identidade e acesso',
+					items: [
+						{ label: '1. Identidade, provisionamento e contas', slug: 'operacoes/iam-provisionamento-contas' },
+						{ label: '2. Autenticação, MFA e senhas', slug: 'operacoes/iam-autenticacao-mfa-senhas' },
+						{ label: '3. Federação e SSO', slug: 'operacoes/iam-federacao-sso' },
+						{ label: '4. Modelos de acesso e revisão', slug: 'operacoes/iam-modelos-acesso-revisao' },
+					],
+				},
 					],
 				},
 				{ label: 'Como estudar e fazer a prova', slug: 'como-estudar' },

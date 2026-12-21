@@ -1,0 +1,139 @@
+---
+title: "Monitoramento: recursos, logs, alertas e ajuste"
+description: "O que monitorar (sistemas, aplicações, infraestrutura), baseline, agregação e arquivamento de logs, alertas automatizados, fadiga de alertas e ajuste de alertas."
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Video from '../../../components/Video.astro';
+import Referencias from '../../../components/Referencias.astro';
+import Teste from '../../../components/Teste.astro';
+
+<Foco objetivo="4.4" item="Monitoring computing resources: Systems, Application, Infrastructure; Activities: Log aggregation, Alerting, Scanning, Archiving, Reporting, Alert tuning; Automated alerts" concursos="Métricas por categoria; diferença entre agregação (centralizar para analisar) e arquivamento (guardar por conformidade e forense); fadiga de alertas se resolve com ajuste, não com mais alertas." />
+
+<Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/security-monitoring-sy0-701/" nota="Vídeo do SY0-701 (objetivo 4.4); a teoria é a mesma." />
+
+<Caixa tipo="resumo">
+
+- Monitorar é **observar continuamente**, coletar dados, analisar e **avisar a pessoa certa**. Muitos vazamentos ocorrem com os **sinais já nos [logs](../../glossario/#log)**, mas **ninguém olhando**.
+- **O que monitorar:** sistemas, aplicações e infraestrutura, comparando com um ***[baseline](../../glossario/#baseline)*** (o "normal").
+- **Atividades:** agregação, alertas, varredura, arquivamento, relatórios e **ajuste de alertas**.
+
+</Caixa>
+
+## 1. O que monitorar
+
+Para detectar o anormal é preciso saber como é o **normal**. Há três categorias:
+
+| Categoria | Métricas | O que um desvio pode indicar |
+|---|---|---|
+| **Sistemas** (servidores, estações, VMs, instâncias) | **CPU**, **memória**, **disco**, **processos** | CPU alta e constante: *cryptominer*; disco crescendo ou muita escrita: *[ransomware](../../glossario/#ransomware)*; processo filho inesperado: *software* não autorizado |
+| **Aplicações** | **Tempo de resposta**, **erros**, **transações** | Salto de 200 ms para 5 s; onda de erros HTTP 500 (versão ruim ou atacante testando *[endpoints](../../glossario/#endpoint)*); queda de compras concluídas ([indisponibilidade](../../glossario/#downtime) ou DoS) |
+| **Infraestrutura** | Dispositivos de rede (uso de interface, erros, pacotes perdidos, [disponibilidade](../../glossario/#disponibilidade)), servidores (*uptime*, saúde do hardware), **serviços** (DNS, DHCP, Active Directory, provedores de autenticação) | Falha ou degradação de serviço essencial |
+
+Combinadas, as três formam o ***baseline***: o registro documentado do comportamento normal. Um controlador de domínio que sai de 20% de CPU no expediente para 90% às 3 h da manhã merece **investigação e alerta**. *Ransomware*, *cryptojacking* e técnicas de *[living off the land](../../glossario/#living-off-the-land-lolbins)* deixam rastro nessas métricas.
+
+Ferramentas comuns: Gerenciador de Tarefas, `top`/`htop`, plataformas **[EDR](../../glossario/#edr-xdr-e-antivírus)**, Datadog, Zabbix, PRTG, CloudWatch, Azure Monitor, Grafana e Prometheus.
+
+## 2. Agregação e arquivamento de logs
+
+***Log aggregation*** é **coletar logs de várias fontes e centralizá-los** para análise. Espalhados por milhares de sistemas, em formatos e horários diferentes, os logs só viram informação quando **correlacionados**.
+
+| Fonte de log | O que revela |
+|---|---|
+| Antivírus e *endpoint* | Malware detectado, bloqueado ou em quarentena |
+| **[DLP](../../glossario/#dlp)** | Tentativas de enviar dado sensível para fora ([risco](../../glossario/#risco) interno, exfiltração) |
+| *Scanner* de [vulnerabilidades](../../glossario/#vulnerabilidade) | Quais sistemas têm quais falhas, ao longo do tempo |
+| **Orquestração** (SOAR) | Ações automáticas e execução de *playbooks* |
+| Sistema operacional | *Logins*, elevação de privilégio, mudanças de serviço e arquivo |
+| ***[Firewall](../../glossario/#firewall)*** | Tráfego permitido e negado: varreduras e comando e controle |
+| **[IDS](../../glossario/#ids-e-ips)/IPS** | Alertas por assinatura e comportamento |
+| ***Proxy* web** | Sites visitados e arquivos baixados (cliques em *[phishing](../../glossario/#phishing)*) |
+| [Provedor de identidade](../../glossario/#provedor-de-identidade-idp) | Quem entrou, de onde, com sucesso ou não (*credential stuffing*, viagem impossível) |
+| **Nuvem** | Cada chamada de API e mudança de recurso (CloudTrail, *Activity Logs*) |
+| Aplicações de negócio | ERP, CRM, prontuários e sistemas próprios |
+
+***Archiving*** é o **armazenamento de longo prazo**, depois que o log sai da camada "quente" de busca do [SIEM](../../glossario/#siem), por três razões: **conformidade**, **forense** e **investigações**.
+
+- **Conformidade:** o [PCI DSS](../../glossario/#hipaa-gdpr-e-pci-dss) 4.0 exige ao menos **12 meses** de retenção, com os **3 últimos meses** imediatamente disponíveis; a HIPAA exige, na prática, **6 anos** para certos registros.
+- **Forense:** invasões levam semanas ou meses para ser descobertas. Guardar só 30 dias torna impossível reconstruir um ataque iniciado seis meses antes.
+- **Como:** armazenamento de objetos barato (S3, Glacier, Blob, Cloud Storage) com **camadas** que movem dados do quente ao frio, **protegidos contra adulteração**.
+
+<Caixa tipo="pegadinha">
+
+**Agregar** é centralizar para **analisar**; **arquivar** é guardar por muito tempo para **conformidade e forense**. Não são sinônimos.
+
+</Caixa>
+
+## 3. Alertas e ajuste de alertas
+
+**Alerta** é a notificação gerada quando uma condição monitorada é atendida: um evento único (administrador de domínio entrando de um país novo) ou um padrão (dez falhas de *login* seguidas de sucesso de outro IP em 60 s). Pode chegar por e-mail, SMS, *push*, chat, chamados (ServiceNow, Jira) ou plantão (PagerDuty). O canal importa menos que o alerta ser **acionável** e chegar a **quem pode agir**.
+
+### Alertas automatizados
+
+Quase todo alerta moderno é **automático**: ferramentas e o SIEM aplicam regras e consultas sem humano procurando. Uma **regra de correlação** detecta **viagem impossível** sozinha. A automação é indispensável: um único *firewall* gera milhões de entradas por dia.
+
+### Fadiga de alertas e *tuning*
+
+***Alert fatigue*** ocorre quando os analistas, bombardeados por alertas de baixa qualidade, passam a ignorá-los ou se esgotam. É uma das principais causas de [incidentes](../../glossario/#incidente) perdidos: na violação da Target (2013), as ferramentas **geraram** alertas sobre o malware, mas eles se perderam no ruído.
+
+***[Alert tuning](../../glossario/#fadiga-de-alertas-e-ajuste-de-alertas)*** (ajuste) refina regras para reduzir falsos positivos:
+
+- **Ajustar limiares:** exigir CPU alta por vários minutos, não um pico no horário do *[backup](../../glossario/#backup)*.
+- **Acrescentar contexto:** alertar em várias falhas de *login* do mesmo IP em contas diferentes, não a cada falha.
+- **Suprimir o conhecido e bom:** exceção para o tráfego do *scanner* aprovado que dispara o IDS.
+- **Priorizar:** críticos acionam o plantão; os de menor severidade vão para uma fila diurna.
+- **Medir e iterar:** taxa de falsos positivos, alertas descartados sem investigação, tempo até triagem; aposentar detecções barulhentas.
+
+<Caixa tipo="prova">
+
+Alertas demais atrapalham. O remédio para a fadiga é **ajustar (tuning)**, não gerar mais alertas.
+
+</Caixa>
+
+## 4. Varredura e relatórios
+
+A **varredura** (de vulnerabilidades e de conformidade) é fonte contínua de dados para o monitoramento: ver [identificação de vulnerabilidades](../vulnerabilidades-identificacao-priorizacao/). Os **relatórios** (agendados ou sob demanda) transformam o volume de dados em decisão, como detalhado em [ferramentas e painéis](../monitoramento-ferramentas-protocolos/).
+
+## 5. Como isso se liga ao resto
+
+- A coleta e a correlação dependem do [SIEM](../monitoramento-ferramentas-protocolos/); a detecção vem de [IDS/IPS e engano](../controles-ids-firewall-filtro/).
+- Os logs sustentam a [investigação](../../glossario/) e a resposta a incidentes (objetivos 4.7 e 4.8).
+
+## 6. Teste rápido
+
+<Teste pergunta="Quais métricas formam o monitoramento de sistemas e de aplicações?">
+
+**Sistemas:** CPU, memória, disco, processos. **Aplicações:** tempo de resposta, erros e transações.
+
+</Teste>
+
+<Teste pergunta="Por que reter logs por apenas 30 dias é arriscado?">
+
+Porque invasões costumam levar **meses** para ser descobertas; sem logs antigos não há como reconstruir o ataque (forense) nem cumprir exigências como as do PCI DSS.
+
+</Teste>
+
+<Teste pergunta="Certo ou errado: para combater a fadiga de alertas, deve-se criar mais regras de alerta.">
+
+**Errado.** Deve-se **ajustar** as regras (limiares, contexto, supressão, priorização) para reduzir falsos positivos.
+
+</Teste>
+
+<Referencias
+	videos={[
+		{
+			titulo: 'Professor Messer — Security Monitoring (SY0-701)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/security-monitoring-sy0-701/',
+			nota: 'em inglês; vídeo do SY0-701, teoria equivalente',
+		},
+		{
+			titulo: 'Professor Messer — Log Data (SY0-701)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/log-data-sy0-701/',
+			nota: 'em inglês; vídeo do SY0-701, teoria equivalente',
+		},
+	]}
+	links={[
+		{ titulo: 'NIST SP 800-92 — Gestão de logs de segurança', url: 'https://csrc.nist.gov/pubs/sp/800/92/final' },
+	]}
+/>

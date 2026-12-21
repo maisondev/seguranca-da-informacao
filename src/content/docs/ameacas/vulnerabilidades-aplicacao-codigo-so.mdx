@@ -51,7 +51,7 @@ São falhas **no código-fonte escrito pelos desenvolvedores**. **Não se corrig
 
 ### Segredos fixos no código (*hardcoded secrets*)
 
-É qualquer credencial escrita **direto no código**: senhas, chaves de API, chaves de [criptografia](../../glossario/#criptografia), [tokens](../../glossario/#token) OAuth, *strings* de conexão, certificados, chaves SSH. O desenvolvedor costuma colocá-las em testes e esquecê-las antes do *commit*.
+É qualquer credencial escrita **direto no código**: senhas, chaves de API, chaves de [criptografia](../../glossario/#criptografia), [tokens](../../glossario/#token) [OAuth](../../glossario/#oauth-oidc-e-ldap), *strings* de conexão, certificados, chaves SSH. O desenvolvedor costuma colocá-las em testes e esquecê-las antes do *commit*.
 
 - Quem acessa o código lê o segredo; em repositório público, **a internet inteira**.
 - **Mitigação:** gerenciador de segredos (HashiCorp Vault, AWS Secrets Manager, Azure Key Vault), consultado **em tempo de execução**, mais **varredura de segredos** antes do *commit* e na integração contínua.

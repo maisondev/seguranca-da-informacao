@@ -73,7 +73,7 @@ Protege prédios, equipamentos e pessoas, de fora para dentro:
 - **Aplicar *patches***: invasores fazem engenharia reversa das correções em horas. O *WannaCry* (2017) explorou falha que a Microsoft já havia corrigido dois meses antes.
 - **Desativar serviços desnecessários**: o *PrintNightmare* (2021) explorava o serviço de impressão, ativo por padrão mesmo onde ninguém imprimia.
 - **Aplicar configurações seguras**: política de senhas forte, contas padrão desativadas, [MFA](../../glossario/#mfa) para administradores, *firewall* local, registros de auditoria e [criptografia](../../glossario/#criptografia) de disco, geralmente seguindo os *benchmarks* do CIS.
-- **Linha de base segura** (*secure baseline*): configuração aprovada, documentada e aplicada em todos os sistemas; desvios são detectados e corrigidos.
+- **Linha de base segura** (*secure [baseline](../../glossario/#baseline)*): configuração aprovada, documentada e aplicada em todos os sistemas; desvios são detectados e corrigidos.
 
 No Windows, a **Política de Grupo** (*Group Policy*, via GPO no Active Directory) aplica a linha de base em milhares de máquinas de uma vez. No Linux, o **SELinux** (criado pela NSA) acrescenta **controle de acesso obrigatório (MAC)** com rótulos que nem o *root* ultrapassa, com modos *enforcing*, *permissive* e *disabled*; Ubuntu e SUSE usam o **AppArmor** com função parecida.
 

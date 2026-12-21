@@ -172,4 +172,11 @@ Divergências a registrar: no guia, o 3.1 enumera IaaS/PaaS/SaaS (o PDF lista s�
 | 4.3 | Identification methods (scanning, IPAM, CSPM, source code review), Prioritization | `operacoes/vulnerabilidades-identificacao-priorizacao` | ✅ |
 | 4.3 | Remediation, Verification, Reporting (interno e externo, bounty, divulgação responsável) | `operacoes/vulnerabilidades-remediacao-relatorio` | ✅ |
 
-Guia da Dion: seções de hardening a deception, ativos (4.2) e gestão de vulnerabilidades (4.3) lidas por inteiro. Pendentes: 4.4 a 4.8.
+| 4.4 | Monitoring computing resources, Activities (agregação, alertas, varredura, arquivamento, relatórios, ajuste), Automated alerts | `operacoes/monitoramento-atividades` | ✅ |
+| 4.4 | Tools (SIEM, agentes, benchmarks, analisador de pacotes), Protocols (NetFlow, SNMP, syslog, SCAP), Port mirroring, Dashboards, NMS | `operacoes/monitoramento-ferramentas-protocolos` | ✅ |
+| 4.5 | Provisioning/deprovisioning, Permissions assignments, Identity proofing, Account types | `operacoes/iam-provisionamento-contas` | ✅ |
+| 4.5 | MFA, Password concepts (passkey, gerenciadores, sem senha, boas práticas) | `operacoes/iam-autenticacao-mfa-senhas` | ✅ |
+| 4.5 | Federation, SSO (SAML, LDAP, OAuth) | `operacoes/iam-federacao-sso` | ✅ |
+| 4.5 | Access control models, Access management, Access review | `operacoes/iam-modelos-acesso-revisao` | ✅ |
+
+Guia da Dion: seções de hardening a deception, ativos (4.2), gestão de vulnerabilidades (4.3), monitoramento (4.4) e IAM (4.5) lidas por inteiro. Pendentes: 4.6 a 4.8.

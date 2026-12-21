@@ -1,0 +1,168 @@
+---
+title: "Monitoramento: SIEM, protocolos, ferramentas e painéis"
+description: "SIEM, NetFlow/IPFIX, SNMP, syslog, SCAP, agentes e sem agente, analisadores de pacotes, benchmarks (CIS, STIG), espelhamento de porta, painéis e sistemas de gerenciamento de rede."
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Video from '../../../components/Video.astro';
+import Referencias from '../../../components/Referencias.astro';
+import Teste from '../../../components/Teste.astro';
+
+<Foco objetivo="4.4" item="Tools: Benchmarks, Agents/agentless, SIEM, Antivirus, DLP, Vulnerability scanners, Orchestration, Packet analyzer; Protocols: NetFlow, SNMP, syslog, SCAP; Port mirroring; Dashboards; Network management systems" concursos="SIEM coleta, normaliza, correlaciona e analisa; NetFlow = metadados de fluxo; SNMPv3 é o seguro; níveis de syslog 0 a 7; SCAP automatiza conformidade; espelhamento de porta não interrompe o tráfego." />
+
+<Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/security-tools-sy0-701/" nota="Vídeo do SY0-701 (objetivo 4.4); a teoria é a mesma." />
+
+<Caixa tipo="resumo">
+
+- **[SIEM](../../glossario/#siem):** plataforma central que **coleta, normaliza, correlaciona e analisa** [logs](../../glossario/#log). Seu valor está na **correlação** entre fontes.
+- **Protocolos:** **[NetFlow](../../glossario/#netflow-snmp-e-syslog)** (quem falou com quem), **SNMP** (gerência de dispositivos), **syslog** (mensagens de log) e **SCAP** (conformidade automatizada).
+- **Coleta:** com **agente** (profundo) ou **sem agente** (simples); **[espelhamento de porta](../../glossario/#espelhamento-de-porta-span)** entrega uma cópia do tráfego sem interromper.
+
+</Caixa>
+
+## 1. SIEM
+
+Um ***Security Information and Event Management*** é uma plataforma central que **coleta** logs de todo o ambiente, **normaliza**, **correlaciona** eventos entre fontes e analisa alertas em tempo (quase) real. É o "cérebro de segurança" por cima dos logs.
+
+<Caixa tipo="exemplo">
+
+**Correlação:** um *login* de um usuário numa cafeteria em Austin e, dez minutos depois, o registro do crachá dele em Nova York. Isolados, são normais; juntos são **viagem impossível**, sinal de fraude. O SIEM faz essa ligação sozinho, em segundos.
+
+</Caixa>
+
+Um SOC moderno costuma rodar **SIEM + SOAR + [XDR](../../glossario/#edr-xdr-e-antivírus)**: o SIEM é o **sistema de registro** de longo prazo; o **SOAR** (orquestração) age automaticamente (desabilitar conta, isolar *[endpoint](../../glossario/#endpoint)*); o **XDR** aprofunda *endpoint*, identidade e e-mail.
+
+| Plataforma | Observação |
+|---|---|
+| **Splunk** | Líder em SIEM e análise de grandes dados; linguagem própria de busca (SPL); adquirida pela Cisco em 2024 |
+| **IBM QRadar** | Forte correlação e relatórios de conformidade ([HIPAA](../../glossario/#hipaa-gdpr-e-pci-dss), SOX, PCI DSS) |
+| **ArcSight** | Veterana, hoje da OpenText |
+| **Elastic Security** | Pilha ELK (Elasticsearch, Logstash, Kibana); opção aberta e comercial |
+| Nuvem | Microsoft Sentinel, Google Security Operations, CrowdStrike Falcon Next-Gen SIEM, Cortex XSIAM |
+
+Implantar bem exige mais que instalar: definir os **eventos em escopo**, criar **casos de uso de detecção**, planejar as ações de resposta, ter um processo de chamados, fazer ***threat hunting*** periódico (para o que os alertas não pegam) e manter **trilha de evidências** para auditoria.
+
+## 2. Protocolos de monitoramento
+
+| Protocolo | Para quê | Pontos de prova |
+|---|---|---|
+| **NetFlow** (Cisco) | **Metadados de fluxo**: IP e porta de origem/destino, protocolo, pacotes, bytes e horários, **sem o conteúdo** (como um extrato de ligações) | Acha exfiltração, *beaconing* de comando e controle e movimento lateral. **IPFIX** é a versão padronizada; **sFlow** é variante por amostragem |
+| **SNMP** | Monitorar e gerenciar roteadores, *switches*, *[firewalls](../../glossario/#firewall)*, APs e impressoras: a estação **consulta** (*polling*) e o dispositivo envia ***traps*** | v1 e v2c trafegam **em texto claro** (*community strings*); use **SNMPv3** (autenticação e cifragem) |
+| **Syslog** | Enviar mensagens de log a um coletor central (facilidade, severidade 0 a 7, hora, *host*, mensagem); RFC 5424 | Enviar por canal seguro (TLS) para evitar adulteração |
+| **SCAP** | Conjunto de padrões abertos do **NIST** para automatizar **gestão de [vulnerabilidades](../../glossario/#vulnerabilidade), avaliação de configuração e conformidade** | Formatos OVAL, XCCDF e ARF; enumerações [CVE](../../glossario/#cve), CPE e CCE; roda *benchmarks* CIS e **STIGs** |
+
+### Severidades do syslog
+
+| Nível | Nome | Significado |
+|---|---|---|
+| 0 | Emergency | Sistema inutilizável |
+| 1 | Alert | Ação imediata |
+| 2 | Critical | Condição crítica |
+| 3 | Error | Erro a investigar |
+| 4 | Warning | Pode virar problema |
+| 5 | Notice | Normal, mas relevante |
+| 6 | Informational | Informação geral |
+| 7 | Debug | Detalhe para diagnóstico |
+
+Como lembrar: **quanto menor o número, mais grave**. NetFlow = **fluxo**; SNMP = **dispositivos**; syslog = **mensagens de log**; SCAP = **conformidade automatizada**.
+
+<Caixa tipo="pegadinha">
+
+"Configure o SNMP de forma segura" → **SNMPv3**. As versões 1 e 2c enviam dados e *community strings* em texto claro.
+
+</Caixa>
+
+## 3. Ferramentas de coleta
+
+| Abordagem | Como | Vantagem | Desvantagem |
+|---|---|---|---|
+| **Com agente** (*agent-based*) | *Software* em cada sistema coleta processos, arquivos, registro e eventos | **Visão mais profunda** e em tempo real; funciona mesmo com conexão ocasional | Manter agentes dá trabalho e carrega [risco](../../glossario/#risco) (a atualização defeituosa da CrowdStrike, 2024) |
+| **Sem agente** (*agentless*) | Usa protocolos existentes: SNMP, **WMI**, SSH, APIs de nuvem, syslog | Fácil de implantar; muitas vezes a **única** opção em equipamentos de terceiros | Menos detalhe, nem sempre em tempo real, depende da rede |
+
+Outras ferramentas da lista oficial: **antivírus** e **[DLP](../../glossario/#dlp)** (fontes de log), ***vulnerability scanners***, **orquestração** (SOAR) e o **analisador de pacotes**: **Wireshark** (gráfico, mostra cada camada) e **tcpdump** (linha de comando, leve, ideal para servidores sem interface); ambos usam a biblioteca libpcap e leem os arquivos um do outro.
+
+### *Benchmarks*
+
+Um *benchmark* é um conjunto documentado de **configurações recomendadas** para endurecer um sistema, usado como padrão de medição em auditorias:
+
+- **CIS Benchmarks:** consenso, neutros quanto a fornecedor, para SO, nuvem, redes e aplicações; têm formato legível e compatível com SCAP (ferramenta CIS-CAT).
+- **DISA STIGs:** guias das forças armadas dos EUA, **mais rígidos e prescritivos**, obrigatórios em muitos sistemas militares; também em SCAP.
+
+## 4. Espelhamento de porta (*port mirroring*)
+
+Configura o *switch* para **copiar** o tráfego de portas ou [VLANs](../../glossario/#vlan) de origem para uma porta de destino com um dispositivo de análise. Na Cisco chama-se **SPAN**; "porta SPAN" e *port mirroring* são o mesmo conceito.
+
+**Vantagem principal:** é **não disruptivo**. O tráfego original segue normalmente; se o dispositivo de monitoramento falhar, a produção **não é afetada**, pois ele **não está em linha**. Usos: **análise de pacotes** (Wireshark/tcpdump em um *link* crítico), **[IDS](../../glossario/#ids-e-ips)/NDR** (Zeek, Suricata, Darktrace), **análise de fluxo** (gerar NetFlow/IPFIX onde o equipamento não exporta) e **conformidade e forense**.
+
+Cuidados:
+
+- **Largura de banda:** o destino precisa suportar a soma das origens (espelhar oito portas de 1 Gb para uma de 1 Gb perde tráfego no pico).
+- **[Criptografia](../../glossario/#criptografia):** a cópia traz o TLS cifrado; sem decifrar (proxy com inspeção TLS) a ferramenta não vê o conteúdo.
+- ***Tap* × SPAN:** o ***network tap*** é *hardware* dedicado em linha, com **maior fidelidade** e sem perda de pacotes (alto volume); a SPAN é mais comum e flexível, pois só exige configuração.
+- **[Segmentação](../../glossario/#segmentação-de-rede):** o destino deve ficar numa **rede de monitoramento isolada**.
+
+Há versões virtuais (VMware, Hyper-V) e em nuvem (AWS VPC Traffic Mirroring, Azure Virtual Network TAP, Google Cloud Packet Mirroring).
+
+## 5. Painéis, NMS e relatórios
+
+- **Painel (*dashboard*):** exibição visual **em tempo real** (gráficos, tabelas, indicadores) que responde a **uma pergunta para um público**: o do SOC mostra alertas por severidade; o de operações de TI, *uptime*; o executivo, postura de risco e conformidade. Princípio: **clareza acima de poluição** (cinco indicadores úteis valem mais que cinquenta gráficos minúsculos). Exemplos: Splunk, Sentinel *workbooks*, Kibana, Grafana, Power BI.
+- **Sistema de gerenciamento de rede (NMS):** agrega dados **operacionais e de desempenho** da infraestrutura (SNMP, NetFlow, ICMP, syslog): SolarWinds, PRTG, Zabbix, LibreNMS. O NMS foca a **saúde operacional**; o SIEM, a **correlação de segurança**; são **complementares** e podem compartilhar dados.
+- **Relatórios:** documentos **agendados ou sob demanda**, adaptados ao leitor: executivos (risco e conformidade), auditoria (evidências para PCI DSS, HIPAA, SOC 2, ISO 27001) e operação (contagem de vulnerabilidades, MTTD, [MTTR](../../glossario/#mttr-e-mtbf)).
+
+<Caixa tipo="prova">
+
+**NMS × SIEM:** o NMS vigia **desempenho e [disponibilidade](../../glossario/#disponibilidade)**; o SIEM vigia **[ameaças](../../glossario/#ameaça)**. **Painel** é visual e em tempo real; **relatório** é documento agendado ou sob demanda.
+
+</Caixa>
+
+## 6. Como isso se liga ao resto
+
+- O SIEM recebe [logs, alertas e ajustes](../monitoramento-atividades/) e alimenta a [resposta a incidentes](../controles-engano-monitoramento/).
+- O NetFlow e o espelhamento de porta sustentam [IDS/IPS](../controles-ids-firewall-filtro/); o SCAP e os *benchmarks* medem o [hardening](../controles-acesso-hardening-sandbox/).
+
+## 7. Teste rápido
+
+<Teste pergunta="Qual protocolo informa quem falou com quem, por quanto tempo e em que volume, sem guardar o conteúdo?">
+
+**NetFlow** (ou IPFIX).
+
+</Teste>
+
+<Teste pergunta="Qual a vantagem do espelhamento de porta sobre colocar o IDS em linha?">
+
+É **não disruptivo**: o monitor recebe uma **cópia**; se ele falhar, o tráfego de produção continua.
+
+</Teste>
+
+<Teste pergunta="Qual a diferença entre CIS Benchmarks e DISA STIGs?">
+
+Os **CIS** são diretrizes de consenso, neutras quanto a fornecedor e amplamente usadas; os **STIGs** são guias militares dos EUA, **mais rígidos e prescritivos**. Ambos têm formato SCAP.
+
+</Teste>
+
+<Teste pergunta="Certo ou errado: uma mensagem de syslog com severidade 0 é a mais grave.">
+
+**Certo.** O nível 0 é *Emergency* (sistema inutilizável); o 7 é *Debug*.
+
+</Teste>
+
+<Referencias
+	videos={[
+		{
+			titulo: 'Professor Messer — Security Tools (SY0-701)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/security-tools-sy0-701/',
+			nota: 'em inglês; vídeo do SY0-701, teoria equivalente',
+		},
+		{
+			titulo: 'Professor Messer — Monitoring Data (SY0-701)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/monitoring-data-sy0-701/',
+			nota: 'em inglês; vídeo do SY0-701, teoria equivalente',
+		},
+	]}
+	links={[
+		{ titulo: 'RFC 5424 — Protocolo syslog', url: 'https://www.rfc-editor.org/rfc/rfc5424' },
+		{ titulo: 'NIST — SCAP', url: 'https://csrc.nist.gov/projects/security-content-automation-protocol' },
+		{ titulo: 'CIS Benchmarks', url: 'https://www.cisecurity.org/cis-benchmarks' },
+	]}
+/>

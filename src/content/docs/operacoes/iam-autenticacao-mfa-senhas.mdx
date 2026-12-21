@@ -1,0 +1,131 @@
+---
+title: "IAM: autenticação, MFA e senhas"
+description: "Fatores de autenticação, MFA (token físico e de software, biometria, OTP, códigos de backup), passkey, gerenciadores de senha, sem senha e boas práticas segundo a NIST SP 800-63B."
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Video from '../../../components/Video.astro';
+import Referencias from '../../../components/Referencias.astro';
+import Teste from '../../../components/Teste.astro';
+
+<Foco objetivo="4.5" item="MFA: Hard token, Soft token, Biometrics, One-time password (OTP), Backup code; Authentication; Password concepts: Passkey, Password managers, Passwordless, Password best practices: Length, Complexity, Reuse, Expiration, Age, Compromised credential monitoring, Account auditing, Policy report" concursos="Os cinco fatores; MFA exige categorias diferentes; FIDO2 é o mais resistente a phishing e SMS o mais fraco; NIST: comprimento acima de complexidade, sem expiração periódica arbitrária, lista de bloqueio de senhas." />
+
+<Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/multifactor-authentication-sy0-701/" nota="Vídeo do SY0-701 (objetivo 4.6); a teoria é a mesma." />
+
+<Caixa tipo="resumo">
+
+- **Autenticação** vem depois da identificação (dizer quem é) e antes da autorização (o que pode fazer).
+- **[MFA](../../glossario/#mfa)** combina fatores de **categorias diferentes**. Mais forte: **chave FIDO2**. Mais fraco: **OTP por SMS**.
+- **Senhas modernas:** comprimento > complexidade, **sem expiração arbitrária**, **sem reutilização**, lista de bloqueio, monitoramento de credenciais vazadas; **[passkeys](../../glossario/#passkey-e-autenticação-sem-senha)** e **sem senha** eliminam o segredo digitado.
+
+</Caixa>
+
+## 1. Fatores de autenticação
+
+| Fator | Categoria | Exemplos |
+|---|---|---|
+| **Algo que você sabe** | Conhecimento | Senha, PIN, resposta de segurança (o mais antigo e mais fraco) |
+| **Algo que você tem** | Posse | Cartão inteligente, chave de segurança, app autenticador, *[token](../../glossario/#token)* OTP |
+| **Algo que você é** | Inerência ([biometria](../../glossario/#biometria)) | Digital, face, íris, voz |
+| **Algum lugar onde você está** | Localização | GPS, geolocalização por IP, rede conhecida |
+| **Algo que você faz** | Comportamento | Ritmo de digitação, movimento do mouse |
+
+Um fator só é **autenticação de fator único**. **MFA** combina **dois ou mais fatores de categorias diferentes**: senha + código do celular é MFA (sabe + tem); usuário + senha, **não** (ambos são "sabe"). **Senha + pergunta de segurança continua sendo fator único.** O MFA funciona porque obriga o atacante a comprometer **mais de uma coisa independente**.
+
+## 2. Métodos de MFA
+
+| Método | O que é | Observação |
+|---|---|---|
+| ***Hard token*** (físico) | Dispositivo dedicado: chaveiro RSA SecurID ou **chave FIDO2** (YubiKey, Google Titan) | **Padrão-ouro resistente a *[phishing](../../glossario/#phishing)*** |
+| ***Soft token*** | *Software* autenticador num aparelho que o usuário já tem: códigos por tempo e notificações *push* com **correspondência de número** | Conveniente |
+| **Biometria** | Touch ID, Face ID, Windows Hello, leitores de digital | Prática, mas **não se pode "trocar"** se vazar |
+| **OTP** (*one-time password*) | Código de **uso único** ou de curta validade: por tempo (muda a cada 30 a 60 s) ou por **SMS** | O **SMS é o mais fraco** (*SIM swapping*) |
+| **Código de [backup](../../glossario/#backup)** | Lista pré-gerada de códigos de uso único, guardada para quando o método principal falha | Guarde em local seguro |
+
+O **SIM swapping** engana a operadora para transferir o número da vítima a um chip do atacante. A **correspondência de número** nos autenticadores (generalizada em 2023) combate os **ataques de fadiga de MFA** (como o usado contra a Uber em 2022).
+
+<Caixa tipo="prova">
+
+"MFA mais forte e resistente a *phishing*" → **chave de segurança FIDO2**. "MFA mais fraco" → **OTP por SMS**.
+
+</Caixa>
+
+## 3. Conceitos modernos de senha
+
+| Conceito | O que é | Por que ajuda |
+|---|---|---|
+| **Passkey** | Credencial criptográfica **no lugar da senha**, baseada em **FIDO2/WebAuthn**: par de chaves em que a **pública** fica no serviço e a **privada nunca sai do dispositivo**; liberada por PIN ou biometria local | Única por site (sem reuso), **nunca trafega** (não vaza do servidor) e é **atrelada à origem** do site (resistente a *phishing*) |
+| **Gerenciador de senhas** | Gera, guarda e preenche senhas fortes e únicas atrás de uma senha mestra ou biometria; preenche **pela URL real** e recusa em domínio falso | Torna o problema **gerenciável**; a senha mestra e o cofre viram alvo valioso, então precisam de senha forte e **MFA** (vazamento do LastPass, 2022) |
+| **Sem senha** (*passwordless*) | Categoria ampla em que **ninguém digita senha**: *passkeys*, chaves FIDO2, certificado, biometria em dispositivo confiável, *magic links* | Não há segredo compartilhado a pescar, *[hash](../../glossario/#hash)* a roubar nem senha a reutilizar (ex.: Windows Hello for Business com [TPM](../../glossario/#tpm)) |
+
+Como lembrar: **passkey** = **uma** credencial criptográfica atrelada ao dispositivo; **gerenciador** = **muitas** senhas atrás de **uma** credencial mestra; **sem senha** = **guarda-chuva** que elimina a senha digitada.
+
+## 4. Boas práticas de senha (NIST SP 800-63B)
+
+| Tema | Orientação moderna |
+|---|---|
+| **Comprimento** | O mais importante (cada caractere amplia exponencialmente o espaço). NIST: mínimo de **8** e permitir **ao menos 64**; na prática, **12 a 15 ou mais**, com *passphrases* |
+| **Complexidade** | A NIST **abandonou regras arbitrárias** (levam a padrões previsíveis); em vez disso, **barrar senhas** fracas, comuns ou vazadas com **lista de bloqueio** |
+| **Reutilização** | **Proibir**: o *credential stuffing* depende dela; gerenciadores facilitam senhas únicas |
+| **Expiração** | A NIST **recomenda contra a troca periódica arbitrária** (gera "senha1, senha2"); trocar **só com evidência de comprometimento** |
+| **Idade** | **Mínima** (por exemplo, 1 dia, para impedir ciclar o histórico) e **máxima** (ainda usada em contas de serviço e privilegiadas) |
+| **Monitoramento de credenciais comprometidas** | Confere credenciais contra dados de vazamentos e da *dark web*; pode **forçar a troca** automaticamente |
+| **Auditoria de contas** | Revisão regular de contas e autenticações: contas sem uso, senhas fracas ou repetidas, contas **sem MFA**, falhas de *login* e *password spray*; alimenta a revisão de acesso |
+| **Relatório de política** | Relatórios regulares: % de usuários com MFA, contas fora das regras de tamanho/reuso, contas em vazamentos, contas obsoletas |
+
+<Caixa tipo="pegadinha">
+
+A prova antiga dizia "troque a senha a cada 90 dias e exija símbolos". A orientação **atual** da NIST é o oposto: **comprimento**, **lista de bloqueio**, **sem reuso**, **troca só se houver comprometimento**, sempre com **MFA**.
+
+</Caixa>
+
+## 5. Como isso se liga ao resto
+
+- As técnicas de ataque a senhas estão em [ataques a credenciais](../../ameacas/ataques-aplicacao-credenciais/); o armazenamento seguro (*hash*, *[salt](../../glossario/#salt)*) em [hash e salting](../../fundamentos/cripto-hash-salting-ofuscacao/).
+- O MFA entra no [Zero Trust](../../fundamentos/zero-trust/) e na [segurança de endpoints](../controles-endpoint-nac-mdm/).
+
+## 6. Teste rápido
+
+<Teste pergunta="Senha + pergunta de segurança é MFA?">
+
+**Não.** Ambos são fatores de **conhecimento**; MFA exige categorias **diferentes**.
+
+</Teste>
+
+<Teste pergunta="Por que a passkey resiste a phishing?">
+
+Porque a credencial é **atrelada à origem (domínio)** do site legítimo e a [chave privada](../../glossario/#chave-pública-e-chave-privada) **nunca sai do dispositivo**.
+
+</Teste>
+
+<Teste pergunta="Certo ou errado: a NIST recomenda que as senhas expirem a cada 60 dias.">
+
+**Errado.** A NIST recomenda **contra a expiração periódica arbitrária**; troca-se quando há evidência de comprometimento.
+
+</Teste>
+
+<Teste pergunta="Qual a diferença entre idade mínima e idade máxima de senha?">
+
+A **mínima** impede que o usuário troque várias vezes seguidas para voltar à senha antiga; a **máxima** é o tempo limite de uso (ainda aplicado a contas de serviço e privilegiadas).
+
+</Teste>
+
+<Referencias
+	videos={[
+		{
+			titulo: 'Professor Messer — Multifactor Authentication (SY0-701)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/multifactor-authentication-sy0-701/',
+			nota: 'em inglês; vídeo do SY0-701, teoria equivalente',
+		},
+		{
+			titulo: 'Professor Messer — Password Security (SY0-701)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/password-security-sy0-701/',
+			nota: 'em inglês; vídeo do SY0-701, teoria equivalente',
+		},
+	]}
+	links={[
+		{ titulo: 'NIST SP 800-63B — Autenticação e gestão do ciclo de vida', url: 'https://csrc.nist.gov/pubs/sp/800/63/b/upd2/final' },
+		{ titulo: 'FIDO Alliance — Passkeys', url: 'https://fidoalliance.org/passkeys/' },
+	]}
+/>

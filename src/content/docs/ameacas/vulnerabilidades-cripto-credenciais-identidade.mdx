@@ -52,7 +52,7 @@ Hoje a **identidade é o novo perímetro**: se uma credencial está esquecida, o
 | **Credencial não gerenciada** | Não é rastreada, rotacionada nem monitorada pela governança de identidade | Contas criadas à parte, sem dono |
 | **Credencial obsoleta** (*stale*) | Existe há **tempo demais** sem atualização, muitas vezes de quem já saiu | Ex-funcionário, prestador antigo, conta de serviço abandonada, aplicação aposentada |
 
-As maiores fontes de [risco](../../glossario/#risco) são **contas de serviço**, **chaves de API**, **[tokens](../../glossario/#token) de acesso pessoal**, *refresh tokens* OAuth e **chaves SSH**: têm privilégio alto, quase nunca são rotacionadas e muitas vezes **não têm dono**. Um caso conhecido (2024) envolveu credenciais válidas roubadas em contas sem MFA de um serviço de dados em nuvem.
+As maiores fontes de [risco](../../glossario/#risco) são **contas de serviço**, **chaves de API**, **[tokens](../../glossario/#token) de acesso pessoal**, *refresh tokens* [OAuth](../../glossario/#oauth-oidc-e-ldap) e **chaves SSH**: têm privilégio alto, quase nunca são rotacionadas e muitas vezes **não têm dono**. Um caso conhecido (2024) envolveu credenciais válidas roubadas em contas sem MFA de um serviço de dados em nuvem.
 
 Controles: **governança de identidade**, **revisões periódicas de acesso**, **desativação automática de contas dormentes**, **desligamento imediato** no offboarding, rotação de segredos e MFA. Veja [menor privilégio](../../fundamentos/menor-privilegio/).
 

@@ -73,6 +73,10 @@ Cópia dos dados guardada em outro local ou mídia para permitir a restauração
 
 [Backup](#backup) que **não pode ser alterado nem apagado**, nem por um administrador, até o fim da retenção. Defesa contra [ransomware](#ransomware). Veja [backups](../arquitetura/resiliencia-backups/).
 
+## Baseline
+
+Registro documentado do comportamento normal de sistemas, aplicações e infraestrutura; desvios relevantes merecem investigação e alerta. Ver [monitoramento](../operacoes/monitoramento-atividades/).
+
 ## BEC (business email compromise)
 
 Fraude em que o atacante **falsifica ou assume o e-mail** de um executivo ou fornecedor para pedir pagamentos ou dados. Veja [engenharia social](../ameacas/ataques-engenharia-social/).
@@ -112,6 +116,10 @@ Falha em que o resultado depende do momento dos eventos: o atacante age na janel
 ## Confidencialidade
 
 Garantia de que a informação só chega a quem tem autorização. Primeiro pilar da [tríade CID](../fundamentos/cia/).
+
+## Contas órfãs
+
+Contas ainda ativas e com acesso, mas sem vínculo com um funcionário ou necessidade atual; surgem de desprovisionamento tardio. Ver [provisionamento](../operacoes/iam-provisionamento-contas/).
 
 ## Controle
 
@@ -225,6 +233,10 @@ Inserir **respostas falsas** no cache de um resolvedor DNS para levar os usuári
 
 Ataque que injeta dados maliciosos no **treinamento** de um modelo de IA para corromper seu comportamento. Difere da evasão, que age em produção. Veja [IA: ataques ao modelo](../ameacas/ia-ataques-ao-modelo/).
 
+## Espelhamento de porta (SPAN)
+
+Cópia do tráfego de portas ou [VLANs](#vlan) de um switch para uma porta de análise, sem interromper o tráfego. O network tap faz o mesmo em hardware dedicado. Ver [espelhamento de porta](../operacoes/monitoramento-ferramentas-protocolos/).
+
 ## Estouro de buffer
 
 Escrever mais dados do que a área de memória comporta, sobrescrevendo a memória vizinha e podendo executar código. Veja [ataques a aplicações](../ameacas/ataques-aplicacao-credenciais/).
@@ -236,6 +248,10 @@ Ataque que cria **entradas adversariais** para fazer um modelo já treinado erra
 ## Evil twin
 
 Ponto de acesso que **imita uma rede Wi-Fi legítima** para capturar credenciais. Difere do *rogue access point*, que é um AP não autorizado ligado à rede da organização. Veja [sem fio](../ameacas/vulnerabilidades-semfio-movel-llm/).
+
+## Fadiga de alertas e ajuste de alertas
+
+Fadiga de alertas: excesso de alertas de baixa qualidade leva analistas a ignorá-los. Ajuste (tuning): refinar limiares, contexto, supressões e prioridades para reduzir falsos positivos. Ver [alertas](../operacoes/monitoramento-atividades/).
 
 ## Fail forward
 
@@ -357,6 +373,10 @@ Período previamente combinado, geralmente de baixo uso, para executar mudanças
 
 Guarda de uma cópia da chave com um **terceiro de confiança**, para recuperação em caso de perda ou exigência legal. Torna-se um alvo de alto valor. Veja [gestão de chaves](../fundamentos/cripto-gestao-chaves/).
 
+## LAPS
+
+Microsoft Local Administrator Password Solution: randomiza a senha do administrador local de cada máquina para impedir movimento lateral por senha reaproveitada. Ver [tipos de conta](../operacoes/iam-provisionamento-contas/).
+
 ## LGPD
 
 Lei Geral de Proteção de Dados (Lei 13.709/2018): lei brasileira que regula o tratamento de dados pessoais. Importa em concursos e em qualquer sistema que guarde dados de pessoas. Veja [IA: riscos de uso](../ameacas/ia-riscos-de-uso/).
@@ -429,9 +449,17 @@ Uso deliberado de **dois ou mais provedores de nuvem**, para resiliência e para
 
 *Need to know*. Acesso apenas à informação indispensável para a tarefa, mesmo que o nível de autorização permitisse mais. Veja [menor privilégio](../fundamentos/menor-privilegio/).
 
+## NetFlow, SNMP e syslog
+
+Protocolos de monitoramento: NetFlow (e IPFIX) registra metadados de fluxo de rede; SNMP gerencia dispositivos (use SNMPv3); syslog envia mensagens de [log](#log) a um coletor, com severidade de 0 (emergência) a 7 (depuração). Ver [protocolos de monitoramento](../operacoes/monitoramento-ferramentas-protocolos/).
+
 ## NVD
 
 *National Vulnerability Database*. Base do NIST que **enriquece** cada [CVE](#cve) com nota [CVSS](#cvss), produtos afetados e referências. Veja [vulnerabilidades](../ameacas/vulnerabilidades-pontuacao/).
+
+## OAuth, OIDC e LDAP
+
+OAuth é framework de autorização delegada; OpenID Connect (OIDC) acrescenta autenticação sobre o OAuth 2.0; LDAP consulta diretórios (use LDAPS). Ver [federação e SSO](../operacoes/iam-federacao-sso/).
 
 ## On-path
 
@@ -452,6 +480,10 @@ Atacante posicionado **entre duas partes** que lê e às vezes altera a comunica
 ## Partes interessadas
 
 *Stakeholders*. Pessoas ou áreas afetadas por uma mudança, que costumam querer opinar sobre ela e sobre quando acontece. Veja [visão geral do gerenciamento de mudanças](../fundamentos/mudancas-visao-geral/).
+
+## Passkey e autenticação sem senha
+
+Passkey é uma credencial criptográfica FIDO2/WebAuthn ([chave privada](#chave-pública-e-chave-privada) nunca sai do dispositivo) que substitui a senha e resiste a [phishing](#phishing). Sem senha é a categoria que elimina a senha digitada. Ver [senhas e MFA](../operacoes/iam-autenticacao-mfa-senhas/).
 
 ## Password spraying
 
@@ -491,7 +523,7 @@ Responsável por um sistema, aplicação ou dado. Em geral é quem **pede** a mu
 
 ## Provedor de identidade (IdP)
 
-Serviço que autentica usuários e emite [tokens](#token) ou asserções (SAML, OAuth/OpenID Connect) em que outras aplicações confiam, base do SSO. Comprometê-lo afeta tudo o que ele sustenta. Veja [identidade](../ameacas/vulnerabilidades-cripto-credenciais-identidade/).
+Serviço que autentica usuários e emite [tokens](#token) ou asserções (SAML, [OAuth](#oauth-oidc-e-ldap)/OpenID Connect) em que outras aplicações confiam, base do SSO. Comprometê-lo afeta tudo o que ele sustenta. Veja [identidade](../ameacas/vulnerabilidades-cripto-credenciais-identidade/).
 
 ## Pseudonimização
 
@@ -643,7 +675,7 @@ Dispositivo ou aplicativo que gera códigos de uso único. É o fator "algo que 
 
 ## Token de sessão
 
-Credencial emitida a um usuário já autenticado (OAuth, OpenID Connect, SAML). **Roubá-lo contorna o [MFA](#mfa)**, porque a sessão já foi autenticada. Veja [vetores de navegador](../ameacas/vetores-navegador-rede-acesso-endpoint/).
+Credencial emitida a um usuário já autenticado ([OAuth](#oauth-oidc-e-ldap), OpenID Connect, SAML). **Roubá-lo contorna o [MFA](#mfa)**, porque a sessão já foi autenticada. Veja [vetores de navegador](../ameacas/vetores-navegador-rede-acesso-endpoint/).
 
 ## Tokenização
 

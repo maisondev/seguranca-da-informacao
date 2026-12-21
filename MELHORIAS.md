@@ -412,3 +412,10 @@ Avaliação franca do que foi construído hoje (domínio 2 completo, player de v
 - [ ] Casos e números vindos do guia, sem fonte primária conferida: atualização da CrowdStrike (julho de 2024), multa do Morgan Stanley por descarte de discos, violação da Okta (2023), Capital One (2019), 3CX (2023).
 - [ ] Prazos de correção por severidade (7/30/60/90 dias) são exemplo do guia; a página já avisa, mas convém citar referência.
 - [ ] 4.1: a página de monitoramento é breve por desenho; o detalhe virá no 4.4.
+
+### Itens a validar dos objetivos 4.4 e 4.5 (21/12/2026)
+- [ ] Retenção de logs (PCI DSS 4.0: 12 meses, 3 imediatos; HIPAA: 6 anos) e periodicidade de revisão de acesso (trimestral/anual): conferir nas normas antes de afirmar como regra.
+- [ ] Aquisições de fornecedores de SIEM (Splunk/Cisco, QRadar/Palo Alto, ArcSight/OpenText) mudam rápido; revisar a tabela de plataformas periodicamente.
+- [ ] Casos citados do guia sem fonte primária: Target (alertas ignorados), Uber (fadiga de MFA, 2022), LastPass (2022), Okta (2022/2023), Equifax (2017).
+- [ ] Diretrizes NIST SP 800-63B: conferir a revisão vigente (rev. 4) para os valores de comprimento mínimo.
+- [ ] Bug do dia: a sidebar tinha o domínio 4 antes do 3; corrigido.

@@ -1,0 +1,126 @@
+---
+title: "IAM: comprovação de identidade, provisionamento e tipos de conta"
+description: "Comprovação de identidade (documentos, biometria, KBA), provisionamento e desprovisionamento, privilege creep, contas órfãs e os cinco tipos de conta (usuário, privilegiada, serviço, terceiro e emergência)."
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Video from '../../../components/Video.astro';
+import Referencias from '../../../components/Referencias.astro';
+import Teste from '../../../components/Teste.astro';
+
+<Foco objetivo="4.5" item="Provisioning/deprovisioning user accounts; Permissions assignments and implications; Identity proofing; Account types: User, Privileged (Global, Local), Service, Third-party, Emergency access" concursos="Comprovação de identidade vem antes da conta; privilege creep × conta órfã; atribuir por grupo/papel; global × local; conta de serviço nunca é interativa; conta de emergência (break-glass) com alerta a cada uso." />
+
+<Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/identity-and-access-management-sy0-701/" nota="Vídeo do SY0-701; a teoria é a mesma." />
+
+<Caixa tipo="resumo">
+
+- Quase toda violação grande envolve **identidade**: ela é a "porta da frente" da empresa e o novo perímetro.
+- **Ciclo da identidade:** comprovar quem é → **provisionar** → mudar (movimentação) → **desprovisionar**.
+- **Cinco tipos de conta:** usuário, **privilegiada** (global ou local), **serviço**, **terceiro** e **emergência**, cada uma com um controle característico.
+
+</Caixa>
+
+## 1. Comprovação de identidade (*identity proofing*)
+
+É verificar que a pessoa **realmente é quem diz ser** **antes** de criar a conta. Não é autenticação: a **autenticação** pergunta se você é **a mesma pessoa que se cadastrou**; a **comprovação** pergunta se você é **quem diz ser** logo de início. Acontece no cadastro ou *onboarding*.
+
+| Técnica | Como | Observação |
+|---|---|---|
+| **Verificação de documentos** | Valida RG, CNH, passaporte (hoje, à distância: OCR, checagem de adulteração e *selfie*) | Documentos podem ser falsificados |
+| **Verificação biométrica** | Compara digital, face, íris ou voz com amostra, geralmente com **prova de vida** | [Biometria](../../glossario/#biometria) pode ser enganada com *[deepfakes](../../glossario/#deepfake)* |
+| **Autenticação baseada em conhecimento (KBA)** | Perguntas que só o verdadeiro usuário saberia. **Estática**: perguntas de segurança; **dinâmica**: perguntas tiradas de registros oficiais | A estática caiu em desuso (respostas se acham em redes sociais); a dinâmica enfraqueceu após vazamentos como o da Equifax (2017) |
+
+A **NIST SP 800-63A** define **três níveis de garantia de identidade**; quanto maior o nível, mais técnicas combinadas (presença física, vários documentos, biometria, registros oficiais). Combinar técnicas reduz o [risco](../../glossario/#risco) de uma única falha comprometer tudo.
+
+## 2. Provisionamento e desprovisionamento
+
+***Provisioning*** é criar contas, atribuir permissões e conceder acesso. ***Deprovisioning*** é o inverso: remover acesso, desativar ou apagar contas e recuperar recursos quando a pessoa não precisa mais. Em empresas maiores, plataformas de **governança e administração de identidades** integram-se ao **RH**: contratar dispara a criação; desligar dispara a revogação em todos os sistemas.
+
+Quatro estágios:
+
+1. **Provisionamento:** criar a conta com **só o acesso necessário** ([menor privilégio](../../fundamentos/menor-privilegio/)).
+2. **Atribuição de permissões:** por **atribuição direta** a um usuário ou, de preferência, **por grupo ou papel**, que escala e se audita melhor.
+3. **Mudanças no ciclo:** ao mudar de função, **acrescentar** o novo acesso e, igualmente importante, **remover o antigo**.
+4. **Desprovisionamento:** desativar toda conta, participação em grupo e credencial, **a tempo**, quando a pessoa sai.
+
+Falhar em cada etapa gera um problema com nome:
+
+| Falha | Consequência |
+|---|---|
+| Dar acesso demais na contratação | Privilégio excessivo desde o primeiro dia |
+| Não remover o antigo na mudança de função | ***[Privilege creep](../../glossario/#privilege-creep)***: acúmulo de acessos além do necessário (ver também [identidade na arquitetura](../../arquitetura/gestao-identidade/)) |
+| Não desprovisionar a tempo | **[Contas órfãs](../../glossario/#contas-órfãs)**: ativas, sem dono. O invasor as adora, pois ninguém vigia; ex-funcionários são fonte constante de [ameaça](../../glossario/#ameaça) interna |
+
+Boa prática: processos automatizados de ***joiner-mover-leaver***, revisões de acesso, acesso *[just-in-time](../../glossario/#acesso-just-in-time-jit)* e [trilha de auditoria](../../glossario/#trilha-de-auditoria). Em empresas, **atribuir por grupo ou papel** é quase sempre a melhor resposta; a atribuição direta vira uma bagunça inauditável.
+
+<Caixa tipo="pegadinha">
+
+Acesso que sobrou depois de mudar de cargo = **privilege creep**. Conta ativa sem responsável atual = **conta órfã**. Ambas se pegam em **revisões de acesso** e se previnem com desprovisionamento oportuno.
+
+</Caixa>
+
+## 3. Tipos de conta
+
+| Tipo | Para quem | Controle característico |
+|---|---|---|
+| **Usuário** | Colaborador ou terceirizado, no dia a dia | Menor privilégio, senha forte, **[MFA](../../glossario/#mfa)**; a mais numerosa e a mais comum porta de entrada |
+| **Privilegiada** | Ações administrativas | **[PAM](../../glossario/#pam)** (cofre de senhas, gravação de sessão, acesso *just-in-time*, MFA forte); separada da conta cotidiana do administrador |
+| **Serviço** | **Não humana**: aplicação, *script* ou serviço que autentica em outro sistema | Credenciais fortes e únicas ou, melhor, **identidades gerenciadas** sem credencial estática; **nunca** para *login* interativo |
+| **Terceiro** | Fornecedores, auditores, parceiros (fora do fluxo de RH) | **Patrocinador** interno, **data de expiração**, acesso restrito, MFA e monitoramento (a violação da Target, 2013, veio de credenciais de um fornecedor de climatização) |
+| **Emergência** (*break-glass*) | Quando o acesso normal falha (queda do SSO, bloqueio) | Só na nuvem, isenta de políticas que possam trancá-la, autenticação fortíssima (chave FIDO2), guardada com segurança e **alerta de alta prioridade a cada uso** |
+
+### Privilegiada: global × local
+
+- **Global:** poder administrativo sobre **todo o domínio ou *tenant*** (Domain Admin, Administrador Global do Entra, *root* da AWS). Comprometê-la entrega o ambiente inteiro.
+- **Local:** poder administrativo em **uma única máquina** (Administrador local do Windows, *root* do Linux). É perigosa quando a **mesma senha** se repete entre máquinas; o **Microsoft [LAPS](../../glossario/#laps)** randomiza a senha do administrador local por *[endpoint](../../glossario/#endpoint)*.
+
+<Caixa tipo="prova">
+
+"Poder administrativo sobre todo o domínio" → **global**; "poder em uma máquina" → **local** (e **LAPS** contra senha reaproveitada). Conta de serviço: **jamais interativa**.
+
+</Caixa>
+
+## 4. Como isso se liga ao resto
+
+- O que cada conta pode fazer é decidido pelos [modelos de acesso](../iam-modelos-acesso-revisao/); a prova do usuário, por [autenticação e MFA](../iam-autenticacao-mfa-senhas/); a confiança entre domínios, por [federação e SSO](../iam-federacao-sso/).
+- O ciclo fecha o triângulo [AAA](../../fundamentos/aaa/) (autenticação, autorização, auditoria).
+
+## 5. Teste rápido
+
+<Teste pergunta="Qual a diferença entre comprovação de identidade e autenticação?">
+
+A **comprovação** ocorre **antes** da conta existir e confirma que a pessoa é quem diz ser; a **autenticação** ocorre **depois** e confirma que é a mesma pessoa cadastrada.
+
+</Teste>
+
+<Teste pergunta="Um funcionário foi para o financeiro, mas manteve o acesso do antigo setor. Qual o problema?">
+
+***Privilege creep***, prevenido removendo o acesso antigo na movimentação e detectado em revisões de acesso.
+
+</Teste>
+
+<Teste pergunta="Certo ou errado: contas de serviço podem ser usadas por administradores para login interativo em emergências.">
+
+**Errado.** São contas **não humanas** e não devem ser usadas em *login* interativo; para emergências existe a conta de ***break-glass***.
+
+</Teste>
+
+<Teste pergunta="Que controle impede que a senha do administrador local seja a mesma em todas as máquinas?">
+
+O **LAPS**, que randomiza a senha por *endpoint*.
+
+</Teste>
+
+<Referencias
+	videos={[
+		{
+			titulo: 'Professor Messer — Identity and Access Management (SY0-701)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/identity-and-access-management-sy0-701/',
+			nota: 'em inglês; vídeo do SY0-701, teoria equivalente',
+		},
+	]}
+	links={[
+		{ titulo: 'NIST SP 800-63A — Comprovação de identidade', url: 'https://csrc.nist.gov/pubs/sp/800/63/a/upd2/final' },
+	]}
+/>

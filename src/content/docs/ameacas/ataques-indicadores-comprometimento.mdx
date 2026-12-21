@@ -27,7 +27,7 @@ import Teste from '../../../components/Teste.astro';
 | IoC | O que é | Uso e limite |
 |---|---|---|
 | **Hash** | "Impressão digital" criptográfica de um arquivo (MD5 tem 32 caracteres hexadecimais; SHA-256, 64) | Pesquisadores publicam o hash de uma amostra de malware, e você procura o mesmo hash no ambiente. **Limite:** malware **polimórfico** muda a cada infecção, e o hash deixa de servir. O hash também valida a **[integridade](../../glossario/#integridade)** de um arquivo legítimo |
-| **Endereço IP** | Endereços de servidores de **comando e controle**, de distribuição de malware ou de exfiltração | **Vida curta**: atacantes trocam de IP. Procure em logs de [firewall](../../glossario/#firewall), proxy, DNS e NetFlow |
+| **Endereço IP** | Endereços de servidores de **comando e controle**, de distribuição de malware ou de exfiltração | **Vida curta**: atacantes trocam de IP. Procure em logs de [firewall](../../glossario/#firewall), proxy, DNS e [NetFlow](../../glossario/#netflow-snmp-e-syslog) |
 | **Domínio** | Nomes usados na infraestrutura do ataque (incluindo domínios parecidos com os legítimos) | Também rotativo. Consultas a domínios recém-registrados ou suspeitos são sinal de alerta |
 
 <Caixa tipo="pegadinha">
