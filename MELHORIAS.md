@@ -17,7 +17,7 @@ Ordem = prioridade. Critério: **risco de perder trabalho** > **correção de er
 | 1 | ~~Corrigir "atividades restritas" e preencher as lacunas de 1.2~~ (feito em 20/12/2026; falta só verificar os casos CrowdStrike e Fastly) | M | nada | **concluído** |
 | 2 | ~~Validar e publicar~~ (commit `2fb1344`, 36 links externos OK, deploy com sucesso em 20/12/2026) | P | 1 | **concluído** |
 | 3 | ~~Revisar a linkagem do glossário e verificá-la no CI~~ (sem falsos positivos; `npm run glossario:verificar`) | P | 2 | **concluído** |
-| 4 | Preencher as lacunas de **1.1** (DAC/MAC/RBAC/ABAC, contabilização e SIEM, JIT, camadas, Zero Trust) | M | 2 | pendente |
+| 4 | ~~Lacunas de 1.1~~ (modelos DAC/MAC/RBAC/ABAC, contabilização e SIEM, JIT, sete camadas, princípios do Zero Trust, superfície de ataque, tipo "mitigador") | M | 2 | **concluído** |
 | 5 | **Objetivo 1.3** (criptografia): 14 tópicos do guia, na ordem lógica simétrica → hash → PKI → certificados → assinatura | G | 4 | pendente |
 | 6 | **Validador do banco de questões** (`npm run validar`) e ampliar as questões de 1.1 a 1.3 | M | 4, 5 | pendente |
 | 7 | **Páginas Quiz e Flashcards** (filtros, níveis, correção comentada, revisão espaçada no navegador) | G | 6 | pendente |
@@ -159,10 +159,10 @@ Foco em concursos. Citar sempre a norma, o artigo e o link oficial verificado (P
 - [x] Cruzar o índice da Dion com as páginas atuais de 1.1, 1.2 e 1.3 (20/12/2026): resultado em `COBERTURA.md`
 - [x] **Corrigir "atividades restritas"** em `mudancas-implicacoes-tecnicas`: o guia define como operações sensíveis que exigem aprovação extra, e não como congelamento de mudanças
 - [x] **Preencher as lacunas de 1.2** (ECAB e tipos de mudança, tipos de teste e ambientes, rolling/blue-green/canary, dimensões do impacto, IaC e GitOps, lições aprendidas)
-- [ ] **Preencher as lacunas de 1.1** (modelos DAC/MAC/RBAC/ABAC, contabilização e SIEM, JIT e revisão de acessos, camadas e escopo do Zero Trust)
+- [x] **Preencher as lacunas de 1.1** (modelos DAC/MAC/RBAC/ABAC, contabilização e SIEM, JIT e revisão de acessos, camadas e escopo do Zero Trust)
 - [ ] Verificar em fonte primária os casos CrowdStrike (2024) e Fastly (2021) antes de citá-los
 - [ ] Cruzar os domínios 2 a 5 com o índice da Dion (próxima conferência), um domínio por vez
-- [ ] Confirmar se a página `controles` avisa que "mitigador" não é tipo oficial da V8
+- [x] Confirmar se a página `controles` avisa que "mitigador" não é tipo oficial da V8 (aviso adicionado)
 - [ ] Domínios com mais tópicos no guia (2.5 indicadores de atividade maliciosa: 50; 4.1: 19) merecem várias páginas; planejar a divisão
 - [ ] Regra: nenhum tópico do PDF fica sem página; tópico sem página aparece como "pendente" no menu
 - [ ] Script `npm run cobertura` que lê o `<Foco item="…">` de cada página e aponta tópicos do PDF ainda não cobertos

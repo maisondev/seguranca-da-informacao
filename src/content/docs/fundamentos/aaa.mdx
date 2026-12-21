@@ -47,6 +47,61 @@ No **aeroporto**:
 
 A autorização deve seguir o [menor privilégio](../menor-privilegio/): conceder só o necessário.
 
+### Modelos de autorização
+
+A autorização pode ser decidida de formas diferentes. O que muda é **quem decide** e **com base em quê**:
+
+| Modelo | Quem decide | Como decide | Exemplo | Como lembrar |
+|---|---|---|---|---|
+| **DAC**, discricionário | O **dono** do recurso | O dono concede acesso a quem quiser | Compartilhar um documento na nuvem com um colega | **D** de **D**ono |
+| **MAC**, obrigatório | O **sistema**, por regra central | Rótulos de classificação do dado × habilitação da pessoa (como confidencial, secreto e ultrassecreto) | Ambientes governamentais e militares | **M** de **M**andatório: nem o dono muda |
+| **RBAC**, baseado em papéis | O **administrador** | Permissões ligadas a **papéis**; a pessoa recebe o papel | "Analista financeiro" acessa o sistema de contas a pagar | Escala bem; o mais comum em empresas |
+| **ABAC**, baseado em atributos | Uma **política** | Atributos da pessoa, do recurso e do contexto | Médica acessa prontuário **do seu paciente**, em plantão, de equipamento da empresa | Decisão fina; base de políticas de [Zero Trust](../zero-trust/) |
+| **Baseado em regras** | Regras predefinidas | Condições como horário, endereço de origem ou tipo de dispositivo | Acesso permitido só das 8h às 18h, a partir da rede da empresa | **R** de **R**egra |
+
+<Caixa tipo="analogia">
+
+Uma **biblioteca**. No **DAC**, cada dono de livro empresta a quem quiser. No **MAC**, a biblioteca de uma base militar só deixa ler o livro quem tem a habilitação do nível dele. No **RBAC**, o crachá de "pesquisador" abre a sala de pesquisa. No **ABAC**, a porta só abre se o pesquisador estiver no horário, no andar certo e com o projeto aprovado.
+
+</Caixa>
+
+<Caixa tipo="pegadinha">
+
+- **A sigla RBAC pode designar dois modelos** em alguns materiais: o baseado em **papéis** (*role-based*) e o baseado em **regras** (*rule-based*). Leia o enunciado para saber qual é.
+- **No MAC, o dono do dado não decide.** Quem define o acesso é o sistema, pela classificação.
+- **No DAC, o dono decide**, o que o torna flexível, mas mais sujeito a erro.
+
+</Caixa>
+
+### Contabilização na prática
+
+A contabilização registra **o que aconteceu, quem fez e quando**. Entram nesse registro, entre outros, logins e saídas, acessos a arquivos, mudanças de configuração, instalações de programas, elevações de privilégio e **tentativas de login que falharam**.
+
+Esse registro bem feito sustenta cinco finalidades:
+
+| Finalidade | Para que serve |
+|---|---|
+| **Trilha de auditoria** | Registro cronológico, com data e hora, atribuído a pessoas e **protegido contra alteração** |
+| **Conformidade** | Normas e leis (como PCI DSS e LGPD) exigem registros detalhados para as auditorias |
+| **Análise forense** | Os registros são o rastro que a investigação segue até o ponto da invasão |
+| **Uso de recursos** | Dados de uso mostram onde dimensionar e economizar |
+| **Responsabilização** | Saber que as ações são registradas inibe o mau uso, inclusive o interno |
+
+E quatro ferramentas aparecem com frequência para coletar e usar esses registros:
+
+| Ferramenta | O que faz | Como lembrar |
+|---|---|---|
+| **Syslog** | **Centraliza** os registros de equipamentos, servidores e aplicações em um só lugar | O "arquivo central" |
+| **Analisador de rede** (como Wireshark e Zeek) | Captura o tráfego **pacote a pacote** | A "câmera" da rede |
+| **[EDR](../../glossario/#edr)** | Registra processos, arquivos e comandos **nos computadores** | A "câmera" do equipamento |
+| **[SIEM](../../glossario/#siem)** | **Correlaciona** eventos de todo o ambiente, quase em tempo real, e gera alertas | O "centro de comando" |
+
+<Caixa tipo="pegadinha">
+
+**Coletar registros não basta.** Eles precisam ser **monitorados** e levar a uma ação. Um SIEM sem ninguém olhando os alertas é só um arquivo caro. A automação dessa resposta (as plataformas SOAR) é tema do domínio de operações de segurança.
+
+</Caixa>
+
 ## 3. Fatores de autenticação
 
 A autenticação prova a identidade por **categorias** de evidência:
@@ -116,6 +171,24 @@ A troca entre **autenticação** e **autorização** é a pegadinha mais comum n
 <Teste pergunta="Após o login, o sistema libera ao usuário apenas a pasta do seu departamento. Que etapa do AAA é essa?">
 
 **Autorização.** O login foi a autenticação.
+
+</Teste>
+
+<Teste pergunta="Em qual modelo de controle de acesso o dono do recurso decide quem mais pode acessá-lo?">
+
+No **DAC** (discricionário). No **MAC**, quem decide é o sistema, com base na classificação do dado e na habilitação da pessoa.
+
+</Teste>
+
+<Teste pergunta="Qual modelo decide o acesso com base em atributos do usuário, do recurso e do contexto?">
+
+O **ABAC**. É o mais fino e dá suporte a políticas de Zero Trust.
+
+</Teste>
+
+<Teste pergunta="Qual ferramenta correlaciona eventos de todo o ambiente e qual centraliza os registros?">
+
+O **SIEM** correlaciona e alerta. O **syslog** centraliza os registros.
 
 </Teste>
 

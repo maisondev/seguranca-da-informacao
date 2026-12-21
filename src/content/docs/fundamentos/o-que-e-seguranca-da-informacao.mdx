@@ -67,6 +67,20 @@ Cinco termos aparecem em quase todas as questões de segurança. A melhor forma 
 | **Impacto** | Qual foi a consequência? | Três dias parado e multa por vazamento |
 | **Controle** | O que reduz o risco? | Aplicar o patch, manter [backup](../../glossario/#backup) |
 
+### Superfície de ataque
+
+Uma vulnerabilidade só importa se alguém consegue **chegar** até ela. A [superfície de ataque](../../glossario/#superfície-de-ataque) é a soma de todos os pontos pelos quais um atacante pode tentar entrar ou tirar dados do ambiente.
+
+| Tipo de ponto | Exemplos |
+|---|---|
+| **Rede** | Portas abertas, serviços expostos na internet |
+| **Software** | Aplicações, interfaces de programação (APIs), componentes de terceiros |
+| **Contas** | Usuários, contas de serviço, contas esquecidas |
+| **Equipamentos** | Computadores, celulares, dispositivos de IoT |
+| **Pessoas** | Funcionários que podem ser alvo de [engenharia social](../../glossario/#engenharia-social) |
+
+Reduzir a superfície é uma das formas mais baratas de baixar o [risco](../../glossario/#risco): desativar serviços sem uso, fechar portas, remover contas esquecidas, aplicar o [menor privilégio](../menor-privilegio/) e manter os sistemas atualizados. O tema volta em detalhe no domínio 2, que trata de vulnerabilidades e superfícies de ataque.
+
 <Caixa tipo="analogia">
 
 Uma **casa com a janela aberta**. A casa é o ativo. A janela aberta é a vulnerabilidade. O ladrão é a ameaça. A chance de ser roubado é o risco. Fechar e trancar a janela é o controle. Se o ladrão entra, houve um incidente, e o prejuízo é o impacto.
@@ -119,6 +133,12 @@ Os conceitos de **ameaça**, **vulnerabilidade**, **risco** e **impacto** são a
 <Teste pergunta="Instalar um patch elimina o risco por completo?">
 
 Não. Reduz o risco, mas sempre sobra algum **risco residual**.
+
+</Teste>
+
+<Teste pergunta="O que é superfície de ataque e como reduzi-la?">
+
+É a soma de todos os pontos pelos quais um atacante pode tentar entrar ou tirar dados (portas, serviços, contas, equipamentos e pessoas). Reduz-se desativando o que não é usado, fechando portas, removendo contas esquecidas, aplicando o menor privilégio e atualizando os sistemas.
 
 </Teste>
 

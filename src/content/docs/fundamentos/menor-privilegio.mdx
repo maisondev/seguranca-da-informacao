@@ -22,6 +22,15 @@ import Teste from '../../../components/Teste.astro';
 
 Contas com poder demais são o sonho do invasor: ao tomar uma conta comum, ele herda tudo que ela pode. Se essa conta só acessa o que o trabalho exige, o dano fica **contido**. O mesmo vale para erro humano: quem não tem permissão de apagar não apaga por engano.
 
+Na prática, o princípio traz quatro benefícios:
+
+| Benefício | Como ele aparece |
+|---|---|
+| **Limita o [raio de impacto](../../glossario/#raio-de-impacto)** | Uma conta invadida só alcança o que ela podia acessar |
+| **Reduz a [ameaça](../../glossario/#ameaça) interna** | Quem está dentro só pode danificar o que já estava autorizado a ver, e anomalias ficam mais fáceis de notar |
+| **Diminui a [superfície de ataque](../../glossario/#superfície-de-ataque)** | Menos permissões concedidas significam menos caminhos para o atacante, como direitos de administrador sem uso e contas esquecidas |
+| **Apoia a conformidade** | Normas como a NIST SP 800-53, a ISO/IEC 27001 e o PCI DSS exigem aplicar o princípio |
+
 <Caixa tipo="analogia">
 
 O **cartão-chave de hotel**: ele abre o **seu quarto**, a academia e o elevador, e nada além disso. A camareira tem um cartão que abre os quartos do andar dela. Ninguém recebe a chave-mestra do prédio.
@@ -35,6 +44,18 @@ O **cartão-chave de hotel**: ele abre o **seu quarto**, a academia e o elevador
 3. **Separe contas**: o administrador usa uma conta comum no dia a dia e só eleva o acesso quando precisa.
 4. **Dê acesso temporário** para tarefas pontuais e retire depois.
 5. **Revise periodicamente**: quem mudou de setor perde o acesso anterior.
+
+Cinco técnicas ajudam a aplicar esses passos. Cada uma resolve um problema diferente:
+
+| Técnica | O que faz | Problema que resolve |
+|---|---|---|
+| **Acesso por papéis** ([RBAC](../../glossario/#rbac)) | Reúne as permissões de uma função em um papel, e a pessoa recebe o papel | Permissões soltas, difíceis de gerenciar |
+| **Acesso *just-in-time*** ([JIT](../../glossario/#acesso-just-in-time-jit)) | Concede poder elevado **só pela janela necessária** e o retira sozinho | Administradores com poder ligado o tempo todo |
+| **Segregação de funções** | Divide uma tarefa de alto [risco](../../glossario/#risco) entre pessoas diferentes | Alguém executar uma fraude do início ao fim sem ser notado |
+| **Revisão periódica de acessos** | Confirma, de tempos em tempos, quem ainda precisa de cada acesso | Acúmulo de privilégios |
+| **Eliminar o privilégio permanente** | Nenhuma conta mantém poder de administrador fixo | Conta de administrador roubada vira poder total e contínuo |
+
+Quando o acesso *just-in-time* se une à eliminação do privilégio permanente, fala-se em **privilégio permanente zero** (*zero standing privilege*): ninguém é administrador o tempo todo, e o poder elevado existe só enquanto há uma tarefa autorizada.
 
 <Caixa tipo="exemplo">
 
@@ -74,6 +95,18 @@ Como lembrar: menor privilégio limita **o quanto**, necessidade de conhecer lim
 <Teste pergunta="Um analista mudou de setor e continua com acesso ao sistema antigo. Que problema é esse?">
 
 **Acúmulo de privilégios** (*privilege creep*), uma violação do menor privilégio.
+
+</Teste>
+
+<Teste pergunta="O que é acesso just-in-time e que problema ele resolve?">
+
+É conceder poder elevado **apenas pelo tempo necessário** e retirá-lo automaticamente. Resolve o problema de administradores com privilégio ligado o tempo todo (privilégio permanente).
+
+</Teste>
+
+<Teste pergunta="Qual a principal defesa contra o acúmulo de privilégios?">
+
+A **revisão periódica de acessos**: confirmar, de tempos em tempos, quem ainda precisa de cada permissão.
 
 </Teste>
 

@@ -24,16 +24,18 @@ Legenda: ✅ coberto · 🟡 coberto em parte (lacuna descrita) · ⬜ sem pági
 
 ### Lacunas de profundidade apontadas pelo guia da Dion
 
+Todas preenchidas em 20/12/2026.
+
 | Lacuna | Onde entra | Situação |
 |---|---|---|
-| Modelos de controle de acesso: DAC, MAC, RBAC, ABAC e baseado em regras | aaa (autorização) | ⬜ |
-| Contabilização: trilha de auditoria, finalidades (conformidade, forense, responsabilização) e ferramentas (syslog, analisadores de rede, EDR, SIEM) | aaa (contabilização) | ⬜ |
-| Menor privilégio na prática: RBAC, acesso *just-in-time*, privilégio permanente, revisão periódica de acessos | menor-privilegio | ⬜ |
-| Menor privilégio: benefícios (limitar o raio de impacto, reduzir ameaça interna e superfície de ataque, conformidade) | menor-privilegio | 🟡 |
-| Defesa em profundidade: as sete camadas (perímetro, rede, endpoint, aplicação, dados, identidade, humana) | defesa-em-profundidade | 🟡 (confirmar que todas aparecem) |
-| Zero Trust: identidade adaptativa, redução do escopo da ameaça, controle por política, zonas seguras | zero-trust | 🟡 |
-| Superfície de ataque (conceito base) | o-que-e-seguranca-da-informacao | ⬜ |
-| Tipo de controle "mitigador" aparece no guia, **mas não consta no PDF da CompTIA** (6 tipos). Tratar como complemento e conferir se a página já avisa | controles | 🟡 |
+| Modelos de controle de acesso: DAC, MAC, RBAC, ABAC e baseado em regras | aaa (autorização) | ✅ |
+| Contabilização: trilha de auditoria, finalidades (conformidade, forense, responsabilização) e ferramentas (syslog, analisadores de rede, EDR, SIEM) | aaa (contabilização) | ✅ |
+| Menor privilégio na prática: RBAC, acesso *just-in-time*, privilégio permanente, revisão periódica de acessos | menor-privilegio | ✅ |
+| Menor privilégio: benefícios (limitar o raio de impacto, reduzir ameaça interna e superfície de ataque, conformidade) | menor-privilegio | ✅ |
+| Defesa em profundidade: as sete camadas (perímetro, rede, endpoint, aplicação, dados, identidade, humana) | defesa-em-profundidade | ✅ |
+| Zero Trust: identidade adaptativa, redução do escopo da ameaça, controle por política, zonas seguras | zero-trust | ✅ |
+| Superfície de ataque (conceito base) | o-que-e-seguranca-da-informacao | ✅ |
+| Tipo de controle "mitigador" aparece no guia, **mas não consta no PDF da CompTIA** (6 tipos). Tratar como complemento e conferir se a página já avisa | controles | ✅ |
 
 ## 1.2 Impacto do gerenciamento de mudanças
 

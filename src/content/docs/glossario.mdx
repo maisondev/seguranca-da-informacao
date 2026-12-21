@@ -5,6 +5,14 @@ description: Definições curtas dos termos usados no site, com links para os te
 
 Definições rápidas, em ordem alfabética. Quando o conceito tem página própria, o link leva até ela.
 
+## ABAC
+
+*Attribute-Based Access Control* ([controle de acesso](#controle-de-acesso) baseado em atributos). Modelo de autorização em que a decisão considera atributos do usuário, do recurso e do contexto. Veja [AAA](../fundamentos/aaa/).
+
+## Acesso just-in-time (JIT)
+
+Concessão de poder elevado **somente pelo tempo necessário**, com retirada automática. Evita o privilégio permanente. Veja [menor privilégio](../fundamentos/menor-privilegio/).
+
 ## ACL
 
 *Access Control List* (lista de [controle de acesso](#controle-de-acesso)). Lista de regras que define **quem** (ou qual tráfego) pode acessar um recurso. Veja [controles técnicos](../fundamentos/controles/).
@@ -77,6 +85,10 @@ Registro organizado de cada alteração (quem, quando e o quê) em arquivos, có
 
 Transformação de um dado legível em ilegível, por meio de algoritmo e chave. Só quem tem a chave correta consegue desfazer. Protege a **[confidencialidade](#confidencialidade)**.
 
+## DAC
+
+*Discretionary Access Control* ([controle de acesso](#controle-de-acesso) discricionário). Modelo de autorização em que o **dono** do recurso decide quem mais pode acessá-lo. Veja [AAA](../fundamentos/aaa/).
+
 ## DDoS
 
 Ataque de negação de serviço **distribuído**: muitos dispositivos enviam requisições ao mesmo tempo e esgotam o serviço. No DoS comum, a origem é uma só. Compromete a **[disponibilidade](#disponibilidade)**.
@@ -96,6 +108,10 @@ Período de indisponibilidade de um serviço, planejado (como numa mudança) ou 
 ## ECAB
 
 *Emergency Change Advisory Board*. Grupo reduzido, acionado com pouca antecedência, que aprova **mudanças emergenciais** sem esperar a reunião regular do [CAB](#cab). Veja [visão geral do gerenciamento de mudanças](../fundamentos/mudancas-visao-geral/).
+
+## EDR
+
+*Endpoint Detection and Response*. Ferramenta que registra e analisa processos, arquivos e comandos **nos equipamentos** para detectar e responder a [ameaças](#ameaça). Veja [AAA](../fundamentos/aaa/).
 
 ## Engenharia social
 
@@ -149,6 +165,10 @@ Período previamente combinado, geralmente de baixo uso, para executar mudanças
 
 Registro cronológico de eventos (quem fez o quê e quando). Sustenta a contabilização do [AAA](../fundamentos/aaa/) e o [não repúdio](../fundamentos/nao-repudio/).
 
+## MAC
+
+*Mandatory Access Control* ([controle de acesso](#controle-de-acesso) obrigatório). Modelo de autorização em que o **sistema** decide, comparando o rótulo de classificação do dado com a habilitação da pessoa. Veja [AAA](../fundamentos/aaa/).
+
 ## Man-in-the-middle
 
 Ataque em que o invasor se posiciona entre duas partes, escuta e, às vezes, altera a comunicação. Pode comprometer [confidencialidade](#confidencialidade) e [integridade](#integridade).
@@ -201,6 +221,10 @@ Responsável por um sistema, aplicação ou dado. Em geral é quem **pede** a mu
 
 Agrupamento de discos para ganhar [redundância](#redundância), desempenho ou ambos. **Não substitui o [backup](#backup)**: se um arquivo é apagado ou cifrado, todos os discos refletem isso.
 
+## RBAC
+
+*Role-Based Access Control* ([controle de acesso](#controle-de-acesso) baseado em papéis). Modelo em que as permissões são ligadas a **papéis**, e as pessoas recebem os papéis. Em alguns materiais, a mesma sigla designa o controle baseado em **regras** (*rule-based*). Veja [AAA](../fundamentos/aaa/).
+
 ## Ransomware
 
 *Malware* que cifra os dados da vítima e exige pagamento para liberá-los. Ataca principalmente a **[disponibilidade](#disponibilidade)**.
@@ -217,6 +241,10 @@ Possibilidade de uma [ameaça](#ameaça) explorar uma [vulnerabilidade](#vulnera
 
 Divisão de tarefas críticas entre pessoas diferentes, para que ninguém execute sozinho todas as etapas de uma operação sensível. Veja [menor privilégio](../fundamentos/menor-privilegio/).
 
+## SIEM
+
+*Security Information and Event Management*. Plataforma que **correlaciona** eventos de todo o ambiente, quase em tempo real, e gera alertas. Veja [AAA](../fundamentos/aaa/).
+
 ## Sistema legado
 
 Sistema antigo, muitas vezes sem suporte do fabricante e sem previsão de troca, mas que ainda sustenta processos importantes. Mudanças nele são arriscadas. Veja [implicações técnicas](../fundamentos/mudancas-implicacoes-tecnicas/).
@@ -225,6 +253,10 @@ Sistema antigo, muitas vezes sem suporte do fabricante e sem previsão de troca,
 
 Captura e leitura do tráfego de rede. Em redes sem [criptografia](#criptografia), expõe o conteúdo.
 
+## Superfície de ataque
+
+Soma de todos os pontos pelos quais um atacante pode tentar entrar ou extrair dados: portas, serviços, contas, equipamentos e pessoas. Veja [O que é segurança da informação](../fundamentos/o-que-e-seguranca-da-informacao/).
+
 ## Teste de regressão
 
 Teste que confirma que **o que já funcionava continua funcionando** depois de uma mudança. Veja [o processo de mudança](../fundamentos/mudancas-processo/).
@@ -232,6 +264,10 @@ Teste que confirma que **o que já funcionava continua funcionando** depois de u
 ## Token
 
 Dispositivo ou aplicativo que gera códigos de uso único. É o fator "algo que você tem". Veja [AAA](../fundamentos/aaa/).
+
+## Trilha de auditoria
+
+Registro cronológico, com data e hora, das ações atribuídas a pessoas ou sistemas e protegido contra alteração. Sustenta auditorias, conformidade e análise forense. Veja [AAA](../fundamentos/aaa/).
 
 ## Vulnerabilidade
 
