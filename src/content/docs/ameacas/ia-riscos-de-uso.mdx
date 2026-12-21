@@ -1,0 +1,125 @@
+---
+title: IA — riscos de uso
+description: "Vazamento de dados, privacidade, viés, explicabilidade, alucinações e considerações éticas no uso de inteligência artificial nas organizações."
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Referencias from '../../../components/Referencias.astro';
+import Teste from '../../../components/Teste.astro';
+
+<Foco objetivo="2.6" item="Data loss, Bias, Explainability, Hallucinations, Privacy, Ethical considerations" concursos="Alucinação = resposta falsa dita com confiança; viés vem dos dados; explicabilidade × caixa-preta; não colar dado sensível em IA pública" />
+
+<Caixa tipo="resumo">
+
+- Mesmo **sem ataque**, usar IA traz [riscos](../../glossario/#risco): **vazamento de dados**, **violação de privacidade**, **viés**, **falta de explicabilidade**, **[alucinações](../../glossario/#alucinação-ia)** e **dilemas éticos**.
+- A defesa é de **governança**: política de uso aceitável, **DLP** ciente de IA, instâncias corporativas, **revisão humana** e transparência.
+- Os ataques deliberados (envenenamento, [injeção de prompt](../../glossario/#prompt-injection), evasão) estão em [IA: ataques ao modelo](../ia-ataques-ao-modelo/).
+
+</Caixa>
+
+## 1. Perda de dados e privacidade
+
+| Risco | O que é | Exemplo |
+|---|---|---|
+| **Vazamento de dados** (*data loss*) | Informação sensível **sai da organização por meio da IA** | Funcionário cola código-fonte ou contrato em uma IA pública |
+| **Privacidade** | Como dados pessoais são **coletados, guardados, usados e expostos** pelo sistema | Dados pessoais "embutidos" no modelo por raspagem da internet, que **não podem ser simplesmente apagados** |
+| **Retenção de histórico** | O fornecedor **guarda as conversas**, às vezes para treinar o modelo | Informação confidencial passa a existir fora do seu controle |
+| **Inferência de dados do usuário** | Deduzir informações sobre pessoas ou sobre quem estava no treino (inferência de pertencimento) | Revelar que alguém consta em uma base de saúde |
+
+Defesas: **política de uso aceitável**, **DLP** que reconhece IA, uso de **instâncias corporativas** (ou hospedadas internamente) com contrato que proíbe o treino com seus dados, **classificação de dados** e treinamento dos usuários. Em dados pessoais, vale a [LGPD](../../glossario/#lgpd).
+
+## 2. Viés e explicabilidade
+
+- **Viés** (*bias*): resultado **injusto ou discriminatório** porque os **dados de treino** eram enviesados ou desbalanceados. Importa por risco legal (discriminação), operacional (decisões erradas) e de reputação.
+- **Explicabilidade** (*explainability*): capacidade de **explicar por que** o modelo deu determinada saída. É fácil em sistemas de regras e muito difícil em redes profundas.
+- **Problema da caixa-preta** (*black box*): você vê a entrada e a saída, mas pouco do que ocorre no meio. Mitigações: documentação do modelo, técnicas de explicabilidade e auditoria.
+
+Como lembrar: o **viés é o problema** (saída injusta por dados distorcidos); a **explicabilidade é a ferramenta** para encontrá-lo e defender a decisão.
+
+## 3. Alucinações
+
+Uma **alucinação** é uma resposta **plausível, dita com confiança, mas falsa ou inventada**: casos jurídicos, estudos, funções de API ou políticas que não existem.
+
+| Risco de segurança | Exemplo |
+|---|---|
+| **Desinformação** | Conteúdo falso mostrado a muita gente |
+| **Código ou pacote inventado** | Sugere uma biblioteca inexistente, que um atacante pode registrar com código malicioso |
+| **Decisão ruim** | Análise de [incidente](../../glossario/#incidente) baseada em fato inventado |
+| **Responsabilidade legal** | Em 2024, o robô de atendimento da Air Canada inventou uma regra de reembolso, e a empresa foi responsabilizada em tribunal |
+
+Defesas: **revisão humana** (*human in the loop*) para saídas de [impacto](../../glossario/#impacto), **geração aumentada por recuperação** (RAG, que ancora a resposta em fontes confiáveis) e exigir **citação de fontes** verificáveis.
+
+## 4. Considerações éticas
+
+- **Uso responsável**: implantar IA sem dano evitável, com **limites** do que ela pode fazer e política clara.
+- **Transparência**: informar que **IA é usada**, com que dados foi treinada e como decide.
+- **Responsabilidade**: a organização responde pelo que sua IA faz, não "o algoritmo".
+- ***[Deepfake](../../glossario/#deepfake)***: áudio, vídeo ou imagem **sintéticos** que imitam alguém. Alimenta fraudes de [engenharia social](../ataques-engenharia-social/).
+- **Efeitos sociais**: enxurrada de conteúdo gerado, impacto em empregos e direitos autorais.
+
+<Caixa tipo="exemplo">
+
+Uma analista cola, em uma IA pública, o relatório de um incidente com nomes de clientes para "resumir". O fornecedor **retém o histórico** e pode usá-lo no treino (**vazamento e privacidade**). O resumo traz um detalhe técnico **inventado** (**alucinação**) que vai para a diretoria. **Controles que teriam evitado:** política de uso aceitável, instância corporativa com contrato de não treino, DLP e revisão humana.
+
+</Caixa>
+
+## 5. Pegadinhas
+
+<Caixa tipo="pegadinha">
+
+- **Alucinação não é ataque**: é um erro do próprio modelo (mas pode ser explorado).
+- **Viés vem dos dados**, não de "má intenção" da máquina.
+- **Explicabilidade × viés**: uma ajuda a **detectar** o outro.
+- **IA pública ≠ instância corporativa**: o histórico e o treino mudam.
+- **Dado pessoal em um modelo não se "apaga" facilmente**, o que complica a privacidade.
+- **Revisão humana** continua necessária mesmo com IA "confiável".
+
+</Caixa>
+
+<Caixa tipo="prova">
+
+**Resposta falsa dita com segurança**: **alucinação** (defesa: revisão humana, RAG). **Decisão injusta por dados desbalanceados**: **viés**. **Não saber por que o modelo decidiu**: falta de **explicabilidade**, a **caixa-preta**. **Funcionário cola dado sigiloso em IA pública**: **perda de dados** (defesa: política, DLP, instância corporativa). **Vídeo falso de um executivo**: ***deepfake***.
+
+</Caixa>
+
+## 6. Como isso se liga
+
+- Os riscos de uso são tratados por **governança** e política, tema do domínio 5 (como a gestão de risco e a conformidade).
+- A perda de dados se liga à [classificação e proteção de dados](../../fundamentos/cia/) e ao [DLP](../../glossario/#dlp).
+- O *deepfake* e a alucinação alimentam a [engenharia social](../ataques-engenharia-social/).
+- Volte aos [ataques ao modelo](../ia-ataques-ao-modelo/).
+
+## 7. Teste rápido
+
+<Teste pergunta="O que é uma alucinação de IA e como reduzi-la?">
+
+Uma resposta **plausível, confiante e falsa**. Reduz-se com **revisão humana**, **RAG** (ancorar em fontes confiáveis) e exigência de fontes verificáveis.
+
+</Teste>
+
+<Teste pergunta="Qual a relação entre viés e explicabilidade?">
+
+O viés é a **saída injusta** causada por dados distorcidos; a explicabilidade permite **entender por que** o modelo decidiu e, assim, **detectar** o viés.
+
+</Teste>
+
+<Teste pergunta="Certo ou errado: usar uma IA pública para resumir documentos internos é seguro desde que o resumo seja revisado.">
+
+**Errado.** O risco está no **envio dos dados**: o fornecedor pode reter o histórico. A revisão do resumo não evita o vazamento.
+
+</Teste>
+
+<Teste pergunta="Que controles reduzem o vazamento de dados por IA?">
+
+**Política de uso aceitável**, **DLP** ciente de IA, **instâncias corporativas** com contrato de não treino e **treinamento** dos usuários.
+
+</Teste>
+
+<Referencias
+	videos={[]}
+	links={[
+		{ titulo: 'NIST — AI Risk Management Framework', url: 'https://www.nist.gov/itl/ai-risk-management-framework' },
+		{ titulo: 'OWASP — Top 10 para aplicações com LLM', url: 'https://genai.owasp.org/llm-top-10/' },
+	]}
+/>

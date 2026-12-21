@@ -107,6 +107,13 @@ export default defineConfig({
 								{ label: '5. Aplicações e credenciais', slug: 'ameacas/ataques-aplicacao-credenciais' },
 							],
 						},
+						{
+							label: '2.6 Inteligência artificial',
+							items: [
+								{ label: '1. Ataques ao modelo e ao seu uso', slug: 'ameacas/ia-ataques-ao-modelo' },
+								{ label: '2. Riscos de uso', slug: 'ameacas/ia-riscos-de-uso' },
+							],
+						},
 					],
 				},
 				{ label: 'Como estudar e fazer a prova', slug: 'como-estudar' },

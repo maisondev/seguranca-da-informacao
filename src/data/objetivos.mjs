@@ -1458,55 +1458,68 @@ export const DOMINIOS = [
     "itens": [
      {
       "t": "Manipulação do modelo",
-      "en": "Model manipulation"
+      "en": "Model manipulation",
+      "p": "ameacas/ia-ataques-ao-modelo"
      },
      {
       "t": "Envenenamento (poisoning)",
-      "en": "Poisoning"
+      "en": "Poisoning",
+      "p": "ameacas/ia-ataques-ao-modelo"
      },
      {
       "t": "Injeção de prompt",
-      "en": "Prompt injection"
+      "en": "Prompt injection",
+      "p": "ameacas/ia-ataques-ao-modelo"
      },
      {
       "t": "Perda de dados",
-      "en": "Data loss"
+      "en": "Data loss",
+      "p": "ameacas/ia-riscos-de-uso"
      },
      {
       "t": "Viés",
-      "en": "Bias"
+      "en": "Bias",
+      "p": "ameacas/ia-riscos-de-uso"
      },
      {
       "t": "Explicabilidade",
-      "en": "Explainability"
+      "en": "Explainability",
+      "p": "ameacas/ia-riscos-de-uso"
      },
      {
       "t": "Alucinações",
-      "en": "Hallucinations"
+      "en": "Hallucinations",
+      "p": "ameacas/ia-riscos-de-uso"
      },
      {
       "t": "Jailbreak (burlar restrições do modelo)",
-      "en": "Jailbreaking"
+      "en": "Jailbreaking",
+      "p": "ameacas/ia-ataques-ao-modelo"
      },
      {
       "t": "Evasão",
-      "en": "Evasion"
+      "en": "Evasion",
+      "p": "ameacas/ia-ataques-ao-modelo"
      },
      {
       "t": "Privacidade",
-      "en": "Privacy"
+      "en": "Privacy",
+      "p": "ameacas/ia-riscos-de-uso"
      },
      {
       "t": "Considerações éticas",
-      "en": "Ethical considerations"
+      "en": "Ethical considerations",
+      "p": "ameacas/ia-riscos-de-uso"
      },
      {
       "t": "Sequestro de sessão",
-      "en": "Session hijacking"
+      "en": "Session hijacking",
+      "p": "ameacas/ia-ataques-ao-modelo"
      },
      {
       "t": "Execução de código",
-      "en": "Code execution"
+      "en": "Code execution",
+      "p": "ameacas/ia-ataques-ao-modelo"
      }
     ]
    }

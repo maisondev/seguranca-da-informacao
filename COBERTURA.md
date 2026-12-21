@@ -128,6 +128,7 @@ Conferência dupla: bullets do PDF oficial e seção do guia da Dion (atores de 
 | 2.5 | Physical attacks (4), Network attacks (8) | `ameacas/ataques-fisicos-e-rede` | ✅ |
 | 2.5 | Indicators of compromise (12) | `ameacas/ataques-indicadores-comprometimento` | ✅ |
 | 2.5 | Application attacks (6), Credential attacks (5) | `ameacas/ataques-aplicacao-credenciais` | ✅ |
-| 2.6 | Ameaças e vulnerabilidades da IA | — | ⏳ |
+| 2.6 | Poisoning, Model manipulation, Prompt injection, Jailbreaking, Evasion, Session hijacking, Code execution | `ameacas/ia-ataques-ao-modelo` | ✅ |
+| 2.6 | Data loss, Privacy, Bias, Explainability, Hallucinations, Ethical considerations | `ameacas/ia-riscos-de-uso` | ✅ |
 
 Divergências a registrar: o guia numera os atores como 2.1 e o PDF os coloca no 2.2 (vale o PDF); a Cyber Kill Chain original tem 7 etapas e o guia a resume em 5.

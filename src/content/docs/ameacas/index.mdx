@@ -10,7 +10,7 @@ import { LinkCard, CardGrid } from '@astrojs/starlight/components';
 
 - **Domínio 2** da Security+ V8, com peso de **24%** do exame.
 - Tem seis objetivos: **2.1** características de [ameaças](../glossario/#ameaça) e [vulnerabilidades](../glossario/#vulnerabilidade), **2.2** atores e motivações, **2.3** vetores de ameaça, **2.4** tipos de vulnerabilidade, **2.5** ataques e indicadores, **2.6** ameaças da inteligência artificial.
-- Hoje estão disponíveis **2 temas do 2.1** e **2 temas do 2.2**. Os demais objetivos entram na sequência, e o [sumário da página inicial](../) mostra o andamento de cada item.
+- Os **seis objetivos** estão disponíveis (19 páginas). O [sumário da página inicial](../) mostra o andamento de cada item.
 
 </Caixa>
 
@@ -37,4 +37,39 @@ O domínio responde a uma cadeia de perguntas: **quem** ataca (atores), **por qu
 <CardGrid>
   <LinkCard title="1. Ameaças: risco, inteligência e ciclo de vida" description="Probabilidade, impacto, feeds, OSINT, ISAC e a cadeia de ataque." href="ameacas-probabilidade-inteligencia/" />
   <LinkCard title="2. Vulnerabilidades: CVE, CVSS e priorização" description="Identificar, pontuar e priorizar vulnerabilidades." href="vulnerabilidades-pontuacao/" />
+</CardGrid>
+
+## Trilha do objetivo 2.3: Vetores de ameaça
+
+<CardGrid>
+  <LinkCard title="1. Mensagem, imagem e anexo" description="E-mail, SMS, mensageria, QR code e arquivos." href="vetores-mensagem-imagem-anexo/" />
+  <LinkCard title="2. Navegador, rede, acesso remoto e endpoint" description="Web, rede cabeada e sem fio, RDP/VPN e dispositivos." href="vetores-navegador-rede-acesso-endpoint/" />
+  <LinkCard title="3. Cadeia de suprimentos, mídia e pessoas" description="Terceiros, mídia removível e fator humano." href="vetores-cadeia-midia-humano/" />
+  <LinkCard title="4. IoT, OT, físico e sinal" description="Dispositivos conectados, indústria, acesso físico e rádio." href="vetores-iot-ot-fisico-sinal/" />
+</CardGrid>
+
+## Trilha do objetivo 2.4: Tipos de vulnerabilidade
+
+<CardGrid>
+  <LinkCard title="1. Sistemas e configuração" description="Hardware, software, configuração e nuvem." href="vulnerabilidades-sistemas-configuracao/" />
+  <LinkCard title="2. Aplicação, código e sistema operacional" description="Condição de corrida, memória e falhas de SO." href="vulnerabilidades-aplicacao-codigo-so/" />
+  <LinkCard title="3. Criptografia, credenciais e identidade" description="Cifras fracas, segredos expostos e identidade." href="vulnerabilidades-cripto-credenciais-identidade/" />
+  <LinkCard title="4. Sem fio, móvel e LLM" description="Wi-Fi, dispositivos móveis e modelos de linguagem." href="vulnerabilidades-semfio-movel-llm/" />
+</CardGrid>
+
+## Trilha do objetivo 2.5: Ataques e indicadores
+
+<CardGrid>
+  <LinkCard title="1. Malware" description="Vírus, worm, trojan, ransomware, rootkit e demais." href="ataques-malware/" />
+  <LinkCard title="2. Engenharia social" description="Phishing e variantes, representação e deepfake." href="ataques-engenharia-social/" />
+  <LinkCard title="3. Ataques físicos e de rede" description="Tailgating, DDoS, on-path, spoofing e DNS." href="ataques-fisicos-e-rede/" />
+  <LinkCard title="4. Indicadores de comprometimento" description="Os 12 rastros de um ataque." href="ataques-indicadores-comprometimento/" />
+  <LinkCard title="5. Aplicações e credenciais" description="Injeção, estouro de buffer, spraying e MFA." href="ataques-aplicacao-credenciais/" />
+</CardGrid>
+
+## Trilha do objetivo 2.6: Inteligência artificial
+
+<CardGrid>
+  <LinkCard title="1. Ataques ao modelo e ao seu uso" description="Envenenamento, injeção de prompt, jailbreak e evasão." href="ia-ataques-ao-modelo/" />
+  <LinkCard title="2. Riscos de uso" description="Vazamento, privacidade, viés, alucinação e ética." href="ia-riscos-de-uso/" />
 </CardGrid>

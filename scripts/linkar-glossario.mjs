@@ -9,6 +9,11 @@ const GLOSSARIO = join(RAIZ, 'glossario.mdx');
 
 // Variantes de escrita de cada termo. cs = diferencia maiúsculas de minúsculas (siglas).
 const ALIASES = {
+	lgpd: { cs: true, v: ['LGPD'] },
+	dlp: { cs: true, v: ['DLP'] },
+	'alucinação-ia': { v: ['alucinações', 'alucinação'] },
+	'envenenamento-de-dados': { v: ['envenenamento de dados', 'data poisoning'] },
+	'evasão-ia': { v: ['ataque de evasão', 'ataques de evasão'] },
 	worm: { v: ['worms', 'worm'] },
 	vírus: { v: ['vírus'] },
 	'trojan-rat-e-backdoor': { v: ['trojans', 'trojan', 'RAT', 'backdoor'] },

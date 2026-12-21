@@ -290,7 +290,9 @@ Fonte: Exam Objectives 2.0 (máx. 90 questões, múltipla escolha e **baseadas e
 - [x] 2.5 escrito (5 páginas, 57 itens oficiais).
 - [ ] Phishing e engenharia social são **página-mãe** do tema transversal; revisar os outros pontos que citam phishing (2.3, 5.6) quando forem escritos.
 - [ ] Conferir números de casos (WannaCry, NotPetya) antes de citar valores; hoje o texto evita cifras.
-- [ ] Próxima página: 2.6 (IA).
+- [x] 2.6 escrito (2 páginas, 13 itens). Domínio 2 completo.
+- [ ] **Áudio/legenda em português nos vídeos**: o embed do YouTube não permite forçar faixa de áudio nem tradução; hoje há dica sob cada vídeo e `hl=pt-BR`. Alternativa: buscar vídeos com legenda PT própria.
+- [ ] Próximo: domínio 3 (Arquitetura).
 
 ## Leitura no celular e desempenho (auditoria de 21/12/2026)
 

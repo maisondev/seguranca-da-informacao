@@ -22,6 +22,7 @@ if (!v) throw new Error(`Vídeo sem ID em src/data/videos-messer.mjs: ${url}`);
 	<figcaption>
 		<strong>Assista antes de ler:</strong> {v.titulo}, do Professor Messer (em inglês). {nota ?? 'Vídeo do SY0-701; a teoria é equivalente.'}
 		<a href={url}>Abrir na página do curso</a>
+		<br /><small>No player, clique na engrenagem: <em>Faixa de áudio → Português (BR)</em>, quando existir; senão, <em>Legendas → Tradução automática → Português</em>.</small>
 	</figcaption>
 </figure>
 
@@ -34,7 +35,8 @@ if (!v) throw new Error(`Vídeo sem ID em src/data/videos-messer.mjs: ${url}`);
 		if (!quadro || quadro.dataset.carregado) return;
 		quadro.dataset.carregado = '1';
 		const iframe = document.createElement('iframe');
-		iframe.src = `https://www.youtube-nocookie.com/embed/${quadro.dataset.videoId}?autoplay=1`;
+		// Interface em português e legendas ligadas. A faixa de áudio e a tradução são escolhidas pelo leitor no menu do player.
+		iframe.src = `https://www.youtube.com/embed/${quadro.dataset.videoId}?autoplay=1&hl=pt-BR&cc_load_policy=1`;
 		iframe.title = quadro.dataset.videoTitulo ?? 'Vídeo';
 		iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
 		iframe.referrerPolicy = 'strict-origin-when-cross-origin';
