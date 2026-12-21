@@ -9,6 +9,7 @@ import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
 import QuizLink from '../../../components/QuizLink.astro';
 import DiagramaSitesRecuperacao from '../../../components/DiagramaSitesRecuperacao.astro';
+import Figura from '../../../components/Figura.astro';
 
 <Foco objetivo="3.4" item="Site considerations: Hot, Cold, Warm, Environmental; Platform diversity; Redundancy strategies and solutions: Load balancing, Clustering, Autoscaling, High availability, Multicloud systems, Power (UPS, RPS, Power generator, Surge protector); Storage" concursos="Hot × warm × cold (custo × tempo, decide o RTO); dispersão geográfica; balanceamento × cluster; os noves; RAID 0, 1, 5, 6 e 10 e que RAID não é backup; UPS × gerador × protetor de surtos" />
 
@@ -98,6 +99,30 @@ Usar **várias plataformas tecnológicas** para evitar que tudo dependa de um **
 **RAID não é [backup](../../glossario/#backup).** Ele protege contra **falha de disco**, não contra exclusão acidental, malware (o ransomware é cifrado e **espelhado em todos os discos**) nem desastre do local. Veja os [backups](../resiliencia-backups/).
 
 </Caixa>
+
+As figuras a seguir mostram como os dados são distribuídos nos discos em dois níveis que a prova costuma comparar. Na [Figura 2](#fig-raid-5), cada faixa (A, B, C…) é dividida em blocos gravados em discos diferentes, e **um bloco de paridade** (Ap, Bp…) por faixa muda de disco a cada linha. Se um disco falhar, o conteúdo dele é recalculado a partir dos blocos restantes e da paridade. Na [Figura 3](#fig-raid-6), cada faixa tem **dois** blocos de paridade (p e q), por isso a matriz suporta a perda simultânea de **dois** discos, ao custo de mais um disco dedicado à redundância.
+
+<Figura
+	id="fig-raid-5"
+	arquivo="raid-5.svg"
+	alt="Cinco discos com blocos de dados e um bloco de paridade por faixa, que muda de disco a cada linha, ilustrando RAID 5"
+	legenda="RAID 5: distribuição com paridade simples. <em>Disk 0 a Disk N</em> = discos; A1, A2, A3… = blocos de dados da faixa A; Ap, Bp… = blocos de paridade de cada faixa. Tolera a falha de <strong>um</strong> disco."
+	autor="Cburnett"
+	licenca="CC BY-SA 3.0"
+	licencaUrl="https://creativecommons.org/licenses/by-sa/3.0/"
+	fonteUrl="https://commons.wikimedia.org/wiki/File:RAID_5.svg"
+/>
+
+<Figura
+	id="fig-raid-6"
+	arquivo="raid-6.svg"
+	alt="Cinco discos com blocos de dados e dois blocos de paridade por faixa, p e q, ilustrando RAID 6"
+	legenda="RAID 6: distribuição com dupla paridade. Cada faixa tem dois blocos de paridade (p e q) em discos diferentes; tolera a falha simultânea de <strong>dois</strong> discos."
+	autor="Cburnett"
+	licenca="CC BY-SA 3.0"
+	licencaUrl="https://creativecommons.org/licenses/by-sa/3.0/"
+	fonteUrl="https://commons.wikimedia.org/wiki/File:RAID_6.svg"
+/>
 
 ## 5. Redundância de energia
 

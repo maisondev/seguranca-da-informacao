@@ -440,3 +440,11 @@ Avaliação franca do que foi construído hoje (domínio 2 completo, player de v
 - Valores e leis de fontes da Dion sem link primário: multas e prazos (GDPR, HIPAA, SOX, PCI DSS, SEC), caso Arup (US$ 25 mi) e estatísticas do FBI IC3/Verizon DBIR. Itens brasileiros acrescentados por mim (LGPD até 2% do faturamento e R$ 50 mi; Lei 9.613/1998; Lei 12.846/2013; Marco Civil: 1 ano e 6 meses de registros) vêm de conhecimento geral: conferir no texto da lei.
 - Questões do quiz do Domínio 5 escritas por mim; revisar.
 - Pendente: varredura de figuras e busca de imagens livres na web (regra salva).
+
+## Figuras (21/12/2026)
+
+- Padrão adotado: toda figura tem número ("Figura N", contador por página), legenda explicativa, fonte e referência no texto com link. `scripts/renumerar-figuras.mjs` renumera as referências quando uma figura é inserida antes de outra (rodar depois de inserir).
+- Preferência do usuário: usar figuras existentes boas na internet (licença livre, com crédito) em vez de criar todas. Componente `Figura.astro` (arquivos em `public/figuras/`) faz isso.
+- Incorporadas (Wikimedia Commons): VPN (Ludovic.ferre, CC BY-SA 4.0), hash criptográfico (Jorge Stolfi, domínio público), backup incremental × diferencial (Toniperis, CC BY-SA 3.0, rótulos em espanhol), RAID 5 e RAID 6 (Cburnett, CC BY-SA 3.0). Apenas link: onion da defesa em profundidade (CC BY-SA 3.0, simples demais).
+- Avaliadas e descartadas: exemplo de golpe no Signal (específico demais), 3-2-1 em alemão, SSO "aproaches" (pouco claro), Kerberos (excelente, CC BY-SA 4.0, mas o site só cita o protocolo; usar se criarmos uma seção sobre ele).
+- A busca do Commons retornou `cirrussearch-too-busy` em muitas consultas; refazer depois para: SQL injection, DDoS, XSS, DMZ, OSI, nuvem, ransomware, botnet, OAuth, SAML, Diffie-Hellman, chave pública. Ainda sem figura: cerca de 35 páginas dos domínios 2 e 3, e fundamentos.
