@@ -25,7 +25,7 @@ import DiagramaModelosAcesso from '../../../components/DiagramaModelosAcesso.ast
 | **Discricionário** (**DAC**) | O **dono do recurso** decide quem mais acessa | Flexível e padrão em sistemas de arquivos; mais difícil de governar | "o dono decide" |
 | ***Just-in-time*** (**JIT**) | Permissão elevada **só quando necessária e por tempo limitado**, com pedido, aprovação e **revogação automática** | Reduz o **privilégio permanente**; componente central do [PAM](../../glossario/#pam) | "temporário, sob demanda" |
 
-O **MAC** é **não discricionário** (imposto pelo sistema); o **DAC** deixa a decisão ao dono. O **JIT** é quase sempre a boa resposta para **contas e permissões privilegiadas**.
+O **MAC** é **não discricionário** (imposto pelo sistema); o **DAC** deixa a decisão ao dono. Do **mais** ao **menos restritivo**: **MAC** → **RBAC e regras** → **DAC**. O **JIT** é quase sempre a boa resposta para **contas e permissões privilegiadas**.
 
 Na prática combinam-se: **RBAC** como base, **regras condicionais**, **restrições de tempo**, **MAC** dentro do sistema operacional, **DAC** no compartilhamento de arquivos e **JIT** para tarefas privilegiadas. Há ainda o **ABAC**, que decide por atributos (usuário, recurso e contexto), citado no [glossário](../../glossario/#abac).
 

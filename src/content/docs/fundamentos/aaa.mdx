@@ -66,6 +66,18 @@ A autorização pode ser decidida de formas diferentes. O que muda é **quem dec
 | **ABAC**, baseado em atributos | Uma **política** | Atributos da pessoa, do recurso e do contexto | Médica acessa prontuário **do seu paciente**, em plantão, de equipamento da empresa | Decisão fina; base de políticas de [Zero Trust](../zero-trust/) |
 | **Baseado em regras** | Regras predefinidas | Condições como horário, endereço de origem ou tipo de dispositivo | Acesso permitido só das 8h às 18h, a partir da rede da empresa | **R** de **R**egra |
 
+#### Qual é mais restritivo e qual é menos?
+
+Pela **liberdade que o usuário tem** de mudar ou repassar o acesso, a ordem usual (a que a prova costuma cobrar) é:
+
+| Posição | Modelo | Por quê |
+|---|---|---|
+| **Mais restritivo** | **MAC** | O sistema impõe a regra pelos rótulos; nem o dono do dado nem o usuário alteram o acesso |
+| **Intermediário** | **RBAC** e **baseado em regras** | O administrador define papéis e regras; o usuário não repassa o acesso, mas há flexibilidade entre os papéis |
+| **Menos restritivo** | **DAC** | O dono concede o acesso a quem quiser: é o mais flexível e o mais sujeito a erro e a vazamento |
+
+**ABAC** e **por tempo** não entram nessa escala: são **refinamentos**. O ABAC decide por atributos e contexto, e pode ser tão rígido quanto a política escrita; o acesso por tempo apenas limita **quando** vale. O **JIT** restringe a **duração** do privilégio.
+
 <Caixa tipo="analogia">
 
 Uma **biblioteca**. No **DAC**, cada dono de livro empresta a quem quiser. No **MAC**, a biblioteca de uma base militar só deixa ler o livro quem tem a habilitação do nível dele. No **RBAC**, o crachá de "pesquisador" abre a sala de pesquisa. No **ABAC**, a porta só abre se o pesquisador estiver no horário, no andar certo e com o projeto aprovado.
