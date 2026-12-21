@@ -7,59 +7,107 @@ Definições rápidas, em ordem alfabética. Quando o conceito tem página próp
 
 ## ACL
 
-*Access Control List* (lista de controle de acesso). Lista de regras que define **quem** (ou qual tráfego) pode acessar um recurso. Veja [controles técnicos](../fundamentos/controles/).
+*Access Control List* (lista de [controle de acesso](#controle-de-acesso)). Lista de regras que define **quem** (ou qual tráfego) pode acessar um recurso. Veja [controles técnicos](../fundamentos/controles/).
 
 ## Ameaça
 
-Causa potencial de um incidente indesejado, que pode resultar em dano a um sistema ou à organização. Exemplo: um grupo criminoso interessado em dados. Veja [o que é segurança da informação](../fundamentos/o-que-e-seguranca-da-informacao/).
+Causa potencial de um [incidente](#incidente) indesejado, que pode resultar em dano a um sistema ou à organização. Exemplo: um grupo criminoso interessado em dados. Veja [o que é segurança da informação](../fundamentos/o-que-e-seguranca-da-informacao/).
+
+## Análise de impacto
+
+Avaliação, **antes** de aplicar uma mudança, do que ela pode afetar (sistemas, usuários, segurança, [dependências](#dependência)) e do que pode dar errado. Veja [o processo de mudança](../fundamentos/mudancas-processo/).
 
 ## Assinatura digital
 
-Mecanismo que usa a [chave privada](#chave-pública-e-chave-privada) do autor para assinar um conteúdo. Qualquer pessoa confere com a chave pública. Garante **integridade**, **autenticidade** e **não repúdio**, mas não esconde o conteúdo. Veja [não repúdio](../fundamentos/nao-repudio/).
+Mecanismo que usa a [chave privada](#chave-pública-e-chave-privada) do autor para assinar um conteúdo. Qualquer pessoa confere com a chave pública. Garante **[integridade](#integridade)**, **[autenticidade](#autenticidade)** e **não repúdio**, mas não esconde o conteúdo. Veja [não repúdio](../fundamentos/nao-repudio/).
+
+## Atividades restritas
+
+Ações que ficam proibidas ou limitadas por causa de mudanças ou do momento do negócio, por exemplo um **congelamento de mudanças** em fechamento contábil. A CompTIA lista o item sem defini-lo; esta é a leitura mais comum nos materiais de estudo. Veja [implicações técnicas](../fundamentos/mudancas-implicacoes-tecnicas/).
 
 ## Ativo
 
 Tudo que tem valor para a organização: informação, sistemas, equipamentos, pessoas, instalações e reputação. Veja [o que é segurança da informação](../fundamentos/o-que-e-seguranca-da-informacao/).
 
+## Autenticidade
+
+Garantia de que a informação, ou quem a enviou, é genuína e vem de quem diz vir. Veja [tríade CID](../fundamentos/cia/) e [AAA](../fundamentos/aaa/).
+
 ## Backup
 
-Cópia dos dados guardada em outro local ou mídia para permitir a restauração após perda, falha ou ataque. Contribui principalmente para a **disponibilidade**. Veja [tríade CID](../fundamentos/cia/).
+Cópia dos dados guardada em outro local ou mídia para permitir a restauração após perda, falha ou ataque. Contribui principalmente para a **[disponibilidade](#disponibilidade)**. Veja [tríade CID](../fundamentos/cia/).
 
 ## Biometria
 
 Autenticação por característica física ou comportamental (impressão digital, íris, face). É o fator "algo que você é". Veja [AAA](../fundamentos/aaa/).
 
+## CAB
+
+*Change Advisory Board* (comitê consultivo de mudanças). Grupo que avalia e aprova mudanças relevantes, considerando [impacto](#impacto), [risco](#risco) e recursos. Veja [visão geral do gerenciamento de mudanças](../fundamentos/mudancas-visao-geral/).
+
 ## Chave pública e chave privada
 
-Par de chaves da criptografia assimétrica. O que uma chave cifra, só a outra decifra. A **privada** é secreta e fica com o dono. A **pública** pode ser distribuída.
+Par de chaves da [criptografia](#criptografia) assimétrica. O que uma chave cifra, só a outra decifra. A **privada** é secreta e fica com o dono. A **pública** pode ser distribuída.
 
 ## Classificação da informação
 
-Atribuição de um nível de sensibilidade (por exemplo, pública, interna, confidencial, restrita) para definir como cada informação deve ser protegida. Apoia a **confidencialidade**.
+Atribuição de um nível de sensibilidade (por exemplo, pública, interna, confidencial, restrita) para definir como cada informação deve ser protegida. Apoia a **[confidencialidade](#confidencialidade)**.
+
+## Confidencialidade
+
+Garantia de que a informação só chega a quem tem autorização. Primeiro pilar da [tríade CID](../fundamentos/cia/).
 
 ## Controle
 
-Medida que reduz risco: pode ser uma tecnologia, um procedimento, uma regra ou uma barreira física. Veja [categorias e tipos de controles](../fundamentos/controles/).
+Medida que reduz [risco](#risco): pode ser uma tecnologia, um procedimento, uma regra ou uma barreira física. Veja [categorias e tipos de controles](../fundamentos/controles/).
 
 ## Controle de acesso
 
 Conjunto de mecanismos que permitem ou negam o acesso a um recurso, combinando [autenticação e autorização](../fundamentos/aaa/).
 
+## CMDB
+
+*Configuration Management Database* (banco de dados de gerenciamento de configuração). Inventário dos [ativos](#ativo) de TI e das **relações** entre eles, usado para mapear [dependências](#dependência) antes de uma mudança. Veja [implicações técnicas](../fundamentos/mudancas-implicacoes-tecnicas/).
+
+## Controle de versão
+
+Registro organizado de cada alteração (quem, quando e o quê) em arquivos, código ou configurações, que permite comparar e **voltar a uma versão anterior**. Veja [documentação e controle de versão](../fundamentos/mudancas-documentacao/).
+
 ## Criptografia
 
-Transformação de um dado legível em ilegível, por meio de algoritmo e chave. Só quem tem a chave correta consegue desfazer. Protege a **confidencialidade**.
+Transformação de um dado legível em ilegível, por meio de algoritmo e chave. Só quem tem a chave correta consegue desfazer. Protege a **[confidencialidade](#confidencialidade)**.
 
 ## DDoS
 
-Ataque de negação de serviço **distribuído**: muitos dispositivos enviam requisições ao mesmo tempo e esgotam o serviço. No DoS comum, a origem é uma só. Compromete a **disponibilidade**.
+Ataque de negação de serviço **distribuído**: muitos dispositivos enviam requisições ao mesmo tempo e esgotam o serviço. No DoS comum, a origem é uma só. Compromete a **[disponibilidade](#disponibilidade)**.
+
+## Dependência
+
+Sistema, serviço ou componente de que outro precisa para funcionar. Mudar um pode quebrar o outro, e por isso a ordem das mudanças importa. Veja [implicações técnicas](../fundamentos/mudancas-implicacoes-tecnicas/).
+
+## Disponibilidade
+
+Garantia de que a informação e os sistemas estão acessíveis quando são necessários. Terceiro pilar da [tríade CID](../fundamentos/cia/).
+
+## Downtime
+
+Período de indisponibilidade de um serviço, planejado (como numa mudança) ou não planejado (como numa falha). Veja [implicações técnicas](../fundamentos/mudancas-implicacoes-tecnicas/).
+
+## ECAB
+
+*Emergency Change Advisory Board*. Grupo reduzido, acionado com pouca antecedência, que aprova **mudanças emergenciais** sem esperar a reunião regular do [CAB](#cab). Veja [visão geral do gerenciamento de mudanças](../fundamentos/mudancas-visao-geral/).
 
 ## Engenharia social
 
 Manipulação de pessoas para obter informação ou acesso, em vez de atacar a tecnologia. Exemplo: ligar para o suporte fingindo ser um diretor.
 
+## Fail forward
+
+Em vez de desfazer uma mudança que deu errado, **corrigir o problema e seguir em frente**. Contraponto do [plano de retorno](#plano-de-retorno-backout). Veja [o processo de mudança](../fundamentos/mudancas-processo/).
+
 ## Failover
 
-Troca automática para um componente ou sistema reserva quando o principal falha. Apoia a **disponibilidade**.
+Troca automática para um componente ou sistema reserva quando o principal falha. Apoia a **[disponibilidade](#disponibilidade)**.
 
 ## Firewall
 
@@ -67,7 +115,7 @@ Equipamento ou software que filtra o tráfego de rede conforme regras. É um con
 
 ## Hash
 
-Função que transforma qualquer conteúdo em um resumo de tamanho fixo. Mudar um único caractere altera o resumo por completo, e o caminho inverso não é viável. Serve para verificar **integridade**, não para ocultar dados.
+Função que transforma qualquer conteúdo em um resumo de tamanho fixo. Mudar um único caractere altera o resumo por completo, e o caminho inverso não é viável. Serve para verificar **[integridade](#integridade)**, não para ocultar dados.
 
 ## IDS e IPS
 
@@ -75,11 +123,27 @@ Função que transforma qualquer conteúdo em um resumo de tamanho fixo. Mudar u
 
 ## Impacto
 
-Consequência (financeira, legal, operacional ou de reputação) quando um risco se concretiza.
+Consequência (financeira, legal, operacional ou de reputação) quando um [risco](#risco) se concretiza.
 
 ## Incidente
 
-Evento que compromete, ou ameaça comprometer, a confidencialidade, a integridade ou a disponibilidade de um ativo.
+Evento que compromete, ou [ameaça](#ameaça) comprometer, a [confidencialidade](#confidencialidade), a [integridade](#integridade) ou a [disponibilidade](#disponibilidade) de um ativo.
+
+## Infraestrutura como código (IaC)
+
+Prática de descrever servidores, redes e configurações em **arquivos**, guardados em [controle de versão](#controle-de-versão), de modo que toda alteração passe por revisão, teste e aprovação. Veja [documentação e controle de versão](../fundamentos/mudancas-documentacao/).
+
+## Integridade
+
+Garantia de que a informação é exata e só muda por quem tem autorização. Segundo pilar da [tríade CID](../fundamentos/cia/).
+
+## Janela de manutenção
+
+Período previamente combinado, geralmente de baixo uso, para executar mudanças com o menor [impacto](#impacto) possível. Veja [o processo de mudança](../fundamentos/mudancas-processo/).
+
+## Lista de permissão e lista de negação
+
+*Allow list*: só o que está na lista é permitido, e todo o resto é bloqueado. *Deny list*: tudo é permitido, exceto o que está na lista. Veja [implicações técnicas](../fundamentos/mudancas-implicacoes-tecnicas/).
 
 ## Log
 
@@ -87,7 +151,7 @@ Registro cronológico de eventos (quem fez o quê e quando). Sustenta a contabil
 
 ## Man-in-the-middle
 
-Ataque em que o invasor se posiciona entre duas partes, escuta e, às vezes, altera a comunicação. Pode comprometer confidencialidade e integridade.
+Ataque em que o invasor se posiciona entre duas partes, escuta e, às vezes, altera a comunicação. Pode comprometer [confidencialidade](#confidencialidade) e [integridade](#integridade).
 
 ## MFA
 
@@ -101,21 +165,45 @@ Divisão da rede em zonas pequenas, cada uma com regras próprias, para limitar 
 
 Deslocamento do invasor de um sistema já comprometido para outros dentro da mesma rede.
 
+## Mudança
+
+Qualquer alteração em um sistema, configuração, processo ou documento. Veja [gerenciamento de mudanças](../fundamentos/mudancas-visao-geral/).
+
 ## Necessidade de conhecer
 
 *Need to know*. Acesso apenas à informação indispensável para a tarefa, mesmo que o nível de autorização permitisse mais. Veja [menor privilégio](../fundamentos/menor-privilegio/).
 
+## Partes interessadas
+
+*Stakeholders*. Pessoas ou áreas afetadas por uma mudança, que costumam querer opinar sobre ela e sobre quando acontece. Veja [visão geral do gerenciamento de mudanças](../fundamentos/mudancas-visao-geral/).
+
 ## Patch
 
-Correção publicada pelo fabricante para uma falha ou vulnerabilidade.
+Correção publicada pelo fabricante para uma falha ou [vulnerabilidade](#vulnerabilidade).
+
+## Plano de retorno (backout)
+
+Procedimento documentado para **desfazer** uma mudança e voltar ao estado anterior se algo der errado, também chamado de *rollback*. Não é o mesmo que [backup](#backup). Veja [o processo de mudança](../fundamentos/mudancas-processo/).
+
+## POP e SOP
+
+Procedimento operacional padrão (*standard operating procedure*): instruções passo a passo, documentadas, para executar uma tarefa sempre do mesmo jeito. Veja [o processo de mudança](../fundamentos/mudancas-processo/).
+
+## Proprietário (owner)
+
+Responsável por um sistema, aplicação ou dado. Em geral é quem **pede** a mudança e acompanha o processo, mas não necessariamente quem a executa. Veja [visão geral do gerenciamento de mudanças](../fundamentos/mudancas-visao-geral/).
+
+## Raio de impacto
+
+*Blast radius*. Até onde um erro ou um ataque pode se espalhar a partir do ponto de origem. [Dependências](#dependência) bem mapeadas e o [menor privilégio](../fundamentos/menor-privilegio/) ajudam a mantê-lo pequeno.
 
 ## RAID
 
-Agrupamento de discos para ganhar redundância, desempenho ou ambos. **Não substitui o backup**: se um arquivo é apagado ou cifrado, todos os discos refletem isso.
+Agrupamento de discos para ganhar [redundância](#redundância), desempenho ou ambos. **Não substitui o [backup](#backup)**: se um arquivo é apagado ou cifrado, todos os discos refletem isso.
 
 ## Ransomware
 
-*Malware* que cifra os dados da vítima e exige pagamento para liberá-los. Ataca principalmente a **disponibilidade**.
+*Malware* que cifra os dados da vítima e exige pagamento para liberá-los. Ataca principalmente a **[disponibilidade](#disponibilidade)**.
 
 ## Redundância
 
@@ -129,9 +217,17 @@ Possibilidade de uma [ameaça](#ameaça) explorar uma [vulnerabilidade](#vulnera
 
 Divisão de tarefas críticas entre pessoas diferentes, para que ninguém execute sozinho todas as etapas de uma operação sensível. Veja [menor privilégio](../fundamentos/menor-privilegio/).
 
+## Sistema legado
+
+Sistema antigo, muitas vezes sem suporte do fabricante e sem previsão de troca, mas que ainda sustenta processos importantes. Mudanças nele são arriscadas. Veja [implicações técnicas](../fundamentos/mudancas-implicacoes-tecnicas/).
+
 ## Sniffing
 
-Captura e leitura do tráfego de rede. Em redes sem criptografia, expõe o conteúdo.
+Captura e leitura do tráfego de rede. Em redes sem [criptografia](#criptografia), expõe o conteúdo.
+
+## Teste de regressão
+
+Teste que confirma que **o que já funcionava continua funcionando** depois de uma mudança. Veja [o processo de mudança](../fundamentos/mudancas-processo/).
 
 ## Token
 
@@ -139,4 +235,4 @@ Dispositivo ou aplicativo que gera códigos de uso único. É o fator "algo que 
 
 ## Vulnerabilidade
 
-Fraqueza em um ativo ou em um controle que pode ser explorada por uma ameaça. Exemplo: sistema sem [patch](#patch). Veja [o que é segurança da informação](../fundamentos/o-que-e-seguranca-da-informacao/).
+Fraqueza em um ativo ou em um controle que pode ser explorada por uma [ameaça](#ameaça). Exemplo: sistema sem [patch](#patch). Veja [o que é segurança da informação](../fundamentos/o-que-e-seguranca-da-informacao/).

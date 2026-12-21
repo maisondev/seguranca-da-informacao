@@ -8,13 +8,42 @@ Legenda: **P0** fazer já · **P1** próximo · **P2** depois · **P3** ideias
 
 ---
 
+## Fila de execução (tarefas pendentes, em ordem)
+
+Ordem = prioridade. Critério: **risco de perder trabalho** > **correção de erro** > **cobertura do exame** > **funcionalidades** > **expansão**. Esforço: **P** (até 1 h), **M** (algumas horas), **G** (dia ou mais). Detalhes de cada item estão nas seções abaixo.
+
+| # | Tarefa | Esforço | Depende de | Status |
+|---|---|---|---|---|
+| 1 | ~~Corrigir "atividades restritas" e preencher as lacunas de 1.2~~ (feito em 20/12/2026; falta só verificar os casos CrowdStrike e Fastly) | M | nada | **concluído** |
+| 2 | **Validar e publicar**: build, links internos, `npm run links`, commit e push do 1.2, do glossário linkado e do mapa (nada disso está no GitHub ainda) | P | 1 | pendente |
+| 3 | Revisar a linkagem automática do glossário (falsos positivos) e rodá-la no CI | P | 2 | pendente |
+| 4 | Preencher as lacunas de **1.1** (DAC/MAC/RBAC/ABAC, contabilização e SIEM, JIT, camadas, Zero Trust) | M | 2 | pendente |
+| 5 | **Objetivo 1.3** (criptografia): 14 tópicos do guia, na ordem lógica simétrica → hash → PKI → certificados → assinatura | G | 4 | pendente |
+| 6 | **Validador do banco de questões** (`npm run validar`) e ampliar as questões de 1.1 a 1.3 | M | 4, 5 | pendente |
+| 7 | **Páginas Quiz e Flashcards** (filtros, níveis, correção comentada, revisão espaçada no navegador) | G | 6 | pendente |
+| 8 | Figuras e tabelas que faltam nas 13 páginas + seção "Como isso se liga" | M | 2 | pendente |
+| 9 | Grupos **Frameworks** e **Legislação** no menu e primeiras páginas (LGPD, NIST CSF, MITRE ATT&CK, OWASP) | G | 2 | pendente |
+| 10 | `npm run cobertura` e percentual de cobertura na home | M | 4 | pendente |
+| 11 | CI: build + links internos + links externos antes do deploy | P | 2 | pendente |
+| 12 | **Domínio 4** (27%), depois 2, 3 e 5; cruzar cada um com o índice da Dion antes de escrever | G | 5 | pendente |
+| 13 | Simulado no formato oficial e PBQ interativo | G | 7 | pendente |
+| 14 | Página "Materiais de estudo recomendados" e pesquisa de materiais em português | M | nada | pendente |
+| 15 | Vídeos em português e troca dos vídeos SY0-701 pelos do SY0-801 | M | nada | pendente |
+| 16 | Renomear a pasta local `untitled` (fechar o WebStorm e parar o servidor antes) | P | você | pendente |
+| 17 | Acessibilidade (contraste, teclado) e mapa em versão vertical para celular | M | 8 | pendente |
+| 18 | Itens de "Oportunidades futuras" (PWA, exportar Anki, analytics, revisão por pares) | G | 12 | ideias |
+
+Itens 1 a 3 evitam acumular trabalho sem commit; 4 a 7 entregam o que você mais pediu (cobertura e fixação).
+
+---
+
 ## Roadmap de conteúdo (objetivos oficiais da V8)
 
 Fonte: PDF de objetivos linkado em https://www.comptia.org/en-us/certifications/security/v8/
 
 | # | Domínio | Peso | Status |
 |---|---------|------|--------|
-| 1 | Conceitos Gerais de Segurança | 16% | 🟡 1.1 em andamento |
+| 1 | Conceitos Gerais de Segurança | 16% | 🟡 1.1 e 1.2 prontos; falta o 1.3 |
 | 2 | Ameaças, Vulnerabilidades e Ataques | 24% | ⬜ |
 | 3 | Arquitetura de Segurança | 19% | ⬜ |
 | 4 | Operações de Segurança | 27% | ⬜ |
@@ -32,9 +61,12 @@ Fonte: PDF de objetivos linkado em https://www.comptia.org/en-us/certifications/
   - [x] Zero Trust
   - [x] Categorias e tipos de controles
 - **1.2 Impacto do gerenciamento de mudanças na segurança**
-  - [ ] CAB, aprovação, responsáveis, partes interessadas, análise de impacto, testes, plano de retorno (*backout*), *fail forward*, janela de manutenção, POPs/SOPs
-  - [ ] Implicações técnicas: listas de permissão/negação, atividades restritas, indisponibilidade, reinício, sistemas legados, dependências
-  - [ ] Documentação (diagramas, políticas e procedimentos) e controle de versão
+  - [x] Visão geral: CAB, aprovação, proprietário, partes interessadas (tipos de mudança do ITIL como complemento)
+  - [x] Processo: análise de impacto, resultados de teste, plano de retorno, *fail forward*, janela de manutenção, POPs/SOPs
+  - [x] Implicações técnicas: listas de permissão/negação, atividades restritas, indisponibilidade, reinícios, sistemas legados, dependências
+  - [x] Documentação (diagramas, políticas e procedimentos) e controle de versão
+  - [ ] Questões de fixação e cenários do 1.2 (cobrança em formato de cenário)
+  - [ ] Conferir o sentido de "atividades restritas" quando a CompTIA publicar material oficial de apoio
 - **1.3 Soluções criptográficas**
   - [ ] PKI (chave pública e privada, custódia de chaves), certificados (AC, CRL, OCSP, autoassinado, raiz de confiança, CSR, curinga)
   - [ ] Criptografia simétrica × assimétrica, níveis (disco, partição, arquivo, volume, banco, registro), troca de chaves, tamanho de chave
@@ -72,6 +104,31 @@ Fonte: PDF de objetivos linkado em https://www.comptia.org/en-us/certifications/
 - [ ] 5.5 Auditoria e avaliação
 - [ ] 5.6 Conscientização em segurança
 
+### Eixo A — Frameworks, normas e padrões (transversal aos domínios)
+Cada framework ganha: origem, para que serve, estrutura, como se relaciona com os domínios da V8, exemplo de uso e "cai em prova". Ligar cada um ao glossário e às páginas dos domínios.
+- [ ] NIST CSF 2.0 (Govern, Identify, Protect, Detect, Respond, Recover)
+- [ ] NIST SP 800-53 (catálogo de controles) e SP 800-37 / RMF (gestão de riscos)
+- [ ] NIST SP 800-61 (resposta a incidentes), 800-207 (Zero Trust), 800-128 (configuração)
+- [ ] CIS Controls (v8) e CIS Benchmarks (confirmar se "sys control" = CIS Controls)
+- [ ] MITRE ATT&CK (táticas, técnicas, matrizes), além de D3FEND e CAPEC
+- [ ] Cyber Kill Chain e Diamond Model
+- [ ] OWASP Top 10, ASVS, SAMM e Top 10 de APIs
+- [ ] ISO/IEC 27001, 27002 e 27005 (e 27701 para privacidade)
+- [ ] COBIT, ITIL e PCI DSS
+- [ ] Mapa comparativo "qual framework usar para quê" (tabela) e questões de fixação
+
+### Eixo B — Legislação e regulação no Brasil
+Foco em concursos. Citar sempre a norma, o artigo e o link oficial verificado (Planalto), sem inventar número ou data.
+- [ ] LGPD (Lei 13.709/2018): princípios, bases legais, direitos do titular, agentes, incidentes, sanções, ANPD
+- [ ] Marco Civil da Internet (Lei 12.965/2014): guarda de logs, neutralidade, responsabilidade
+- [ ] Lei de Crimes Cibernéticos (Lei 12.737/2012, Carolina Dieckmann) e alterações posteriores
+- [ ] Lei 14.155/2021 (fraude eletrônica) e demais alterações do Código Penal
+- [ ] ICP-Brasil (MP 2.200-2/2001) e assinatura eletrônica (Lei 14.063/2020)
+- [ ] Lei de Acesso à Informação (Lei 12.527/2011) e classificação de sigilo
+- [ ] Política Nacional de Segurança da Informação (Decreto 9.637/2018) e Estratégia Nacional de Cibersegurança
+- [ ] Normas do GSI/PR, Resolução CD/ANPD, Resoluções do Bacen (Res. CMN 4.893 e Res. BCB) e SUSEP, quando cair em prova
+- [ ] Mapa "norma × tema × pegadinhas" e questões de fixação
+
 ---
 
 ## P0 — Fazer já
@@ -95,6 +152,45 @@ Fonte: PDF de objetivos linkado em https://www.comptia.org/en-us/certifications/
 - [ ] Validar o link da LGPD (o site do Planalto não respondeu ao verificador automático)
 - [ ] Revisão de acessibilidade das caixas e tabelas (contraste AA nos dois temas)
 
+### Cobertura total dos objetivos (pedido: "devemos cobrir todos esses assuntos")
+- [x] Confirmado: o PDF "Exam Objectives 2.0" da Dion Training é idêntico ao da CompTIA já usado (5 domínios, 27 objetivos)
+- [ ] **Matriz de cobertura por tópico** (`COBERTURA.md`): cada subtópico de cada objetivo (os exemplos listados no PDF) com a página do site que o cobre, ou "pendente"
+- [x] Study Guide da Dion lido e indexado: `indice-topicos-dion.tsv` (299 tópicos nos 27 objetivos), fora do repositório; uso descrito na skill, seção 7.2
+- [x] Cruzar o índice da Dion com as páginas atuais de 1.1, 1.2 e 1.3 (20/12/2026): resultado em `COBERTURA.md`
+- [x] **Corrigir "atividades restritas"** em `mudancas-implicacoes-tecnicas`: o guia define como operações sensíveis que exigem aprovação extra, e não como congelamento de mudanças
+- [x] **Preencher as lacunas de 1.2** (ECAB e tipos de mudança, tipos de teste e ambientes, rolling/blue-green/canary, dimensões do impacto, IaC e GitOps, lições aprendidas)
+- [ ] **Preencher as lacunas de 1.1** (modelos DAC/MAC/RBAC/ABAC, contabilização e SIEM, JIT e revisão de acessos, camadas e escopo do Zero Trust)
+- [ ] Verificar em fonte primária os casos CrowdStrike (2024) e Fastly (2021) antes de citá-los
+- [ ] Cruzar os domínios 2 a 5 com o índice da Dion (próxima conferência), um domínio por vez
+- [ ] Confirmar se a página `controles` avisa que "mitigador" não é tipo oficial da V8
+- [ ] Domínios com mais tópicos no guia (2.5 indicadores de atividade maliciosa: 50; 4.1: 19) merecem várias páginas; planejar a divisão
+- [ ] Regra: nenhum tópico do PDF fica sem página; tópico sem página aparece como "pendente" no menu
+- [ ] Script `npm run cobertura` que lê o `<Foco item="…">` de cada página e aponta tópicos do PDF ainda não cobertos
+- [ ] Mostrar na home o **percentual de cobertura** por domínio, com o peso do exame
+
+### Orientar-se pelo formato do exame (pedido: "orientar por esse exemplo do exame")
+Fonte: Exam Objectives 2.0 (máx. 90 questões, múltipla escolha e **baseadas em desempenho (PBQ)**, 90 min, nota mínima 750 em 100–900). O PDF não traz questões de amostra.
+- [ ] **O verbo do objetivo define o tipo de questão**: "Explain/Summarize" → definição e comparação; "Compare and contrast" → tabela de diferenças; "Given a scenario" → cenário com decisão. Rotular cada questão com o verbo do objetivo
+- [ ] Questões em formato de **cenário** ("Given a scenario") para todos os objetivos que começam assim (1.2, 2.5, 3.2, 4.1, 4.3 a 4.8, 5.6 etc.)
+- [ ] **PBQ simulado** (arrastar e soltar, ligar conceito a controle, ordenar etapas, classificar categoria × tipo), feito com HTML/JS simples e acessível
+- [ ] **Simulado no formato oficial**: até 90 questões, 90 min, nota convertida para 100–900 com corte em 750 (declarar que a escala é aproximada), proporcional ao peso dos domínios (16/24/19/27/14)
+- [ ] Usar a lista "Hardware e software sugeridos" do PDF (final do documento) para planejar laboratórios do site
+- [ ] Dica de prova na faixa `Foco`: indicar o verbo oficial do objetivo e que tipo de cobrança ele sugere
+- [ ] Trilhas de 30 e 60 dias inspiradas no formato do Study Plan da Dion (texto e cronograma próprios)
+
+### Esquemas, figuras e lógica entre conceitos (preferência do usuário)
+- [x] Regra registrada na skill (seção 7.1) e na memória do projeto
+- [x] Auditar as 13 páginas atuais (20/12/2026). Resultado: **nenhuma** tem seção de ligação entre conceitos; **sem figura**: controles, menor privilégio, não repúdio, o que é SI e as 3 páginas de mudanças além da visão geral; **só 1 tabela**: defesa em profundidade, menor privilégio, não repúdio, zero trust, mudanças (documentação e processo)
+- [x] **Mapa de relações do domínio 1** (`MapaRelacoesD1.astro`) na visão geral de Fundamentos, com caixas clicáveis, tabela "Como ler as ligações" e tabela "Qual pergunta cada tema responde"
+- [ ] Mapa: fonte pequena em telas estreitas (o SVG escala com a coluna); avaliar versão vertical para celular
+- [ ] Incluir o mapa (versão reduzida, com o tema atual destacado) no topo de cada página do domínio 1
+- [ ] Figuras que faltam: não repúdio (assinatura digital: quem assina e quem verifica), menor privilégio (acesso mínimo × excessivo), controles (matriz categoria × tipo em desenho), mudanças (linha do tempo da janela de manutenção)
+- [ ] Segunda tabela em: defesa em profundidade, menor privilégio, não repúdio, zero trust, mudanças (documentação e processo)
+- [ ] Tabelas-esquema de síntese: categorias × tipos de controle (com exemplos), autenticação × autorização × contabilização × não repúdio, tipos de mudança (padrão, normal, emergencial)
+- [ ] Figuras novas: linha do tempo do CID, ciclo de vida do controle (preventivo → detectivo → corretivo), comparação perímetro × Zero Trust
+- [ ] Seção "Como isso se liga" em cada página, com links internos
+- [ ] Nos eixos A e B: tabela framework × domínio V8 × lei como figura-guia de cada trilha
+
 ### Navegação
 - [x] Sidebar explícita, agrupada por objetivo oficial da V8 e numerada na ordem pedagógica
 - [x] Página de visão geral com **trilha de estudo** e pré-requisitos
@@ -107,16 +203,52 @@ Fonte: PDF de objetivos linkado em https://www.comptia.org/en-us/certifications/
 ### Publicação
 - [x] Repositório público e deploy automático no GitHub Pages
 - [ ] Rodar `npm run links` e `npm run build` no GitHub Actions antes do deploy
+- [ ] **Validar e publicar o objetivo 1.2** (build, verificador de links internos, `npm run links`, commit sem `Co-Authored-By`, conferir o deploy)
+- [ ] Renomear a pasta local `untitled` → `seguranca-da-informacao` (exige fechar o WebStorm e parar o servidor de desenvolvimento)
+
+### Glossário (pedido: "links para o que já tem nele")
+- [x] Script `npm run glossario` que linka a primeira menção de cada termo em cada página (idempotente)
+- [ ] Revisar o resultado do script (falsos positivos, como "ativo" e "token" em sentido comum) e validar o build
+- [ ] Rodar o script também no CI, para que páginas novas nunca fiquem sem links
+- [ ] Ao criar termo novo no glossário, incluir o apelido no script (`ALIASES`)
+- [ ] Tabela "termos em português × inglês" no glossário (ver P1)
+
+### Quiz e flashcards (pedido: funcionalidades à parte, bem feitas, com alternativas lógicas e dificuldades diferentes)
+- [x] Banco inicial de ~70 questões (`src/data/questoes.mjs`), com 3 níveis, tema e objetivo; cada alternativa errada explica por quê
+- [ ] **Validador do banco** (`npm run validar`): uma certa só, 3 erradas com justificativa, sem "todas as anteriores", certa nem sempre a mais longa, ids únicos, tema existente
+- [ ] **Página do Quiz**: filtros por domínio/objetivo/tema e nível (fácil, médio, difícil, misto), quantidade, modo Certo/Errado (Cebraspe) e múltipla escolha, alternativas embaralhadas, correção com explicação, placar e revisão dos erros
+- [ ] **Página de Flashcards**: baralhos por tema e objetivo, frente/verso, "sabia / não sabia" com revisão espaçada simples (`localStorage`), filtro por nível
+- [ ] Banco de **flashcards** (`src/data/flashcards.mjs`) com 3 níveis (definição, comparação, pegadinha)
+- [ ] Ampliar o banco de questões a cada objetivo novo (meta: ≥ 8 por página, com os 3 níveis)
+- [ ] Questões de **frameworks** e de **legislação** (eixos A e B) no mesmo banco
+- [ ] Itens "Quiz" e "Flashcards" no menu lateral, na home e em cada página (link "praticar este tema")
+- [ ] Acessibilidade: operável por teclado e leitor de tela; JS mínimo e carregado só nessas páginas
+
+### Escopo ampliado (pedido: frameworks e legislação brasileira)
+- [x] Eixos A e B registrados no roadmap
+- [ ] Grupos "Frameworks" e "Legislação brasileira" no menu e na home, com status "em breve"
+- [ ] Páginas por prioridade: **LGPD**, **NIST CSF 2.0**, **MITRE ATT&CK**, **OWASP Top 10**, **CIS Controls**, **ISO 27001/27002**, Marco Civil, crimes cibernéticos
+- [ ] Confirmar com o usuário se "sys control" é o CIS Controls
 
 ## P1 — Próximo
 
-- [ ] **Questões de fixação** por tema (Certo/Errado no estilo Cebraspe + múltipla escolha) com gabarito comentado
+### Curadoria de materiais externos (pedido: materiais da Dion Training/Udemy e outros tão bons ou melhores)
+- [ ] Baixar e ler os materiais oficiais da Dion Training (Study Guide, Study Plan, Exam Objectives 2.0) **fora do repositório**, só como referência de curadoria (direitos reservados: não copiar texto para o site)
+- [ ] Comparar o Study Guide e o Study Plan da Dion com os objetivos da V8: achar tópicos que faltam no site e ordens de estudo melhores
+- [ ] Mapear o Study Plan da Dion para a funcionalidade "trilhas" (P3): "Security+ V8 em 8 semanas", com texto próprio
+- [ ] Avaliar fontes de **questões e flashcards** como inspiração de formato (FlashGenius, CertCrush, Coddy, Open Exam Prep): só ver estilo e cobertura, e escrever questões originais
+- [ ] Avaliar a **cheat sheet** da StationX (exige e-mail) e os materiais do Professor Messer (notas pagas) como referência de síntese; registrar em `autores.mdx` o que for consultado
+- [ ] Criar a página "Materiais de estudo recomendados" (links verificados, o que cada um oferece, gratuito ou pago, versão SY0-701 ou 801)
+- [ ] Pesquisa em português: materiais e canais brasileiros para concursos de TI (Estratégia, Gran, Alfacon, canais gratuitos) e bancas
+
+- [ ] **Objetivo 1.3 (soluções criptográficas)**, depois domínios 2 a 5 na ordem do peso: 4 (27%), 2 (24%), 3 (19%), 5 (14%)
+- [ ] Questões de fixação ao fim de cada página: tratadas na seção "Quiz e flashcards" (P0)
 - [ ] **Vídeos em português** para cada tema (hoje há só vídeos em inglês do Professor Messer)
 - [ ] Trocar os vídeos do SY0-701 pelos do **SY0-801** assim que o curso do Messer publicar as URLs
 - [ ] Mapa de progresso salvo no navegador (marcar tema como lido, `localStorage`)
-- [ ] **Flashcards** por tema (revisão espaçada simples)
+- [ ] Flashcards: ver seção "Quiz e flashcards" (P0)
 - [ ] Mapeamento **Security+ V8 ↔ editais de concurso** (PF, Receita, TCU, BACEN, tribunais, TI de estados)
-- [ ] Página de **normas e leis**: LGPD, Marco Civil, ISO/IEC 27001, 27002, 27005, NIST CSF, política de segurança do governo federal
+- [ ] Normas e leis: absorvido pelos Eixos A e B (ver roadmap e seção "Escopo ampliado")
 - [ ] Diagrama de **linha do tempo** do CID (1972 → 1975 → c. 1986 → 1998)
 - [ ] Tabela "termos em português × inglês" (ex.: irretratabilidade = *non-repudiation*) no glossário
 
@@ -142,7 +274,46 @@ Fonte: PDF de objetivos linkado em https://www.comptia.org/en-us/certifications/
 
 ---
 
+## Oportunidades futuras
+Ideias de maior alcance, ainda sem prioridade firme. Reavaliar a cada ciclo.
+
+### Aprendizado
+- [ ] **Plano de estudo adaptativo**: a partir dos erros no quiz, sugerir as páginas a revisar
+- [ ] Painel de **progresso e pontos fracos** por domínio (dados só no navegador, sem conta)
+- [ ] **Revisão espaçada** completa (algoritmo tipo SM-2) integrada a quiz e flashcards
+- [ ] **Questões de provas reais** (PF, TCU, Bacen, CESPE/Cebraspe, FGV), com banca, ano e link, **somente com fonte verificada** e respeitando direitos
+- [ ] Simulados por edital: o usuário informa o concurso e o site monta a trilha e o simulado
+- [ ] Modo "pegadinhas": só as pegadinhas e os pares de conceitos parecidos de todo o site
+- [ ] Cenários interativos de decisão ("você é o analista e…") com ramificações
+
+### Conteúdo
+- [ ] **Mapa de conceitos** interativo, ligando CID, controles, frameworks e leis
+- [ ] Matriz de correspondência **framework × domínio V8 × lei** (ex.: NIST CSF ↔ ISO 27001 ↔ LGPD)
+- [ ] Linha do tempo da história da segurança da informação e da legislação brasileira
+- [ ] Verbetes bilíngues (PT/EN) com pronúncia e siglas, para quem fará a prova em inglês
+- [ ] Estudos de caso de incidentes reais e públicos (com fonte), ligados aos conceitos
+- [ ] Guia de **laboratórios** gratuitos e legais (TryHackMe, Hack The Box, ambientes locais), ligados aos objetivos
+- [ ] Revisão por pares: pedir a um profissional certificado que confira o conteúdo e registrar na página ("revisado em")
+
+### Plataforma
+- [ ] **PWA/offline** para estudar sem internet
+- [ ] **Modo escuro e claro** revisados, com tamanho de fonte ajustável
+- [ ] Exportar resumos e flashcards (PDF, Anki)
+- [ ] Busca com filtros por domínio, framework e lei
+- [ ] Controle de **versão do conteúdo** (data de revisão e "atualizado em" por página)
+- [ ] Monitor de **links quebrados** agendado (GitHub Actions semanal, abrindo issue)
+- [ ] Monitor de **mudanças** no PDF de objetivos da CompTIA e nas leis citadas
+- [ ] Testes automatizados de navegação e acessibilidade (Playwright + axe)
+- [ ] Analytics sem cookies e respeitando a LGPD, para saber quais páginas ajudam
+- [ ] Contribuições da comunidade (guia de contribuição, modelo de issue "erro no conteúdo")
+
+---
+
+## Regra do backlog
+Toda solicitação do usuário entra aqui com prioridade, mesmo quando é feita no meio de outra tarefa. Nada fica só na conversa. Ao concluir, marcar `[x]`.
+
 ## Decisões já tomadas
+- O site tem três trilhas: **domínios da Security+ V8** (eixo principal), **Frameworks** (Eixo A) e **Legislação brasileira** (Eixo B). Cada uma é um grupo próprio no menu, e cada página relaciona o tema aos domínios.
 
 - **Stack:** Astro + Starlight (TypeScript, Markdown/MDX, busca Pagefind, quase nenhum JavaScript no cliente).
 - **Hospedagem:** GitHub Pages, deploy por GitHub Actions a cada push na `main`.

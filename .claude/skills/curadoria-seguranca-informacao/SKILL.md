@@ -86,14 +86,35 @@ Use os componentes de `src/components/` e nunca crie variações de cor:
 - Use `<Sim />`/`<Nao />` para matrizes. Se uma matriz tem uma coluna que ninguém marca, ela está **errada ou incompleta** (ex.: mecanismos de disponibilidade).
 - Tabela comparativa sempre fecha com uma linha de "como lembrar" quando houver pegadinha.
 
+## 7.1 Esquemas, figuras e lógica entre conceitos (preferência do usuário)
+
+- **Tabela-esquema** sempre que houver vários conceitos relacionados: organize por eixos (o que é, para que serve, exemplo, quando cai em prova) e não só por lista. Ex.: categorias × tipos de controle, framework × domínio V8 × lei.
+- **Figura apropriada** a cada ideia central: SVG próprio e flat, com o desenho espelhando a teoria (camadas para defesa em profundidade, ciclo para mudança, planos para Zero Trust). Nunca figura decorativa.
+- **Visual alinhado à teoria**: a forma comunica a lógica (hierarquia = árvore, sequência = setas, comparação = colunas).
+- Em cada página, uma seção ou figura que mostre **como o conceito se liga aos outros** (de onde vem, do que depende, o que habilita) e termine com links internos.
+- Antes de fechar uma página: o leitor consegue explicar **por que** os conceitos se conectam, e não só defini-los?
+
+## 7.2 Material de apoio: Study Guide da Dion Training (somente referência)
+
+Fica **fora do repositório**, em `C:\Users\maiso\Documents\materiais-securityplus` (direitos reservados). Arquivos: `Dion_Training_Security_SY0-801_Study_Guide.pdf` (~105 mil palavras, organizado por objetivo), `CompTIA_Security_SY0-801_Study_Plan.pdf` e `indice-topicos-dion.tsv` (objetivo → tópicos, gerado do sumário do guia; 299 tópicos nos 27 objetivos).
+
+Como usar ao escrever uma página:
+1. Abra `indice-topicos-dion.tsv`, filtre pelo objetivo e confira se **todos os tópicos** do guia têm lugar na página (conferência de cobertura).
+2. Leia a seção correspondente no guia para checar **terminologia, escopo e profundidade** esperados na prova, e para achar exemplos e pegadinhas que faltam.
+3. Escreva o texto **com palavras próprias**, em português, seguindo a sequência da seção 3. **Nunca copiar trechos, tabelas ou figuras** do guia, nem citar mais que o necessário.
+4. Se o guia divergir do PDF da CompTIA, **vale o PDF da CompTIA**; registre a divergência no `MELHORIAS.md`.
+5. Se o guia trouxer um tópico que não está nos objetivos, marque-o como "Complemento" na faixa `Foco`.
+6. Cite o guia em `autores.mdx` apenas como fonte consultada, sem link para o arquivo.
+
 ## 8. Checklist antes de concluir
 
-- [ ] Objetivo oficial da V8 relido; todos os tópicos cobertos.
+- [ ] Objetivo oficial da V8 relido; **todos** os tópicos e exemplos listados no PDF cobertos (regra do usuário: nenhum assunto do PDF fica de fora); `COBERTURA.md` atualizado.
 - [ ] Sequência lógica da seção respeitada (`sidebar.order`).
 - [ ] Links internos nas primeiras menções; glossário atualizado.
 - [ ] Faixa `<Foco>` presente e com o item oficial copiado do PDF.
 - [ ] Referências com vídeo + leitura importante; `npm run links` sem erro.
 - [ ] Caixas com os tipos/cores corretos; sem emoji.
+- [ ] Há tabela-esquema e figura onde cabem, e a página mostra a ligação entre os conceitos.
 - [ ] `npm run build` passa.
 - [ ] `MELHORIAS.md` atualizado (item concluído e novas ideias).
 - [ ] Commit descritivo, **sem `Co-Authored-By`**.

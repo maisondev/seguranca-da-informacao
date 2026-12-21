@@ -4,15 +4,50 @@ description: Visão geral e trilha de estudo do Domínio 1 da Security+ SY0-801 
 ---
 
 import Caixa from '../../../components/Caixa.astro';
+import MapaRelacoesD1 from '../../../components/MapaRelacoesD1.astro';
 import { LinkCard, CardGrid } from '@astrojs/starlight/components';
 
 <Caixa tipo="resumo">
 
 - **Domínio 1** da Security+ V8, com peso de **16%** do exame.
-- Tem três objetivos: **1.1** conceitos e controles, **1.2** gerenciamento de mudanças, **1.3** criptografia.
-- Hoje estão disponíveis os **9 temas do 1.1**, em uma ordem pensada para você nunca encontrar um conceito antes de ter visto o seu pré-requisito.
+- Tem três objetivos: **1.1** conceitos e controles, **1.2** gerenciamento de mudanças, **1.3** [criptografia](../glossario/#criptografia) (este ainda em breve).
+- Hoje estão disponíveis os **9 temas do 1.1** e os **4 temas do 1.2**, em uma ordem pensada para você nunca encontrar um conceito antes de ter visto o seu pré-requisito.
 
 </Caixa>
+
+## O mapa do domínio
+
+Antes da trilha, veja como os conceitos se encaixam. A lógica é uma sequência de perguntas: **qual é o problema**, **o que significa estar protegido**, **como projetar a proteção**, **com que medidas** e **como mantê-las eficazes** quando o ambiente muda.
+
+<MapaRelacoesD1 />
+
+### Como ler as ligações
+
+| Ligação | O que ela diz | Por que se liga |
+|---|---|---|
+| [Segurança da informação](o-que-e-seguranca-da-informacao/) → [CID](cia/) | O vocabulário (ativo, [ameaça](../glossario/#ameaça), [vulnerabilidade](../glossario/#vulnerabilidade), [risco](../glossario/#risco)) define **contra o quê** se protege. | Os pilares do CID dizem **o que** significa estar protegido. |
+| [CID](cia/) → [Hexagrama](hexagrama-parkeriano/) | Parker acrescenta posse ou controle, [autenticidade](../glossario/#autenticidade) e utilidade. | É um complemento de estudo, fora dos objetivos da V8. |
+| [AAA](aaa/) → [Não repúdio](nao-repudio/) | A contabilização (registros) e a autenticação forte permitem provar quem fez o quê. | Sem identificar e registrar, não há como impedir a negação. |
+| Objetivos → [Menor privilégio](menor-privilegio/) | Limita o dano de uma conta ou sistema comprometido. | Reduz o alcance de falhas de [confidencialidade](../glossario/#confidencialidade) e integridade. |
+| Objetivos → [Defesa em profundidade](defesa-em-profundidade/) | Várias camadas independentes protegem o mesmo ativo. | Se uma camada falha, as outras continuam sustentando o CID. |
+| Objetivos → [Zero Trust](zero-trust/) | Nenhum acesso é confiável só por estar dentro da rede. | Faz a autenticação e a autorização valerem em cada acesso. |
+| Princípios → [Controles](controles/) | Os princípios orientam; os controles são as medidas concretas. | A categoria diz **como** o controle é implementado; o tipo diz **o que ele faz**. |
+| Controles → [Mudanças](mudancas-visao-geral/) | Toda mudança altera controles e ambiente. | Gerenciar a mudança protege a [disponibilidade](../glossario/#disponibilidade) e a [integridade](../glossario/#integridade) do que já foi construído. |
+
+### Qual pergunta cada tema responde
+
+| Pergunta | Conceito | Página |
+|---|---|---|
+| Contra o quê estou protegendo? | Ativo, ameaça, vulnerabilidade, risco | [O que é segurança da informação](o-que-e-seguranca-da-informacao/) |
+| O que significa estar protegido? | Confidencialidade, integridade, disponibilidade | [Tríade CID](cia/) |
+| Existe algo além do CID? | Posse, autenticidade, utilidade | [Hexagrama Parkeriano](hexagrama-parkeriano/) |
+| Quem é, o que pode e o que fez? | Autenticação, autorização, contabilização | [AAA](aaa/) |
+| Ele pode negar o que fez? | Irretratabilidade | [Não repúdio](nao-repudio/) |
+| Quanto acesso devo dar? | Acesso mínimo e necessário | [Menor privilégio](menor-privilegio/) |
+| E se uma proteção falhar? | Camadas independentes | [Defesa em profundidade](defesa-em-profundidade/) |
+| Em quem posso confiar? | Em ninguém por padrão | [Zero Trust](zero-trust/) |
+| Com que medidas protejo? | Categorias e tipos de controle | [Controles](controles/) |
+| E quando o ambiente muda? | Aprovação, teste, retorno, documentação | [Mudanças](mudancas-visao-geral/) |
 
 ## Como estudar
 
@@ -32,6 +67,15 @@ Siga a trilha na ordem. Cada tema começa pelo **resumo**, explica a **origem** 
   <LinkCard title="9. Categorias e tipos de controles" description="Como classificar qualquer controle em duas perguntas." href="controles/" />
 </CardGrid>
 
+## Trilha do objetivo 1.2: Gerenciamento de mudanças
+
+<CardGrid>
+  <LinkCard title="1. Visão geral, CAB e aprovação" description="Por que mudar exige controle; proprietário, partes interessadas e CAB." href="mudancas-visao-geral/" />
+  <LinkCard title="2. O processo de mudança" description="Análise de impacto, testes, plano de retorno, fail forward, janela e SOPs." href="mudancas-processo/" />
+  <LinkCard title="3. Implicações técnicas" description="Listas de permissão e negação, indisponibilidade, reinícios, legado e dependências." href="mudancas-implicacoes-tecnicas/" />
+  <LinkCard title="4. Documentação e controle de versão" description="Atualizar diagramas e procedimentos; rastrear e reverter alterações." href="mudancas-documentacao/" />
+</CardGrid>
+
 ## Pré-requisitos entre os temas
 
 | Tema | Precisa ter visto antes |
@@ -44,10 +88,13 @@ Siga a trilha na ordem. Cada tema começa pelo **resumo**, explica a **origem** 
 | Defesa em profundidade | Menor privilégio |
 | Zero Trust | AAA, menor privilégio e defesa em profundidade |
 | Categorias e tipos de controles | Defesa em profundidade |
+| Gerenciamento de mudanças: visão geral | O que é segurança da informação e tríade CID |
+| Gerenciamento de mudanças: processo | Visão geral do gerenciamento de mudanças |
+| Gerenciamento de mudanças: implicações técnicas | Processo de mudança |
+| Gerenciamento de mudanças: documentação | Processo de mudança e AAA |
 
 ## O que vem a seguir
 
-- **1.2 Gerenciamento de mudanças:** CAB, análise de impacto, plano de retorno, janela de manutenção.
-- **1.3 Soluções criptográficas:** PKI, certificados, simétrica e assimétrica, assinatura digital, hash.
+- **1.3 Soluções criptográficas:** PKI, certificados, simétrica e assimétrica, [assinatura digital](../glossario/#assinatura-digital), [hash](../glossario/#hash).
 
 O andamento completo está no `MELHORIAS.md` do repositório.

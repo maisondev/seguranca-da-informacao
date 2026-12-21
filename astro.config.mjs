@@ -39,6 +39,15 @@ export default defineConfig({
 								{ label: '9. Categorias e tipos de controles', slug: 'fundamentos/controles' },
 							],
 						},
+						{
+							label: '1.2 Gerenciamento de mudanças',
+							items: [
+								{ label: '1. Visão geral, CAB e aprovação', slug: 'fundamentos/mudancas-visao-geral' },
+								{ label: '2. O processo de mudança', slug: 'fundamentos/mudancas-processo' },
+								{ label: '3. Implicações técnicas', slug: 'fundamentos/mudancas-implicacoes-tecnicas' },
+								{ label: '4. Documentação e controle de versão', slug: 'fundamentos/mudancas-documentacao' },
+							],
+						},
 					],
 				},
 				{ label: 'Autores e fontes de referência', slug: 'autores' },

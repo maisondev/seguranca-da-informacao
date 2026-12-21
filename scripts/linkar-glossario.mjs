@@ -1,0 +1,213 @@
+// Linka, em cada página, a PRIMEIRA menção de cada termo do glossário.
+// Idempotente: termos já linkados na página são ignorados. Uso: npm run glossario
+import { readdir, readFile, writeFile } from 'node:fs/promises';
+import { join, relative, sep } from 'node:path';
+
+const RAIZ = new URL('../src/content/docs', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
+const GLOSSARIO = join(RAIZ, 'glossario.mdx');
+
+// Variantes de escrita de cada termo. cs = diferencia maiúsculas de minúsculas (siglas).
+const ALIASES = {
+	acl: { cs: true, v: ['ACLs', 'ACL'] },
+	ameaça: { v: ['ameaças', 'ameaça'] },
+	'análise-de-impacto': { v: ['análise de impacto'] },
+	'assinatura-digital': { v: ['assinaturas digitais', 'assinatura digital'] },
+	'atividades-restritas': { v: ['atividades restritas'] },
+	ativo: { v: ['ativos'] },
+	autenticidade: { v: ['autenticidade'] },
+	backup: { v: ['backups', 'backup'] },
+	biometria: { v: ['biometria'] },
+	cab: { cs: true, v: ['CAB'] },
+	'chave-pública-e-chave-privada': { v: ['chave pública', 'chave privada', 'chaves pública e privada'] },
+	'classificação-da-informação': { v: ['classificação da informação'] },
+	confidencialidade: { v: ['confidencialidade'] },
+	'controle-de-acesso': { v: ['controle de acesso'] },
+	cmdb: { cs: true, v: ['CMDB'] },
+	ecab: { cs: true, v: ['ECAB'] },
+	'infraestrutura-como-código-iac': { v: ['infraestrutura como código', 'IaC'] },
+	'raio-de-impacto': { v: ['raio de impacto', 'blast radius'] },
+	'teste-de-regressão': { v: ['teste de regressão', 'testes de regressão'] },
+	'controle-de-versão': { v: ['controle de versão'] },
+	criptografia: { v: ['criptografia'] },
+	ddos: { cs: true, v: ['DDoS'] },
+	dependência: { v: ['dependências', 'dependência'] },
+	disponibilidade: { v: ['disponibilidade'] },
+	downtime: { v: ['downtime', 'indisponibilidade'] },
+	'engenharia-social': { v: ['engenharia social'] },
+	'fail-forward': { v: ['fail forward'] },
+	failover: { v: ['failover'] },
+	firewall: { v: ['firewalls', 'firewall'] },
+	hash: { v: ['hash'] },
+	'ids-e-ips': { cs: true, v: ['IDS e IPS', 'IDS', 'IPS'] },
+	impacto: { v: ['impactos', 'impacto'] },
+	incidente: { v: ['incidentes', 'incidente'] },
+	integridade: { v: ['integridade'] },
+	'janela-de-manutenção': { v: ['janela de manutenção'] },
+	'lista-de-permissão-e-lista-de-negação': { v: ['lista de permissão', 'lista de negação', 'allow list', 'deny list'] },
+	log: { v: ['logs', 'log'] },
+	'man-in-the-middle': { v: ['man-in-the-middle'] },
+	mfa: { cs: true, v: ['MFA'] },
+	microssegmentação: { v: ['microssegmentação'] },
+	'movimentação-lateral': { v: ['movimentação lateral'] },
+	'necessidade-de-conhecer': { v: ['necessidade de conhecer', 'need to know'] },
+	'partes-interessadas': { v: ['partes interessadas', 'stakeholders'] },
+	patch: { v: ['patches', 'patch'] },
+	'plano-de-retorno-backout': { v: ['plano de retorno', 'backout'] },
+	'pop-e-sop': { cs: true, v: ['procedimentos operacionais padrão', 'procedimento operacional padrão', 'SOPs', 'SOP', 'POPs', 'POP'] },
+	'proprietário-owner': { v: ['proprietário'] },
+	raid: { cs: true, v: ['RAID'] },
+	ransomware: { v: ['ransomware'] },
+	redundância: { v: ['redundância'] },
+	risco: { v: ['riscos', 'risco'] },
+	'segregação-de-funções': { v: ['segregação de funções'] },
+	'sistema-legado': { v: ['sistemas legados', 'sistema legado'] },
+	sniffing: { v: ['sniffing'] },
+	token: { v: ['tokens', 'token'] },
+	vulnerabilidade: { v: ['vulnerabilidades', 'vulnerabilidade'] },
+};
+
+const slugify = (t) =>
+	t.toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu, '').trim().replace(/\s+/g, '-');
+const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+async function listar(dir) {
+	const out = [];
+	for (const i of await readdir(dir, { withFileTypes: true })) {
+		const p = join(dir, i.name);
+		if (i.isDirectory()) out.push(...(await listar(p)));
+		else if (/\.mdx?$/.test(i.name)) out.push(p);
+	}
+	return out;
+}
+
+// --- Lê o glossário: âncoras existentes e para quais páginas cada entrada aponta ---
+const lerLF = async (f) => (await readFile(f, 'utf8')).replace(/\r\n/g, '\n');
+const glossTexto = await lerLF(GLOSSARIO);
+const entradas = [...glossTexto.matchAll(/^## (.+)\n([\s\S]*?)(?=\n## |(?![\s\S]))/gm)].map((m) => ({
+	titulo: m[1].trim(),
+	anchor: slugify(m[1].trim()),
+	corpo: m[2],
+}));
+const ancoras = new Set(entradas.map((e) => e.anchor));
+for (const a of Object.keys(ALIASES)) if (!ancoras.has(a)) console.warn(`AVISO: âncora sem entrada no glossário: ${a}`);
+const paginasDoTermo = {};
+for (const e of entradas) {
+	paginasDoTermo[e.anchor] = new Set([...e.corpo.matchAll(/\.\.\/fundamentos\/([a-z0-9-]+)\//g)].map((m) => m[1]));
+}
+
+const PROTEGIDO = /(\[[^\]]*\]\([^)]*\)|`[^`]*`|<[^>]+>|https?:\/\/\S+)/g;
+
+function montarRegex(anchor) {
+	const { cs, v } = ALIASES[anchor];
+	const alt = v.map(esc).join('|');
+	return new RegExp(`(?<![\\p{L}\\p{N}_-])(${alt})(?![\\p{L}\\p{N}_-])`, cs ? 'u' : 'iu');
+}
+const REGEX = Object.fromEntries(Object.keys(ALIASES).map((a) => [a, montarRegex(a)]));
+
+function linkarTexto(texto, usados, pular, hrefDe) {
+	const partes = texto.split(PROTEGIDO);
+	return partes
+		.map((parte, i) => {
+			if (i % 2 === 1) return parte; // trecho protegido
+			const cand = [];
+			for (const anchor of Object.keys(ALIASES)) {
+				if (usados.has(anchor) || pular.has(anchor)) continue;
+				const m = REGEX[anchor].exec(parte);
+				if (m) cand.push({ anchor, ini: m.index, fim: m.index + m[0].length, txt: m[0] });
+			}
+			cand.sort((a, b) => a.ini - b.ini || b.fim - b.ini - (a.fim - a.ini));
+			const aceitos = [];
+			let fimAnterior = -1;
+			for (const c of cand) {
+				if (c.ini >= fimAnterior) {
+					aceitos.push(c);
+					fimAnterior = c.fim;
+				}
+			}
+			let r = '';
+			let pos = 0;
+			for (const c of aceitos) {
+				r += parte.slice(pos, c.ini) + `[${c.txt}](${hrefDe(c.anchor)})`;
+				pos = c.fim;
+				usados.add(c.anchor);
+			}
+			return r + parte.slice(pos);
+		})
+		.join('');
+}
+
+function processar(texto, { hrefDe, pular, usadosIniciais }) {
+	const linhas = texto.split('\n');
+	const usados = new Set(usadosIniciais);
+	let fm = 0;
+	let emRef = false;
+	let total = 0;
+	const saida = linhas.map((linha) => {
+		if (linha.trim() === '---' && fm < 2) {
+			fm++;
+			return linha;
+		}
+		if (fm < 2) return linha;
+		if (emRef) {
+			if (linha.trim() === '/>') emRef = false;
+			return linha;
+		}
+		if (/^<Referencias\b/.test(linha) && !/\/>\s*$/.test(linha)) {
+			emRef = true;
+			return linha;
+		}
+		if (/^(import |#|<Foco|<Referencias|<Teste pergunta=|<Caixa|<\/|<Diagrama|<Card|<LinkCard|<nav|<Sim|<Nao)/.test(linha.trim())) return linha;
+		if (/^\|[\s:|-]+\|$/.test(linha.trim())) return linha;
+		const nova = linkarTexto(linha, usados, pular, hrefDe);
+		if (nova !== linha) total++;
+		return nova;
+	});
+	return { texto: saida.join('\n'), total };
+}
+
+let alterados = 0;
+for (const arquivo of await listar(RAIZ)) {
+	const rel = relative(RAIZ, arquivo).split(sep).join('/');
+	if (rel === 'index.mdx') continue; // a home tem o sumário
+	const original = await lerLF(arquivo);
+	let resultado;
+
+	if (rel === 'glossario.mdx') {
+		// Cada entrada: linka a primeira menção de outros termos (âncora local).
+		const partes = original.split(/\n(?=## )/);
+		const novas = partes.map((bloco) => {
+			const m = bloco.match(/^## (.+)\n/);
+			if (!m) return bloco;
+			const propria = slugify(m[1].trim());
+			const usados = new Set([propria]);
+			for (const u of bloco.matchAll(/\]\(#([^)]+)\)/g)) usados.add(decodeURIComponent(u[1]));
+			const corpoIni = m[0].length;
+			const { texto } = processar(`---\n---\n${bloco.slice(corpoIni)}`, {
+				hrefDe: (a) => `#${a}`,
+				pular: new Set(),
+				usadosIniciais: usados,
+			});
+			return bloco.slice(0, corpoIni) + texto.replace(/^---\n---\n/, '');
+		});
+		resultado = novas.join('\n');
+	} else {
+		const slug = rel.replace(/\.mdx?$/, '').split('/').pop();
+		const profundidade = rel.replace(/\.mdx?$/, '').replace(/\/index$/, '').split('/').length;
+		const prefixo = '../'.repeat(profundidade);
+		const usadosIniciais = new Set([...original.matchAll(/glossario\/#([^)\s]+)/g)].map((m) => decodeURIComponent(m[1])));
+		const pular = new Set(Object.keys(paginasDoTermo).filter((a) => paginasDoTermo[a].has(slug)));
+		({ texto: resultado } = processar(original, {
+			hrefDe: (a) => `${prefixo}glossario/#${a}`,
+			pular,
+			usadosIniciais,
+		}));
+	}
+
+	if (resultado !== original) {
+		await writeFile(arquivo, resultado, 'utf8');
+		const novos = (resultado.match(/glossario\/#|\]\(#/g) ?? []).length - (original.match(/glossario\/#|\]\(#/g) ?? []).length;
+		console.log(`+${novos} links  ${rel}`);
+		alterados++;
+	}
+}
+console.log(alterados ? `\n${alterados} arquivo(s) atualizado(s).` : 'Nada a alterar.');

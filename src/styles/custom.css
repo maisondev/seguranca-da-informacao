@@ -196,3 +196,10 @@
 	text-transform: uppercase;
 	color: var(--sl-color-text-accent);
 }
+
+/* Diagramas clicáveis (mapa de relações) */
+.dg a { cursor: pointer; text-decoration: none; }
+.dg a:hover rect,
+.dg a:focus-visible rect { stroke-width: 4.5; }
+.dg a:focus-visible { outline: none; }
+.dg a text { fill: var(--sl-color-text); }

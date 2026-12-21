@@ -1,0 +1,220 @@
+---
+title: Implicações técnicas das mudanças
+description: Listas de permissão e negação, atividades restritas, indisponibilidade, reinícios, sistemas legados e dependências.
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Referencias from '../../../components/Referencias.astro';
+import Teste from '../../../components/Teste.astro';
+
+<Foco objetivo="1.2" item="Technical implications: Allow lists/deny lists, Restricted activities, Downtime, Service restart, Application restart, Legacy applications, Dependencies" concursos="Allow list × deny list; efeitos de uma mudança (indisponibilidade, reinício, legado, dependências) em cenários" />
+
+<Caixa tipo="resumo">
+
+Toda mudança tem **consequências técnicas** que precisam ser previstas:
+
+- **Lista de permissão / lista de negação:** mudar a lista muda o que é permitido ou bloqueado.
+- **Atividades restritas:** operações sensíveis (como tirar do ar o controlador de domínio) que exigem aprovação e cuidado extras.
+- **Indisponibilidade (*downtime*):** o serviço pode ficar fora do ar.
+- **Reinício de serviço ou de aplicação:** muitas mudanças só valem depois de reiniciar.
+- **Sistemas legados:** antigos, frágeis e muitas vezes sem suporte.
+- **Dependências:** mexer em um componente pode afetar outros.
+
+</Caixa>
+
+Estas são as consequências que o [CAB](../../glossario/#cab) e o [executor](../mudancas-visao-geral/) precisam considerar durante a [análise de impacto](../mudancas-processo/).
+
+## 1. Listas de permissão e de negação
+
+São listas usadas para **permitir ou impedir** que certos aplicativos, endereços ou usuários funcionem no ambiente. Veja o glossário: [lista de permissão e lista de negação](../../glossario/#lista-de-permissão-e-lista-de-negação).
+
+| | Lista de permissão (*allow list*) | Lista de negação (*deny list*) |
+|---|---|---|
+| **Regra** | Só o que está na lista é permitido | Tudo é permitido, **exceto** o que está na lista |
+| **Postura** | Mais restritiva (nega por padrão) | Mais flexível |
+| **Exemplo** | Só os aplicativos aprovados rodam nas estações | O antivírus bloqueia o que está na lista de [ameaças](../../glossario/#ameaça) conhecidas |
+| **Ao adicionar um item** | Concede um **novo acesso** | **Bloqueia** algo que antes funcionava |
+
+<Caixa tipo="analogia">
+
+Uma **festa**. Na lista de permissão, só entra quem está na lista de convidados. Na lista de negação, qualquer um entra, menos quem foi barrado na portaria.
+
+</Caixa>
+
+Por que isso é uma mudança de segurança: **alterar a lista altera o que está permitido**. Incluir um endereço IP na lista de permissão do [firewall](../../glossario/#firewall), por exemplo, abre um acesso novo.
+
+<Caixa tipo="pegadinha">
+
+- **Lista de permissão é mais restritiva que lista de negação.** Ela parte do "tudo bloqueado".
+- **Um antivírus funciona, em essência, como uma grande lista de negação** de ameaças conhecidas.
+- **Uma lista de negação mal atualizada pode bloquear um serviço de que os usuários dependem.**
+
+</Caixa>
+
+## 2. Atividades restritas
+
+Algumas operações são **sensíveis demais** para serem tratadas como rotina, pelo efeito que podem ter na **disponibilidade, na segurança ou na conformidade** (o cumprimento de normas e leis). As [atividades restritas](../../glossario/#atividades-restritas) exigem **aprovações extras, avisos ou salvaguardas** além do processo normal de mudança.
+
+| Atividade restrita (exemplo) | Por que é sensível | Cuidado extra |
+|---|---|---|
+| Tirar do ar o **controlador de domínio** (servidor que centraliza o login dos usuários) | Ninguém consegue se autenticar enquanto ele estiver fora | Aprovação reforçada, janela própria e aviso a todos |
+| Reiniciar um **banco de dados crítico** | Derruba todas as aplicações que dependem dele | Aviso às [partes interessadas](../../glossario/#partes-interessadas) e [plano de retorno](../../glossario/#plano-de-retorno-backout) testado |
+| Alterar uma regra de **firewall em produção** | Pode abrir uma brecha ou bloquear um serviço | Revisão de segurança antes da aprovação |
+| Mexer em sistemas sujeitos a norma (por exemplo, dados de cartão sob o **PCI DSS** ou dados pessoais sob a LGPD) | Pode gerar **não conformidade** | Aprovação da área de conformidade |
+
+<Caixa tipo="analogia">
+
+Em um hospital, **trocar o gerador de energia** não é tarefa de qualquer plantonista. Exige autorização, horário combinado e um plano caso a luz falhe. Já trocar uma lâmpada, não.
+
+</Caixa>
+
+O **congelamento de mudanças** (*change freeze*) é uma prática **parecida, mas diferente**: é um período em que mudanças não urgentes ficam suspensas, como no fechamento contábil ou em um grande evento do negócio. Ele restringe **quando** mudar. A atividade restrita restringe **o que** exige cuidado extra.
+
+<Caixa tipo="pegadinha">
+
+**O PDF da CompTIA lista "atividades restritas" sem definir o termo.** A definição acima é a adotada por materiais de preparação consultados (veja [autores e fontes](../../autores/)). Em prova, o enunciado costuma citar uma operação sensível que **exige aprovação adicional**. Não confunda com o congelamento de mudanças, que é uma prática relacionada.
+
+</Caixa>
+
+## 3. Indisponibilidade (*downtime*)
+
+Muitas mudanças exigem tirar um serviço do ar, e por isso costumam ser feitas à noite ou no fim de semana, na [janela de manutenção](../mudancas-processo/). Nem toda mudança causa indisponibilidade, mas é comum **reservar uma faixa de tempo** para o caso de ela ocorrer, e **avisar** os usuários.
+
+O [downtime](../../glossario/#downtime) toca diretamente a **[disponibilidade](../../glossario/#disponibilidade)** da [tríade CID](../cia/).
+
+## 4. Reinício de serviço e de aplicação
+
+Uma nova configuração às vezes só passa a valer **depois de reiniciar**:
+
+- **Reinício do sistema operacional:** desligar e ligar o equipamento ou reiniciar o sistema.
+- **Reinício de serviço:** parar e iniciar um serviço que roda no sistema.
+- **Reinício de aplicação:** fechar o programa completamente e abri-lo de novo com a versão atualizada.
+
+Os dois últimos parecem iguais, mas têm alcance diferente:
+
+| | Reinício de serviço | Reinício de aplicação |
+|---|---|---|
+| **Alcance** | Um serviço isolado | **Todos os componentes** da aplicação (web, lógica, banco de dados, fila de mensagens, cache, tarefas em segundo plano) |
+| **Efeitos possíveis** | Derruba conexões, encerra sessões de usuários e descarta dados em cache | Falhas em cascata se os componentes subirem fora de ordem |
+| **Cuidado** | Em ambientes de alta disponibilidade, reiniciar **uma instância por vez** atrás de um balanceador de carga | Respeitar a **ordem** e conferir a **saúde** de cada componente antes de seguir |
+| **Se der errado** | Usuários desconectados e requisições perdidas | Conexões recusadas, dados inconsistentes ou filas travadas |
+
+<Caixa tipo="exemplo">
+
+Em uma loja virtual, o banco de dados precisa estar no ar **antes** da aplicação, senão a aplicação sobe, não encontra o banco e falha. Para desligar, faz-se o caminho inverso: a aplicação para antes do banco. Por isso o reinício de uma aplicação segue um roteiro com ordem e verificações, e não um simples "desliga e liga".
+
+</Caixa>
+
+Além do efeito direto de indisponibilidade, o reinício tem um benefício de verificação: mostra se o sistema **volta a funcionar corretamente** depois da mudança.
+
+## 5. Sistemas legados
+
+[Sistemas legados](../../glossario/#sistema-legado) rodam há muito tempo e não há planos de substituí-los. Com frequência, o fabricante **não dá mais suporte**, ou até deixou de existir. São aqueles sistemas com um aviso, de fato ou figurado, de "não mexa".
+
+Por que complicam a mudança:
+
+- Não se sabe, com segurança, **o que vai quebrar**.
+- Nem sempre há **correções** (*[patches](../../glossario/#patch)*) disponíveis.
+- Podem depender de componentes antigos e vulneráveis.
+
+Quando não é possível corrigir o sistema legado, uma saída é o controle **compensatório**, como isolá-lo em um segmento de rede restrito. Veja as [categorias e os tipos de controles](../controles/).
+
+## 6. Dependências
+
+Uma [dependência](../../glossario/#dependência) existe quando um sistema ou serviço **precisa de outro** para funcionar. Isso complica as mudanças de dois jeitos:
+
+- É preciso alterar **um componente antes** de poder atualizar o outro.
+- Um serviço instalado **não funciona** enquanto um serviço secundário não estiver presente.
+
+Por isso as dependências são **mapeadas antes da aprovação**. Ferramentas comuns para isso:
+
+| Ferramenta | O que oferece |
+|---|---|
+| [CMDB](../../glossario/#cmdb) | Inventário dos [ativos](../../glossario/#ativo) e das **relações** entre eles ("este serviço roda neste servidor e usa aquele banco") |
+| Monitoramento de desempenho de aplicações | Mostra, com o sistema em funcionamento, quem chama quem |
+| Observabilidade da malha de serviços | Mapeia as chamadas entre os componentes de arquiteturas em microsserviços |
+
+Com o mapa em mãos, a equipe estima o [raio de impacto](../../glossario/#raio-de-impacto) da mudança: **até onde** um erro pode se espalhar.
+
+<Caixa tipo="exemplo">
+
+Uma empresa vai atualizar o **servidor de banco de dados**.
+
+- **Dependências:** três aplicações usam esse banco. Uma delas é um **sistema legado** que só funciona com a versão antiga.
+- **Lista de permissão:** a nova versão exige liberar uma porta diferente no firewall, o que é uma mudança de segurança.
+- **Reinício:** o serviço do banco precisa ser reiniciado, o que gera **indisponibilidade** de cerca de 20 minutos.
+- **Decisão:** a mudança é marcada para a janela de domingo, o sistema legado é atualizado antes, em uma mudança separada, e as [partes interessadas](../../glossario/#partes-interessadas) são avisadas.
+
+Sem a análise das dependências, o sistema legado deixaria de funcionar logo após a atualização.
+
+</Caixa>
+
+## 7. Resumo dos efeitos
+
+| Implicação | O que acontece | Como lidar |
+|---|---|---|
+| **Lista de permissão/negação** | Muda o que é permitido ou bloqueado | Revisar o [impacto](../../glossario/#impacto) de segurança de cada item alterado |
+| **Atividades restritas** | Operações sensíveis exigem aprovação e cuidado extras | Identificar antes, pedir as aprovações adicionais e avisar as partes interessadas |
+| **Indisponibilidade** | O serviço pode ficar fora do ar | [Janela de manutenção](../../glossario/#janela-de-manutenção) e aviso prévio |
+| **Reinício** | A mudança só vale após reiniciar | Prever o reinício e confirmar que o sistema volta |
+| **Sistema legado** | Mudar é arriscado e há poucas correções | Testar muito e, se preciso, aplicar controle compensatório |
+| **Dependências** | Um componente depende de outro | Mapear antes e definir a ordem das mudanças |
+
+<Caixa tipo="prova">
+
+Em cenários, a pergunta costuma ser **o que a mudança afeta** ou **por que ela é arriscada**. Identifique no enunciado a palavra-chave: "lista" (permissão ou negação), "reiniciar" (indisponibilidade), "antigo, sem suporte" (legado) ou "outro sistema precisa" (dependência). Também é comum perguntar qual das listas é **mais restritiva**.
+
+</Caixa>
+
+## 8. Teste rápido
+
+<Teste pergunta="Certo ou errado: uma lista de negação é mais restritiva que uma lista de permissão.">
+
+**Errado.** A lista de **permissão** é mais restritiva, pois bloqueia tudo o que não está na lista.
+
+</Teste>
+
+<Teste pergunta="Por que um sistema legado torna uma mudança mais arriscada?">
+
+Porque, em geral, não tem suporte do fabricante, nem sempre há correções disponíveis e é difícil prever o que vai quebrar.
+
+</Teste>
+
+<Teste pergunta="Uma atualização de um serviço só passa a valer depois de reiniciá-lo. Qual implicação técnica isso gera?">
+
+**Reinício de serviço**, que pode causar **indisponibilidade** e deve ser prevista na janela de manutenção.
+
+</Teste>
+
+<Teste pergunta="Qual a diferença entre atividade restrita e congelamento de mudanças?">
+
+A **atividade restrita** é uma operação sensível que exige aprovação e cuidado extras (por exemplo, tirar o controlador de domínio do ar). O **congelamento** é um período em que mudanças não urgentes ficam suspensas. Um trata de **o que** exige cuidado; o outro, de **quando** mudar.
+
+</Teste>
+
+<Teste pergunta="Por que o reinício de uma aplicação é mais delicado que o de um serviço?">
+
+Porque envolve **todos os componentes** da aplicação, que precisam subir na **ordem certa**, com verificação de saúde. Fora de ordem, surgem conexões recusadas, dados inconsistentes ou filas travadas.
+
+</Teste>
+
+<Teste pergunta="O que são dependências em uma mudança?">
+
+Sistemas ou serviços de que outro precisa para funcionar. Por isso, a **ordem** das mudanças precisa ser planejada.
+
+</Teste>
+
+<Referencias
+	videos={[
+		{
+			titulo: 'Professor Messer — Technical Change Management (SY0-701, objetivo 1.3)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/technical-change-management-sy0-701/',
+			nota: 'em inglês; no SY0-701 o tema era o objetivo 1.3, e na V8 passou a ser o 1.2',
+		},
+	]}
+	links={[
+		{ titulo: 'NIST SP 800-128 — Guide for Security-Focused Configuration Management', url: 'https://csrc.nist.gov/pubs/sp/800/128/final' },
+		{ titulo: 'NIST SP 800-53 Rev. 5 — Security and Privacy Controls', url: 'https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final' },
+	]}
+/>

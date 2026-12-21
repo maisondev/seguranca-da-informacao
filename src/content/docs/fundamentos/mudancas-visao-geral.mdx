@@ -1,0 +1,179 @@
+---
+title: Gerenciamento de mudanças — visão geral
+description: Por que mudanças precisam ser controladas, quem participa (proprietário, partes interessadas e CAB) e como funciona a aprovação.
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Referencias from '../../../components/Referencias.astro';
+import Teste from '../../../components/Teste.astro';
+import DiagramaMudanca from '../../../components/DiagramaMudanca.astro';
+
+<Foco objetivo="1.2" item="Change advisory board (CAB), Approval process, Ownership, Stakeholders" concursos="Mudança sem aprovação como causa de incidente; papel do CAB; tipos de mudança no ITIL; ISO/IEC 27002" />
+
+<Caixa tipo="resumo">
+
+- **Mudança** é qualquer alteração em sistema, configuração, processo ou documento.
+- **Gerenciamento de mudanças** é o processo que **planeja, aprova, executa e registra** cada mudança, para que ela não derrube o serviço nem abra uma brecha de segurança.
+- Ninguém muda a rede ou um sistema de produção **sem aprovação**. Quem aprova as mudanças relevantes é o **CAB**.
+- O **proprietário** pede, as **partes interessadas** opinam e o **técnico** executa.
+
+</Caixa>
+
+## 1. Por que mudanças precisam de controle
+
+Quase todo ambiente é alterado todos os dias: [patches](../../glossario/#patch), regras de firewall, contas, versões de software. A maioria dos problemas sérios nasce justamente aí, e por dois caminhos:
+
+- **[Disponibilidade](../../glossario/#disponibilidade):** uma mudança "simples" derruba um serviço de que outros dependem.
+- **Segurança:** uma regra "temporária" de firewall fica aberta para sempre, ou um *patch* sem teste quebra um controle de proteção.
+
+Ou seja, **a mudança é, ao mesmo tempo, uma necessidade e um [risco](../../glossario/#risco)**. O gerenciamento de mudanças existe para reduzir esse risco sem impedir que o ambiente evolua. Ele protege principalmente a **disponibilidade** e a **[integridade](../../glossario/#integridade)** da [tríade CID](../cia/).
+
+<Caixa tipo="analogia">
+
+Uma **reforma em um prédio**. O síndico não deixa cada morador quebrar uma parede por conta própria: a obra é pedida, avaliada por um engenheiro, aprovada, marcada em um horário combinado e registrada na planta do prédio. Assim ninguém corta, sem saber, um cano que abastece o andar de cima.
+
+</Caixa>
+
+## 2. O ciclo de uma mudança
+
+<DiagramaMudanca />
+
+Cada etapa tem página própria na trilha: a [análise de impacto](../../glossario/#análise-de-impacto), os testes, o [plano de retorno](../../glossario/#plano-de-retorno-backout) e a [janela de manutenção](../../glossario/#janela-de-manutenção) estão em [o processo de mudança](../mudancas-processo/). As consequências técnicas estão em [implicações técnicas](../mudancas-implicacoes-tecnicas/) e o registro final, em [documentação e controle de versão](../mudancas-documentacao/).
+
+## 3. Quem participa
+
+| Papel | O que faz | Exemplo |
+|---|---|---|
+| **Proprietário** (*owner*) | É o responsável pelo sistema ou dado. Em geral **inicia** o pedido e acompanha o processo, mas não costuma executar a mudança | Gerente da área financeira, dona do sistema de folha |
+| **Partes interessadas** (*stakeholders*) | Pessoas ou áreas **afetadas** pela mudança. Querem opinar e ter controle sobre **quando** ela ocorre | Usuários do sistema, suporte, segurança, jurídico |
+| **CAB** | Comitê que **avalia e aprova** mudanças relevantes | Representantes de TI, segurança e negócio |
+| **Executor** | Quem de fato faz a alteração | Técnico ou administrador do sistema |
+
+<Caixa tipo="pegadinha">
+
+- **O proprietário não é, necessariamente, quem faz a mudança.** Ele gerencia o processo e é mantido informado.
+- **Identificar as partes interessadas nem sempre é óbvio.** Uma mudança em um sistema pode afetar áreas que ninguém lembrou de consultar.
+- **Quem executa não aprova a própria mudança.** Isso conecta com a [segregação de funções](../../glossario/#segregação-de-funções).
+- **O CAB aprova ou rejeita, mas não implementa.** A execução é do executor.
+
+</Caixa>
+
+### Quem são as partes interessadas
+
+Para não esquecer ninguém, ajuda separar as [partes interessadas](../../glossario/#partes-interessadas) em quatro grupos:
+
+| Grupo | Quem é | O que costuma querer saber |
+|---|---|---|
+| **Técnicas** | Engenheiros e administradores dos sistemas envolvidos | Como será feito, em que ordem e como reverter |
+| **De negócio** | Áreas que dependem do sistema para trabalhar | Quando haverá [indisponibilidade](../../glossario/#downtime) e qual o efeito na operação |
+| **Usuários finais** | Clientes e funcionários que usam o serviço | O que muda para eles e quando |
+| **Executivas** | Liderança da organização | Risco, custo e impacto nos resultados |
+
+O **proprietário** continua sendo o responsável pelo pedido e **responde** se a mudança falhar, mesmo quando a execução é de outra equipe.
+
+## 4. Aprovação e CAB
+
+O **processo de aprovação** é a espinha dorsal do controle: toda mudança relevante passa por uma decisão formal antes de ser executada. O [CAB](../../glossario/#cab) olha para o pedido sob vários ângulos:
+
+- **[Impacto](../../glossario/#impacto) na segurança** e no negócio.
+- **Risco** da mudança e o que acontece se ela falhar.
+- **Recursos** necessários e a melhor data.
+- **[Dependências](../../glossario/#dependência)** com outros sistemas.
+
+### Tipos de mudança (classificação do ITIL)
+
+Muitas organizações classificam as mudanças para decidir **quanto controle** cada uma exige. Essa classificação vem do **ITIL**, e por isso é um **complemento**: não aparece na lista de tópicos do objetivo da CompTIA, mas materiais de preparação para a V8 a ensinam junto com o CAB, e ela é comum em provas de gestão de TI.
+
+| Tipo | Ideia | Aprovação | Exemplo |
+|---|---|---|---|
+| **Padrão** | Mudança de baixo risco, rotineira e já conhecida | Pré-aprovada | Instalar o *patch* mensal de rotina |
+| **Normal** | Mudança que precisa ser avaliada caso a caso | Passa pelo CAB | Alterar uma regra de [firewall](../../glossario/#firewall) |
+| **Emergencial** | Mudança urgente, para corrigir algo crítico | Aprovação **acelerada**, mas ainda com aprovação | Aplicar correção de uma falha crítica já explorada |
+
+### CAB de emergência (ECAB)
+
+Uma mudança emergencial não pode esperar a reunião periódica do CAB. Nesse caso, aciona-se, com pouca antecedência, um grupo menor: o [ECAB](../../glossario/#ecab) (*Emergency CAB*), que avalia e aprova com rapidez. Mesmo assim, a mudança é **avaliada, autorizada e registrada**.
+
+Há ainda uma ligação com os [procedimentos operacionais padrão](../../glossario/#pop-e-sop): uma mudança que segue **exatamente** um procedimento já aprovado pode ser tratada como **padrão** e dispensa nova análise do CAB a cada vez.
+
+| | CAB | ECAB |
+|---|---|---|
+| **Quando atua** | Em reuniões regulares | Sob demanda, em urgência |
+| **Mudanças que avalia** | Normais | Emergenciais |
+| **Composição** | Representantes de TI, segurança e negócio | Grupo reduzido, com poder de decisão |
+| **O que faz** | Aprova ou rejeita | Aprova ou rejeita com rapidez |
+| **O que não faz** | Implementar a mudança | Implementar a mudança |
+
+<Caixa tipo="exemplo">
+
+A equipe de segurança quer liberar o acesso de um novo parceiro ao sistema de pedidos, abrindo um endereço IP no firewall.
+
+1. O **proprietário** do sistema de pedidos faz o pedido de mudança.
+2. As **partes interessadas** (vendas, suporte, segurança) são avisadas e opinam.
+3. O **CAB** avalia o risco de abrir o acesso e aprova, com horário definido.
+4. O **executor** aplica a regra na janela combinada e confirma o funcionamento.
+5. A mudança é **registrada** e o diagrama de rede é atualizado.
+
+Se qualquer etapa fosse pulada, o acesso poderia ser aberto sem que ninguém avaliasse o risco.
+
+</Caixa>
+
+## 5. A mudança como tema de segurança
+
+O gerenciamento de mudanças é, ele próprio, um [controle](../../glossario/#controle) de segurança: **gerencial** (decisão e governança) e de tipo **preventivo** e **diretivo** (evita problemas e orienta como agir). Veja as [categorias e os tipos de controles](../controles/).
+
+Ele também aparece em normas. Na **ISO/IEC 27002:2022**, o controle **8.32** trata da gestão de mudanças (na edição de 2013, o tema estava no controle 12.1.2).
+
+<Caixa tipo="prova">
+
+Procure três ideias nos enunciados: **ninguém muda sem aprovação**, o **CAB** é quem avalia e aprova, e o **proprietário** não é, necessariamente, quem executa. Em questões de ITIL e ISO/IEC 27002, a distinção entre mudança **padrão, normal e emergencial** também é frequente.
+
+</Caixa>
+
+## 6. Teste rápido
+
+<Teste pergunta="Certo ou errado: o proprietário de um sistema normalmente é quem executa a mudança nele.">
+
+**Errado.** O proprietário costuma iniciar o pedido e acompanhar o processo. A execução é feita pela equipe técnica.
+
+</Teste>
+
+<Teste pergunta="Qual é a função do CAB?">
+
+**Avaliar e aprovar** mudanças relevantes, considerando impacto, risco, recursos e dependências.
+
+</Teste>
+
+<Teste pergunta="Uma mudança emergencial dispensa aprovação, já que é urgente?">
+
+**Não.** A aprovação é **acelerada**, geralmente pelo **ECAB**, mas continua existindo.
+
+</Teste>
+
+<Teste pergunta="Qual a diferença entre CAB e ECAB?">
+
+O **CAB** se reúne regularmente e avalia mudanças normais. O **ECAB** é um grupo reduzido, acionado em urgência, para aprovar mudanças emergenciais. Nenhum dos dois **implementa** a mudança.
+
+</Teste>
+
+<Teste pergunta="Uma mudança que segue exatamente um procedimento padrão aprovado precisa passar de novo pelo CAB?">
+
+Em regra, **não**: ela é tratada como mudança **padrão**, pré-aprovada, porque o procedimento já foi avaliado antes.
+
+</Teste>
+
+<Referencias
+	videos={[
+		{
+			titulo: 'Professor Messer — Change Management (SY0-701, objetivo 1.3)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/change-management-sy0-701/',
+			nota: 'em inglês; no SY0-701 o tema era o objetivo 1.3, e na V8 passou a ser o 1.2',
+		},
+	]}
+	links={[
+		{ titulo: 'NIST SP 800-128 — Guide for Security-Focused Configuration Management', url: 'https://csrc.nist.gov/pubs/sp/800/128/final' },
+		{ titulo: 'NIST — glossário: configuration management', url: 'https://csrc.nist.gov/glossary/term/configuration_management' },
+		{ titulo: 'CompTIA — Security+ V8 e objetivos do exame', url: 'https://www.comptia.org/en-us/certifications/security/v8/' },
+	]}
+/>

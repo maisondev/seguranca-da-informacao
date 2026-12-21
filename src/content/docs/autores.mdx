@@ -19,7 +19,7 @@ import Teste from '../../components/Teste.astro';
 
 Bancas e a certificação cobram **conceitos**, mas muitos conceitos têm dono: um modelo, uma lei, uma norma. Saber quem propôs o quê ajuda a:
 
-- **Não confundir modelos parecidos** (por exemplo, Bell–LaPadula cuida de confidencialidade; Biba e Clark–Wilson, de integridade).
+- **Não confundir modelos parecidos** (por exemplo, Bell–LaPadula cuida de [confidencialidade](../glossario/#confidencialidade); Biba e Clark–Wilson, de [integridade](../glossario/#integridade)).
 - **Reconhecer a autoria numa questão** que diga "segundo fulano".
 - **Ler o texto-base** quando quiser se aprofundar.
 
@@ -73,8 +73,9 @@ Bancas e a certificação cobram **conceitos**, mas muitos conceitos têm dono: 
 | **NIST** (EUA) | Publicações como a SP 800-53 (controles), a SP 800-207 (Zero Trust) e o glossário de termos |
 | **ISO/IEC 27000 e família** | Normas de gestão da segurança da informação, adotadas no Brasil pela ABNT |
 | **CISA** (EUA) | Guias e modelos de maturidade, como o de Zero Trust |
-| **CERT.br** | Centro brasileiro de resposta e tratamento de incidentes, com materiais em português |
+| **CERT.br** | Centro brasileiro de resposta e tratamento de [incidentes](../glossario/#incidente), com materiais em português |
 | **ANPD e LGPD** | Autoridade e lei brasileiras de proteção de dados pessoais |
+| **Dion Training** | Material de preparação para a Security+ SY0-801 (guia de estudo e plano de estudo), **consultado como referência** de cobertura e terminologia. O texto deste site é próprio |
 
 ## 3. Um conceito, vários autores: o CID
 
@@ -84,14 +85,14 @@ Como cada fonte define os pilares? Compare:
 |---|---|---|---|
 | **Relatório Anderson** | 1972 | Três formas de interferência: **obtenção** de informação por quem não é autorizado, **negação** a quem é autorizado e **falsificação** de informação | [Relatório](https://csrc.nist.gov/publications/history/ande72.pdf) |
 | **Saltzer e Schroeder** | 1975 | Três categorias: liberação **não autorizada** de informação, modificação **não autorizada** e negação de uso | [IEEE](https://ieeexplore.ieee.org/document/1451869) |
-| **Lei federal dos EUA (44 U.S.C. § 3552)** | texto vigente | **Confidencialidade:** preservar restrições autorizadas de acesso e divulgação. **Integridade:** proteger contra modificação ou destruição indevida, **incluindo garantir não repúdio e autenticidade**. **Disponibilidade:** acesso e uso oportunos e confiáveis | [Texto da lei](https://www.law.cornell.edu/uscode/text/44/3552) |
+| **Lei federal dos EUA (44 U.S.C. § 3552)** | texto vigente | **Confidencialidade:** preservar restrições autorizadas de acesso e divulgação. **Integridade:** proteger contra modificação ou destruição indevida, **incluindo garantir não repúdio e [autenticidade](../glossario/#autenticidade)**. **[Disponibilidade](../glossario/#disponibilidade):** acesso e uso oportunos e confiáveis | [Texto da lei](https://www.law.cornell.edu/uscode/text/44/3552) |
 | **ISO/IEC 27000** | — | Segurança da informação é a **preservação** da confidencialidade, integridade e disponibilidade | [Wikipédia](https://en.wikipedia.org/wiki/CIA_triad) |
-| **Sêmola** | edição varia | Gestão de segurança da informação como área voltada à proteção de ativos contra acesso não autorizado e alteração indevida (conforme citação em artigo da UFMG; confira na obra) | [Artigo da UFMG](https://periodicos.ufmg.br/index.php/moci/article/download/37079/28973/114044) |
+| **Sêmola** | edição varia | Gestão de segurança da informação como área voltada à proteção de [ativos](../glossario/#ativo) contra acesso não autorizado e alteração indevida (conforme citação em artigo da UFMG; confira na obra) | [Artigo da UFMG](https://periodicos.ufmg.br/index.php/moci/article/download/37079/28973/114044) |
 | **Donn Parker** | 1998 | Propõe seis elementos: CID mais posse ou controle, autenticidade e utilidade | [Wikipédia](https://en.wikipedia.org/wiki/Parkerian_Hexad) |
 
 ### O que dá para concluir
 
-- **Consenso:** todas giram em torno de **acesso indevido**, **alteração indevida** e **indisponibilidade**.
+- **Consenso:** todas giram em torno de **acesso indevido**, **alteração indevida** e **[indisponibilidade](../glossario/#downtime)**.
 - **Divergência importante:** na lei dos EUA, **autenticidade e não repúdio** ficam **dentro da integridade**. Em muitos textos brasileiros, aparecem como propriedades **separadas**, junto ao CID. Veja o [não repúdio](../fundamentos/nao-repudio/).
 - **Parker vai além:** acrescenta elementos que o CID não cobre bem, como a perda de **posse**. Veja o [hexagrama parkeriano](../fundamentos/hexagrama-parkeriano/).
 

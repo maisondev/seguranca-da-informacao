@@ -1,0 +1,248 @@
+---
+title: O processo de mudança — do pedido ao plano de retorno
+description: Análise de impacto, resultados de teste, plano de retorno, fail forward, janela de manutenção e procedimentos operacionais padrão.
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Referencias from '../../../components/Referencias.astro';
+import Teste from '../../../components/Teste.astro';
+
+<Foco objetivo="1.2" item="Impact analysis, Test results, Backout planning, Fail forward, Maintenance window, Standard operating procedures (SOPs)" concursos="Plano de retorno × backup; testar antes de produção; janela de manutenção; o que fazer quando a mudança falha" />
+
+<Caixa tipo="resumo">
+
+- **Análise de [impacto](../../glossario/#impacto):** o que a mudança pode afetar e o que pode dar errado?
+- **Resultados de teste:** funcionou em ambiente de teste?
+- **Plano de retorno (*backout*):** como desfazer se der errado?
+- ***Fail forward*:** em vez de desfazer, corrigir e seguir adiante.
+- **Janela de manutenção:** quando é o melhor horário para mudar? Há padrões (*rolling*, *blue-green* e *canary*) que reduzem a indisponibilidade.
+- **POP/SOP:** o procedimento padrão, documentado, que todos seguem.
+
+</Caixa>
+
+Esta página detalha as etapas 2 a 5 do ciclo apresentado na [visão geral do gerenciamento de mudanças](../mudancas-visao-geral/).
+
+## 1. Análise de impacto
+
+Antes de aprovar, é preciso saber **o que será afetado**. A [análise de impacto](../../glossario/#análise-de-impacto) responde:
+
+- Quais sistemas, serviços e usuários dependem do que será alterado?
+- A mudança pode causar [indisponibilidade](../../glossario/#downtime)? Por quanto tempo?
+- Ela altera algum controle de segurança (regra de [firewall](../../glossario/#firewall), permissão, [criptografia](../../glossario/#criptografia))?
+- Existem [dependências](../../glossario/#dependência) que precisam ser alteradas antes ou depois?
+- O que acontece se a mudança falhar?
+
+É aqui que o [risco](../../glossario/#risco) da mudança é medido. Quanto maior o impacto potencial, mais rigorosa deve ser a aprovação.
+
+Uma boa análise olha o impacto por **cinco ângulos**:
+
+| Dimensão | Pergunta que responde | Exemplo |
+|---|---|---|
+| **Técnica** | O que muda em sistemas, redes, aplicações e dados? | Uma nova versão do banco exige outra porta no firewall |
+| **Operacional** | Como o trabalho do dia a dia é afetado? | O atendimento fica sem consultar pedidos durante a janela |
+| **Segurança** | Algum controle fica temporariamente enfraquecido? | Desativar um filtro para migrar um servidor |
+| **Conformidade** | Alguma norma ou lei é afetada? | A mudança toca sistemas sujeitos ao PCI DSS |
+| **Financeira** | Quanto custa mudar, parar e falhar? | Custo da janela, da indisponibilidade e do retorno |
+
+Quanto mais interligado é o ambiente, mais importante é **mapear as [dependências](../../glossario/#dependência)** antes de aprovar, para prever o [raio de impacto](../../glossario/#raio-de-impacto): até onde um erro pode se espalhar.
+
+## 2. Resultados de teste
+
+Uma mudança **não deve ir direto para produção**. Ela é testada antes, em um ambiente separado, parecido com o real, e os **resultados dos testes** entram no pedido de aprovação: o que foi testado, o que falhou e como foi corrigido.
+
+### Os ambientes, em ordem
+
+Em organizações maiores, a mudança avança por etapas, e cada uma filtra um tipo de problema:
+
+| Ambiente | Para que serve |
+|---|---|
+| **Desenvolvimento** | Onde a mudança é criada e testada pela equipe técnica |
+| **Garantia de qualidade (QA)** | Onde se verifica sistematicamente se a mudança funciona |
+| **Homologação** (*staging*) | Cópia o mais fiel possível da produção, para o ensaio final |
+| **Produção** | O ambiente real, usado pelos usuários |
+
+### Os tipos de teste
+
+| Teste | O que verifica | Pergunta-chave |
+|---|---|---|
+| **Funcional** | A mudança faz o que deveria | "Funciona?" |
+| **[Regressão](../../glossario/#teste-de-regressão)** | O que já funcionava **continua** funcionando | "Quebrou algo que estava bom?" |
+| **Desempenho** | Tempo de resposta e capacidade não pioraram | "Ficou mais lento?" |
+| **Segurança** | Nenhuma [vulnerabilidade](../../glossario/#vulnerabilidade) nova surgiu | "Abriu alguma brecha?" |
+| **Aceitação do usuário** (UAT) | Pessoas reais conseguem realizar suas tarefas | "Quem vai usar consegue usar?" |
+
+Os resultados desses testes são a **evidência** levada ao [CAB](../../glossario/#cab). A análise de impacto diz **o que pode quebrar**; os testes mostram **o que de fato quebrou**.
+
+Um cuidado importante: **teste também o plano de retorno**. Mesmo que a mudança funcione no ambiente de teste, é preciso confirmar que existe uma sequência documentada, e que funciona, para trazer tudo de volta ao estado anterior caso algo dê errado em produção.
+
+<Caixa tipo="analogia">
+
+Um **ensaio geral** antes da estreia de uma peça. Se algo der errado, é no ensaio, sem plateia. O ensaio também treina a saída de emergência.
+
+</Caixa>
+
+## 3. Plano de retorno (backout)
+
+O [plano de retorno](../../glossario/#plano-de-retorno-backout), também chamado de *rollback*, é o procedimento para **desfazer** a mudança. Um bom plano diz:
+
+1. **Quando** voltar atrás (o critério que dispara o retorno).
+2. **Como** desfazer, passo a passo e **na ordem certa**.
+3. **Quem** pode decidir pelo retorno e quem o executa.
+4. **Quanto tempo** a equipe tem para executá-lo.
+5. **Como verificar** que o ambiente voltou ao estado anterior.
+
+Formas comuns de voltar atrás:
+
+| Mecanismo | Como funciona |
+|---|---|
+| **Restaurar um *snapshot* ou backup** | Traz o sistema ao estado anterior à mudança, desde que a cópia tenha sido feita **antes** |
+| **Reverter a configuração** | Volta à versão anterior guardada no [controle de versão](../../glossario/#controle-de-versão) |
+| **Reimplantar a imagem anterior** | Sobe de novo a versão antiga do sistema |
+| **Redirecionar o tráfego** | Um balanceador de carga ou uma chave de funcionalidade (*feature flag*) volta a apontar para a versão antiga |
+| **Reverter o banco de dados** | Desfaz a alteração de estrutura, quando isso é possível |
+
+<Caixa tipo="pegadinha">
+
+**Plano de retorno não é [backup](../../glossario/#backup).** O backup é uma cópia dos dados. O plano de retorno é o **procedimento** para reverter a mudança, e pode usar um backup ou um *snapshot* como parte dele.
+
+</Caixa>
+
+## 4. Fail forward
+
+Nem sempre voltar atrás é possível ou desejável. Em *fail forward* (algo como "falhar para a frente"), a equipe **corrige o problema e segue com a mudança**, em vez de desfazê-la.
+
+| | Backout | Fail forward |
+|---|---|---|
+| **Ideia** | Desfazer e voltar ao estado anterior | Corrigir o problema e continuar |
+| **Quando faz sentido** | A falha é grave ou desconhecida, e o retorno é seguro | Voltar atrás é impossível ou mais arriscado que seguir |
+| **Exemplo** | Reverter a regra de firewall que bloqueou o sistema | Corrigir um parâmetro errado de uma atualização já aplicada em muitos servidores |
+| **Risco** | Repetir o mesmo problema depois | Piorar a situação se a correção for improvisada |
+
+<Caixa tipo="pegadinha">
+
+**Fail forward não é improviso.** Também precisa de decisão consciente, de correção testada e de registro. E ele **não substitui** o plano de retorno: ter apenas a opção de seguir adiante é arriscado.
+
+</Caixa>
+
+## 5. Janela de manutenção
+
+A [janela de manutenção](../../glossario/#janela-de-manutenção) é o período combinado em que as mudanças podem ser feitas com o menor impacto possível. Normalmente fica **fora do horário de pico**, como à noite ou no fim de semana.
+
+Por que ela existe:
+
+- **Reduz o incômodo** aos usuários, já que a mudança pode exigir [indisponibilidade](../../glossario/#downtime).
+- **Permite comunicar** com antecedência quem será afetado.
+- **Dá tempo** para testar a mudança e, se preciso, executar o plano de retorno.
+
+Uma mudança **emergencial** (como corrigir uma falha crítica já explorada) pode ocorrer **fora** da janela, com aprovação acelerada.
+
+### Como reduzir a indisponibilidade
+
+Hoje há formas de implantar que dispensam parar tudo de uma vez:
+
+| Padrão | Como funciona | Vantagem | Cuidado |
+|---|---|---|---|
+| **Rolling** (em lotes) | Atualiza **alguns servidores por vez**, enquanto os demais atendem | O serviço continua no ar | Por um tempo, convivem versões diferentes |
+| **Blue-green** (azul e verde) | Monta um **ambiente novo** ao lado do atual e **troca todo o tráfego** de uma vez | Retorno rápido: basta voltar a chave | Exige o dobro de infraestrutura durante a troca |
+| **Canary** (canário) | Envia **1% a 5% dos usuários** à versão nova, observa e **aumenta aos poucos** | Um erro afeta poucos usuários | Exige monitoramento atento |
+
+<Caixa tipo="analogia">
+
+O **canário** na mina de carvão: o passarinho era o primeiro a sentir o gás. Na implantação, um pequeno grupo de usuários "sente" o problema antes de todos.
+
+</Caixa>
+
+## 6. Procedimentos operacionais padrão (POP/SOP)
+
+Os [procedimentos operacionais padrão](../../glossario/#pop-e-sop) descrevem **como executar uma tarefa sempre do mesmo jeito**. O próprio processo de mudança deve estar documentado, de forma que qualquer pessoa da empresa possa consultá-lo. Também existem SOPs para tarefas rotineiras, como aplicar *[patches](../../glossario/#patch)* ou criar contas de usuário.
+
+Por que isso importa para a segurança: procedimentos padronizados reduzem **erros e improvisos**, tornam as mudanças **repetíveis** e permitem **auditar** se o processo foi seguido.
+
+<Caixa tipo="exemplo">
+
+Uma empresa precisa atualizar o servidor de autenticação.
+
+1. **Análise de impacto:** todos os sistemas que dependem desse servidor ficarão sem login durante a atualização.
+2. **Teste:** a atualização foi aplicada em um servidor idêntico de homologação, sem falhas.
+3. **Plano de retorno:** há um *snapshot* do servidor e um roteiro testado para restaurá-lo em 15 minutos.
+4. **Janela de manutenção:** sábado, às 2h, com aviso prévio aos usuários.
+5. **SOP:** o roteiro segue o procedimento padrão de atualização de servidores.
+6. Se a atualização falhar de forma grave, aciona-se o **backout**.
+
+</Caixa>
+
+## 7. Pegadinhas
+
+<Caixa tipo="pegadinha">
+
+- **Mudança "pequena" também passa pelo processo.** Mudanças simples podem causar grandes problemas.
+- **Testar em produção não é teste.** O teste vem antes, em ambiente separado.
+- **A mudança só termina depois de verificada e documentada.**
+- **Mudança emergencial não dispensa registro.** Ela pode ser documentada depois, mas **deve** ser documentada.
+
+</Caixa>
+
+<Caixa tipo="prova">
+
+Em cenários do tipo "a mudança causou falha em produção, o que fazer?", a resposta esperada costuma ser **acionar o plano de retorno** para restaurar o serviço. Também é comum perguntar a diferença entre **plano de retorno e backup**, o objetivo da **janela de manutenção** e a razão de **testar antes** de implementar.
+
+</Caixa>
+
+## 8. Teste rápido
+
+<Teste pergunta="Certo ou errado: o plano de retorno é o mesmo que o backup dos dados.">
+
+**Errado.** O backup é uma cópia dos dados. O plano de retorno é o **procedimento** para desfazer a mudança.
+
+</Teste>
+
+<Teste pergunta="Por que testar o plano de retorno, e não só a mudança?">
+
+Porque, se algo falhar em produção, é preciso ter certeza de que a volta ao estado anterior **funciona**.
+
+</Teste>
+
+<Teste pergunta="Qual a diferença entre backout e fail forward?">
+
+No **backout**, desfaz-se a mudança e volta-se ao estado anterior. No ***fail forward***, corrige-se o problema e a mudança segue em frente.
+
+</Teste>
+
+<Teste pergunta="Qual teste confirma que a mudança não quebrou o que já funcionava?">
+
+O **teste de regressão**.
+
+</Teste>
+
+<Teste pergunta="Em qual ordem uma mudança costuma avançar pelos ambientes?">
+
+**Desenvolvimento → QA → homologação (*staging*) → produção.** A homologação imita a produção para o ensaio final.
+
+</Teste>
+
+<Teste pergunta="Diferencie rolling, blue-green e canary.">
+
+**Rolling:** atualiza alguns servidores por vez. **Blue-green:** monta um ambiente novo e troca todo o tráfego de uma vez. **Canary:** envia uma pequena parcela dos usuários à versão nova e vai aumentando.
+
+</Teste>
+
+<Teste pergunta="Por que as mudanças são feitas, em regra, em uma janela de manutenção?">
+
+Para **reduzir o impacto** sobre os usuários, permitir a comunicação prévia e dar tempo para testar e, se necessário, reverter.
+
+</Teste>
+
+<Referencias
+	videos={[
+		{
+			titulo: 'Professor Messer — Change Management (SY0-701, objetivo 1.3)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/change-management-sy0-701/',
+			nota: 'em inglês; no SY0-701 o tema era o objetivo 1.3, e na V8 passou a ser o 1.2',
+		},
+	]}
+	links={[
+		{ titulo: 'NIST SP 800-128 — Guide for Security-Focused Configuration Management', url: 'https://csrc.nist.gov/pubs/sp/800/128/final' },
+		{ titulo: 'CompTIA — Security+ V8 e objetivos do exame', url: 'https://www.comptia.org/en-us/certifications/security/v8/' },
+	]}
+/>

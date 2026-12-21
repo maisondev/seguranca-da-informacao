@@ -14,7 +14,7 @@ import Nao from '../../../components/Nao.astro';
 
 <Caixa tipo="resumo">
 
-- Todo [controle](../../glossario/#controle) tem uma **categoria** (como é implementado) e um **tipo** (o que faz no tempo do incidente).
+- Todo [controle](../../glossario/#controle) tem uma **categoria** (como é implementado) e um **tipo** (o que faz no tempo do [incidente](../../glossario/#incidente)).
 - **4 categorias:** técnico/lógico, gerencial/administrativo, físico/ambiental e operacional.
 - **6 tipos:** preventivo, dissuasivo, detectivo, corretivo, compensatório e diretivo.
 - Um mesmo controle pode ter **mais de um tipo**.
@@ -43,7 +43,7 @@ Uma **casa**:
 | Categoria | Ideia | Exemplos |
 |---|---|---|
 | **Técnico (lógico)** | Executado por tecnologia | [Firewall](../../glossario/#firewall), [IDS e IPS](../../glossario/#ids-e-ips), [criptografia](../../glossario/#criptografia), [ACL](../../glossario/#acl), antivírus |
-| **Gerencial (administrativo)** | Decisão e governança | Política de segurança, análise de riscos, avaliação de vulnerabilidades |
+| **Gerencial (administrativo)** | Decisão e governança | Política de segurança, análise de [riscos](../../glossario/#risco), avaliação de [vulnerabilidades](../../glossario/#vulnerabilidade) |
 | **Físico (ambiental)** | Mundo tangível | Cercas, travas, catracas, câmeras, controle de temperatura |
 | **Operacional** | Executado por pessoas no dia a dia | Treinamento de conscientização, procedimentos, vigilantes |
 
@@ -54,8 +54,8 @@ Uma **casa**:
 | **Preventivo** | Evita que o incidente aconteça | Firewall, trava, [MFA](../../glossario/#mfa) |
 | **Dissuasivo** (*deterring*) | Desencoraja o atacante | Placa de aviso, câmera visível |
 | **Detectivo** | Identifica durante ou depois | IDS, alarme, revisão de [logs](../../glossario/#log) |
-| **Corretivo** | Reduz o impacto e restaura | [Backup](../../glossario/#backup), plano de resposta a incidentes, aplicar [patch](../../glossario/#patch) |
-| **Compensatório** | Substitui um controle que não pôde ser aplicado | Isolar na rede um sistema legado que não recebe patch |
+| **Corretivo** | Reduz o [impacto](../../glossario/#impacto) e restaura | [Backup](../../glossario/#backup), plano de resposta a incidentes, aplicar [patch](../../glossario/#patch) |
+| **Compensatório** | Substitui um controle que não pôde ser aplicado | Isolar na rede um [sistema legado](../../glossario/#sistema-legado) que não recebe patch |
 | **Diretivo** | Orienta o comportamento | Políticas e procedimentos |
 
 ## 4. Categoria × tipo
