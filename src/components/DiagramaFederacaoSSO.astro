@@ -1,0 +1,34 @@
+<figure class="figura">
+	<svg class="dg" viewBox="0 0 760 290" role="img" aria-label="Federação e SSO: o usuário se autentica uma vez no provedor de identidade, que emite uma asserção ou token aceita por vários provedores de serviço.">
+		<defs>
+			<marker id="seta-sso" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+				<path d="M0 0 10 5 0 10z" class="seta"></path>
+			</marker>
+		</defs>
+		<rect x="10" y="100" width="140" height="70" rx="10" class="azul"></rect>
+		<text x="80" y="124" text-anchor="middle" class="t" style="font-size:14px">Usuário</text>
+		<text x="80" y="146" text-anchor="middle" class="s" style="font-size:12px">quer acessar o app</text>
+		<rect x="300" y="20" width="160" height="80" rx="10" class="verde"></rect>
+		<text x="380" y="44" text-anchor="middle" class="t" style="font-size:14px">Provedor de identidade</text>
+		<text x="380" y="66" text-anchor="middle" class="s" style="font-size:12px">IdP: autentica uma vez</text>
+		<text x="380" y="84" text-anchor="middle" class="s" style="font-size:12px">e emite o token</text>
+		<rect x="600" y="60" width="150" height="60" rx="10" class="ambar"></rect>
+		<text x="675" y="84" text-anchor="middle" class="t" style="font-size:14px">Serviço A</text>
+		<text x="675" y="106" text-anchor="middle" class="s" style="font-size:12px">provedor de serviço</text>
+		<rect x="600" y="150" width="150" height="60" rx="10" class="ambar"></rect>
+		<text x="675" y="174" text-anchor="middle" class="t" style="font-size:14px">Serviço B</text>
+		<text x="675" y="196" text-anchor="middle" class="s" style="font-size:12px">provedor de serviço</text>
+		<line x1="152" y1="120" x2="298" y2="75" class="linha" marker-end="url(#seta-sso)"></line>
+		<text x="210" y="86" text-anchor="middle" class="s" style="font-size:11px">1. login (MFA)</text>
+		<line x1="298" y1="90" x2="152" y2="135" class="linha tracejado" marker-end="url(#seta-sso)"></line>
+		<text x="240" y="138" text-anchor="middle" class="s" style="font-size:11px">2. token/asserção</text>
+		<line x1="152" y1="150" x2="598" y2="95" class="linha" marker-end="url(#seta-sso)"></line>
+		<text x="400" y="150" text-anchor="middle" class="s" style="font-size:11px">3. apresenta o token ao serviço</text>
+		<line x1="460" y1="60" x2="598" y2="75" class="linha tracejado" marker-end="url(#seta-sso)"></line>
+		<text x="530" y="52" text-anchor="middle" class="s" style="font-size:11px">4. serviço confia no IdP</text>
+		<rect x="5" y="228" width="750" height="52" rx="10" class="plano"></rect>
+		<text x="380" y="250" text-anchor="middle" class="s" style="font-size:12px">Protocolos: SAML (asserções XML, comum em empresas) · OAuth 2.0 (autorização delegada) · OpenID Connect (autenticação sobre OAuth).</text>
+		<text x="380" y="270" text-anchor="middle" class="s" style="font-size:12px">Benefício: uma credencial protegida com MFA no lugar de muitas senhas, e revogação central.</text>
+	</svg>
+	<figcaption>Na <strong>federação</strong>, os serviços <strong>confiam</strong> em um provedor de identidade. O <strong>SSO</strong> é o resultado para o usuário: entrar uma vez e acessar vários sistemas.</figcaption>
+</figure>

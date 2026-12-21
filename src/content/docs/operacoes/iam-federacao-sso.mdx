@@ -8,6 +8,7 @@ import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
 import QuizLink from '../../../components/QuizLink.astro';
+import DiagramaFederacaoSSO from '../../../components/DiagramaFederacaoSSO.astro';
 
 <Foco objetivo="4.5" item="Federation; Single sign-on (SSO): Security Assertions Markup Language (SAML), Lightweight Directory Access Protocol (LDAP), Open authorization (OAuth)" concursos="Federação = confiança entre domínios; SSO = um login, vários apps; SAML (XML, asserções assinadas), LDAP (diretório; use LDAPS), OAuth (autorização delegada) e OIDC (autenticação sobre OAuth 2.0)." />
 
@@ -32,6 +33,8 @@ import QuizLink from '../../../components/QuizLink.astro';
 | Menos senhas para lembrar | O **IdP vira ponto único de falha** e alvo de alto valor ([incidentes](../../glossario/#incidente) de suporte da Okta em 2022 e 2023) |
 | Ponto central para **[MFA](../../glossario/#mfa)**, acesso condicional e desativação de contas | Exige **autenticação fortíssima no IdP** |
 | Desativar a conta no IdP **revoga o acesso a tudo** de uma vez | |
+
+<DiagramaFederacaoSSO />
 
 ## 2. Os três protocolos
 

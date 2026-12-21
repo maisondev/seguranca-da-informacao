@@ -8,6 +8,7 @@ import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
 import QuizLink from '../../../components/QuizLink.astro';
+import DiagramaPosicaoControles from '../../../components/DiagramaPosicaoControles.astro';
 
 <Foco objetivo="4.1" item="Intrusion detection/prevention systems: NIDS/NIPS, HIDS/HIPS, WIPS; Firewalls: Rate-limiting requests, WAF, Rule-based, UTM, Layer 4/Layer 7; Content filter; DLP: Agent-based, Centralized proxy" concursos="IDS detecta e alerta; IPS fica em linha e bloqueia. Firewall de camada 4 não vê o conteúdo; de camada 7 (NGFW, WAF) vê. DLP protege dados em repouso, em trânsito e em uso." />
 
@@ -52,6 +53,8 @@ A rede dá **visão ampla** (inclusive de dispositivos não gerenciados); o agen
 Boa prática: implantar o sensor primeiro em **modo IDS**, ajustar as regras e só então passar as regras confiáveis ao **modo IPS**. Um IPS mal ajustado pode derrubar o negócio.
 
 </Caixa>
+
+<DiagramaPosicaoControles />
 
 ## 2. Firewalls
 

@@ -1,0 +1,43 @@
+<figure class="figura">
+	<svg class="dg" viewBox="0 0 760 280" role="img" aria-label="Escala CVSS de 0 a 10: nenhuma 0, baixa 0,1 a 3,9, média 4,0 a 6,9, alta 7,0 a 8,9 e crítica 9,0 a 10. CVE nomeia, NVD enriquece, CVSS pontua e a priorização considera o contexto.">
+		<defs>
+			<marker id="seta-cv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+				<path d="M0 0 10 5 0 10z" class="seta"></path>
+			</marker>
+		</defs>
+		<rect x="5" y="25" width="160" height="60" rx="10" class="plano"></rect>
+		<text x="85" y="49" text-anchor="middle" class="t" style="font-size:14px">CVE</text>
+		<text x="85" y="71" text-anchor="middle" class="s" style="font-size:12px">o nome único da falha</text>
+		<rect x="205" y="25" width="160" height="60" rx="10" class="azul"></rect>
+		<text x="285" y="49" text-anchor="middle" class="t" style="font-size:14px">NVD</text>
+		<text x="285" y="71" text-anchor="middle" class="s" style="font-size:12px">base enriquecida (CVSS)</text>
+		<rect x="405" y="25" width="160" height="60" rx="10" class="ambar"></rect>
+		<text x="485" y="49" text-anchor="middle" class="t" style="font-size:14px">CVSS</text>
+		<text x="485" y="71" text-anchor="middle" class="s" style="font-size:12px">nota de gravidade 0 a 10</text>
+		<rect x="605" y="25" width="150" height="60" rx="10" class="verde"></rect>
+		<text x="680" y="49" text-anchor="middle" class="t" style="font-size:14px">Priorização</text>
+		<text x="680" y="71" text-anchor="middle" class="s" style="font-size:12px">nota + contexto</text>
+		<line x1="167" y1="55" x2="203" y2="55" class="linha" marker-end="url(#seta-cv)"></line>
+		<line x1="367" y1="55" x2="403" y2="55" class="linha" marker-end="url(#seta-cv)"></line>
+		<line x1="567" y1="55" x2="603" y2="55" class="linha" marker-end="url(#seta-cv)"></line>
+		<rect x="5" y="115" width="145" height="55" rx="8" class="verde"></rect>
+		<text x="77" y="138" text-anchor="middle" class="s" style="font-size:13px">Baixa</text>
+		<text x="77" y="158" text-anchor="middle" class="s" style="font-size:12px">0,1–3,9</text>
+		<rect x="155" y="115" width="145" height="55" rx="8" class="ambar"></rect>
+		<text x="227" y="138" text-anchor="middle" class="s" style="font-size:13px">Média</text>
+		<text x="227" y="158" text-anchor="middle" class="s" style="font-size:12px">4,0–6,9</text>
+		<rect x="305" y="115" width="145" height="55" rx="8" class="roxo"></rect>
+		<text x="377" y="138" text-anchor="middle" class="s" style="font-size:13px">Alta</text>
+		<text x="377" y="158" text-anchor="middle" class="s" style="font-size:12px">7,0–8,9</text>
+		<rect x="455" y="115" width="145" height="55" rx="8" class="roxo"></rect>
+		<text x="527" y="138" text-anchor="middle" class="s" style="font-size:13px">Crítica</text>
+		<text x="527" y="158" text-anchor="middle" class="s" style="font-size:12px">9,0–10</text>
+		<rect x="610" y="115" width="145" height="55" rx="8" class="plano"></rect>
+		<text x="682" y="138" text-anchor="middle" class="s" style="font-size:13px">Nenhuma</text>
+		<text x="682" y="158" text-anchor="middle" class="s" style="font-size:12px">0,0</text>
+		<rect x="5" y="195" width="750" height="70" rx="10" class="plano"></rect>
+		<text x="380" y="220" text-anchor="middle" class="s" style="font-size:12px">A nota mede a gravidade técnica, não o seu risco. Priorize também por: exploração ativa, exposição do ativo,</text>
+		<text x="380" y="240" text-anchor="middle" class="s" style="font-size:12px">importância do dado e controles compensatórios (ex.: falhas que constam no catálogo de exploradas conhecidas).</text>
+	</svg>
+	<figcaption>A nota <strong>CVSS</strong> é só um ponto de partida: o mesmo CVE pode ser urgente em um servidor exposto e irrelevante em um isolado.</figcaption>
+</figure>
