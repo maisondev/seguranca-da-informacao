@@ -79,6 +79,15 @@ export default defineConfig({
 								{ label: '2. Motivações', slug: 'ameacas/motivacoes' },
 							],
 						},
+						{
+							label: '2.3 Vetores de ameaça',
+							items: [
+								{ label: '1. Mensagem, imagem e anexo', slug: 'ameacas/vetores-mensagem-imagem-anexo' },
+								{ label: '2. Navegador, rede, acesso remoto e endpoint', slug: 'ameacas/vetores-navegador-rede-acesso-endpoint' },
+								{ label: '3. Cadeia de suprimentos, mídia e pessoas', slug: 'ameacas/vetores-cadeia-midia-humano' },
+								{ label: '4. IoT, OT, físico e sinal', slug: 'ameacas/vetores-iot-ot-fisico-sinal' },
+							],
+						},
 					],
 				},
 				{ label: 'Como estudar e fazer a prova', slug: 'como-estudar' },

@@ -5,11 +5,14 @@ description: "Como caracterizar uma ameaça: feeds, probabilidade, impacto, font
 
 import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
+import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
 import Teste from '../../../components/Teste.astro';
 import DiagramaKillChain from '../../../components/DiagramaKillChain.astro';
 
 <Foco objetivo="2.1" item="Threats: Threat feeds, Likelihood, Impact, Intelligence sources, Life cycle" concursos="Probabilidade × impacto para priorizar; tipos de inteligência (estratégica, operacional, tática); ordem das etapas do ataque" />
+
+<Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/threat-intelligence-sy0-701/" />
 
 <Caixa tipo="resumo">
 
@@ -75,7 +78,7 @@ Fontes de inteligência são o conjunto **maior** do que os feeds:
 | Nível | Para quem | Responde a | Exemplo |
 |---|---|---|---|
 | **Estratégico** | Diretoria | **Quem** são os principais atores e o que querem? | Relatório sobre [ransomware](../../glossario/#ransomware) no setor financeiro |
-| **Operacional** | Equipe de defesa e resposta | Quais **campanhas** estão ativas e como operam? | Táticas de uma campanha de phishing em curso |
+| **Operacional** | Equipe de defesa e resposta | Quais **campanhas** estão ativas e como operam? | Táticas de uma campanha de [phishing](../../glossario/#phishing) em curso |
 | **Tático** | Ferramentas e analistas | Quais **indicadores** bloquear agora? | Lista de IPs e *hashes* (os IOCs dos feeds) |
 
 Como lembrar: **estratégico = quem e por quê; operacional = como; tático = o quê bloquear**.

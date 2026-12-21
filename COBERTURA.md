@@ -114,6 +114,11 @@ Conferência dupla: bullets do PDF oficial e seção do guia da Dion (atores de 
 | 2.1 | Vulnerabilities: scoring (CVSS), prioritization, types (visão geral), CVE | `ameacas/vulnerabilidades-pontuacao` | ✅ (tipos detalhados no 2.4) |
 | 2.2 | Threat actors (8) e Attributes of actors (3) | `ameacas/atores-de-ameaca` | ✅ |
 | 2.2 | Motivations (12) | `ameacas/motivacoes` | ✅ |
-| 2.3 a 2.6 | Vetores, vulnerabilidades, ataques e IA | — | ⏳ |
+| 2.3 | APT | `ameacas/atores-de-ameaca` (seção Estado) | ✅ |
+| 2.3 | Message-based (5), Image-based (3), Attachment-based (3) | `ameacas/vetores-mensagem-imagem-anexo` | ✅ |
+| 2.3 | Browser-based (5), Network-based (3), Remote access (3), Endpoint-based (7) | `ameacas/vetores-navegador-rede-acesso-endpoint` | ✅ |
+| 2.3 | Supply chain-based (4), External media (USB), Human-based (5) | `ameacas/vetores-cadeia-midia-humano` | ✅ |
+| 2.3 | IoT (3), OT, Physical (3), Signal-based (3) | `ameacas/vetores-iot-ot-fisico-sinal` | ✅ |
+| 2.4 a 2.6 | Vulnerabilidades, ataques e IA | — | ⏳ |
 
 Divergências a registrar: o guia numera os atores como 2.1 e o PDF os coloca no 2.2 (vale o PDF); a Cyber Kill Chain original tem 7 etapas e o guia a resume em 5.

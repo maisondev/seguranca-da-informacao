@@ -1,0 +1,23 @@
+---
+import { VIDEOS } from '../data/videos-messer.mjs';
+interface Props { url: string; nota?: string }
+const { url, nota } = Astro.props;
+const v = VIDEOS[url];
+if (!v) throw new Error(`Vídeo sem ID em src/data/videos-messer.mjs: ${url}`);
+---
+
+<figure class="video-messer">
+	<div class="video-messer__quadro">
+		<iframe
+			src={`https://www.youtube-nocookie.com/embed/${v.id}`}
+			title={`Vídeo: ${v.titulo} (Professor Messer)`}
+			loading="lazy"
+			allow="encrypted-media; picture-in-picture; fullscreen"
+			referrerpolicy="strict-origin-when-cross-origin"
+			allowfullscreen></iframe>
+	</div>
+	<figcaption>
+		<strong>Assista antes de ler:</strong> {v.titulo}, do Professor Messer (em inglês). {nota ?? 'Vídeo do SY0-701; a teoria é equivalente.'}
+		<a href={url}>Abrir na página do curso</a>
+	</figcaption>
+</figure>

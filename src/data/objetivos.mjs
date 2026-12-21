@@ -651,7 +651,8 @@ export const DOMINIOS = [
     "itens": [
      {
       "t": "Ameaça persistente avançada (APT)",
-      "en": "Advanced persistent threat (APT)"
+      "en": "Advanced persistent threat (APT)",
+      "p": "ameacas/atores-de-ameaca"
      },
      {
       "t": "Baseados em mensagens",
@@ -659,25 +660,31 @@ export const DOMINIOS = [
       "f": [
        {
         "t": "E-mail",
-        "en": "Email"
+        "en": "Email",
+        "p": "ameacas/vetores-mensagem-imagem-anexo"
        },
        {
         "t": "Serviço de mensagens curtas (SMS)",
-        "en": "Short Message Service (SMS)"
+        "en": "Short Message Service (SMS)",
+        "p": "ameacas/vetores-mensagem-imagem-anexo"
        },
        {
         "t": "Serviços de comunicação avançada (RCS)",
-        "en": "Rich Communication Services (RCS)"
+        "en": "Rich Communication Services (RCS)",
+        "p": "ameacas/vetores-mensagem-imagem-anexo"
        },
        {
         "t": "Mensagens instantâneas",
-        "en": "Instant messaging"
+        "en": "Instant messaging",
+        "p": "ameacas/vetores-mensagem-imagem-anexo"
        },
        {
         "t": "Ferramentas de colaboração",
-        "en": "Collaboration tools"
+        "en": "Collaboration tools",
+        "p": "ameacas/vetores-mensagem-imagem-anexo"
        }
-      ]
+      ],
+      "p": "ameacas/vetores-mensagem-imagem-anexo"
      },
      {
       "t": "Baseados em imagens",
@@ -685,17 +692,21 @@ export const DOMINIOS = [
       "f": [
        {
         "t": "Códigos QR (resposta rápida)",
-        "en": "Quick response (QR) codes"
+        "en": "Quick response (QR) codes",
+        "p": "ameacas/vetores-mensagem-imagem-anexo"
        },
        {
         "t": "Conteúdo incorporado",
-        "en": "Embedded content"
+        "en": "Embedded content",
+        "p": "ameacas/vetores-mensagem-imagem-anexo"
        },
        {
         "t": "Teste de Turing público totalmente automatizado para diferenciar computadores de humanos (CAPTCHA)",
-        "en": "Completely Automated Public Turing test to tell Computers and Humans Apart(CAPTCHA)"
+        "en": "Completely Automated Public Turing test to tell Computers and Humans Apart(CAPTCHA)",
+        "p": "ameacas/vetores-mensagem-imagem-anexo"
        }
-      ]
+      ],
+      "p": "ameacas/vetores-mensagem-imagem-anexo"
      },
      {
       "t": "Baseados em anexos",
@@ -703,17 +714,21 @@ export const DOMINIOS = [
       "f": [
        {
         "t": "Macros incorporadas",
-        "en": "Embedded macros"
+        "en": "Embedded macros",
+        "p": "ameacas/vetores-mensagem-imagem-anexo"
        },
        {
         "t": "Documentos em formato de texto rico (RTF)",
-        "en": "Rich Text Format (RTF) documents"
+        "en": "Rich Text Format (RTF) documents",
+        "p": "ameacas/vetores-mensagem-imagem-anexo"
        },
        {
         "t": "Formatos de documento portátil (PDF)",
-        "en": "Portable Document Formats (PDFs)"
+        "en": "Portable Document Formats (PDFs)",
+        "p": "ameacas/vetores-mensagem-imagem-anexo"
        }
-      ]
+      ],
+      "p": "ameacas/vetores-mensagem-imagem-anexo"
      },
      {
       "t": "Baseados em navegador",
@@ -721,23 +736,29 @@ export const DOMINIOS = [
       "f": [
        {
         "t": "Extensões",
-        "en": "Extensions"
+        "en": "Extensions",
+        "p": "ameacas/vetores-navegador-rede-acesso-endpoint"
        },
        {
-        "t": "JavaScript"
+        "t": "JavaScript",
+        "p": "ameacas/vetores-navegador-rede-acesso-endpoint"
        },
        {
         "t": "Gerenciadores de senhas",
-        "en": "Password managers"
+        "en": "Password managers",
+        "p": "ameacas/vetores-navegador-rede-acesso-endpoint"
        },
        {
-        "t": "Cookies"
+        "t": "Cookies",
+        "p": "ameacas/vetores-navegador-rede-acesso-endpoint"
        },
        {
         "t": "Tokens de sessão",
-        "en": "Session tokens"
+        "en": "Session tokens",
+        "p": "ameacas/vetores-navegador-rede-acesso-endpoint"
        }
-      ]
+      ],
+      "p": "ameacas/vetores-navegador-rede-acesso-endpoint"
      },
      {
       "t": "Baseados em rede",
@@ -745,17 +766,21 @@ export const DOMINIOS = [
       "f": [
        {
         "t": "Dispositivos de infraestrutura",
-        "en": "Infrastructure devices"
+        "en": "Infrastructure devices",
+        "p": "ameacas/vetores-navegador-rede-acesso-endpoint"
        },
        {
         "t": "Dispositivos virtualizados",
-        "en": "Virtualized devices"
+        "en": "Virtualized devices",
+        "p": "ameacas/vetores-navegador-rede-acesso-endpoint"
        },
        {
         "t": "Chaves de sessão",
-        "en": "Session keys"
+        "en": "Session keys",
+        "p": "ameacas/vetores-navegador-rede-acesso-endpoint"
        }
-      ]
+      ],
+      "p": "ameacas/vetores-navegador-rede-acesso-endpoint"
      },
      {
       "t": "Acesso remoto",
@@ -763,17 +788,21 @@ export const DOMINIOS = [
       "f": [
        {
         "t": "Área de trabalho remota",
-        "en": "Remote desktop"
+        "en": "Remote desktop",
+        "p": "ameacas/vetores-navegador-rede-acesso-endpoint"
        },
        {
         "t": "Computação em rede virtual (VNC)",
-        "en": "Virtual Network Computing (VNC)"
+        "en": "Virtual Network Computing (VNC)",
+        "p": "ameacas/vetores-navegador-rede-acesso-endpoint"
        },
        {
         "t": "Rede privada virtual (VPN)",
-        "en": "Virtual private network (VPN)"
+        "en": "Virtual private network (VPN)",
+        "p": "ameacas/vetores-navegador-rede-acesso-endpoint"
        }
-      ]
+      ],
+      "p": "ameacas/vetores-navegador-rede-acesso-endpoint"
      },
      {
       "t": "Baseados em estações finais (endpoints)",
@@ -781,32 +810,40 @@ export const DOMINIOS = [
       "f": [
        {
         "t": "Dispositivos móveis",
-        "en": "Mobile devices"
+        "en": "Mobile devices",
+        "p": "ameacas/vetores-navegador-rede-acesso-endpoint"
        },
        {
         "t": "Estações de trabalho",
-        "en": "Workstations"
+        "en": "Workstations",
+        "p": "ameacas/vetores-navegador-rede-acesso-endpoint"
        },
        {
         "t": "Servidores",
-        "en": "Servers"
+        "en": "Servers",
+        "p": "ameacas/vetores-navegador-rede-acesso-endpoint"
        },
        {
-        "t": "Tablets"
+        "t": "Tablets",
+        "p": "ameacas/vetores-navegador-rede-acesso-endpoint"
        },
        {
         "t": "Dispositivos confiáveis",
-        "en": "Trusted devices"
+        "en": "Trusted devices",
+        "p": "ameacas/vetores-navegador-rede-acesso-endpoint"
        },
        {
         "t": "Ferramentas nativas",
-        "en": "Built-in tools"
+        "en": "Built-in tools",
+        "p": "ameacas/vetores-navegador-rede-acesso-endpoint"
        },
        {
         "t": "Ferramentas já presentes no sistema (living off the land)",
-        "en": "Living-off-the-land tools"
+        "en": "Living-off-the-land tools",
+        "p": "ameacas/vetores-navegador-rede-acesso-endpoint"
        }
-      ]
+      ],
+      "p": "ameacas/vetores-navegador-rede-acesso-endpoint"
      },
      {
       "t": "Baseados na cadeia de suprimentos",
@@ -814,21 +851,26 @@ export const DOMINIOS = [
       "f": [
        {
         "t": "Provedores terceiros",
-        "en": "Third-party providers"
+        "en": "Third-party providers",
+        "p": "ameacas/vetores-cadeia-midia-humano"
        },
        {
         "t": "Provedores de serviços gerenciados (MSP)",
-        "en": "Managed service providers"
+        "en": "Managed service providers",
+        "p": "ameacas/vetores-cadeia-midia-humano"
        },
        {
         "t": "Provedores de logística",
-        "en": "Logistic providers"
+        "en": "Logistic providers",
+        "p": "ameacas/vetores-cadeia-midia-humano"
        },
        {
         "t": "Provedores de software como serviço (SaaS)",
-        "en": "Software as a service (SaaS) providers"
+        "en": "Software as a service (SaaS) providers",
+        "p": "ameacas/vetores-cadeia-midia-humano"
        }
-      ]
+      ],
+      "p": "ameacas/vetores-cadeia-midia-humano"
      },
      {
       "t": "Baseados em mídia externa",
@@ -836,9 +878,11 @@ export const DOMINIOS = [
       "f": [
        {
         "t": "USB (Universal Serial Bus) malicioso",
-        "en": "Malicious Universal Serial Bus (USB)"
+        "en": "Malicious Universal Serial Bus (USB)",
+        "p": "ameacas/vetores-cadeia-midia-humano"
        }
-      ]
+      ],
+      "p": "ameacas/vetores-cadeia-midia-humano"
      },
      {
       "t": "Baseados em pessoas",
@@ -846,25 +890,31 @@ export const DOMINIOS = [
       "f": [
        {
         "t": "Falsa identidade (impersonation)",
-        "en": "Impersonation"
+        "en": "Impersonation",
+        "p": "ameacas/vetores-cadeia-midia-humano"
        },
        {
         "t": "Prestador de serviço",
-        "en": "Contractor"
+        "en": "Contractor",
+        "p": "ameacas/vetores-cadeia-midia-humano"
        },
        {
         "t": "Visitante",
-        "en": "Visitor"
+        "en": "Visitor",
+        "p": "ameacas/vetores-cadeia-midia-humano"
        },
        {
         "t": "Biometria",
-        "en": "Biometric"
+        "en": "Biometric",
+        "p": "ameacas/vetores-cadeia-midia-humano"
        },
        {
         "t": "Ataque de poço d'água (watering hole)",
-        "en": "Watering hole"
+        "en": "Watering hole",
+        "p": "ameacas/vetores-cadeia-midia-humano"
        }
-      ]
+      ],
+      "p": "ameacas/vetores-cadeia-midia-humano"
      },
      {
       "t": "Baseados em Internet das Coisas (IoT)",
@@ -872,21 +922,26 @@ export const DOMINIOS = [
       "f": [
        {
         "t": "Câmeras",
-        "en": "Cameras"
+        "en": "Cameras",
+        "p": "ameacas/vetores-iot-ot-fisico-sinal"
        },
        {
         "t": "Sensores",
-        "en": "Sensors"
+        "en": "Sensors",
+        "p": "ameacas/vetores-iot-ot-fisico-sinal"
        },
        {
         "t": "Impressoras",
-        "en": "Printers"
+        "en": "Printers",
+        "p": "ameacas/vetores-iot-ot-fisico-sinal"
        }
-      ]
+      ],
+      "p": "ameacas/vetores-iot-ot-fisico-sinal"
      },
      {
       "t": "Baseados em tecnologia operacional (OT)",
-      "en": "Operational technology (OT)-based"
+      "en": "Operational technology (OT)-based",
+      "p": "ameacas/vetores-iot-ot-fisico-sinal"
      },
      {
       "t": "Baseados em meios físicos",
@@ -894,34 +949,42 @@ export const DOMINIOS = [
       "f": [
        {
         "t": "Fechadura e chave",
-        "en": "Lock and key"
+        "en": "Lock and key",
+        "p": "ameacas/vetores-iot-ot-fisico-sinal"
        },
        {
         "t": "Vestíbulo de acesso (eclusa)",
-        "en": "Access vestibule"
+        "en": "Access vestibule",
+        "p": "ameacas/vetores-iot-ot-fisico-sinal"
        },
        {
         "t": "Cartões de acesso",
-        "en": "Access passes"
+        "en": "Access passes",
+        "p": "ameacas/vetores-iot-ot-fisico-sinal"
        }
-      ]
+      ],
+      "p": "ameacas/vetores-iot-ot-fisico-sinal"
      },
      {
       "t": "Baseados em sinais",
       "en": "Signal-based",
       "f": [
        {
-        "t": "Bluetooth"
+        "t": "Bluetooth",
+        "p": "ameacas/vetores-iot-ot-fisico-sinal"
        },
        {
         "t": "Radiofrequência (RF)",
-        "en": "Radio frequency (RF)"
+        "en": "Radio frequency (RF)",
+        "p": "ameacas/vetores-iot-ot-fisico-sinal"
        },
        {
         "t": "Comunicação por campo de proximidade (NFC)",
-        "en": "Near-field communications (NFC)"
+        "en": "Near-field communications (NFC)",
+        "p": "ameacas/vetores-iot-ot-fisico-sinal"
        }
-      ]
+      ],
+      "p": "ameacas/vetores-iot-ot-fisico-sinal"
      }
     ]
    },

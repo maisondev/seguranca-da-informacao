@@ -5,11 +5,14 @@ description: As três etapas do controle de acesso, os fatores de autenticação
 
 import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
+import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
 import Teste from '../../../components/Teste.astro';
 import DiagramaAAA from '../../../components/DiagramaAAA.astro';
 
 <Foco objetivo="1.1" item="Authentication, authorization, accounting (AAA)" concursos="Autenticação × autorização; fatores e MFA; RADIUS × TACACS+" />
+
+<Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/authentication-authorization-and-accounting-sy0-701/" />
 
 <Caixa tipo="resumo">
 
@@ -122,7 +125,7 @@ A autenticação prova a identidade por **categorias** de evidência:
 
 <Caixa tipo="exemplo">
 
-Um funcionário acessa a VPN da empresa:
+Um funcionário acessa a [VPN](../../glossario/#vpn) da empresa:
 
 1. Informa usuário e senha, e confirma o código do aplicativo no celular. **(autenticação: conhecimento + posse)**
 2. O servidor consulta o perfil dele e libera apenas os sistemas do seu setor. **(autorização)**

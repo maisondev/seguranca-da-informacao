@@ -5,10 +5,13 @@ description: "O que é uma vulnerabilidade, como ela é identificada (CVE), pont
 
 import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
+import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
 import Teste from '../../../components/Teste.astro';
 
 <Foco objetivo="2.1" item="Vulnerabilities: Scoring (Common Vulnerability Scoring System [CVSS]), Prioritization, Vulnerability types, Common Vulnerabilities and Exposures (CVE)" concursos="Faixas do CVSS; diferença entre CVE, NVD e CVSS; priorizar além da nota; saber que CVSS mede gravidade técnica, não risco" />
+
+<Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/vulnerability-scanning-sy0-701/" />
 
 <Caixa tipo="resumo">
 
@@ -42,9 +45,9 @@ O objetivo 2.4 detalha cada tipo. Aqui, o mapa geral para saber onde cada fraque
 | **Software e aplicações** | Falhas de código | Injeção de SQL, estouro de memória |
 | **Sistema operacional e firmware** | Falhas ou falta de correção | Sistema desatualizado |
 | **Configuração** | Ajustes inseguros | Senha padrão, porta aberta, armazenamento público |
-| **Hardware e dispositivos** | Fraquezas físicas ou de projeto | Dispositivo sem suporte, IoT |
-| **Pessoas e processos** | Falta de treinamento ou de controle | Cair em phishing |
-| **Terceiros e cadeia de suprimentos** | Fraqueza herdada de fornecedor | Biblioteca comprometida |
+| **Hardware e dispositivos** | Fraquezas físicas ou de projeto | Dispositivo sem suporte, [IoT](../../glossario/#iot) |
+| **Pessoas e processos** | Falta de treinamento ou de controle | Cair em [phishing](../../glossario/#phishing) |
+| **Terceiros e [cadeia de suprimentos](../../glossario/#ataque-à-cadeia-de-suprimentos)** | Fraqueza herdada de fornecedor | Biblioteca comprometida |
 | **[Dia zero](../../glossario/#dia-zero-zero-day)** (*zero-day*) | Falha **desconhecida** do fabricante | Ainda sem correção disponível |
 
 ## 3. CVE: o nome único

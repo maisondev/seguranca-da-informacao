@@ -1,0 +1,157 @@
+---
+title: Vetores — IoT, OT, físico e sinal
+description: "Câmeras, sensores e impressoras (IoT); sistemas industriais (OT, ICS e SCADA); fechaduras, vestíbulo de acesso e cartões; Bluetooth, radiofrequência e NFC."
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Video from '../../../components/Video.astro';
+import Referencias from '../../../components/Referencias.astro';
+import Teste from '../../../components/Teste.astro';
+
+<Foco objetivo="2.3" item="Internet of Things (IoT)-based: Cameras, Sensors, Printers; Operational technology (OT)-based; Physical-based: Lock and key, Access vestibule, Access passes; Signal-based: Bluetooth, Radio frequency (RF), Near-field communications (NFC)" concursos="Trocar credenciais padrão e segmentar IoT; OT = ICS + SCADA; vestíbulo contra tailgating; alcance do NFC" />
+
+<Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/physical-attacks-sy0-701/" nota="O vídeo trata de ataques físicos; o restante da página complementa." />
+
+<Caixa tipo="resumo">
+
+- **[IoT](../../glossario/#iot):** câmeras, sensores e impressoras, baratos e pouco atualizados. Defesa-chave: **trocar credenciais padrão** e **segmentar**.
+- **OT:** sistemas industriais (**[ICS](../../glossario/#ot-ics-e-scada)** e **SCADA**). O erro pode afetar **vidas, água e energia**, e não só dados.
+- **Físico:** fechaduras, **[vestíbulo de acesso](../../glossario/#vestíbulo-de-acesso)** e cartões de acesso. O acesso físico pode tornar o ataque digital trivial.
+- **Sinal:** **Bluetooth**, **radiofrequência** e **NFC**, sem cabo.
+
+</Caixa>
+
+## 1. IoT (Internet das Coisas)
+
+IoT é o nome genérico para dispositivos conectados que **não são computadores tradicionais**. São alvos atraentes porque são **baratos**, raramente atualizados, quase sem monitoramento e muitas vezes saem com **credenciais padrão**.
+
+| Vetor | O que acontece | Caso conhecido | Controle |
+|---|---|---|---|
+| **Câmeras** | Milhões de câmeras IP e gravadores com usuário e senha de fábrica | A botnet **Mirai** (2016) usou câmeras com senha padrão para um ataque [DDoS](../../glossario/#ddos) enorme | Trocar as credenciais; atualizar o firmware |
+| **Sensores** | Falam em protocolos simples (como MQTT e CoAP), muitas vezes sem autenticação nem [criptografia](../../glossario/#criptografia) | Leitura ou falsificação de dados e salto para sistemas sensíveis | Segmentar; usar autenticação e criptografia onde existir |
+| **Impressoras** | Guardam trabalhos em cache, credenciais de "digitalizar para e-mail ou pasta" e têm pilha de rede completa | Muitas ficam acessíveis pela internet | Atualizar, restringir acesso e desligar serviços sem uso |
+
+Um IoT comprometido serve de **ponto de apoio persistente** e de ponto de partida para DDoS, espionagem e coleta de credenciais.
+
+Defesas em ordem de rendimento: **nunca implantar com credencial padrão**, **segmentar o IoT em uma VLAN própria** (assim um comprometimento não alcança os servidores), **atualizar** conforme o fabricante e monitorar tráfego estranho (por exemplo, uma câmera conectando-se a destinos desconhecidos). Prefira fornecedores que ofereçam atualizações durante todo o ciclo de vida.
+
+## 2. OT (tecnologia operacional)
+
+A **OT** é um vetor próprio porque as consequências são de natureza diferente: uma falha pode **ferir pessoas, poluir a água ou cortar a energia de uma região**. Uma falha de TI costuma significar perda de dados ou [indisponibilidade](../../glossario/#downtime).
+
+| Termo | O que é |
+|---|---|
+| **ICS** (*Industrial Control Systems*) | Equipamentos e programas que monitoram e controlam o processo industrial: **CLPs/PLCs**, sistemas de controle distribuído e interfaces homem-máquina |
+| **SCADA** | Camada **supervisória** que monitora os componentes ICS em uma área ampla (usinas, tratamento de água, dutos) |
+
+O que torna a OT vulnerável:
+
+- Equipamentos que duram **10 a 30 anos**, com sistemas sem suporte, e que **não podem ser atualizados** sem nova certificação.
+- Protocolos industriais (Modbus, DNP3, PROFINET) criados para redes isoladas, **sem autenticação**.
+- Conexões novas para monitoramento remoto, que **quebram o isolamento** original.
+
+Casos conhecidos: o **Stuxnet** (c. 2010) atacou CLPs Siemens e danificou centrífugas enquanto exibia leituras normais; em 2021, em **Oldsmar** (Flórida), alguém acessou remotamente o sistema de uma estação de tratamento de água e tentou aumentar muito a dosagem de um produto químico, até que um operador reverteu.
+
+Defesas: **segmentar OT de TI** com *[firewalls](../../glossario/#firewall)* e zonas intermediárias, [lista de permissão](../../glossario/#lista-de-permissão-e-lista-de-negação) nas estações de engenharia, monitoramento passivo que entenda protocolos industriais, trocar credenciais padrão, **desativar acesso remoto exposto**, ter *[backups](../../glossario/#backup)* offline dos CLPs e ensaiar resposta a [incidentes](../../glossario/#incidente) com desligamento físico seguro.
+
+<Caixa tipo="analogia">
+
+TI é o **escritório** da fábrica: se o computador falha, perde-se um relatório. OT é o **chão de fábrica**: se o controle falha, a máquina para, o tanque vaza ou alguém se machuca.
+
+</Caixa>
+
+## 3. Físico
+
+Todo sistema fica dentro de um prédio, atrás de controles físicos. Uma invasão física bem-sucedida costuma tornar a invasão digital **trivial**.
+
+| Vetor | Como é atacado | Controle |
+|---|---|---|
+| **Fechadura e chave** | Gazua, *bumping*, cópia de chave; falha de controle de chaves (o prestador que guarda uma cópia) | Fechaduras de qualidade, controle rigoroso de chaves e troca do segredo após perdas |
+| **Vestíbulo de acesso** (antiga *mantrap*) | Estrutura de duas portas que trava a primeira antes de abrir a segunda, contra o *[tailgating](../../glossario/#tailgating)*. Pode ser burlado por porta lateral ou [engenharia social](../../glossario/#engenharia-social) | Sensores que detectam uma segunda pessoa e ferragens reforçadas |
+| **Cartões de acesso** | Cartões de proximidade antigos são **clonados** em segundos; leitores de longe leem o crachá | Cartões resistentes à clonagem, **cartão + PIN ou [biometria](../../glossario/#biometria)** e revogação imediata de crachás perdidos |
+
+***Tailgating*** é seguir uma pessoa autorizada por uma porta controlada. Uma defesa ampla combina camadas (perímetro, trancas, câmeras, separação de áreas públicas e restritas, escolta de visitantes) com **[controle de acesso](../../glossario/#controle-de-acesso) à rede em cada tomada**, para que um notebook plugado por um invasor não entre automaticamente na rede.
+
+## 4. Sinal
+
+São os caminhos **sem fio** que um atacante usa para chegar a um dispositivo ou rede sem plugar cabos.
+
+| Vetor | Alcance | Ataques | Controle |
+|---|---|---|---|
+| **Bluetooth** | Curto | Manipular o pareamento para interceptar, injetar teclas ou assumir o dispositivo | Manter sistema e firmware atualizados, desligar quando não usar, não parear em locais públicos |
+| **Radiofrequência (RF)** | Variável (Wi-Fi, Zigbee, celular, satélite, chaveiros) | Escuta, **interferência** (*jamming*), **repetição** (*replay*), quebra de código rotativo, falsificação de GPS | Protocolos com autenticação e proteção contra *replay* (código rotativo, desafio-resposta) |
+| **NFC** | **Muito curto** (poucos centímetros) | **Ataques de retransmissão**, que estendem o alcance | [Tokens](../../glossario/#token) criptográficos de transação, carteira móvel com confirmação biométrica |
+
+Proteções físicas simples: **bolsa de Faraday** para chaves de carro (contra a retransmissão do sinal da chave) e **capa que bloqueia RFID** para crachás e cartões.
+
+<Caixa tipo="exemplo">
+
+Um visitante, fingindo ser técnico, passa pelo vestíbulo seguindo um funcionário (**físico**), liga um dispositivo à rede por uma tomada de parede esquecida e abre um acesso para fora (**rede**). Controles que teriam evitado: sensor anti-*tailgating* no vestíbulo, escolta de visitantes e **controle de acesso à rede** na tomada.
+
+</Caixa>
+
+## 5. Pegadinhas
+
+<Caixa tipo="pegadinha">
+
+- **IoT e OT não são a mesma coisa.** IoT é consumo e uso geral (câmera, impressora); OT controla processos industriais físicos.
+- **ICS controla o processo; SCADA supervisiona em área ampla.**
+- **Protocolos industriais** (Modbus, DNP3) foram feitos para redes isoladas e muitas vezes **não têm autenticação**.
+- **Vestíbulo de acesso** é a resposta ao **tailgating**; a gazua e a chave são outro [risco](../../glossario/#risco).
+- **NFC tem o menor alcance**, e o ataque típico é a **retransmissão**.
+- **Bolsa de Faraday** protege chaves de carro (RF); **capa RFID** protege cartões e crachás.
+
+</Caixa>
+
+<Caixa tipo="prova">
+
+**Câmera, sensor ou impressora comprometidos**: **IoT** (trocar credencial padrão e **segmentar em VLAN própria**; Mirai é o exemplo). **Usina, água, CLP, dutos**: **OT** (segmentar de TI, monitorar protocolos industriais). **Fechadura, tailgating, cartão clonado**: **físico** (vestíbulo de acesso, cartão + PIN). **Bluetooth, chaveiro, jamming, pagamento por aproximação**: **sinal** (NFC é o de menor alcance).
+
+</Caixa>
+
+## 6. Como isso se liga
+
+- A segmentação de IoT e OT é um uso direto da [defesa em profundidade](../../fundamentos/defesa-em-profundidade/) e do [Zero Trust](../../fundamentos/zero-trust/).
+- Os controles físicos são parte das [categorias de controle](../../fundamentos/controles/) (físicos) e são aprofundados no objetivo 4.x de segurança física.
+- Os produtos sem suporte e as credenciais padrão reaparecem como **[vulnerabilidades](../../glossario/#vulnerabilidade)** no objetivo 2.4.
+- Página anterior: [cadeia de suprimentos, mídia externa e pessoas](../vetores-cadeia-midia-humano/).
+
+## 7. Teste rápido
+
+<Teste pergunta="Quais são as duas defesas de maior rendimento para IoT?">
+
+**Trocar as credenciais padrão** e **segmentar** o IoT em uma rede (VLAN) própria, para que um comprometimento não alcance os servidores.
+
+</Teste>
+
+<Teste pergunta="Qual a diferença entre ICS e SCADA?">
+
+O **ICS** inclui os equipamentos que controlam o processo (CLPs, controle distribuído, interfaces). O **SCADA** é a camada de supervisão que monitora esses componentes em uma área ampla.
+
+</Teste>
+
+<Teste pergunta="Certo ou errado: o vestíbulo de acesso é o controle indicado contra o tailgating.">
+
+**Certo.** A porta externa trava antes de a interna abrir, e sensores detectam uma segunda pessoa.
+
+</Teste>
+
+<Teste pergunta="Qual tecnologia sem fio tem o menor alcance, e qual o ataque típico contra ela?">
+
+O **NFC**, com poucos centímetros de alcance. O ataque típico é a **retransmissão**, que estende o alcance, e o controle é o uso de tokens criptográficos.
+
+</Teste>
+
+<Referencias
+	videos={[
+		{
+			titulo: 'Professor Messer — Physical Attacks (SY0-701, objetivo 2.4)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/physical-attacks-sy0-701/',
+			nota: 'em inglês; vídeo do SY0-701, teoria equivalente (parte física)',
+		},
+	]}
+	links={[
+		{ titulo: 'CISA — Sistemas de controle industrial', url: 'https://www.cisa.gov/topics/industrial-control-systems' },
+	]}
+/>

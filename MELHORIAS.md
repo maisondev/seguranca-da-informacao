@@ -281,7 +281,11 @@ Fonte: Exam Objectives 2.0 (máx. 90 questões, múltipla escolha e **baseadas e
 - [ ] Reescrever em "Cai em prova" as Exam Tips do guia para 2.1/2.2 e conferir a prática do ciclo de vida (7 × 5 etapas) no texto oficial da V8.
 - [ ] Confirmar o termo **on-path** (V8) × MITM nas páginas de ataques de rede do 2.5 (glossário já cobre ambos).
 - [ ] Citar casos reais (SolarWinds, NotPetya, Stuxnet) só com fonte primária; hoje estão sem link.
-- [ ] Próximas páginas: 2.3 (vetores), 2.4 (vulnerabilidades), 2.5 (ataques), 2.6 (IA).
+- [x] 2.3 escrito (4 páginas). Exemplos reais do guia (Target, Kaseya, SolarWinds, Mirai, Oldsmar, MOVEit) sem fonte primária: validar e linkar.
+- [x] **Player de vídeo no início da página** (`<Video url="…" />`, YouTube em modo de privacidade) nas páginas com vídeo do Messer; IDs verificados em `src/data/videos-messer.mjs`.
+- [ ] Para temas **sem vídeo do Messer**, incluir outra referência em português, ou em inglês com legenda (pedido do usuário): escolher canal confiável, conferir legenda e registrar o ID.
+- [ ] Vídeos do **SY0-801** do Messer, quando saírem (hoje só existe o curso do SY0-701): trocar os IDs.
+- [ ] Próximas páginas: 2.4 (vulnerabilidades), 2.5 (ataques), 2.6 (IA).
 
 ## Granularidade das páginas (21/12/2026)
 

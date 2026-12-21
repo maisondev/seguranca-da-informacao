@@ -9,6 +9,20 @@ const GLOSSARIO = join(RAIZ, 'glossario.mdx');
 
 // Variantes de escrita de cada termo. cs = diferencia maiúsculas de minúsculas (siglas).
 const ALIASES = {
+	phishing: { v: ['phishing', 'smishing', 'quishing', 'vishing'] },
+	macro: { v: ['macros', 'macro'] },
+	'token-de-sessão': { v: ['tokens de sessão', 'token de sessão'] },
+	'living-off-the-land-lolbins': { v: ['living off the land', 'living-off-the-land', 'LOLBins'] },
+	'ataque-à-cadeia-de-suprimentos': { v: ['cadeia de suprimentos'] },
+	sbom: { cs: true, v: ['SBOM'] },
+	tailgating: { v: ['tailgating'] },
+	'vestíbulo-de-acesso': { v: ['vestíbulo de acesso'] },
+	'watering-hole': { v: ['watering hole'] },
+	iot: { cs: true, v: ['IoT'] },
+	'ot-ics-e-scada': { cs: true, v: ['SCADA', 'ICS'] },
+	endpoint: { v: ['endpoints', 'endpoint'] },
+	vpn: { cs: true, v: ['VPN'] },
+	'rdp-e-vnc': { cs: true, v: ['RDP', 'VNC'] },
 	cve: { cs: true, v: ['CVEs', 'CVE'] },
 	cvss: { cs: true, v: ['CVSS'] },
 	'cyber-kill-chain': { v: ['Cyber Kill Chain', 'kill chain'] },

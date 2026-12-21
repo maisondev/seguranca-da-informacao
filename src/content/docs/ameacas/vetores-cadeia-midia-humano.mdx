@@ -1,0 +1,142 @@
+---
+title: Vetores — cadeia de suprimentos, mídia externa e pessoas
+description: "Provedores terceiros, MSP, logística e SaaS; USB malicioso, BadUSB e juice jacking; falsa identidade, prestador, visitante, biometria e watering hole."
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Video from '../../../components/Video.astro';
+import Referencias from '../../../components/Referencias.astro';
+import Teste from '../../../components/Teste.astro';
+
+<Foco objetivo="2.3" item="Supply chain-based: Third-party providers, Managed service providers (MSP), Logistic providers, SaaS providers; External media-based: Malicious USB; Human-based: Impersonation, Contractor, Visitor, Biometric, Watering hole" concursos="Fornecedor ou atualização comprometida = cadeia de suprimentos; BadUSB × juice jacking; watering hole × phishing" />
+
+<Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/impersonation-sy0-701/" nota="O vídeo trata da falsa identidade (impersonation); o restante da página complementa." />
+
+<Caixa tipo="resumo">
+
+- **[Cadeia de suprimentos](../../glossario/#ataque-à-cadeia-de-suprimentos):** o atacante invade um **terceiro de confiança** (fornecedor, MSP, logística ou SaaS) para chegar ao alvo real.
+- **Mídia externa:** o **USB malicioso** em suas formas (malware, BadUSB, isca deixada no chão, *juice jacking* e vazamento de dados).
+- **Pessoas:** **falsa identidade**, **prestadores**, **visitantes**, **[biometria](../../glossario/#biometria)** falsificada e *[watering hole](../../glossario/#watering-hole)*.
+- O traço comum: o ataque explora **confiança**, e não uma falha técnica.
+
+</Caixa>
+
+## 1. Cadeia de suprimentos
+
+Em vez de atacar a organização diretamente, o atacante compromete **alguém em quem ela confia** e usa essa relação como porta de entrada.
+
+| Vetor | Quem é | Por que é um bom alvo | Exemplo conhecido |
+|---|---|---|---|
+| **Provedores terceiros** | Fornecedores, prestadores e integradores com algum acesso | Costumam ter controles mais fracos que o cliente | A invasão da varejista Target (2013), que começou em um fornecedor de climatização; o NotPetya (2017) se espalhou por um software de contabilidade |
+| **Provedores de serviços gerenciados** (MSP) | Quem administra TI, segurança ou nuvem de vários clientes | Comprometer um MSP alcança **dezenas ou centenas** de clientes | Kaseya (2021) e a atualização envenenada do SolarWinds (2020) |
+| **Provedores de logística** | Quem cuida de envio, entrega e rastreio | Sistemas conectados a muitos parceiros | Sem caso emblemático único; o [risco](../../glossario/#risco) é o acesso que o parceiro de transporte tem aos seus sistemas |
+| **Provedores de SaaS** | Aplicações em nuvem compartilhadas | Um [incidente](../../glossario/#incidente) expõe **todos os clientes ao mesmo tempo** | Falhas em transferência de arquivos como o MOVEit (2023) |
+
+Defesa: um **programa de gestão de risco de terceiros**, que inventaria cada fornecedor com acesso, o classifica por risco, exige controles em contrato (incluindo **direito de auditoria**) e acompanha notificações de incidente. Para software, exige-se um **[SBOM](../../glossario/#sbom)** (lista de materiais do software), valida-se a [integridade](../../glossario/#integridade) das atualizações e segmentam-se as ferramentas de gestão do fornecedor. Para SaaS, [MFA](../../glossario/#mfa) em todo *tenant*, registro das ações privilegiadas e monitoramento da postura na nuvem. O tema tem página própria no objetivo 5.3.
+
+<Caixa tipo="analogia">
+
+É como um ladrão que, sem arrombar a casa, **rouba a cópia da chave com o chaveiro** de confiança do bairro. Todos os clientes do chaveiro ficam expostos de uma vez.
+
+</Caixa>
+
+## 2. Mídia externa
+
+O foco é o **USB**, mas o conceito vale para qualquer mídia removível. As portas existem em toda parte, e a curiosidade humana ajuda o atacante.
+
+| Forma | O que é | Controle |
+|---|---|---|
+| **Malware em USB** | Arquivos maliciosos que rodam ao abrir ou por execução automática. O Stuxnet cruzou uma rede isolada em um USB | Bloquear a execução automática; antivírus e [EDR](../../glossario/#edr) |
+| **BadUSB / HID falso** | O dispositivo se apresenta como **teclado** (HID) e digita comandos em alta velocidade | **Controle de dispositivos** que só aceita hardware aprovado |
+| **Isca de USB** (*baiting*) | Pen drive deixado em estacionamento ou recepção para alguém plugar | Treinamento: **nunca plugue** um USB que você não recebeu de fonte confiável |
+| ***Juice jacking*** | Porta de carregamento público alterada para entregar malware ou extrair dados | **Bloqueador de dados USB** ou carregar na tomada |
+| **Vazamento por mídia removível** | Um USB legítimo vira canal de saída de dados | **DLP** e restrições do que pode ser copiado |
+
+Por que o BadUSB é perigoso: o sistema o reconhece como **teclado confiável**, e não como armazenamento, então os controles de armazenamento não o veem. Defesas gerais: desativar portas que não são necessárias, controle de dispositivos por identificação de hardware e, em ambientes críticos, bloquear fisicamente as portas.
+
+## 3. Pessoas (vetores humanos)
+
+Exploram **pessoas, e não tecnologia**. Os controles técnicos falham quando alguém é convencido a clicar, abrir uma porta ou compartilhar uma senha.
+
+| Vetor | Como funciona | Controle |
+|---|---|---|
+| **Falsa identidade** (*impersonation*) | Fingir ser uma pessoa ou papel de confiança. Exemplo conhecido: o ataque ao MGM (2023), em que o atacante ligou para a central de ajuda como se fosse um funcionário | Verificação forte de identidade e **retorno de ligação** no suporte |
+| **Prestador de serviço** | Acesso legítimo de quem não é funcionário, muitas vezes com controles mais fracos | Desligamento rigoroso, identidades separadas, acesso *[just-in-time](../../glossario/#acesso-just-in-time-jit)*, monitoramento igual ao dos funcionários |
+| **Visitante** | Entra na instalação seguindo alguém (***[tailgating](../../glossario/#tailgating)***) ou se passando por entregador | Registro, escolta, crachá visível e supervisão |
+| **Biometria** | Falsificar ou roubar digital, rosto ou voz (molde de silicone, voz clonada por IA) | Combinar a biometria com outro fator (conhecimento ou dispositivo) |
+| ***Watering hole*** | Comprometer um **site que o grupo-alvo já visita** e esperar as vítimas | Monitorar sites e filtrar a navegação |
+
+Uma particularidade da biometria: ela **não pode ser trocada**. Uma senha vazada é redefinida, mas uma digital roubada é para sempre.
+
+<Caixa tipo="exemplo">
+
+Alguém liga para o suporte dizendo ser um gerente em viagem, com dados que encontrou na internet, e pede a redefinição do MFA (**falsa identidade**). A resposta correta do suporte é **desligar e retornar a ligação para o número cadastrado**, e não confiar na voz ou nas informações que o interlocutor apresenta.
+
+</Caixa>
+
+## 4. Pegadinhas
+
+<Caixa tipo="pegadinha">
+
+- **Watering hole ≠ [phishing](../../glossario/#phishing).** No *watering hole* a vítima vai a um **site legítimo e já visitado**, que foi comprometido. No phishing, a mensagem vai até a vítima.
+- **Tailgating ≠ piggybacking** (os termos se confundem): ambos fazem o atacante passar por uma porta controlada. O objetivo 2.5 aprofunda a diferença.
+- **BadUSB ≠ USB com malware.** O BadUSB finge ser **teclado** e injeta comandos; o USB comum guarda arquivos maliciosos.
+- ***Juice jacking*** é na **porta de carregamento**, e o controle é o bloqueador de dados USB.
+- **Uma falha na cadeia de suprimentos não é do cliente**, mas é um risco dele. A gestão de risco de terceiros é a resposta.
+- Biometria **não é infalível** e não se troca; por isso se combina com outro fator.
+
+</Caixa>
+
+<Caixa tipo="prova">
+
+**Fornecedor, MSP ou atualização de software comprometidos**: **cadeia de suprimentos** (controle: gestão de risco de terceiros e **SBOM**). **Pen drive achado ou carregador público**: **mídia externa** (*juice jacking*: bloqueador de dados USB; BadUSB: controle de dispositivos). **Alguém se passa por outra pessoa, segue um funcionário pela porta ou clona digital/voz**: **humano**. **Site de confiança comprometido para atingir um grupo**: ***watering hole***.
+
+</Caixa>
+
+## 5. Como isso se liga
+
+- Os vetores humanos são o terreno da [engenharia social](../../glossario/#engenharia-social) do objetivo 2.5 e dos [atores](../atores-de-ameaca/) acidentais e internos.
+- O prestador de serviço é um caso de [agente interno](../atores-de-ameaca/) com acesso legítimo, e o [menor privilégio](../../fundamentos/menor-privilegio/) limita o estrago.
+- O ataque à cadeia de suprimentos é o exemplo de [ator Estado/APT](../atores-de-ameaca/) mais sofisticado.
+- Página anterior: [navegador, rede, acesso remoto e endpoint](../vetores-navegador-rede-acesso-endpoint/). Próxima: [IoT, OT, físico e sinal](../vetores-iot-ot-fisico-sinal/).
+
+## 6. Teste rápido
+
+<Teste pergunta="Certo ou errado: em um ataque à cadeia de suprimentos, o atacante invade diretamente o alvo final.">
+
+**Errado.** Ele compromete um **terceiro de confiança** (fornecedor, MSP, SaaS) e usa essa relação para chegar ao alvo.
+
+</Teste>
+
+<Teste pergunta="Qual a diferença entre BadUSB e juice jacking?">
+
+O **BadUSB** é um dispositivo que se apresenta como **teclado** e digita comandos. O ***juice jacking*** altera uma **porta de carregamento público** para entregar malware ou extrair dados. O controle do segundo é o bloqueador de dados USB.
+
+</Teste>
+
+<Teste pergunta="Como a ligação de retorno ajuda contra a falsa identidade no suporte?">
+
+Ao **ligar de volta para o número cadastrado**, o suporte confirma que fala com a pessoa real, em vez de confiar em quem ligou.
+
+</Teste>
+
+<Teste pergunta="Certo ou errado: em um watering hole, o atacante envia e-mails diretamente às vítimas.">
+
+**Errado.** Ele compromete um **site que o grupo já visita** e espera as vítimas chegarem. O envio direto de mensagens é phishing.
+
+</Teste>
+
+<Referencias
+	videos={[
+		{
+			titulo: 'Professor Messer — Impersonation (SY0-701, objetivo 2.2)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/impersonation-sy0-701/',
+			nota: 'em inglês; vídeo do SY0-701, teoria equivalente',
+		},
+	]}
+	links={[
+		{ titulo: 'NIST — Glossário: supply chain attack', url: 'https://csrc.nist.gov/glossary/term/supply_chain_attack' },
+		{ titulo: 'CISA — SBOM (lista de materiais de software)', url: 'https://www.cisa.gov/sbom' },
+	]}
+/>

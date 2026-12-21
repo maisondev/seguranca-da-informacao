@@ -5,16 +5,19 @@ description: "Onde aplicar a criptografia (disco, partição, volume, arquivo, b
 
 import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
+import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
 import Teste from '../../../components/Teste.astro';
 
 <Foco objetivo="1.3" item="Encryption: Protocols, Level (full disk, partition, file, volume, database, record), Transport/communication" concursos="Cifragem de disco protege contra furto; TLS no HTTPS; VPN/IPsec; dados em repouso × em trânsito" />
 
+<Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/encryption-technologies-sy0-701/" />
+
 <Caixa tipo="resumo">
 
 - **Níveis** (do maior ao menor): **disco inteiro, partição, volume, arquivo, banco de dados e registro**. Quanto mais fino, mais controle e mais complexidade.
 - **Disco cifrado** protege contra **furto** do equipamento desligado, mas não com o sistema ligado e desbloqueado.
-- **Em trânsito:** **TLS** (HTTPS), **SSH**, **IPsec** (VPN) e **S/MIME** (e-mail).
+- **Em trânsito:** **TLS** (HTTPS), **SSH**, **IPsec** ([VPN](../../glossario/#vpn)) e **S/MIME** (e-mail).
 - Normalmente se **combinam** vários níveis.
 
 </Caixa>

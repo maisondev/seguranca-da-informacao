@@ -5,11 +5,14 @@ description: Para que serve a criptografia, o princípio de Kerckhoffs, a difere
 
 import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
+import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
 import Teste from '../../../components/Teste.astro';
 import DiagramaHibrida from '../../../components/DiagramaHibrida.astro';
 
 <Foco objetivo="1.3" item="PKI: Public key, Private key; Encryption: Symmetric, Asymmetric" concursos="Simétrica × assimétrica; qual chave cifra e qual decifra; criptografia como meio de garantir a confidencialidade" />
+
+<Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/encrypting-data-sy0-701/" />
 
 <Caixa tipo="resumo">
 
@@ -36,7 +39,7 @@ Ela protege a informação nos **três estados** em que ela existe:
 | Estado | Onde está | Exemplo de proteção |
 |---|---|---|
 | **Em repouso** (*at rest*) | Gravada em disco, banco de dados ou nuvem | Cifragem de disco e de banco de dados |
-| **Em trânsito** (*in transit*) | Viajando pela rede | TLS (o "cadeado" do navegador), VPN |
+| **Em trânsito** (*in transit*) | Viajando pela rede | TLS (o "cadeado" do navegador), [VPN](../../glossario/#vpn) |
 | **Em uso** (*in use*) | Sendo processada na memória | Ambientes isolados no processador |
 
 Os dois primeiros estados têm página própria: veja [níveis e transporte](../cripto-niveis-transporte/).

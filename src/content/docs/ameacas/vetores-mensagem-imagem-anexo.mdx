@@ -1,0 +1,168 @@
+---
+title: Vetores — mensagem, imagem e anexo
+description: "O que é um vetor de ameaça e como classificá-lo; e-mail, SMS, RCS, mensageiros e ferramentas de colaboração; QR code, conteúdo embutido e CAPTCHA falso; macros, RTF e PDF."
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Video from '../../../components/Video.astro';
+import Referencias from '../../../components/Referencias.astro';
+import Teste from '../../../components/Teste.astro';
+import DiagramaVetores from '../../../components/DiagramaVetores.astro';
+
+<Foco objetivo="2.3" item="Message-based: Email, SMS, RCS, Instant messaging, Collaboration tools; Image-based: QR codes, Embedded content, CAPTCHA; Attachment-based: Embedded macros, RTF documents, PDFs" concursos="Classificar o cenário na categoria de vetor; reconhecer smishing e quishing; saber que macros exigem 'Habilitar conteúdo'" />
+
+<Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/phishing-sy0-701/" />
+
+<Caixa tipo="resumo">
+
+- **Vetor de [ameaça](../../glossario/#ameaça)** é o **caminho** pelo qual o atacante entrega a carga maliciosa, ganha acesso ou provoca uma ação indevida.
+- O objetivo 2.3 lista **14 categorias**. Esta página trata das três mais ligadas a **arquivos e comunicação**: **mensagem**, **imagem** e **anexo**.
+- Em prova, **classifique primeiro a categoria** do vetor e só depois escolha o controle.
+- Para cada vetor, responda a três perguntas: **como a carga entra**, **o que o atacante quer** e **que controle fica na frente**.
+
+</Caixa>
+
+## 1. O que é um vetor
+
+O [ator de ameaça](../atores-de-ameaca/) precisa de um **caminho** até o alvo. Esse caminho é o **vetor**. Ele é diferente da [vulnerabilidade](../vulnerabilidades-pontuacao/) (a fraqueza explorada) e do ator (quem ataca): o e-mail é o vetor, a falha do leitor de documentos é a [vulnerabilidade](../../glossario/#vulnerabilidade), e o grupo criminoso é o ator.
+
+Agrupar os vetores ajuda porque **cada categoria tem seus indicadores e seus controles**. Reconhecer a categoria permite prever a defesa adequada.
+
+<DiagramaVetores />
+
+| Pergunta do cenário | Categoria provável |
+|---|---|
+| O usuário recebeu uma mensagem com link ou pedido? | Mensagem |
+| Escaneou um QR code ou abriu uma imagem? | Imagem |
+| Abriu um arquivo anexado ou baixado? | Anexo |
+| O problema veio de um plug-in, script ou cookie? | Navegador |
+| O invasor entrou pela rede ou por acesso remoto? | Rede ou acesso remoto |
+| Um fornecedor foi o ponto de entrada? | [Cadeia de suprimentos](../../glossario/#ataque-à-cadeia-de-suprimentos) |
+| Um objeto físico, cartão ou sinal sem fio? | Físico, mídia externa ou sinal |
+
+As demais categorias estão nas próximas páginas deste objetivo.
+
+## 2. Vetores baseados em mensagem
+
+É a **porta de entrada mais comum**. A maioria das invasões ainda começa com uma mensagem que chega a uma pessoa.
+
+| Vetor | Como é usado | Pontos de atenção |
+|---|---|---|
+| **E-mail** | [Phishing](../../glossario/#phishing), links maliciosos e **BEC** (*business email compromise*, a fraude com e-mail comprometido de fornecedor ou executivo) | É o canal clássico, e o mais filtrado |
+| **SMS** | ***Smishing*** (phishing por SMS), com remetentes falsos de bancos, entregas e pedágios | Tela pequena esconde o remetente e o link; sem o filtro de um e-mail |
+| **RCS** | Sucessor do SMS, com imagens, botões e logomarcas | Permite golpes muito convincentes, com aparência de mensagem verificada |
+| **Mensageiros** | WhatsApp, Telegram, Signal, Discord | **Contornam o e-mail corporativo**; o golpe do falso recrutador leva a conversa para o aplicativo |
+| **Ferramentas de colaboração** | Teams, Slack, Zoom, Google Chat | O usuário **confia mais** na plataforma e clica sem desconfiar |
+
+Controles por canal:
+
+- **E-mail:** autenticação do remetente com **SPF**, **DKIM** e **DMARC**; gateway de e-mail seguro e análise de anexos em *sandbox*.
+- **SMS e RCS:** treinamento do usuário e filtros da operadora.
+- **Mensageiros e colaboração:** restringir quem de fora da organização pode enviar mensagens e arquivos, e oferecer botão de denúncia.
+
+<Caixa tipo="analogia">
+
+O e-mail é a **portaria do prédio**, com porteiro e câmeras. O mensageiro pessoal é a **porta lateral**, aberta para quem chamar o morador direto. O atacante prefere a lateral quando a portaria é bem vigiada.
+
+</Caixa>
+
+## 3. Vetores baseados em imagem
+
+Imagens passam por controles pensados para texto. Um QR code impresso em um cartaz, por exemplo, **nunca passa por um gateway de e-mail**.
+
+| Vetor | O que é | Como funciona |
+|---|---|---|
+| **QR code** | Código de barras 2D que guarda um endereço | O golpe é o ***quishing***: o link está na imagem, o filtro não o enxerga e o escaneamento costuma ocorrer no celular **pessoal**, sem proteção corporativa |
+| **Conteúdo embutido** | Código escondido nos pixels (esteganografia) ou falha da biblioteca que desenha a imagem | Algumas falhas permitem executar código só de **visualizar** a imagem, sem clique |
+| **CAPTCHA falso** | Página que simula um teste de "sou humano" | Na técnica **ClickFix**, a página manda o usuário apertar atalhos de teclado que colam e executam um comando que ela mesma copiou |
+
+Controles:
+
+- **QR code:** tratar como se fosse um link de e-mail; proteção de dispositivo móvel que decodifica o conteúdo antes de abrir.
+- **Conteúdo embutido:** manter sistema e bibliotecas atualizados e abrir anexos em *sandbox*.
+- **CAPTCHA falso:** ensinar que **nenhum site legítimo manda colar e executar comandos**; usar [EDR](../../glossario/#edr) para identificar cadeias suspeitas de comandos.
+
+## 4. Vetores baseados em anexo
+
+A carga vem **dentro de um arquivo** que parece rotineiro: fatura, currículo, contrato.
+
+| Vetor | Como ataca | Controle principal |
+|---|---|---|
+| **[Macros](../../glossario/#macro)** | Código (normalmente VBA) em documentos do Office que roda quando o usuário clica em **Habilitar conteúdo** | **Bloquear macros** de arquivos vindos da internet por política de grupo |
+| **RTF** (*Rich Text Format*) | Formato que pode embutir objetos e explorar falhas do Office | Manter o Office atualizado e bloquear o tipo de arquivo no gateway, quando o negócio permitir |
+| **PDF** | Link para site de golpe, JavaScript embutido ou falha do leitor | Leitor atualizado, *sandbox* e conferência do remetente |
+
+Ao bloquear macros da internet, os atacantes passaram a esconder o documento em arquivos compactados com senha, imagens de disco (ISO) e outros contêineres, que contornam a marca de origem do arquivo. O defensor responde bloqueando esses tipos no gateway.
+
+<Caixa tipo="exemplo">
+
+Uma pessoa do RH recebe um e-mail com o currículo "de um candidato" (**mensagem**). O documento pede **Habilitar conteúdo** (**anexo: macro**). A macro baixa um programa malicioso. **Controles que teriam evitado:** gateway com *sandbox*, bloqueio de macros da internet e treinamento para não habilitar conteúdo.
+
+</Caixa>
+
+## 5. Pegadinhas
+
+<Caixa tipo="pegadinha">
+
+- **Vetor ≠ vulnerabilidade ≠ ator.** Vetor é o caminho, vulnerabilidade é a fraqueza, ator é quem ataca.
+- **Smishing é SMS; quishing é QR code; vishing é voz.**
+- **Phishing não é só e-mail.** Mensageiros e colaboração também contornam o filtro de e-mail.
+- **QR code é imagem**, e não "link". O filtro de texto não o enxerga.
+- **Macro precisa do clique do usuário** em "Habilitar conteúdo"; o principal controle é bloqueá-las quando vêm da internet.
+- **SPF, DKIM e DMARC autenticam o remetente de e-mail**, e não protegem mensageiros nem SMS.
+
+</Caixa>
+
+<Caixa tipo="prova">
+
+Leia o cenário e **classifique o vetor primeiro**. Link por SMS: **mensagem** (smishing). QR code em cartaz: **imagem** (quishing). Arquivo do Office pedindo "Habilitar conteúdo": **anexo** (macro). Controles-chave: **SPF/DKIM/DMARC** (e-mail), **bloqueio de macros da internet** (anexo), **treinamento** (SMS, QR code, CAPTCHA falso).
+
+</Caixa>
+
+## 6. Como isso se liga
+
+- Estes vetores são o meio das técnicas de [engenharia social](../../glossario/#engenharia-social) e de phishing, detalhadas no objetivo 2.5.
+- O vetor entrega a carga na etapa de **entrega** da [cadeia de ataque](../ameacas-probabilidade-inteligencia/), a primeira em que a defesa consegue agir.
+- A carga costuma explorar uma [vulnerabilidade](../vulnerabilidades-pontuacao/) do leitor de documentos ou do sistema.
+- Próxima página: [vetores de navegador, rede, acesso remoto e endpoint](../vetores-navegador-rede-acesso-endpoint/).
+
+## 7. Teste rápido
+
+<Teste pergunta="Certo ou errado: um QR code em um cartaz impresso passa pelo gateway de e-mail e pode ser bloqueado por ele.">
+
+**Errado.** O QR code é uma imagem fora do e-mail, então o gateway não o inspeciona. O golpe se chama *quishing*, e o controle é treinamento e proteção do dispositivo móvel.
+
+</Teste>
+
+<Teste pergunta="Qual é o principal controle contra macros maliciosas em documentos vindos da internet?">
+
+**Bloquear a execução de macros** de arquivos da internet por política de grupo, além de treinar o usuário a não clicar em "Habilitar conteúdo".
+
+</Teste>
+
+<Teste pergunta="Por que os mensageiros e as ferramentas de colaboração são um vetor à parte do e-mail?">
+
+Porque **contornam** as defesas do e-mail corporativo, e o usuário tende a **confiar mais** na plataforma, clicando em links com menos desconfiança.
+
+</Teste>
+
+<Teste pergunta="Certo ou errado: SPF, DKIM e DMARC protegem contra phishing enviado por SMS.">
+
+**Errado.** Eles autenticam o **remetente de e-mail**. Para SMS e RCS, os controles são treinamento e filtros da operadora.
+
+</Teste>
+
+<Referencias
+	videos={[
+		{
+			titulo: 'Professor Messer — Phishing (SY0-701)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/phishing-sy0-701/',
+			nota: 'em inglês; vídeo do SY0-701, teoria equivalente (phishing e variações)',
+		},
+	]}
+	links={[
+		{ titulo: 'MITRE ATT&CK — Phishing (T1566)', url: 'https://attack.mitre.org/techniques/T1566/' },
+		{ titulo: 'CISA — Ameaças e alertas cibernéticos', url: 'https://www.cisa.gov/topics/cyber-threats-and-advisories' },
+	]}
+/>

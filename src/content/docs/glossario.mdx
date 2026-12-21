@@ -29,6 +29,10 @@ Avaliação, **antes** de aplicar uma mudança, do que ela pode afetar (sistemas
 
 Mecanismo que usa a [chave privada](#chave-pública-e-chave-privada) do autor para assinar um conteúdo. Qualquer pessoa confere com a chave pública. Garante **[integridade](#integridade)**, **[autenticidade](#autenticidade)** e **não repúdio**, mas não esconde o conteúdo. Veja [não repúdio](../fundamentos/nao-repudio/).
 
+## Ataque à cadeia de suprimentos
+
+Ataque que compromete um **terceiro de confiança** (fornecedor, MSP, SaaS, atualização de software) para chegar ao alvo real. Veja [cadeia de suprimentos](../ameacas/vetores-cadeia-midia-humano/).
+
 ## Atividades restritas
 
 Ações que ficam proibidas ou limitadas por causa de mudanças ou do momento do negócio, por exemplo um **congelamento de mudanças** em fechamento contábil. A CompTIA lista o item sem defini-lo; esta é a leitura mais comum nos materiais de estudo. Veja [implicações técnicas](../fundamentos/mudancas-implicacoes-tecnicas/).
@@ -151,7 +155,11 @@ Período de indisponibilidade de um serviço, planejado (como numa mudança) ou 
 
 ## EDR
 
-*Endpoint Detection and Response*. Ferramenta que registra e analisa processos, arquivos e comandos **nos equipamentos** para detectar e responder a [ameaças](#ameaça). Veja [AAA](../fundamentos/aaa/).
+*[Endpoint](#endpoint) Detection and Response*. Ferramenta que registra e analisa processos, arquivos e comandos **nos equipamentos** para detectar e responder a [ameaças](#ameaça). Veja [AAA](../fundamentos/aaa/).
+
+## Endpoint
+
+Dispositivo na ponta da rede que interage com usuários ou sistemas: estação, servidor, celular, *tablet*. É o primeiro alvo após um clique ou credencial roubada. Veja [vetores de endpoint](../ameacas/vetores-navegador-rede-acesso-endpoint/).
 
 ## Engenharia social
 
@@ -205,6 +213,10 @@ Garantia de que a informação é exata e só muda por quem tem autorização. S
 
 *Indicator of Compromise* (indicador de comprometimento). Sinal observável de que há ou houve um ataque, como um IP malicioso, um *[hash](#hash)* de arquivo ou um domínio. Veja [ameaças](../ameacas/ameacas-probabilidade-inteligencia/).
 
+## IoT
+
+*Internet of Things*. Dispositivos conectados que não são computadores tradicionais (câmeras, sensores, impressoras). Defesas: trocar credencial padrão e segmentar. Veja [vetores IoT](../ameacas/vetores-iot-ot-fisico-sinal/).
+
 ## ISAC
 
 *Information Sharing and Analysis Center*. Organização que compartilha inteligência de [ameaças](#ameaça) **entre os membros de um mesmo setor** (por exemplo, o financeiro). Veja [ameaças](../ameacas/ameacas-probabilidade-inteligencia/).
@@ -225,6 +237,10 @@ Guarda de uma cópia da chave com um **terceiro de confiança**, para recuperaç
 
 *Allow list*: só o que está na lista é permitido, e todo o resto é bloqueado. *Deny list*: tudo é permitido, exceto o que está na lista. Veja [implicações técnicas](../fundamentos/mudancas-implicacoes-tecnicas/).
 
+## Living off the land (LOLBins)
+
+Uso de **ferramentas legítimas já presentes no sistema** (PowerShell, `certutil`, `rundll32`) para atacar sem instalar malware novo, o que engana antivírus por assinatura. Veja [vetores de endpoint](../ameacas/vetores-navegador-rede-acesso-endpoint/).
+
 ## Log
 
 Registro cronológico de eventos (quem fez o quê e quando). Sustenta a contabilização do [AAA](../fundamentos/aaa/) e o [não repúdio](../fundamentos/nao-repudio/).
@@ -232,6 +248,10 @@ Registro cronológico de eventos (quem fez o quê e quando). Sustenta a contabil
 ## MAC
 
 *Mandatory Access Control* ([controle de acesso](#controle-de-acesso) obrigatório). Modelo de autorização em que o **sistema** decide, comparando o rótulo de classificação do dado com a habilitação da pessoa. Veja [AAA](../fundamentos/aaa/).
+
+## Macro
+
+Código (normalmente VBA) embutido em documentos do Office, que roda quando o usuário clica em **Habilitar conteúdo**. Controle principal: bloquear macros de arquivos da internet. Veja [vetores de anexo](../ameacas/vetores-mensagem-imagem-anexo/).
 
 ## Man-in-the-middle (MITM)
 
@@ -265,6 +285,10 @@ Qualquer alteração em um sistema, configuração, processo ou documento. Veja 
 
 *Open-Source Intelligence*. Inteligência obtida de **fontes públicas** (sites, redes sociais, registros de domínio). Usada por defensores e também por atacantes no reconhecimento. Veja [ameaças](../ameacas/ameacas-probabilidade-inteligencia/).
 
+## OT, ICS e SCADA
+
+**OT** é a tecnologia operacional que controla processos físicos. **ICS** são os equipamentos de controle (CLPs, DCS, IHM) e **SCADA** é a camada de supervisão em área ampla. Veja [vetores OT](../ameacas/vetores-iot-ot-fisico-sinal/).
+
 ## Partes interessadas
 
 *Stakeholders*. Pessoas ou áreas afetadas por uma mudança, que costumam querer opinar sobre ela e sobre quando acontece. Veja [visão geral do gerenciamento de mudanças](../fundamentos/mudancas-visao-geral/).
@@ -272,6 +296,10 @@ Qualquer alteração em um sistema, configuração, processo ou documento. Veja 
 ## Patch
 
 Correção publicada pelo fabricante para uma falha ou [vulnerabilidade](#vulnerabilidade).
+
+## Phishing
+
+Golpe que usa mensagens falsas (e-mail, SMS, chat) para induzir a vítima a clicar, informar dados ou abrir um arquivo. Variações: *smishing* (SMS), *vishing* (voz) e *quishing* (QR code). Veja [vetores de mensagem](../ameacas/vetores-mensagem-imagem-anexo/).
 
 ## PKI
 
@@ -305,6 +333,10 @@ Agrupamento de discos para ganhar [redundância](#redundância), desempenho ou a
 
 *Malware* que cifra os dados da vítima e exige pagamento para liberá-los. Ataca principalmente a **[disponibilidade](#disponibilidade)**.
 
+## RDP e VNC
+
+Protocolos de **área de trabalho remota**: RDP (Windows) e VNC (multiplataforma). Nunca devem ser expostos à internet sem [MFA](#mfa). Veja [acesso remoto](../ameacas/vetores-navegador-rede-acesso-endpoint/).
+
 ## Redundância
 
 Duplicação de componentes críticos (discos, servidores, links) para que a falha de um não pare o serviço.
@@ -316,6 +348,10 @@ Possibilidade de uma [ameaça](#ameaça) explorar uma [vulnerabilidade](#vulnera
 ## Salt
 
 Valor **aleatório e único** por senha, misturado a ela antes do [hash](#hash). Faz senhas iguais gerarem hashes diferentes e inutiliza as *rainbow tables*. Não é segredo. Veja [hash, salting e ofuscação](../fundamentos/cripto-hash-salting-ofuscacao/).
+
+## SBOM
+
+*Software Bill of Materials*. Lista de todos os componentes de um software, usada para saber se ele contém bibliotecas vulneráveis ou comprometidas. Veja [cadeia de suprimentos](../ameacas/vetores-cadeia-midia-humano/).
 
 ## Segregação de funções
 
@@ -337,6 +373,10 @@ Captura e leitura do tráfego de rede. Em redes sem [criptografia](#criptografia
 
 Soma de todos os pontos pelos quais um atacante pode tentar entrar ou extrair dados: portas, serviços, contas, equipamentos e pessoas. Veja [O que é segurança da informação](../fundamentos/o-que-e-seguranca-da-informacao/).
 
+## Tailgating
+
+Entrar em área controlada **seguindo uma pessoa autorizada**. O controle indicado é o [vestíbulo de acesso](#vestíbulo-de-acesso). Veja [vetores físicos](../ameacas/vetores-iot-ot-fisico-sinal/).
+
 ## Teste de regressão
 
 Teste que confirma que **o que já funcionava continua funcionando** depois de uma mudança. Veja [o processo de mudança](../fundamentos/mudancas-processo/).
@@ -344,6 +384,10 @@ Teste que confirma que **o que já funcionava continua funcionando** depois de u
 ## Token
 
 Dispositivo ou aplicativo que gera códigos de uso único. É o fator "algo que você tem". Veja [AAA](../fundamentos/aaa/).
+
+## Token de sessão
+
+Credencial emitida a um usuário já autenticado (OAuth, OpenID Connect, SAML). **Roubá-lo contorna o [MFA](#mfa)**, porque a sessão já foi autenticada. Veja [vetores de navegador](../ameacas/vetores-navegador-rede-acesso-endpoint/).
 
 ## TPM
 
@@ -353,6 +397,19 @@ Dispositivo ou aplicativo que gera códigos de uso único. É o fator "algo que 
 
 Registro cronológico, com data e hora, das ações atribuídas a pessoas ou sistemas e protegido contra alteração. Sustenta auditorias, conformidade e análise forense. Veja [AAA](../fundamentos/aaa/).
 
+## Vestíbulo de acesso
+
+Espaço de duas portas que trava a primeira antes de abrir a segunda, para impedir o [tailgating](#tailgating). Antes chamado de *mantrap*. Veja [vetores físicos](../ameacas/vetores-iot-ot-fisico-sinal/).
+
+## VPN
+
+*Virtual Private Network*. Canal cifrado entre um equipamento remoto e a rede corporativa. O próprio equipamento de VPN é alvo de ataques. Veja [acesso remoto](../ameacas/vetores-navegador-rede-acesso-endpoint/).
+
 ## Vulnerabilidade
 
 Fraqueza em um ativo ou em um controle que pode ser explorada por uma [ameaça](#ameaça). Exemplo: sistema sem [patch](#patch). Veja [o que é segurança da informação](../fundamentos/o-que-e-seguranca-da-informacao/).
+## Watering hole
+
+Ataque que compromete **um site que o grupo-alvo já visita** e espera as vítimas chegarem. Difere do [phishing](#phishing), em que a mensagem vai até a vítima. Veja [vetores humanos](../ameacas/vetores-cadeia-midia-humano/).
+
+

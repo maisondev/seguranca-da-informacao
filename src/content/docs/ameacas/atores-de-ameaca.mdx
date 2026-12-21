@@ -5,11 +5,14 @@ description: "Quem ataca: atacante sem habilidade, hacktivista, crime organizado
 
 import Caixa from '../../../components/Caixa.astro';
 import Foco from '../../../components/Foco.astro';
+import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
 import Teste from '../../../components/Teste.astro';
 import DiagramaAtores from '../../../components/DiagramaAtores.astro';
 
 <Foco objetivo="2.2" item="Threat actors: Crime syndicate/organized crime, Terrorist, Unskilled attacker, Hacktivist, Insider, Accidental/unintentional, Competitor, State-sponsored; Attributes of actors: Internal/external, Resources/funding, Level of sophistication/capability" concursos="Identificar o ator pelo cenário; diferenciar interno de externo; saber que o acidental também é um ator de ameaça" />
+
+<Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/threat-actors-sy0-701/" />
 
 <Caixa tipo="resumo">
 
@@ -86,7 +89,7 @@ A capacidade varia do iniciante ao operador avançado, e de indivíduos a coleti
 Grupo estruturado que atua no crime digital por **dinheiro**. Funciona como empresa, com papéis especializados: quem desenvolve o malware, quem negocia o resgate, quem mantém a infraestrutura.
 
 - Costuma atuar **entre países** para dificultar a ação policial.
-- Tem **capacidade alta** e recursos relevantes: [ransomware](../../glossario/#ransomware) próprio, compra de falhas de [dia zero](../../glossario/#dia-zero-zero-day), phishing elaborado e pagamentos em criptomoeda.
+- Tem **capacidade alta** e recursos relevantes: [ransomware](../../glossario/#ransomware) próprio, compra de falhas de [dia zero](../../glossario/#dia-zero-zero-day), [phishing](../../glossario/#phishing) elaborado e pagamentos em criptomoeda.
 - O modelo ***ransomware como serviço*** (*RaaS*) é a marca registrada: o grupo desenvolve o código e **afiliados** executam os ataques, dividindo o lucro.
 - Evolução das táticas: da fraude de cartão ao golpe do e-mail corporativo (BEC) e ao ransomware com **dupla extorsão** (rouba os dados, cifra os sistemas e ameaça publicar).
 
@@ -98,7 +101,7 @@ Grupo ou pessoa **patrocinado por um governo** para operar contra outras naçõe
 - Opera como **APT** (*advanced persistent threat*, ameaça persistente avançada): entra, fica **escondido por muito tempo** e rouba ou monitora em silêncio, sem causar dano imediato.
 - Objetivos estratégicos de longo prazo: espionagem (diplomática, militar, comercial), interrupção de infraestrutura crítica, influência política e guerra cibernética.
 - **Bandeira falsa** (*false flag*): o atacante imita o estilo ou a infraestrutura de outro grupo para **enganar a investigação**. É um dos motivos pelos quais atribuir um ataque é tão difícil.
-- Marcos conhecidos: o **Stuxnet** (c. 2010), amplamente atribuído a Estados Unidos e Israel, mostrou que um malware pode causar **dano físico**, mesmo em rede isolada. O comprometimento da **SolarWinds** (divulgado no fim de 2020) é o caso clássico de ataque à cadeia de suprimentos com alta sofisticação.
+- Marcos conhecidos: o **Stuxnet** (c. 2010), amplamente atribuído a Estados Unidos e Israel, mostrou que um malware pode causar **dano físico**, mesmo em rede isolada. O comprometimento da **SolarWinds** (divulgado no fim de 2020) é o caso clássico de ataque à [cadeia de suprimentos](../../glossario/#ataque-à-cadeia-de-suprimentos) com alta sofisticação.
 
 ### Terrorista
 

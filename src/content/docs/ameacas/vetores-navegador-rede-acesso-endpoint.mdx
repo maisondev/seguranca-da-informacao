@@ -1,0 +1,146 @@
+---
+title: Vetores — navegador, rede, acesso remoto e endpoint
+description: "Extensões, JavaScript, cookies e tokens de sessão; dispositivos de infraestrutura, virtualizados e chaves de sessão; RDP, VNC e VPN; dispositivos de usuário e ferramentas nativas (living off the land)."
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Referencias from '../../../components/Referencias.astro';
+import Teste from '../../../components/Teste.astro';
+
+<Foco objetivo="2.3" item="Browser-based: Extensions, JavaScript, Password managers, Cookies, Session tokens; Network-based: Infrastructure devices, Virtualized devices, Session keys; Remote access: Remote desktop, VNC, VPN; Endpoint-based: Mobile devices, Workstations, Servers, Tablets, Trusted devices, Built-in tools, Living-off-the-land tools" concursos="Roubo de cookie ou token contorna o MFA; não expor RDP à internet; reconhecer 'living off the land'" />
+
+<Caixa tipo="resumo">
+
+- **Navegador:** extensões, JavaScript, gerenciadores de senha, **cookies** e **[tokens de sessão](../../glossario/#token-de-sessão)**. Roubar a sessão **contorna o [MFA](../../glossario/#mfa)**.
+- **Rede:** roteadores, *switches* e *[firewalls](../../glossario/#firewall)*, máquinas virtuais e as **chaves de sessão** que cifram a comunicação.
+- **Acesso remoto:** **[RDP](../../glossario/#rdp-e-vnc)**, **VNC** e **[VPN](../../glossario/#vpn)** são a "porta da frente". Nunca exponha sem MFA.
+- **[Endpoint](../../glossario/#endpoint):** celulares, estações, servidores, *tablets*, dispositivos confiáveis e as **ferramentas nativas** do sistema (*[living off the land](../../glossario/#living-off-the-land-lolbins)*).
+
+</Caixa>
+
+## 1. Navegador
+
+O navegador é o aplicativo mais usado: e-mail, banco, sistemas internos e SaaS rodam dentro dele. Por isso é uma **[superfície de ataque](../../glossario/#superfície-de-ataque) enorme**.
+
+| Vetor | Como é explorado | Controle |
+|---|---|---|
+| **Extensões** | Pedem permissão para "ler e alterar todos os sites" e podem roubar credenciais, sequestrar sessões ou minerar criptomoeda. Extensões legítimas também podem ser **sequestradas** pelo canal de atualização | Lista de extensões permitidas por gestão corporativa do navegador |
+| **JavaScript** | Downloads automáticos (*drive-by*), *cross-site scripting* e **web skimming**, que injeta código na página de pagamento para roubar cartões | Revisar scripts de terceiros; **CSP** (*Content Security Policy*) e **SRI** (*Subresource Integrity*) |
+| **Gerenciadores de senha** | Comprometer um cofre rende **todas** as credenciais; programas de roubo de informação (*infostealers*) despejam as senhas salvas no navegador | Gerenciador corporativo, senha-mestra forte e detecção de vazamento |
+| **Cookies** | Guardam o estado de autenticação. **Cookie roubado vale tanto quanto a senha** e permite contornar o MFA | Vida curta, atributos `HttpOnly` e `Secure` |
+| **[Tokens](../../glossario/#token) de sessão** | Credenciais emitidas ao usuário autenticado (OAuth, OpenID Connect, SAML) | Vincular o token ao dispositivo e avaliar o acesso continuamente |
+
+<Caixa tipo="pegadinha">
+
+**Roubar o cookie ou o token de sessão contorna o MFA**, porque o atacante **reaproveita uma sessão já autenticada** em vez de fazer um novo login. É por isso que o MFA sozinho não basta.
+
+</Caixa>
+
+## 2. Rede
+
+O ataque mira a infraestrutura: comprometer **um** roteador ou *firewall* pode dar visão ou controle sobre o tráfego de centenas de usuários.
+
+| Vetor | O que inclui | Por que é frágil | Controle |
+|---|---|---|---|
+| **Dispositivos de infraestrutura** | Roteadores, *switches*, *firewalls*, balanceadores, controladoras de Wi-Fi, concentradores de VPN | Firmware desatualizado ou sem suporte, e sem proteção de [EDR](../../glossario/#edr) | Rede de administração dedicada, MFA, correção rápida dos equipamentos de borda |
+| **Dispositivos virtualizados** | Máquinas virtuais, *switches* e *firewalls* virtuais, *hypervisors*, *hosts* de contêineres | Falha no *hypervisor* afeta todas as máquinas; VMs ilícitas escapam do EDR | Atualizar o *hypervisor*, isolar a rede de gerenciamento, alertar para VMs novas |
+| **Chaves de sessão** | A chave criada para **cifrar uma conversa** (TLS, IPsec, SSH, Kerberos) | Quem a obtém **decifra** o tráfego | [HSM](../../glossario/#hsm), rotação de chaves valiosas e detecção de uso anormal |
+
+Dois exemplos clássicos de ataque a chaves: a extração da chave do Kerberos para forjar tíquetes (***Golden Ticket***) e o roubo de chaves de assinatura SAML para forjar tokens federados.
+
+O sigilo perfeito adiante (***forward secrecy***) do TLS moderno impede que o tráfego capturado seja decifrado depois, mesmo que a chave seja obtida. Veja [níveis e transporte](../../fundamentos/cripto-niveis-transporte/).
+
+## 3. Acesso remoto
+
+São tecnologias que dão a quem está fora uma **entrada na rede corporativa**. Credenciais fracas, correções em atraso ou configuração errada deixam o atacante entrar pela **porta da frente**.
+
+| Vetor | O que é | Como é atacado | Controle |
+|---|---|---|---|
+| **RDP** (*Remote Desktop*) | Sessão gráfica remota do Windows | Entrada inicial muito comum de [ransomware](../../glossario/#ransomware); achado por buscadores de dispositivos expostos e atacado com *credential stuffing*; falhas como a **BlueKeep** (CVE-2019-0708) permitiam execução remota sem autenticação | **Nunca expor à internet**, MFA, gateway de área de trabalho remota, restrição por IP |
+| **VNC** | Área de trabalho remota multiplataforma | Versões antigas com autenticação fraca ou ausente; há instâncias expostas **sem senha**, inclusive industriais | Senha forte, túnel de VPN, não expor |
+| **VPN** | Cifra o tráfego entre o equipamento remoto e a rede corporativa | Falhas nos próprios equipamentos de VPN, exploradas em escala, às vezes antes de existir correção | MFA, correção rápida, monitorar logins anormais |
+
+Defesas comuns: **MFA em todo caminho de acesso remoto**, correção agressiva da infraestrutura e monitoramento de logins por local incomum, "viagem impossível" e *credential stuffing*. A resposta moderna às VPNs tradicionais é o **acesso de rede Zero Trust** (ZTNA), que autentica o usuário para **aplicações específicas** em vez de dar acesso à rede inteira. Veja [Zero Trust](../../fundamentos/zero-trust/). O funcionamento da VPN é aprofundado no objetivo 3.2.
+
+## 4. Endpoint
+
+*Endpoint* é qualquer dispositivo na ponta da rede que interage com usuários ou sistemas. É o **primeiro alvo** depois de um clique ou de uma credencial roubada: dali o atacante se **move lateralmente** e **escala privilégios**.
+
+| Vetor | Característica | [Risco](../../glossario/#risco) |
+|---|---|---|
+| **Dispositivos móveis** | Misturam uso pessoal e de trabalho; carregam e-mail e credenciais | Programas espiões e explorações sem clique |
+| **Estações de trabalho** | Notebooks e desktops | Principal alvo de ransomware, *infostealers* e acesso remoto malicioso |
+| **Servidores** | Hospedam aplicações e dados | Uma falha em uma aplicação exposta pode atingir milhares de organizações |
+| **Tablets** | Entre celular e estação | Costumam ter menos cobertura de EDR |
+| **Dispositivos confiáveis** | Registrados à identidade do usuário, com autenticação relaxada | Registrar o aparelho do atacante como "confiável" contorna o acesso condicional |
+| **Ferramentas nativas** | PowerShell, WMI, tarefas agendadas, PsExec: assinadas e confiáveis | Misturam-se à atividade normal de administração |
+| ***Living off the land*** | Uso de binários legítimos do sistema, como `certutil`, `mshta`, `regsvr32`, `rundll32` e `bitsadmin` | O antivírus tradicional não os acusa, porque são assinados pelo fabricante |
+
+Controles para o endpoint: **EDR** em todos os tipos de dispositivo, **MDM** para impor padrões e revogar confiança, **[lista de permissão](../../glossario/#lista-de-permissão-e-lista-de-negação) de aplicações** (só roda o que foi aprovado), modo restrito do PowerShell com registro de scripts e monitoramento do uso suspeito de ferramentas nativas (por exemplo, `certutil` baixando arquivos de endereços externos).
+
+<Caixa tipo="exemplo">
+
+Um analista clica em um link e a estação é comprometida (**endpoint**). O atacante usa o PowerShell, que já existe na máquina (***living off the land***), para baixar uma ferramenta. Em seguida, rouba um **token de sessão** do navegador e o reutiliza (**navegador**), contornando o MFA. Cada etapa envolve um vetor de categoria diferente.
+
+</Caixa>
+
+## 5. Pegadinhas
+
+<Caixa tipo="pegadinha">
+
+- **Cookie ou token roubado contorna o MFA.** Não é preciso quebrar a senha.
+- **RDP exposto à internet** é o erro clássico; a resposta é **não expor**, e não "trocar a porta".
+- **Living off the land não usa malware novo**, e sim ferramentas legítimas do sistema. Por isso, o antivírus por assinatura falha e o **EDR com análise de comportamento** funciona melhor.
+- **Chave de sessão ≠ chave da [criptografia](../../glossario/#criptografia) de arquivo.** É a chave efêmera que cifra a **conversa** (TLS, SSH, Kerberos).
+- **VPN não é "segura por definição"**: o próprio equipamento de VPN é alvo de ataques.
+- **Dispositivo confiável** é um mecanismo de conveniência que o atacante pode abusar se conseguir registrar o aparelho dele.
+
+</Caixa>
+
+<Caixa tipo="prova">
+
+**Plug-in malicioso, script, cofre de senhas, cookie ou token**: vetor de **navegador**. **Roteador vulnerável, hypervisor, chave criptográfica roubada**: **rede**. **Login de fora por protocolo de gerenciamento ou VPN**: **acesso remoto** (resposta moderna: **ZTNA**). **PowerShell, certutil, rundll32**: **endpoint** com *living off the land*. Defesa-chave: **MFA**, **EDR**, **lista de permissão de aplicações**, **não expor RDP**.
+
+</Caixa>
+
+## 6. Como isso se liga
+
+- Estes vetores aparecem depois da [entrega](../vetores-mensagem-imagem-anexo/): a carga chegou, e agora se explora o endpoint, o navegador ou o acesso remoto.
+- O [menor privilégio](../../fundamentos/menor-privilegio/) e a [defesa em profundidade](../../fundamentos/defesa-em-profundidade/) limitam o estrago de cada um.
+- A autenticação multifator e a gestão de sessões são aprofundadas no objetivo 4.5.
+- Próxima página: [cadeia de suprimentos, mídia externa e pessoas](../vetores-cadeia-midia-humano/).
+
+## 7. Teste rápido
+
+<Teste pergunta="Certo ou errado: o MFA impede qualquer uso de um cookie de sessão roubado.">
+
+**Errado.** O atacante reutiliza uma sessão **já autenticada**, e não precisa passar pelo MFA de novo. Por isso se usam vida curta e vínculo do token ao dispositivo.
+
+</Teste>
+
+<Teste pergunta="Qual é a defesa mais importante para o RDP?">
+
+**Não expô-lo diretamente à internet**, exigir MFA, usar um gateway de área de trabalho remota e restringir por IP.
+
+</Teste>
+
+<Teste pergunta="Por que o antivírus tradicional falha contra 'living off the land'?">
+
+Porque as ferramentas abusadas são **legítimas e assinadas** pelo fabricante do sistema, e não são vistas como maliciosas. Detectar exige monitorar o **comportamento** (EDR).
+
+</Teste>
+
+<Teste pergunta="Qual é a modernização recomendada para VPNs tradicionais?">
+
+O **acesso de rede Zero Trust** (ZTNA), que dá acesso a **aplicações específicas** após verificação, e não à rede inteira.
+
+</Teste>
+
+<Referencias
+	videos={[]}
+	links={[
+		{ titulo: 'LOLBAS — Living Off The Land Binaries and Scripts', url: 'https://lolbas-project.github.io/' },
+		{ titulo: 'CISA — Ameaças e alertas cibernéticos', url: 'https://www.cisa.gov/topics/cyber-threats-and-advisories' },
+	]}
+/>
