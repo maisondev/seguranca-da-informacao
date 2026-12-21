@@ -36,9 +36,9 @@ const linkQuiz = objetivo && QUESTOES[objetivo] ? `${import.meta.env.BASE_URL.re
 	</div>
 	{
 		linkQuiz && (
-			<div class="foco-item">
-				<span class="foco-rotulo">Quiz</span>
-				<span><a class="foco-quiz" href={linkQuiz}>Fazer o quiz do objetivo {objetivo}</a> ({QUESTOES[objetivo!].length} questões, da mais fácil para a mais difícil)</span>
+			<div class="foco-item foco-item-quiz">
+				<a class="foco-quiz" href={linkQuiz}>Fazer o quiz do objetivo {objetivo}</a>
+				<span class="foco-quiz-info">{QUESTOES[objetivo!].length} questões, da mais fácil para a mais difícil</span>
 			</div>
 		)
 	}

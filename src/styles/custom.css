@@ -185,8 +185,8 @@
 /* ---------- Faixa de foco (certificação + concursos) ---------- */
 .foco {
 	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-	gap: 0.75rem 1.5rem;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0.9rem 2rem;
 	margin: 1rem 0 1.75rem;
 	padding: 0.85rem 1.1rem;
 	border: 1px solid var(--sl-color-gray-5);
@@ -194,6 +194,12 @@
 	font-size: var(--sl-text-sm);
 }
 .foco-item { display: flex; flex-direction: column; gap: 0.15rem; margin: 0; }
+/* O quiz ocupa a linha de baixo, separado por um filete, com o link em formato de botão */
+.foco-item-quiz { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.9rem; padding-top: 0.8rem; border-top: 1px solid var(--sl-color-gray-5); }
+.foco-item-quiz .foco-quiz { display: inline-flex; align-items: center; padding: 0.3rem 0.85rem; border: 1px solid var(--sl-color-accent); border-radius: 999px; background: var(--sl-color-accent-low); color: var(--sl-color-white); text-decoration: none; }
+.foco-item-quiz .foco-quiz:hover { background: var(--sl-color-accent); color: var(--sl-color-black); }
+.foco-quiz-info { color: var(--sl-color-gray-2); }
+@media (max-width: 40rem) { .foco { grid-template-columns: 1fr; } }
 .foco-item > * { margin: 0; }
 .foco-extra { display: inline-block; padding: 0 0.45rem; margin-right: 0.15rem; border-radius: 4px; font-size: var(--sl-text-xs); font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--sl-color-black); background: var(--sl-color-orange, #f5a623); }
 .foco-rotulo {
