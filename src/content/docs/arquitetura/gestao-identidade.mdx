@@ -4,6 +4,7 @@ description: "Contas de serviço gerenciadas por grupo (gMSA), contas de menor p
 ---
 
 import Caixa from '../../../components/Caixa.astro';
+import Figura from '../../../components/Figura.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
@@ -23,6 +24,20 @@ A **gMSA** (*Group Managed Service Account*) é um tipo especial de conta do **A
 - **nenhum humano conhece** a senha;
 - só **computadores autorizados** conseguem recuperá-la;
 - ao contrário da antiga **MSA** (restrita a **uma máquina**), a gMSA funciona em um **grupo de servidores**, como uma fazenda IIS ou um *cluster* de SQL Server.
+
+As contas de serviço e as de menor privilégio fazem parte da gestão de identidades e acessos (IAM). A [Figura 1](#fig-iam-fases) separa as duas metades e as duas fases do IAM.
+
+<Figura
+	id="fig-iam-fases"
+	arquivo="iam-fases.png"
+	alt="Quadro do IAM com duas fases, configuração e operação, e duas faixas, gestão de identidade e gestão de acesso"
+	legenda="IAM em duas fases e duas faixas. Na <strong>fase de configuração</strong> (esquerda), a identidade do usuário é <strong>registrada</strong>, as <strong>[credenciais](../../glossario/#credencial)</strong> são emitidas (<em>provisioning</em>) e o <strong>acesso é autorizado</strong>. Na <strong>fase de operação</strong> (direita), o usuário <strong>apresenta a identidade</strong>, é <strong>autenticado</strong> pelas credenciais e o acesso é <strong>controlado</strong>. A faixa amarela é a <strong>gestão de identidade</strong> (quem é) e a verde, a <strong>gestão de acesso</strong> (o que pode fazer)."
+	autor="Babbage"
+	licenca="CC0"
+	fonteUrl="https://commons.wikimedia.org/wiki/File:Fig-IAM-phases-vector.svg"
+	licencaUrl="https://creativecommons.org/publicdomain/zero/1.0/deed.pt_BR"
+/>
+
 
 ## 2. Contas de menor privilégio
 

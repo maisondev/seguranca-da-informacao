@@ -4,6 +4,7 @@ description: "Validação de entrada, cookies seguros, análise estática, assin
 ---
 
 import Caixa from '../../../components/Caixa.astro';
+import Figura from '../../../components/Figura.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
@@ -69,6 +70,21 @@ O SMTP, de 1982, **não verifica o remetente** (From). Quatro padrões combatem 
 | **BIMI** | Mostra o **logotipo verificado** da marca ao lado da mensagem | Exige DMARC estrito; é segurança e *marketing* |
 
 Como lembrar: SPF = **quem pode enviar**; DKIM = **assinatura**; DMARC = **regra e relatório**; BIMI = **logotipo**. Em 2024, Google e Yahoo passaram a exigir DMARC de remetentes em massa. Some a isso *gateways* de e-mail seguros e treinamento dos usuários.
+
+A [Figura 1](#fig-spf) mostra o SPF barrando um e-mail falsificado.
+
+<Figura
+	id="fig-spf"
+	arquivo="spf-exemplo.png"
+	alt="Mallory envia um e-mail em nome de Alice para Bob; Bob consulta o registro SPF do domínio de Alice e detecta a divergência"
+	legenda="<em>SPF</em> em ação. <em>Mallory</em> (o atacante) envia um e-mail a <em>Bob</em> dizendo ser de <em>info@alice</em>. Bob consulta o <strong>registro SPF</strong> do domínio de Alice (<em>v=spf1 a -all</em>, que significa «só os servidores listados podem enviar e todos os outros devem ser rejeitados») e, como o servidor de Mallory não está na lista, registra uma <strong>divergência de SPF</strong> (<em>SPF mismatch</em>)."
+	autor="Autoria indicada na página do arquivo"
+	licenca="CC BY-SA 3.0"
+	fonteUrl="https://commons.wikimedia.org/wiki/File:Sender_Policy_Framework.svg"
+	licencaUrl="https://creativecommons.org/licenses/by-sa/3.0/deed.pt_BR"
+	idioma=""
+/>
+
 
 ## 5. Segurança do sistema operacional
 

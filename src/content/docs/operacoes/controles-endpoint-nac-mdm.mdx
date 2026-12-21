@@ -4,6 +4,7 @@ description: "Antivírus, EDR e XDR; gerenciamento de dispositivos móveis (MDM)
 ---
 
 import Caixa from '../../../components/Caixa.astro';
+import Figura from '../../../components/Figura.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
@@ -66,6 +67,20 @@ O NAC verifica **antes** de dar um IP utilizável: **quem é você** (autenticad
 | **Postura/[conformidade](../../glossario/#compliance-conformidade)** | Checa SO atualizado, disco cifrado, antivírus ativo, *[firewall](../../glossario/#firewall)* ligado, dispositivo no domínio ou no MDM; quem falha vai a uma [VLAN](../../glossario/#vlan) de remediação | Impor a linha de base |
 
 Produtos: Cisco ISE, Aruba ClearPass, Forescout. O NAC também é bloco do [Zero Trust](../../fundamentos/zero-trust/): inscrição inicial, verificação contínua e segmentação dinâmica. Ele mesmo precisa de *[patches](../../glossario/#patch)* (houve falhas no Cisco ISE em 2023).
+
+A [Figura 1](#fig-802-1x) mostra as trocas de mensagens do 802.1X, base de muitos NAC.
+
+<Figura
+	id="fig-802-1x"
+	arquivo="802-1x-autenticacao.png"
+	alt="Diagrama de sequência do 802.1X entre suplicante, autenticador e servidor de autenticação, com mensagens EAP e RADIUS"
+	legenda="Autenticação <strong>802.1X</strong>. O dispositivo que quer entrar na rede (<em>Supplicant</em>, o suplicante) abre uma conexão no <em>switch</em> ou ponto de acesso (<em>Authenticator</em>, o autenticador), que pede a identidade por <strong>EAP</strong> e repassa as respostas ao servidor de autenticação (<em>Authentication server</em>) por <strong>RADIUS</strong>. Se o servidor aceita (<em>Access-Accept</em>), o autenticador libera a porta (<em>EAP Success</em>). Até lá, a porta fica bloqueada: é o princípio do <strong>NAC</strong>."
+	autor="Felix Bauer"
+	licenca="CC BY-SA 4.0"
+	fonteUrl="https://commons.wikimedia.org/wiki/File:802-1X.png"
+	licencaUrl="https://creativecommons.org/licenses/by-sa/4.0/deed.pt_BR"
+/>
+
 
 ## 5. Como isso se liga ao resto
 

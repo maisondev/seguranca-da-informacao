@@ -4,6 +4,7 @@ description: "Mascaramento, hash, filtragem, tokenização, criptografia, transp
 ---
 
 import Caixa from '../../../components/Caixa.astro';
+import Figura from '../../../components/Figura.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
@@ -29,6 +30,20 @@ A tokenização **reduz o escopo do [PCI DSS](../../glossario/#hipaa-gdpr-e-pci-
 **Mascarar destrói parte do valor** (não dá para recuperar o original a partir do mascarado). **Tokenizar troca o valor inteiro** por um substituto sem sentido, **reversível pelo cofre**. Se a questão fala de um token guardado em cofre separado e reversível, é **tokenização**, não mascaramento nem criptografia.
 
 </Caixa>
+
+A [Figura 1](#fig-tokenizacao) mostra a tokenização em um pagamento pelo celular.
+
+<Figura
+	id="fig-tokenizacao"
+	arquivo="tokenizacao-pagamento-movel.png"
+	alt="Passo a passo da tokenização de um cartão em pagamento móvel: o número real fica no servidor de tokens e a loja só vê o token"
+	legenda="Tokenização em um pagamento pelo celular. (1–3) O usuário cadastra o cartão no aplicativo, e o <strong>servidor de tokens</strong> devolve um <strong>token</strong> (<em>4281 **** **** 2819</em>) no lugar do número real (<em>4111 1111 1111 1234</em>). (4–6) Na loja, é o <strong>token</strong> que vai ao terminal de pagamento e ao adquirente. (7–10) O servidor de tokens faz a correspondência com o cartão real e confirma a compra. Se o token vazar, ele <strong>não serve</strong> fora desse contexto, porque o número verdadeiro nunca passou pela loja."
+	autor="Keministi"
+	licenca="CC0"
+	fonteUrl="https://commons.wikimedia.org/wiki/File:How_mobile_payment_tokenization_works.png"
+	licencaUrl="https://creativecommons.org/publicdomain/zero/1.0/deed.pt_BR"
+/>
+
 
 ## 2. Criptografia e hash
 

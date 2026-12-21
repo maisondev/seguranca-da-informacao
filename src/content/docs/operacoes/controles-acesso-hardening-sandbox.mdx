@@ -4,6 +4,7 @@ description: "Segmentação, controles de acesso, hardening (físico, sistema op
 ---
 
 import Caixa from '../../../components/Caixa.astro';
+import Figura from '../../../components/Figura.astro';
 import Foco from '../../../components/Foco.astro';
 import Video from '../../../components/Video.astro';
 import Referencias from '../../../components/Referencias.astro';
@@ -41,6 +42,20 @@ Segmentar também **facilita a [conformidade](../../glossario/#compliance-confor
 Controle de acesso **não é só senha**. A [autenticação](../../glossario/#autenticação) diz **quem você é**; o controle de acesso diz **o que você pode fazer** depois disso ([autorização](../../glossario/#autorização)).
 
 </Caixa>
+
+A [Figura 1](#fig-rbac) mostra como o RBAC liga usuários, papéis e permissões.
+
+<Figura
+	id="fig-rbac"
+	arquivo="rbac-modelo.png"
+	alt="Modelo de controle de acesso baseado em papéis: usuários atribuídos a papéis, papéis com permissões sobre operações, hierarquia e restrições"
+	legenda="Modelo do <strong>RBAC</strong> (controle de acesso baseado em papéis). O usuário (<em>Subject</em>) é atribuído a um ou mais <strong>papéis</strong> (<em>Role</em>, <em>user assignment</em>), e são os papéis, e não as pessoas, que recebem <strong>permissões</strong> (<em>Permission</em>) sobre <strong>operações</strong> (<em>Operation</em>). Papéis podem formar uma <strong>hierarquia</strong> (<em>role hierarchy</em>), há <strong>restrições</strong> (por exemplo, dois papéis que não podem ser dados à mesma pessoa) e o usuário ativa papéis em <strong>sessões</strong> (<em>Session</em>). Trocar de função é trocar de papel."
+	autor="Babbage"
+	licenca="CC0"
+	fonteUrl="https://commons.wikimedia.org/wiki/File:Role-based_access_control.svg"
+	licencaUrl="https://creativecommons.org/publicdomain/zero/1.0/deed.pt_BR"
+/>
+
 
 ## 3. Hardening (endurecimento)
 
