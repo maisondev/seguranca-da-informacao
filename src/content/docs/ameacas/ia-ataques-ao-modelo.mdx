@@ -98,7 +98,7 @@ Defesas: **treinamento adversarial**, validação de entradas, monitoramento de 
 
 | Risco | O que é | Defesa |
 |---|---|---|
-| **Execução de código** | Ferramentas de IA que **geram e executam** código podem ser induzidas (por injeção de prompt) a rodar comandos maliciosos. O código gerado também pode conter falhas ([injeção de SQL](../../glossario/#injeção-de-sql), desserialização insegura) | Tratar o código gerado como **não confiável**: revisão humana, análise estática, execução em **ambiente isolado** (*sandbox*) |
+| **Execução de código** | Ferramentas de IA que **geram e executam** código podem ser induzidas (por injeção de prompt) a rodar comandos maliciosos. O código gerado também pode conter falhas ([injeção de SQL](../../glossario/#injeção-de-sql), desserialização insegura) | Tratar o código gerado como **não confiável**: revisão humana, análise estática, execução em **ambiente isolado** (*[sandbox](../../glossario/#sandboxing)*) |
 | **Sequestro de sessão** | Aplicar o conceito clássico à conversa com a IA: roubo do **[token de sessão](../../glossario/#token-de-sessão)** ou da **chave de API** para usar a conta e ler o histórico | Proteger e rotacionar chaves, [MFA](../../glossario/#mfa), expiração curta de sessões |
 | ***[Evil twin](../../glossario/#evil-twin)* chatbot** | Assistente falso, idêntico ao legítimo, que atrai usuários para entregar dados | Educação do usuário e verificação do endereço oficial |
 

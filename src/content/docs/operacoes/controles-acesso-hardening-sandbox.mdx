@@ -1,0 +1,137 @@
+---
+title: "Controles de acesso, hardening e sandboxing"
+description: "Segmentação, controles de acesso, hardening (físico, sistema operacional, baseline) e sandboxing como controles de mitigação para proteger o ambiente."
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Video from '../../../components/Video.astro';
+import Referencias from '../../../components/Referencias.astro';
+import Teste from '../../../components/Teste.astro';
+
+<Foco objetivo="4.1" item="Segmentation; Access controls; Hardening; Sandboxing" concursos="Hardening é reduzir a superfície de ataque; lista de permissão é mais segura que lista de bloqueio; sandbox isola código suspeito. Pergunta típica: qual controle reduz a superfície no cenário descrito." />
+
+<Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/hardening-targets-sy0-701/" nota="Vídeo do SY0-701 (objetivo 4.1); a teoria é a mesma." />
+
+<Caixa tipo="resumo">
+
+- **[Segmentação](../../glossario/#segmentação-de-rede)** limita o movimento lateral; **controles de acesso** decidem quem faz o quê; **[hardening](../../glossario/#hardening)** remove o que não precisa existir; **[sandboxing](../../glossario/#sandboxing)** executa o que não é confiável em uma caixa isolada.
+- Todos servem a uma ideia só: **reduzir a [superfície de ataque](../../glossario/#superfície-de-ataque)** e **conter o dano** quando algo der errado.
+
+</Caixa>
+
+## 1. Segmentação como controle de mitigação
+
+A segmentação já foi explicada na arquitetura ([segmentação de rede](../../arquitetura/segmentacao/)). Aqui ela aparece como **controle de mitigação**: depois que o atacante entra, a rede dividida em zonas o prende numa área pequena.
+
+| Mecanismo | Camada | Ideia |
+|---|---|---|
+| **[VLAN](../../glossario/#vlan)** | 2 | Domínios de difusão separados por porta de *switch*; precisam de um dispositivo de camada 3 para se falarem |
+| **Sub-rede** | 3 | Faixas de IP separadas; o tráfego entre elas passa por roteador ou *[firewall](../../glossario/#firewall)* |
+| **[Sub-rede protegida](../../glossario/#sub-rede-protegida-dmz) (DMZ)** | 3 | Segmento entre a rede interna e a internet, para servidores públicos |
+| **Grupos de segurança** | nuvem | *Firewall* com estado ligado à instância (VM, contêiner, banco) |
+| **[Microssegmentação](../../glossario/#microssegmentação)** | carga de trabalho | Cada aplicação só fala com o que precisa, na porta necessária |
+
+Segmentar também **facilita a conformidade** (isolar os dados de cartão para reduzir o escopo do [PCI DSS](../../glossario/#hipaa-gdpr-e-pci-dss)) e a **detecção**, pois tráfego entre zonas que nunca conversam é suspeito. Caso clássico: na violação da Target (2013), o ataque partiu de um fornecedor de climatização e chegou aos sistemas de pagamento por falta de separação.
+
+## 2. Controles de acesso
+
+[Controle de acesso](../../glossario/#controle-de-acesso) é o conjunto de regras e mecanismos que decide **quem pode acessar o quê, quando e como**. Na prática, combina:
+
+- **Lista de controle de acesso ([ACL](../../glossario/#acl)):** regras em *firewalls*, roteadores e sistemas de arquivos (permitir/negar por origem, destino, porta ou usuário).
+- **Permissões:** leitura, escrita e execução por usuário ou grupo, aplicando o [princípio do menor privilégio](../../fundamentos/menor-privilegio/).
+- **Modelos de acesso** ([RBAC](../../glossario/#rbac), [DAC](../../glossario/#dac), MAC, por regras, por tempo, *[just-in-time](../../glossario/#acesso-just-in-time-jit)*), detalhados na página de modelos de acesso do objetivo 4.5.
+- **Controle de acesso à rede** ([NAC](../../glossario/#8021x-e-nac)), visto na página de [endpoints](../../glossario/#endpoint) do objetivo 4.1.
+
+<Caixa tipo="pegadinha">
+
+Controle de acesso **não é só senha**. A autenticação diz **quem você é**; o controle de acesso diz **o que você pode fazer** depois disso (autorização).
+
+</Caixa>
+
+## 3. Hardening (endurecimento)
+
+*Hardening* é **reduzir a superfície de ataque** configurando sistemas, redes, aplicações e instalações físicas para expor o mínimo possível. Cada senha padrão trocada, serviço desnecessário desativado, *[patch](../../glossario/#patch)* aplicado ou fechadura reforçada é *hardening*. Os sistemas saem de fábrica **priorizando a facilidade de uso**, então precisam ser endurecidos antes de entrar em produção.
+
+### 3.1 Hardening físico
+
+Protege prédios, equipamentos e pessoas, de fora para dentro:
+
+| Controle | Função |
+|---|---|
+| **Cercas** | Barreira visual e física; ganham tempo de detecção e resposta |
+| **Bolardos** | Postes de aço ou concreto que impedem **ataque por veículo** |
+| **Vigilância** | Câmeras, sensores de movimento, iluminação e vigilantes (dissuasório e detectivo) |
+| **Fechaduras** | De cadeado a eletrônicas (teclado, NFC, [biometria](../../glossario/#biometria)) com registro de entradas |
+| **Vestíbulo de controle de acesso** (*mantrap*) | Duas portas, só uma abre por vez; impede *piggybacking* e *[tailgating](../../glossario/#tailgating)* |
+| **Crachás** | RFID/NFC checado em base central; revogação imediata |
+
+*Piggybacking* é entrar **com a ajuda** de quem tem acesso; *tailgating* é entrar **sem que a pessoa perceba**. O vestíbulo impede os dois.
+
+### 3.2 Hardening do sistema operacional
+
+- **Aplicar *patches***: invasores fazem engenharia reversa das correções em horas. O *WannaCry* (2017) explorou falha que a Microsoft já havia corrigido dois meses antes.
+- **Desativar serviços desnecessários**: o *PrintNightmare* (2021) explorava o serviço de impressão, ativo por padrão mesmo onde ninguém imprimia.
+- **Aplicar configurações seguras**: política de senhas forte, contas padrão desativadas, [MFA](../../glossario/#mfa) para administradores, *firewall* local, registros de auditoria e [criptografia](../../glossario/#criptografia) de disco, geralmente seguindo os *benchmarks* do CIS.
+- **Linha de base segura** (*secure baseline*): configuração aprovada, documentada e aplicada em todos os sistemas; desvios são detectados e corrigidos.
+
+No Windows, a **Política de Grupo** (*Group Policy*, via GPO no Active Directory) aplica a linha de base em milhares de máquinas de uma vez. No Linux, o **SELinux** (criado pela NSA) acrescenta **controle de acesso obrigatório (MAC)** com rótulos que nem o *root* ultrapassa, com modos *enforcing*, *permissive* e *disabled*; Ubuntu e SUSE usam o **AppArmor** com função parecida.
+
+<Caixa tipo="prova">
+
+Em produção, o SELinux deve estar em modo ***enforcing***. A **Política de Grupo** é a espinha dorsal do *hardening* no Windows.
+
+</Caixa>
+
+## 4. Sandboxing
+
+*Sandboxing* executa um programa, código ou arquivo suspeito em um **ambiente isolado**, de modo que sua atividade não afete o restante do sistema. A *sandbox* registra tudo: arquivos criados, chaves de registro alteradas, processos iniciados e conexões tentadas.
+
+- **Por que funciona:** mesmo que o malware se ofusque para escapar de assinaturas, ao ser executado na *sandbox* **o comportamento aparece**.
+- **Onde é usada:** *gateways* de e-mail (detonam anexos antes da entrega), *firewalls* de nova geração e *gateways* web seguros, analistas de malware e navegadores (cada aba isolada).
+- **Tecnologias:** máquinas virtuais, isolamento por contêiner, *Windows Sandbox* (Windows 11 Pro/Enterprise) e o isolamento por aplicativo do iOS e do Android. Plataformas de análise: Joe Sandbox, ANY.RUN, Cuckoo (código aberto) e Hybrid Analysis.
+- **Limite:** malware sofisticado **percebe a sandbox** (pouca memória, nenhuma atividade de usuário, ferramentas de análise) e fica quieto. As sandboxes modernas simulam atividade humana e rodam por mais tempo.
+
+## 5. Como isso se liga ao resto
+
+- A **segmentação** vem da [arquitetura](../../arquitetura/segmentacao/) e sustenta o [Zero Trust](../../fundamentos/zero-trust/).
+- O **hardening** é a aplicação prática da [defesa em profundidade](../../fundamentos/defesa-em-profundidade/).
+- Os **controles de engano**, o **monitoramento** e a **proteção de endpoints** continuam nas próximas páginas deste objetivo.
+
+## 6. Teste rápido
+
+<Teste pergunta="Certo ou errado: o vestíbulo de controle de acesso impede tanto o piggybacking quanto o tailgating.">
+
+**Certo.** Como só uma porta abre por vez, ninguém entra junto com o autorizado, com ou sem consentimento dele.
+
+</Teste>
+
+<Teste pergunta="O que o SELinux em modo enforcing acrescenta ao Linux?">
+
+**Controle de acesso obrigatório (MAC)** com rótulos de segurança que nem o *root* consegue contornar.
+
+</Teste>
+
+<Teste pergunta="Por que uma sandbox revela malware ofuscado?">
+
+Porque ela observa o **comportamento durante a execução** (arquivos, registro, processos, rede), e não apenas a assinatura do arquivo.
+
+</Teste>
+
+<Referencias
+	videos={[
+		{
+			titulo: 'Professor Messer — Hardening Targets (SY0-701)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/hardening-targets-sy0-701/',
+			nota: 'em inglês; vídeo do SY0-701, teoria equivalente',
+		},
+		{
+			titulo: 'Professor Messer — Hardening Techniques (SY0-701)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/hardening-techniques-sy0-701/',
+			nota: 'em inglês; vídeo do SY0-701, teoria equivalente',
+		},
+	]}
+	links={[
+		{ titulo: 'CIS Benchmarks', url: 'https://www.cisecurity.org/cis-benchmarks' },
+	]}
+/>

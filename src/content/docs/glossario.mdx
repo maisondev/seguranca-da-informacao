@@ -5,6 +5,10 @@ description: Definições curtas dos termos usados no site, com links para os te
 
 Definições rápidas, em ordem alfabética. Quando o conceito tem página própria, o link leva até ela.
 
+## 802.1X e NAC
+
+NAC (*Network Access Control*) decide quem e o que entra na rede; o 802.1X é o padrão IEEE de controle por porta (suplicante, autenticador e servidor RADIUS). Ver [NAC](../operacoes/controles-endpoint-nac-mdm/).
+
 ## ABAC
 
 *Attribute-Based Access Control* ([controle de acesso](#controle-de-acesso) baseado em atributos). Modelo de autorização em que a decisão considera atributos do usuário, do recurso e do contexto. Veja [AAA](../fundamentos/aaa/).
@@ -193,6 +197,10 @@ Tática de [ransomware](#ransomware): **roubar os dados antes de cifrar** e amea
 
 *[Endpoint](#endpoint) Detection and Response*. Ferramenta que registra e analisa processos, arquivos e comandos **nos equipamentos** para detectar e responder a [ameaças](#ameaça). Veja [AAA](../fundamentos/aaa/).
 
+## EDR, XDR e antivírus
+
+*[Endpoint](#endpoint) Detection and Response* ([EDR](#edr)) grava telemetria do *endpoint* e permite resposta (isolar, matar processo); *Extended Detection and Response* (XDR) correlaciona endpoint, e-mail, nuvem, identidade e rede. O antivírus compara com assinaturas conhecidas. Ver [endpoints](../operacoes/controles-endpoint-nac-mdm/).
+
 ## Endpoint
 
 Dispositivo na ponta da rede que interage com usuários ou sistemas: estação, servidor, celular, *tablet*. É o primeiro alvo após um clique ou credencial roubada. Veja [vetores de endpoint](../ameacas/vetores-navegador-rede-acesso-endpoint/).
@@ -257,6 +265,10 @@ Ataque em que quem obtém a **chave de assinatura SAML** forja asserções que p
 
 Credencial (senha, chave de API, [token](#token)) escrita **direto no código-fonte**. Deve ser tratada como comprometida e rotacionada; a solução é um gerenciador de segredos. Veja [aplicação e código](../ameacas/vulnerabilidades-aplicacao-codigo-so/).
 
+## Hardening
+
+Redução da [superfície de ataque](#superfície-de-ataque) por configuração segura: remover serviços, aplicar *[patches](#patch)*, trocar senhas padrão, aplicar linha de base. Ver [hardening](../operacoes/controles-acesso-hardening-sandbox/).
+
 ## Hash
 
 Função que transforma qualquer conteúdo em um resumo de tamanho fixo. Mudar um único caractere altera o resumo por completo, e o caminho inverso não é viável. Serve para verificar **[integridade](#integridade)**, não para ocultar dados.
@@ -264,6 +276,10 @@ Função que transforma qualquer conteúdo em um resumo de tamanho fixo. Mudar u
 ## HIPAA, GDPR e PCI DSS
 
 **HIPAA**: saúde (EUA). **GDPR**: dados pessoais na UE. **PCI DSS**: cartões de pagamento (padrão contratual, não lei). Veja [conformidade de dados](../arquitetura/dados-ciclo-vida-conformidade/).
+
+## Honeypot, honeynet, honeyfile, honeytoken e conta canário
+
+Iscas que nenhum usuário legítimo toca: sistema isca (*honeypot*), rede de iscas (*honeynet*), arquivo isca (*honeyfile*), dado ou credencial falsa (*honeytoken*) e usuário falso (conta canário). Qualquer uso gera alerta de alta confiança. Ver [engano](../operacoes/controles-engano-monitoramento/).
 
 ## HSM
 
@@ -525,6 +541,10 @@ Malware que obtém **privilégio máximo** e **esconde** processos, arquivos e c
 
 Valor **aleatório e único** por senha, misturado a ela antes do [hash](#hash). Faz senhas iguais gerarem hashes diferentes e inutiliza as *rainbow tables*. Não é segredo. Veja [hash, salting e ofuscação](../fundamentos/cripto-hash-salting-ofuscacao/).
 
+## Sandboxing
+
+Execução de código ou arquivo suspeito em ambiente isolado para observar o comportamento sem afetar o sistema. Ver [hardening e sandboxing](../operacoes/controles-acesso-hardening-sandbox/).
+
 ## SBOM
 
 *Software Bill of Materials*. Lista de todos os componentes de um software, usada para saber se ele contém bibliotecas vulneráveis ou comprometidas. Veja [cadeia de suprimentos](../ameacas/vetores-cadeia-midia-humano/).
@@ -573,9 +593,13 @@ Princípio de que os dados ficam sujeitos às **leis do país onde estão armaze
 
 **Spear [phishing](#phishing)** é o phishing personalizado para um alvo específico; **whaling** é o spear phishing dirigido a executivos. Veja [engenharia social](../ameacas/ataques-engenharia-social/).
 
+## SPF, DKIM, DMARC e BIMI
+
+Padrões contra falsificação de domínio no e-mail: SPF autoriza IPs emissores, DKIM assina a mensagem, DMARC define a política de falha e relatórios, BIMI exibe o logotipo verificado. Ver [e-mail](../operacoes/controles-aplicacao-email-so/).
+
 ## Spoofing
 
-**Forjar a identidade** da origem (IP, MAC, e-mail) para parecer legítimo. A defesa geral é autenticar a origem (SPF, DKIM, DMARC, filtragem). Veja [ataques de rede](../ameacas/ataques-fisicos-e-rede/).
+**Forjar a identidade** da origem (IP, MAC, e-mail) para parecer legítimo. A defesa geral é autenticar a origem ([SPF](#spf-dkim-dmarc-e-bimi), DKIM, DMARC, filtragem). Veja [ataques de rede](../ameacas/ataques-fisicos-e-rede/).
 
 ## SSE, SASE, SWG e CASB
 
@@ -648,6 +672,10 @@ Ataque em que o invasor **sai da máquina virtual** e alcança o *hypervisor* ou
 ## Vulnerabilidade
 
 Fraqueza em um ativo ou em um controle que pode ser explorada por uma [ameaça](#ameaça). Exemplo: sistema sem [patch](#patch). Veja [o que é segurança da informação](../fundamentos/o-que-e-seguranca-da-informacao/).
+## WAF
+
+*Web Application [Firewall](#firewall)*. *Firewall* de camada 7 na frente de uma aplicação web, que inspeciona requisições HTTP/HTTPS (injeção, XSS) e faz *virtual patching*. Ver [firewalls](../operacoes/controles-ids-firewall-filtro/).
+
 ## Watering hole
 
 Ataque que compromete **um site que o grupo-alvo já visita** e espera as vítimas chegarem. Difere do [phishing](#phishing), em que a mensagem vai até a vítima. Veja [vetores humanos](../ameacas/vetores-cadeia-midia-humano/).

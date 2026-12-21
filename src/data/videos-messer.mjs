@@ -204,5 +204,117 @@ export const VIDEOS = {
  "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/business-impact-analysis-sy0-701/": {
   "id": "myI-v3mj7Kc",
   "titulo": "Business Impact Analysis"
+ },
+ "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/access-controls-sy0-701/": {
+  "id": "9ANHcZwJfdQ",
+  "titulo": "Access Controls"
+ },
+ "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/hardening-targets-sy0-701/": {
+  "id": "YQKbs0ug0XQ",
+  "titulo": "Hardening Targets"
+ },
+ "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/hardening-techniques-sy0-701/": {
+  "id": "wXoC46Qr_9Q",
+  "titulo": "Hardening Techniques"
+ },
+ "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/deception-and-disruption-sy0-701/": {
+  "id": "X_qfMVty4ts",
+  "titulo": "Deception and Disruption"
+ },
+ "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/intrusion-prevention-sy0-701/": {
+  "id": "7QuYupuic3Q",
+  "titulo": "Intrusion Prevention"
+ },
+ "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/firewalls-sy0-701/": {
+  "id": "VgNyh4HEqSU",
+  "titulo": "Firewalls"
+ },
+ "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/firewall-types-sy0-701/": {
+  "id": "mq1HRM-zGtQ",
+  "titulo": "Firewall Types"
+ },
+ "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/web-filtering-sy0-701/": {
+  "id": "I_c0D49uCwQ",
+  "titulo": "Web Filtering"
+ },
+ "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/endpoint-security-sy0-701/": {
+  "id": "83pCkSSj1IQ",
+  "titulo": "Endpoint Security"
+ },
+ "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/email-security-sy0-701/": {
+  "id": "v6ht9efsnRI",
+  "titulo": "Email Security"
+ },
+ "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/operating-system-security-sy0-701/": {
+  "id": "4dpTyRM6BU8",
+  "titulo": "Operating System Security"
+ },
+ "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/application-security-sy0-701/": {
+  "id": "fFvXy3WkLpA",
+  "titulo": "Application Security"
+ },
+ "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/secure-baselines-sy0-701/": {
+  "id": "BWPJD9Eb9iE",
+  "titulo": "Secure Baselines"
+ },
+ "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/asset-management-sy0-701/": {
+  "id": "BJ2UMB4a04g",
+  "titulo": "Asset Management"
+ },
+ "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/analyzing-vulnerabilities-sy0-701/": {
+  "id": "eyVy1gKCuAU",
+  "titulo": "Analyzing Vulnerabilities"
+ },
+ "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/vulnerability-remediation-sy0-701/": {
+  "id": "P9xakfmX70c",
+  "titulo": "Vulnerability Remediation"
+ },
+ "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/penetration-testing-sy0-701/": {
+  "id": "-LevHAzXgFs",
+  "titulo": "Penetration Testing"
+ },
+ "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/security-monitoring-sy0-701/": {
+  "id": "np2WI_rM-Ok",
+  "titulo": "Security Monitoring"
+ },
+ "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/log-data-sy0-701/": {
+  "id": "EDru1LTYDJw",
+  "titulo": "Log Data"
+ },
+ "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/monitoring-data-sy0-701/": {
+  "id": "ZDJ-BLPLWq4",
+  "titulo": "Monitoring Data"
+ },
+ "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/security-tools-sy0-701/": {
+  "id": "nNiNTviiacU",
+  "titulo": "Security Tools"
+ },
+ "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/multifactor-authentication-sy0-701/": {
+  "id": "MpIzA4fNWew",
+  "titulo": "Multifactor Authentication"
+ },
+ "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/password-security-sy0-701/": {
+  "id": "eMOe-PLBy1k",
+  "titulo": "Password Security"
+ },
+ "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/scripting-and-automation-sy0-701/": {
+  "id": "R9ojg881dLs",
+  "titulo": "Scripting and Automation"
+ },
+ "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/incident-planning-sy0-701/": {
+  "id": "CYFe16lCRMk",
+  "titulo": "Incident Planning"
+ },
+ "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/incident-response-sy0-701/": {
+  "id": "X2UiMLxRdhE",
+  "titulo": "Incident Response"
+ },
+ "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/digital-forensics-sy0-701/": {
+  "id": "UtDWApdO8Zk",
+  "titulo": "Digital Forensics"
+ },
+ "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/network-appliances-sy0-701/": {
+  "id": "WlOslEy3ztg",
+  "titulo": "Network Appliances"
  }
 };

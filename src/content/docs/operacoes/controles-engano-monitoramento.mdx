@@ -1,0 +1,102 @@
+---
+title: "Tecnologias de engano e disrupção, e monitoramento"
+description: "Honeypot, honeynet, honeyfile, honeytoken e conta canário; monitoramento e alertas como controle de detecção."
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Video from '../../../components/Video.astro';
+import Referencias from '../../../components/Referencias.astro';
+import Teste from '../../../components/Teste.astro';
+
+<Foco objetivo="4.1" item="Deception and disruption technology: Honeypot, Honeynet, Honeyfile, Honeytoken, Canary account; Monitoring/alerting" concursos="Distinguir honeypot (um sistema-isca) de honeynet (uma rede de iscas); honeyfile (arquivo), honeytoken (dado falso) e conta canário (usuário falso). Alertas de engano têm poucos falsos positivos." />
+
+<Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/deception-and-disruption-sy0-701/" nota="Vídeo do SY0-701 (objetivo 1.2); a teoria é a mesma." />
+
+<Caixa tipo="resumo">
+
+- **Tecnologia de engano** planta **[ativos](../../glossario/#ativo) falsos** que nenhum usuário legítimo tem motivo para tocar. Qualquer interação é suspeita e gera um **alerta de alta confiança**.
+- Cinco tipos: ***[honeypot](../../glossario/#honeypot-honeynet-honeyfile-honeytoken-e-conta-canário)***, ***honeynet***, ***honeyfile***, ***honeytoken*** e **conta canário**.
+- **Monitoramento e alertas** transformam esses sinais (e todos os outros) em ação a tempo.
+
+</Caixa>
+
+## 1. Por que enganar o atacante
+
+Os controles preventivos tentam impedir a entrada. Mas quem já passou pelo perímetro se comporta como usuário legítimo e é difícil de distinguir. A ideia do engano é simples: **espalhar iscas**. Como ninguém de verdade usa a isca, **quem a usa é intruso**. Além de detectar, o engano **faz o atacante perder tempo** investigando sistemas falsos, validando credenciais falsas e roubando dados falsos, o que dá tempo à defesa para detectar, conter e expulsar.
+
+<Caixa tipo="analogia">
+
+É a **nota marcada** na gaveta do caixa: ninguém honesto mexe nela; quem leva, denuncia-se.
+
+</Caixa>
+
+## 2. Os cinco tipos
+
+| Tipo | O que é | Exemplo | O que revela |
+|---|---|---|---|
+| ***Honeypot*** | **Um sistema isca** exposto de propósito | Servidor SSH falso (Cowrie), T-Pot | Ferramentas, técnicas e procedimentos (TTPs) do atacante |
+| ***Honeynet*** | **Rede inteira** de *honeypots* | Vários servidores e serviços falsos conectados | Como o invasor se **move lateralmente** e escala privilégios |
+| ***Honeyfile*** | **Arquivo isca** num servidor real, instrumentado | `Remuneração_Executivos.xlsx` com alerta ao abrir | Invasor já dentro dos compartilhamentos |
+| ***Honeytoken*** | **Dado falso** feito para ser detectado quando usado | Chave de API, par de credenciais de nuvem, registro de banco, URL | Vazamento e uso de credenciais roubadas |
+| **Conta canário** | **Usuário falso** do diretório, com nome tentador | `backup_admin`, `svc_financeiro` | Qualquer *login* ou redefinição é sinal vermelho |
+
+Como lembrar: **pot** = um pote, **net** = uma rede; **file** = arquivo; **[token](../../glossario/#token)** = dado/credencial; **canário** = o passarinho que avisa do perigo (na mina).
+
+Plataformas como Thinkst Canary (e o serviço gratuito Canarytokens) empacotam essas iscas e enviam os alertas ao [SIEM](../../glossario/#siem) ou ao [XDR](../../glossario/#edr-xdr-e-antivírus).
+
+<Caixa tipo="prova">
+
+Alertas de engano têm **taxa muito baixa de falso positivo**, porque o usuário legítimo nunca toca a isca. Cuidado jurídico: *honeypots* **públicos** levantam questões de **responsabilidade e indução** (*entrapment*) se o atacante usá-los para atacar terceiros; por isso muitas empresas os usam **só internamente**.
+
+</Caixa>
+
+## 3. Monitoramento e alertas
+
+Nenhum controle adianta se **ninguém vê** o que aconteceu. O monitoramento coleta sinais de sistemas, aplicações e infraestrutura; o **alerta** avisa a pessoa certa, a tempo, com contexto suficiente para agir. Entre as fontes, os alertas de engano e de [IDS](../../glossario/#ids-e-ips)/IPS (próximas páginas) estão entre os de maior valor.
+
+O processo completo (agregação de [logs](../../glossario/#log), alertas, ajuste, arquivamento e relatórios) e as ferramentas (SIEM, NetFlow, SNMP, *syslog*) estão detalhados no objetivo 4.4.
+
+<Caixa tipo="pegadinha">
+
+Muito alerta **não** é bom monitoramento. Alertas em excesso geram **fadiga** e fazem a equipe ignorar os importantes; por isso existe o **ajuste de alertas** (*alert tuning*).
+
+</Caixa>
+
+## 4. Como isso se liga ao resto
+
+- A isca **detecta** o que a [segmentação](../../arquitetura/segmentacao/) e o [hardening](../controles-acesso-hardening-sandbox/) não impediram: é a [defesa em profundidade](../../fundamentos/defesa-em-profundidade/) em ação.
+- O alerta do engano alimenta a **resposta a [incidentes](../../glossario/#incidente)** (objetivo 4.7).
+
+## 5. Teste rápido
+
+<Teste pergunta="Qual a diferença entre honeypot e honeynet?">
+
+*Honeypot* é **um** sistema isca; *honeynet* é uma **rede** de *honeypots*, que permite observar movimento lateral.
+
+</Teste>
+
+<Teste pergunta="Certo ou errado: um alerta vindo de uma conta canário costuma ser falso positivo.">
+
+**Errado.** Ninguém legítimo usa a conta; qualquer uso é **alerta de alta confiança**.
+
+</Teste>
+
+<Teste pergunta="Um arquivo falso numa pasta de rede que dispara alerta ao ser aberto é um…">
+
+***Honeyfile***.
+
+</Teste>
+
+<Referencias
+	videos={[
+		{
+			titulo: 'Professor Messer — Deception and Disruption (SY0-701)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/deception-and-disruption-sy0-701/',
+			nota: 'em inglês; vídeo do SY0-701, teoria equivalente',
+		},
+	]}
+	links={[
+		{ titulo: 'Canarytokens (Thinkst)', url: 'https://canarytokens.org/' },
+	]}
+/>

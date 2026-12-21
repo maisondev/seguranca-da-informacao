@@ -28,7 +28,7 @@ import DiagramaZonas from '../../../components/DiagramaZonas.astro';
 
 | Dispositivo | Onde deve ficar |
 |---|---|
-| **WAF** ([firewall](../../glossario/#firewall) de aplicação web) | Na frente dos servidores web **públicos** |
+| **[WAF](../../glossario/#waf)** ([firewall](../../glossario/#firewall) de aplicação web) | Na frente dos servidores web **públicos** |
 | **Firewall interno** | **Entre zonas sensíveis** |
 | **Sensor de [IDS](../../glossario/#ids-e-ips)** | Em **pontos de estrangulamento**, onde o tráfego cruza níveis de confiança |
 
@@ -99,7 +99,7 @@ A porta de um **banco** (cofre) deve **trancar** se faltar energia: *fail-secure
 
 <Caixa tipo="exemplo">
 
-Uma empresa coloca o **WAF** na frente do portal público (posicionamento), separa o portal em uma **sub-rede protegida** (zona), desativa as portas e consoles que não usa (superfície) e usa **firewalls de dois fabricantes**, um no perímetro e outro entre as zonas internas (diversidade). O firewall externo é configurado **fail-closed**, e o IPS em linha, **fail-open** com EDR nos servidores.
+Uma empresa coloca o **WAF** na frente do portal público (posicionamento), separa o portal em uma **sub-rede protegida** (zona), desativa as portas e consoles que não usa (superfície) e usa **firewalls de dois fabricantes**, um no perímetro e outro entre as zonas internas (diversidade). O firewall externo é configurado **fail-closed**, e o IPS em linha, **fail-open** com [EDR](../../glossario/#edr-xdr-e-antivírus) nos servidores.
 
 </Caixa>
 

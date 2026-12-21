@@ -2367,49 +2367,61 @@ export const DOMINIOS = [
     "itens": [
      {
       "t": "Segmentação",
-      "en": "Segmentation"
+      "en": "Segmentation",
+      "p": "operacoes/controles-acesso-hardening-sandbox"
      },
      {
       "t": "Controles de acesso",
-      "en": "Access controls"
+      "en": "Access controls",
+      "p": "operacoes/controles-acesso-hardening-sandbox"
      },
      {
       "t": "Hardening (endurecimento)",
-      "en": "Hardening"
+      "en": "Hardening",
+      "p": "operacoes/controles-acesso-hardening-sandbox"
      },
      {
       "t": "Sandbox (ambiente isolado)",
-      "en": "Sandboxing"
+      "en": "Sandboxing",
+      "p": "operacoes/controles-acesso-hardening-sandbox"
      },
      {
       "t": "Tecnologias de engano e interrupção",
       "en": "Deception and disruption technology",
       "f": [
        {
-        "t": "Honeypot"
+        "t": "Honeypot",
+        "p": "operacoes/controles-engano-monitoramento"
        },
        {
-        "t": "Honeynet"
+        "t": "Honeynet",
+        "p": "operacoes/controles-engano-monitoramento"
        },
        {
-        "t": "Honeyfile"
+        "t": "Honeyfile",
+        "p": "operacoes/controles-engano-monitoramento"
        },
        {
-        "t": "Honeytoken"
+        "t": "Honeytoken",
+        "p": "operacoes/controles-engano-monitoramento"
        },
        {
         "t": "Conta isca (canary)",
-        "en": "Canary account"
+        "en": "Canary account",
+        "p": "operacoes/controles-engano-monitoramento"
        }
-      ]
+      ],
+      "p": "operacoes/controles-engano-monitoramento"
      },
      {
       "t": "Monitoramento e alertas",
-      "en": "Monitoring/alerting"
+      "en": "Monitoring/alerting",
+      "p": "operacoes/controles-engano-monitoramento"
      },
      {
       "t": "Gerenciamento de dispositivos móveis (MDM)",
-      "en": "Mobile device management (MDM)"
+      "en": "Mobile device management (MDM)",
+      "p": "operacoes/controles-endpoint-nac-mdm"
      },
      {
       "t": "Controle de aplicações",
@@ -2417,13 +2429,16 @@ export const DOMINIOS = [
       "f": [
        {
         "t": "Listas de permissão",
-        "en": "Allow lists"
+        "en": "Allow lists",
+        "p": "operacoes/controles-endpoint-nac-mdm"
        },
        {
         "t": "Listas de bloqueio",
-        "en": "Block lists"
+        "en": "Block lists",
+        "p": "operacoes/controles-endpoint-nac-mdm"
        }
-      ]
+      ],
+      "p": "operacoes/controles-endpoint-nac-mdm"
      },
      {
       "t": "Sistemas de detecção e prevenção de intrusão",
@@ -2431,42 +2446,52 @@ export const DOMINIOS = [
       "f": [
        {
         "t": "IDS/IPS de rede (NIDS/NIPS)",
-        "en": "Network-based intrusion detection system (NIDS)/Network-based intrusion prevention system (NIPS)"
+        "en": "Network-based intrusion detection system (NIDS)/Network-based intrusion prevention system (NIPS)",
+        "p": "operacoes/controles-ids-firewall-filtro"
        },
        {
         "t": "IDS/IPS de host (HIDS/HIPS)",
-        "en": "Host-based intrusion detection system (HIDS)/Host-based Intrusion prevention system (HIPS)"
+        "en": "Host-based intrusion detection system (HIDS)/Host-based Intrusion prevention system (HIPS)",
+        "p": "operacoes/controles-ids-firewall-filtro"
        },
        {
         "t": "Prevenção de intrusão em redes sem fio (WIPS)",
-        "en": "Wireless intrusion prevention system (WIPS)"
+        "en": "Wireless intrusion prevention system (WIPS)",
+        "p": "operacoes/controles-ids-firewall-filtro"
        }
-      ]
+      ],
+      "p": "operacoes/controles-ids-firewall-filtro"
      },
      {
       "t": "Firewalls",
       "f": [
        {
         "t": "Limitação de taxa de requisições (rate limiting)",
-        "en": "Rate-limiting requests"
+        "en": "Rate-limiting requests",
+        "p": "operacoes/controles-ids-firewall-filtro"
        },
        {
         "t": "Firewall de aplicações web (WAF)",
-        "en": "Web application firewall (WAF)"
+        "en": "Web application firewall (WAF)",
+        "p": "operacoes/controles-ids-firewall-filtro"
        },
        {
         "t": "Baseado em regras",
-        "en": "Rule-based"
+        "en": "Rule-based",
+        "p": "operacoes/controles-ids-firewall-filtro"
        },
        {
         "t": "Gerenciamento unificado de ameaças (UTM)",
-        "en": "Unified threat management (UTM)"
+        "en": "Unified threat management (UTM)",
+        "p": "operacoes/controles-ids-firewall-filtro"
        },
        {
         "t": "Camada 4 / camada 7",
-        "en": "Layer 4/Layer 7"
+        "en": "Layer 4/Layer 7",
+        "p": "operacoes/controles-ids-firewall-filtro"
        }
-      ]
+      ],
+      "p": "operacoes/controles-ids-firewall-filtro"
      },
      {
       "t": "Filtro de conteúdo",
@@ -2474,17 +2499,21 @@ export const DOMINIOS = [
       "f": [
        {
         "t": "Prevenção contra perda de dados (DLP)",
-        "en": "Data loss prevention (DLP)"
+        "en": "Data loss prevention (DLP)",
+        "p": "operacoes/controles-ids-firewall-filtro"
        },
        {
         "t": "Baseado em agente",
-        "en": "Agent-based"
+        "en": "Agent-based",
+        "p": "operacoes/controles-ids-firewall-filtro"
        },
        {
         "t": "Proxy centralizado",
-        "en": "Centralized proxy"
+        "en": "Centralized proxy",
+        "p": "operacoes/controles-ids-firewall-filtro"
        }
-      ]
+      ],
+      "p": "operacoes/controles-ids-firewall-filtro"
      },
      {
       "t": "Segurança de endpoints",
@@ -2492,17 +2521,21 @@ export const DOMINIOS = [
       "f": [
        {
         "t": "Detecção e resposta em endpoints (EDR)",
-        "en": "Endpoint detection and response (EDR)"
+        "en": "Endpoint detection and response (EDR)",
+        "p": "operacoes/controles-endpoint-nac-mdm"
        },
        {
         "t": "Detecção e resposta estendidas (XDR)",
-        "en": "Extended detection and response (XDR)"
+        "en": "Extended detection and response (XDR)",
+        "p": "operacoes/controles-endpoint-nac-mdm"
        },
        {
         "t": "Antivírus",
-        "en": "Antivirus"
+        "en": "Antivirus",
+        "p": "operacoes/controles-endpoint-nac-mdm"
        }
-      ]
+      ],
+      "p": "operacoes/controles-endpoint-nac-mdm"
      },
      {
       "t": "Controle de acesso à rede (NAC)",
@@ -2510,16 +2543,20 @@ export const DOMINIOS = [
       "f": [
        {
         "t": "Portais cativos",
-        "en": "Captive portals"
+        "en": "Captive portals",
+        "p": "operacoes/controles-endpoint-nac-mdm"
        },
        {
-        "t": "802.1X"
+        "t": "802.1X",
+        "p": "operacoes/controles-endpoint-nac-mdm"
        },
        {
         "t": "Postura e conformidade do endpoint",
-        "en": "Endpoint posture/compliance"
+        "en": "Endpoint posture/compliance",
+        "p": "operacoes/controles-endpoint-nac-mdm"
        }
-      ]
+      ],
+      "p": "operacoes/controles-endpoint-nac-mdm"
      },
      {
       "t": "Repositórios",
@@ -2527,9 +2564,11 @@ export const DOMINIOS = [
       "f": [
        {
         "t": "Varredura de segredos",
-        "en": "Secrets scanning"
+        "en": "Secrets scanning",
+        "p": "operacoes/controles-aplicacao-email-so"
        }
-      ]
+      ],
+      "p": "operacoes/controles-aplicacao-email-so"
      },
      {
       "t": "Segurança de aplicações",
@@ -2537,21 +2576,26 @@ export const DOMINIOS = [
       "f": [
        {
         "t": "Validação de entrada",
-        "en": "Input validation"
+        "en": "Input validation",
+        "p": "operacoes/controles-aplicacao-email-so"
        },
        {
         "t": "Cookies seguros",
-        "en": "Secure cookies"
+        "en": "Secure cookies",
+        "p": "operacoes/controles-aplicacao-email-so"
        },
        {
         "t": "Análise estática de código",
-        "en": "Static code analysis"
+        "en": "Static code analysis",
+        "p": "operacoes/controles-aplicacao-email-so"
        },
        {
         "t": "Assinatura de código",
-        "en": "Code signing"
+        "en": "Code signing",
+        "p": "operacoes/controles-aplicacao-email-so"
        }
-      ]
+      ],
+      "p": "operacoes/controles-aplicacao-email-so"
      },
      {
       "t": "Segurança de e-mail",
@@ -2559,21 +2603,26 @@ export const DOMINIOS = [
       "f": [
        {
         "t": "DMARC (autenticação, relatórios e conformidade de mensagens baseada em domínio)",
-        "en": "Domain-based Message Authentication, Reporting, and Conformance (DMARC)"
+        "en": "Domain-based Message Authentication, Reporting, and Conformance (DMARC)",
+        "p": "operacoes/controles-aplicacao-email-so"
        },
        {
         "t": "SPF (política de remetentes)",
-        "en": "Sender Policy Framework (SPF)"
+        "en": "Sender Policy Framework (SPF)",
+        "p": "operacoes/controles-aplicacao-email-so"
        },
        {
         "t": "DKIM (e-mail identificado por chaves de domínio)",
-        "en": "DomainKeys Identified Mail (DKIM)"
+        "en": "DomainKeys Identified Mail (DKIM)",
+        "p": "operacoes/controles-aplicacao-email-so"
        },
        {
         "t": "BIMI (indicadores de marca para identificação de mensagens)",
-        "en": "Brand Indicators for Message Identification (BIMI)"
+        "en": "Brand Indicators for Message Identification (BIMI)",
+        "p": "operacoes/controles-aplicacao-email-so"
        }
-      ]
+      ],
+      "p": "operacoes/controles-aplicacao-email-so"
      },
      {
       "t": "Segurança de sistemas operacionais",
@@ -2581,13 +2630,16 @@ export const DOMINIOS = [
       "f": [
        {
         "t": "Política de grupo (Group Policy)",
-        "en": "Group Policy"
+        "en": "Group Policy",
+        "p": "operacoes/controles-aplicacao-email-so"
        },
        {
         "t": "Linux com segurança aprimorada (SELinux)",
-        "en": "Security-enhanced Linux (SELinux)"
+        "en": "Security-enhanced Linux (SELinux)",
+        "p": "operacoes/controles-aplicacao-email-so"
        }
-      ]
+      ],
+      "p": "operacoes/controles-aplicacao-email-so"
      }
     ]
    },

@@ -1,0 +1,121 @@
+---
+title: "Endpoints, MDM, controle de aplicações e NAC"
+description: "Antivírus, EDR e XDR; gerenciamento de dispositivos móveis (MDM); listas de permissão e de bloqueio; controle de acesso à rede (portal cativo, 802.1X e postura)."
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Video from '../../../components/Video.astro';
+import Referencias from '../../../components/Referencias.astro';
+import Teste from '../../../components/Teste.astro';
+
+<Foco objetivo="4.1" item="Mobile device management (MDM); Application control: Allow lists, Block lists; Endpoint security: EDR, XDR, Antivirus; Network access control: Captive portals, 802.1X, Endpoint posture/compliance" concursos="Antivírus pega o conhecido por assinatura; EDR registra telemetria e responde; XDR correlaciona várias fontes. Lista de permissão é mais segura; 802.1X é o padrão forte do NAC; limpeza total × seletiva no MDM." />
+
+<Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/endpoint-security-sy0-701/" nota="Vídeo do SY0-701 (objetivo 4.5); a teoria é a mesma." />
+
+<Caixa tipo="resumo">
+
+- **[Endpoint](../../glossario/#endpoint)** (notebook, servidor, celular) é onde o usuário e o atacante se encontram. As ferramentas evoluem: **antivírus → [EDR](../../glossario/#edr-xdr-e-antivírus) → XDR**.
+- **Controle de aplicações** define **o que pode executar** ([lista de permissão](../../glossario/#lista-de-permissão-e-lista-de-negação) ou de bloqueio).
+- **[MDM](../../glossario/#mdm-e-mam)** gerencia celulares e *tablets* em escala; **[NAC](../../glossario/#8021x-e-nac)** decide **quem e o que entra na rede**.
+
+</Caixa>
+
+## 1. Segurança de endpoint
+
+| Ferramenta | O que faz | Limite |
+|---|---|---|
+| **Antivírus** (antimalware) | Varre arquivos, processos e memória atrás de **assinaturas**; põe em quarentena ou apaga; versões modernas somam heurística e comportamento | Malware **novo ou modificado** escapa da assinatura |
+| **[EDR](../../glossario/#edr)** (*endpoint detection and response*) | Grava **telemetria detalhada** (processos, linhas de comando, registro, conexões) e usa análise de comportamento e inteligência de [ameaças](../../glossario/#ameaça); o analista pode **isolar o host, matar processos e desfazer alterações** | Foca no endpoint |
+| **XDR** (*extended detection and response*) | **Correlaciona** telemetria de endpoints, e-mail, nuvem, identidade e rede em **[incidentes](../../glossario/#incidente) unificados**, em vez de alertas soltos | Depende da integração das fontes |
+
+Exemplo de padrão que o EDR reconhece: o **Word abrindo o PowerShell**. As ferramentas também falham ou são burladas: ataques de ***BYOVD*** (*bring your own vulnerable driver*) carregam um *driver* vulnerável e assinado para desligar o agente de EDR, e uma atualização defeituosa de conteúdo da CrowdStrike (julho de 2024) derrubou milhões de máquinas Windows. Logo, o *endpoint* precisa de **outras camadas** ([segmentação](../../glossario/#segmentação-de-rede), proteção de identidade).
+
+## 2. Controle de aplicações
+
+Define **quais programas podem rodar**, por caminho, assinatura do fabricante ou *[hash](../../glossario/#hash)*.
+
+| | **Lista de permissão** (*allow list*) | **Lista de bloqueio** (*block list*) |
+|---|---|---|
+| Regra | Só roda o **aprovado**; o resto é bloqueado | Roda tudo, **menos** o proibido |
+| Analogia | Lista de convidados da balada | Lista de impedidos de voar |
+| Segurança | **Maior** (malware inédito não está na lista) | Menor (só barra o **conhecido**) |
+| Manutenção | Trabalhosa | Fácil |
+| Uso típico | Servidores, PDV e sistemas industriais | Notebooks de usuários, com EDR e antivírus |
+
+No Windows, usa-se **AppLocker** (via Política de Grupo) ou **WDAC**; no Linux, SELinux, AppArmor ou fapolicyd. Os invasores contornam com ***[living off the land](../../glossario/#living-off-the-land-lolbins)*** (abusar de ferramentas legítimas e assinadas, como PowerShell, `certutil`, `rundll32`) e com ***DLL sideloading***. Por isso o controle de aplicações se combina a EDR, restrição de *scripts* e [macros](../../glossario/#macro) e bons registros.
+
+<Caixa tipo="pegadinha">
+
+Lista de permissão é **mais segura, porém mais trabalhosa**; lista de bloqueio é o contrário. A prova costuma trocar essas duas características.
+
+</Caixa>
+
+## 3. MDM (gerenciamento de dispositivos móveis)
+
+Plataforma central para **provisionar, configurar, proteger, monitorar e apagar** celulares e *tablets* (Microsoft Intune, VMware Workspace ONE, Jamf).
+
+- **Provisionamento:** o dispositivo se inscreve e recebe aplicativos e políticas no primeiro acesso (*zero-touch*, via Apple Business Manager e Android Enterprise).
+- **Configuração:** perfil que impõe senha, [biometria](../../glossario/#biometria), [criptografia](../../glossario/#criptografia) de disco e [VPN](../../glossario/#vpn), e desativa recursos arriscados; reaplicado se o usuário mudar algo.
+- **Restrição de aplicativos:** listas de permissão e de bloqueio, e **contêineres/perfil de trabalho** que separam o corporativo do pessoal.
+- ***[Geofencing](../../glossario/#geofencing)*:** políticas por localização (ex.: desativar a câmera dentro de uma instalação sensível).
+- **Limpeza remota:** **completa** (restaura de fábrica; aparelho **da empresa**) ou **seletiva/corporativa** (apaga só os dados da empresa; **BYOD**).
+
+O MDM também detecta e bloqueia aparelhos com ***[jailbreak](../../glossario/#jailbreak-e-root)* ou *root***, que quebram seu modelo de segurança.
+
+## 4. NAC (controle de acesso à rede)
+
+O NAC verifica **antes** de dar um IP utilizável: **quem é você** (autenticado e autorizado) e **em que estado está** (cumpre a política). Quem falha é bloqueado, enviado a uma rede de remediação ou recebe acesso de convidado.
+
+| Mecanismo | Como funciona | Quando |
+|---|---|---|
+| **Portal cativo** | Página web (Wi-Fi de hotel, aeroporto) em que o usuário aceita termos ou faz *login* | **Convidados**; fraco sozinho |
+| **802.1X** | Padrão IEEE de controle **por porta**: a porta fica fechada até autenticar. **Suplicante** (dispositivo), **autenticador** (*switch*/AP) e **servidor de autenticação** (RADIUS); métodos EAP como **EAP-TLS** (certificado) e **PEAP** (usuário e senha). Igual em rede cabeada e sem fio | Padrão-ouro corporativo |
+| **Postura/conformidade** | Checa SO atualizado, disco cifrado, antivírus ativo, *[firewall](../../glossario/#firewall)* ligado, dispositivo no domínio ou no MDM; quem falha vai a uma [VLAN](../../glossario/#vlan) de remediação | Impor a linha de base |
+
+Produtos: Cisco ISE, Aruba ClearPass, Forescout. O NAC também é bloco do [Zero Trust](../../fundamentos/zero-trust/): inscrição inicial, verificação contínua e segmentação dinâmica. Ele mesmo precisa de *[patches](../../glossario/#patch)* (houve falhas no Cisco ISE em 2023).
+
+## 5. Como isso se liga ao resto
+
+- O **EDR/XDR** alimenta o [SIEM](../../glossario/#siem) e a resposta a incidentes (objetivos 4.4 e 4.7).
+- A postura do NAC usa a **linha de base** do [hardening](../controles-acesso-hardening-sandbox/).
+- O MDM aplica *geofencing* e criptografia vistos em [proteção de dados](../../arquitetura/dados-papeis-manuseio/).
+
+## 6. Teste rápido
+
+<Teste pergunta="Qual a progressão de ferramentas de endpoint?">
+
+**Antivírus** (assinaturas) → **EDR** (telemetria e resposta no endpoint) → **XDR** (correlação entre endpoint, e-mail, nuvem, identidade e rede).
+
+</Teste>
+
+<Teste pergunta="Um funcionário saiu da empresa levando o celular pessoal (BYOD). Qual limpeza usar?">
+
+A **seletiva (corporativa)**, que apaga só os dados da empresa e preserva os pessoais.
+
+</Teste>
+
+<Teste pergunta="Certo ou errado: a lista de bloqueio é a abordagem mais segura de controle de aplicações.">
+
+**Errado.** A mais segura é a **lista de permissão**; a de bloqueio só barra o que já é conhecido.
+
+</Teste>
+
+<Teste pergunta="Quais são os três papéis do 802.1X?">
+
+**Suplicante**, **autenticador** e **servidor de autenticação** (RADIUS).
+
+</Teste>
+
+<Referencias
+	videos={[
+		{
+			titulo: 'Professor Messer — Endpoint Security (SY0-701)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/endpoint-security-sy0-701/',
+			nota: 'em inglês; vídeo do SY0-701, teoria equivalente',
+		},
+	]}
+	links={[
+		{ titulo: 'NIST SP 800-124 Rev. 2 — Segurança de dispositivos móveis', url: 'https://csrc.nist.gov/pubs/sp/800/124/r2/final' },
+	]}
+/>

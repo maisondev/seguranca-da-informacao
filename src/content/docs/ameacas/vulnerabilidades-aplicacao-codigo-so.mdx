@@ -96,7 +96,7 @@ Um *hypervisor* cria as máquinas virtuais (VMs) e **impõe o isolamento** entre
 | **Falhas do *hypervisor*** | Vulnerabilidades no próprio software (VMware ESXi, Hyper-V, KVM, Xen). Grupos de [ransomware](../../glossario/#ransomware) miram o ESXi para **cifrar todas as VMs de uma vez** | O *hypervisor* é o ponto único |
 | **Ataques a recursos compartilhados** | Ataques de canal lateral (**Spectre**, **Meltdown**) que vazam dados entre VMs pelo cache e pela memória compartilhados | O hardware compartilhado é a fraqueza |
 
-Mitigações: **correção agressiva** de SO e *hypervisor*, endurecimento (*hardening*) por linha de base, EDR, [lista de permissão](../../glossario/#lista-de-permissão-e-lista-de-negação) de aplicações, [menor privilégio](../../fundamentos/menor-privilegio/), acesso restrito à gestão do *hypervisor*, **rede de gerenciamento segmentada**, atualização de microcódigo da CPU e **não misturar** cargas de alta e baixa sensibilidade no mesmo servidor.
+Mitigações: **correção agressiva** de SO e *hypervisor*, endurecimento (*[hardening](../../glossario/#hardening)*) por linha de base, [EDR](../../glossario/#edr-xdr-e-antivírus), [lista de permissão](../../glossario/#lista-de-permissão-e-lista-de-negação) de aplicações, [menor privilégio](../../fundamentos/menor-privilegio/), acesso restrito à gestão do *hypervisor*, **rede de gerenciamento segmentada**, atualização de microcódigo da CPU e **não misturar** cargas de alta e baixa sensibilidade no mesmo servidor.
 
 ## 4. Dia zero (*zero-day*)
 

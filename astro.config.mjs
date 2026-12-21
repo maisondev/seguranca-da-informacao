@@ -117,6 +117,21 @@ export default defineConfig({
 					],
 				},
 				{
+					label: '4. Operações de Segurança',
+					items: [
+						{
+							label: '4.1 Controles de mitigação',
+							items: [
+								{ label: '1. Acesso, hardening e sandbox', slug: 'operacoes/controles-acesso-hardening-sandbox' },
+								{ label: '2. Engano e monitoramento', slug: 'operacoes/controles-engano-monitoramento' },
+								{ label: '3. IDS/IPS, firewalls e DLP', slug: 'operacoes/controles-ids-firewall-filtro' },
+								{ label: '4. Endpoints, MDM e NAC', slug: 'operacoes/controles-endpoint-nac-mdm' },
+								{ label: '5. Aplicações, e-mail e SO', slug: 'operacoes/controles-aplicacao-email-so' },
+							],
+						},
+					],
+				},
+				{
 					label: '3. Arquitetura de Segurança',
 					items: [
 						{

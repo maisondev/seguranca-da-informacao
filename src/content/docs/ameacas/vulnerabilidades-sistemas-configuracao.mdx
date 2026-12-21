@@ -34,7 +34,7 @@ São dispositivos e programas que **escaparam do ciclo de vida** de TI: velhos d
 | **Produto sem suporte** | O fabricante **parou de dar suporte**: sem correções de segurança nem ajuda técnica | Não haverá mais correção | Windows Server 2012 chegou ao fim do suporte em outubro de 2023 |
 | **Sistema sem correção** (*unpatched*) | Ainda tem suporte, mas as **correções disponíveis não foram aplicadas** | **A correção existe**, só não foi instalada | Organizações atacadas por falhas já corrigidas pelo fabricante |
 | **Sistema obsoleto** | **Substituído por alternativas** mais novas, embora ainda funcione | Costuma não rodar as ferramentas e a [criptografia](../../glossario/#criptografia) atuais | Um [sistema legado](../../glossario/#sistema-legado) que não aceita [EDR](../../glossario/#edr) |
-| **Sistema não gerenciado** | Conectado à rede, mas **fora** da gestão de correções, do EDR e da varredura | É invisível para a equipe de segurança | Servidor ligado "temporariamente" que ninguém inventariou |
+| **Sistema não gerenciado** | Conectado à rede, mas **fora** da gestão de correções, do [EDR](../../glossario/#edr-xdr-e-antivírus) e da varredura | É invisível para a equipe de segurança | Servidor ligado "temporariamente" que ninguém inventariou |
 | **Dispositivo não autorizado** (*rogue*) | Equipamento físico **ligado à rede sem autorização** | Burla a integração (*onboarding*) normal | Um roteador pessoal plugado em uma tomada |
 | **TI paralela** (*shadow IT*) | Tecnologia, software ou nuvem **usados sem o conhecimento ou a aprovação** da TI | Escapa de [DLP](../../glossario/#dlp), revisão de acessos e desligamento | Funcionários subindo dados de clientes em um serviço pessoal |
 
@@ -44,7 +44,7 @@ São dispositivos e programas que **escaparam do ciclo de vida** de TI: velhos d
 
 </Caixa>
 
-Controles: **inventário de [ativos](../../glossario/#ativo)** preciso, **[controle de acesso](../../glossario/#controle-de-acesso) à rede** (NAC) para barrar equipamentos não autorizados, detecção de *rogue*, política clara de TI paralela **com caminho fácil de aprovação** (proibir sem oferecer alternativa só empurra o uso para fora) e **[segmentação](../../glossario/#segmentação-de-rede)** para isolar sistemas legados e limitar o [raio de impacto](../../glossario/#raio-de-impacto). No gerenciamento de mudanças, veja os [sistemas legados](../../fundamentos/mudancas-implicacoes-tecnicas/).
+Controles: **inventário de [ativos](../../glossario/#ativo)** preciso, **[controle de acesso](../../glossario/#controle-de-acesso) à rede** ([NAC](../../glossario/#8021x-e-nac)) para barrar equipamentos não autorizados, detecção de *rogue*, política clara de TI paralela **com caminho fácil de aprovação** (proibir sem oferecer alternativa só empurra o uso para fora) e **[segmentação](../../glossario/#segmentação-de-rede)** para isolar sistemas legados e limitar o [raio de impacto](../../glossario/#raio-de-impacto). No gerenciamento de mudanças, veja os [sistemas legados](../../fundamentos/mudancas-implicacoes-tecnicas/).
 
 ## 3. Vulnerabilidades de configuração
 

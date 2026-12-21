@@ -1,0 +1,136 @@
+---
+title: "IDS/IPS, firewalls, filtro de conteúdo e DLP"
+description: "NIDS/NIPS, HIDS/HIPS, WIPS, firewalls (regras, WAF, UTM, camadas 4 e 7, limitação de taxa), filtro de conteúdo e prevenção contra perda de dados (DLP)."
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Video from '../../../components/Video.astro';
+import Referencias from '../../../components/Referencias.astro';
+import Teste from '../../../components/Teste.astro';
+
+<Foco objetivo="4.1" item="Intrusion detection/prevention systems: NIDS/NIPS, HIDS/HIPS, WIPS; Firewalls: Rate-limiting requests, WAF, Rule-based, UTM, Layer 4/Layer 7; Content filter; DLP: Agent-based, Centralized proxy" concursos="IDS detecta e alerta; IPS fica em linha e bloqueia. Firewall de camada 4 não vê o conteúdo; de camada 7 (NGFW, WAF) vê. DLP protege dados em repouso, em trânsito e em uso." />
+
+<Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/firewalls-sy0-701/" nota="Vídeo do SY0-701 (objetivo 4.5); a teoria é a mesma." />
+
+<Caixa tipo="resumo">
+
+- **[IDS](../../glossario/#ids-e-ips)** é passivo (detecta e alerta); **IPS** é **em linha** (detecta e bloqueia). Cada um existe em versão de **rede** (NIDS/NIPS), de **host** (HIDS/HIPS) e **sem fio** (WIPS).
+- **[Firewall](../../glossario/#firewall)** decide permitir ou negar por regras: sem estado × com estado, camada 4 × camada 7, e ainda **[WAF](../../glossario/#waf)** e **UTM**.
+- **Filtro de conteúdo** controla o que entra e sai; **[DLP](../../glossario/#dlp)** impede que **dados sensíveis saiam**.
+
+</Caixa>
+
+## 1. IDS e IPS
+
+| | **IDS** (detecção) | **IPS** (prevenção) |
+|---|---|---|
+| Posição | **Fora** do caminho (cópia do tráfego: porta SPAN ou *tap*) | **Em linha** (*inline*) |
+| Ação | **Alerta** | **Bloqueia** ou descarta |
+| [Risco](../../glossario/#risco) | Ataque passa se ninguém olhar o alerta | Um **falso positivo derruba tráfego legítimo** |
+
+Como lembrar: o IDS **detecta**; o IPS **detecta e previne**.
+
+### Rede, host e sem fio
+
+- **NIDS/NIPS (rede):** ficam num ponto de passagem e inspecionam todo o tráfego. Exemplos de código aberto: Snort, Suricata (multithread, mesmo formato de regras do Snort) e Zeek (análise de protocolos).
+- **HIDS/HIPS (host):** agente em **uma** máquina; vigia [integridade](../../glossario/#integridade) de arquivos, registro, processos, [logs](../../glossario/#log) e conexões locais. Exemplos: OSSEC e Wazuh; plataformas [EDR](../../glossario/#edr-xdr-e-antivírus) trazem funções de HIPS.
+- **WIPS (sem fio):** monitora o **espectro de rádio** (2,4, 5 e 6 GHz), porque o sinal Wi-Fi ultrapassa as paredes. Detecta ***rogue* APs**, ***evil twins***, ataques de **desautenticação**, clientes não autorizados e redes *ad hoc*; pode até **desconectar** o invasor. O WPA3 e o 802.11w (quadros de gerência protegidos) mitigam em grande parte a desautenticação.
+
+A rede dá **visão ampla** (inclusive de dispositivos não gerenciados); o agente no host vê **o que a rede não vê** (atividade dentro de sessão cifrada, comportamento de processos). O melhor é usar **os dois**.
+
+### Métodos de detecção
+
+| Método | Como funciona | Ponto forte | Ponto fraco |
+|---|---|---|---|
+| **Por assinatura** | Compara com padrões de ataque conhecidos | Rápido e preciso | **Cego a [ameaças](../../glossario/#ameaça) novas** |
+| **Por anomalia** | Aprende o normal e alerta nos desvios | Pega ataques inéditos | Mais falsos positivos |
+| **Comportamental** | Combina os dois e reconhece sequências de técnicas (ex.: MITRE ATT&CK) | Contexto | Exige ajuste |
+
+<Caixa tipo="prova">
+
+Boa prática: implantar o sensor primeiro em **modo IDS**, ajustar as regras e só então passar as regras confiáveis ao **modo IPS**. Um IPS mal ajustado pode derrubar o negócio.
+
+</Caixa>
+
+## 2. Firewalls
+
+*Firewall* inspeciona o tráfego e decide **permitir ou negar** por regras.
+
+- **Sem estado (filtro de pacotes):** olha cada pacote isolado (IP, porta, protocolo). Rápido, mas não sabe se o pacote faz parte de uma conversa legítima.
+- **Com estado (*stateful*):** guarda uma **tabela de conexões** e libera automaticamente o tráfego de retorno. É o padrão moderno.
+- **Baseado em regras:** cada regra tem origem, destino, porta/serviço e ação (permitir, negar, registrar). São avaliadas **de cima para baixo** e terminam com um **nega por padrão**. Excesso de regras (*rule sprawl*) cria caminhos inesperados.
+- **Camada 4 × camada 7:** o de **camada 4** decide só por IP e porta TCP/UDP, então não distingue um banco de um canal de comando e controle na porta 443. O de **camada 7** (*next-generation firewall*, NGFW) inspeciona a **carga da aplicação**, identifica aplicativos e soma inspeção TLS, IPS, *[sandbox](../../glossario/#sandboxing)* e regras por identidade.
+- **UTM** (*unified threat management*): um só equipamento com *firewall*, IPS, antivírus, filtro web, [VPN](../../glossario/#vpn) e filtro de e-mail. Comum em pequenas e médias empresas; é **ponto único de falha** e escala pior que equipamentos dedicados.
+- **Limitação de taxa** (*rate limiting*): limita o número de requisições por origem, contendo força bruta, *credential stuffing*, raspagem e DoS na aplicação.
+
+### WAF (*web application firewall*)
+
+O WAF fica na frente da aplicação web (camada 7) e analisa cada requisição HTTP/HTTPS (URL, cabeçalhos, *cookies*, corpo). É necessário porque a maioria dos ataques da OWASP Top 10 (injeção, [controle de acesso](../../glossario/#controle-de-acesso) quebrado, XSS, SSRF) viaja em conexões HTTPS perfeitamente válidas que um *firewall* de camada 4 não enxerga.
+
+- **Capacidades:** regras por assinatura (ex.: OWASP Core Rule Set), detecção por anomalia, **limitação de taxa**, gestão de *bots* e proteção [DDoS](../../glossario/#ddos), e ***virtual patching*** (regra no WAF que bloqueia a exploração enquanto os desenvolvedores corrigem o código).
+- **Implantação:** proxy reverso, em linha como ponte transparente ou serviço em nuvem (Cloudflare, Akamai, AWS WAF, Imperva).
+
+<Caixa tipo="pegadinha">
+
+WAF **não substitui código seguro**. Invasores contornam regras com truques de codificação; a aplicação ainda precisa de validação de entrada, consultas parametrizadas e boa autenticação.
+
+</Caixa>
+
+## 3. Filtro de conteúdo e DLP
+
+**Filtro de conteúdo** é a categoria ampla que examina páginas, arquivos, e-mails e mensagens para bloquear malware, impor uso aceitável, cumprir normas ou manter dados dentro da empresa (filtro web, filtro DNS, filtro de e-mail).
+
+**DLP** (*data loss prevention*) detecta e impede que **dados sensíveis saiam**, por acidente ou de propósito. Inspeciona os **três estados** dos dados: **em repouso**, **em trânsito** e **em uso** (copiar para USB, colar em e-mail pessoal). Funciona **classificando** os dados e aplicando política por padrões exatos (CPF, cartão com verificação de Luhn), impressão digital de documentos e aprendizado de máquina.
+
+| Abordagem | Como é | Ponto forte |
+|---|---|---|
+| **Baseada em agente** | Software em cada *[endpoint](../../glossario/#endpoint)* | Funciona fora da rede e vê **dados em uso** (área de transferência, USB, captura de tela) |
+| **Proxy centralizado** | Todo o tráfego passa por um ponto de inspeção ([SWG](../../glossario/#sse-sase-swg-e-casb), CASB em nuvem) que decifra TLS | Inspeção ampla, inclusive de dispositivos não gerenciados |
+
+Organizações maduras usam **as duas**, empacotadas no **SSE** (*Secure Service Edge*), a metade de segurança do SASE (ver [comunicação segura](../../arquitetura/comunicacao-acesso-seguro/)). DLP e filtros ajudam a provar controle sobre dados exigido por [LGPD](../../glossario/#lgpd), [HIPAA](../../glossario/#hipaa-gdpr-e-pci-dss), PCI DSS e GDPR.
+
+## 4. Teste rápido
+
+<Teste pergunta="Qual a diferença de posição entre IDS e IPS?">
+
+O IDS recebe **cópia** do tráfego e só alerta; o IPS fica **em linha** e pode bloquear.
+
+</Teste>
+
+<Teste pergunta="Por que um firewall de camada 4 não protege contra SQL injection em HTTPS?">
+
+Porque decide só por IP e porta; o ataque vai dentro de uma requisição HTTPS válida na porta 443. É preciso um **WAF** ou NGFW de camada 7.
+
+</Teste>
+
+<Teste pergunta="Qual tipo de DLP enxerga dados em uso, como cópia para pendrive?">
+
+O **baseado em agente**, instalado no *endpoint*.
+
+</Teste>
+
+<Teste pergunta="Certo ou errado: o WIPS detecta evil twin, algo que um firewall cabeado não vê.">
+
+**Certo.** Ele monitora o espectro de rádio.
+
+</Teste>
+
+<Referencias
+	videos={[
+		{
+			titulo: 'Professor Messer — Firewalls (SY0-701)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/firewalls-sy0-701/',
+			nota: 'em inglês; vídeo do SY0-701, teoria equivalente',
+		},
+		{
+			titulo: 'Professor Messer — Intrusion Prevention (SY0-701)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/intrusion-prevention-sy0-701/',
+			nota: 'em inglês; vídeo do SY0-701, teoria equivalente',
+		},
+	]}
+	links={[
+		{ titulo: 'NIST SP 800-94 — Guia de IDPS', url: 'https://csrc.nist.gov/pubs/sp/800/94/final' },
+		{ titulo: 'OWASP Top 10', url: 'https://owasp.org/www-project-top-ten/' },
+	]}
+/>

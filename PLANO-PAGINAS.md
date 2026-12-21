@@ -92,3 +92,29 @@ Ordem de escrita (didática): 2.2 (quem ataca e por quê), 2.1 (como medir), 2.3
 | 3.4 | `resiliencia-metricas` | RTO, RPO, MTTR, MTBF |
 
 Temas repetidos (página-mãe já existe ou fica em um só lugar): Zero Trust (`fundamentos/zero-trust`), hash e criptografia (`fundamentos/cripto-*`), menor privilégio (`fundamentos/menor-privilegio`), classificação de dados (3.3, citada em 3.1).
+
+## Domínio 4 — Operações de segurança (≈ 22 páginas, `operacoes/`)
+
+Regra deste domínio: cada objetivo é publicado ao ficar pronto; links só para páginas já existentes ou da mesma seção (referências futuras ficam em texto, sem link).
+
+| Obj. | Página | Cobre |
+|---|---|---|
+| 4.1 | `controles-acesso-hardening-sandbox` | Segmentação (liga ao 3.1), controles de acesso, hardening, sandboxing |
+| 4.1 | `controles-engano-monitoramento` | Honeypot, honeynet, honeyfile, honeytoken, conta canário; monitoramento e alertas |
+| 4.1 | `controles-ids-firewall-filtro` | NIDS/NIPS, HIDS/HIPS, WIPS, firewalls (WAF, UTM, L4/L7, regras), filtro de conteúdo, DLP |
+| 4.1 | `controles-endpoint-nac-mdm` | MDM, controle de aplicações, EDR/XDR, antivírus, NAC (802.1X, portal cativo, postura) |
+| 4.1 | `controles-aplicacao-email-so` | Repositórios, secrets scanning, segurança de aplicações, e-mail (SPF, DKIM, DMARC, BIMI), SO (GPO, SELinux) |
+| 4.2 | `ativos-ciclo-de-vida` | Ciclo de vida do ativo (planejamento a descarte) |
+| 4.3 | `vulnerabilidades-identificacao-priorizacao` | Varredura, IPAM, CSPM, revisão de código, severidade, relatório de pentest |
+| 4.3 | `vulnerabilidades-remediacao-relatorio` | Correção, verificação, relatórios internos e externos, bug bounty, divulgação responsável |
+| 4.4 | `monitoramento-atividades` | Recursos monitorados, agregação, alertas, arquivamento, ajuste de alertas |
+| 4.4 | `monitoramento-ferramentas-protocolos` | SIEM, agentes, benchmarks, NetFlow, SNMP, syslog, SCAP, espelhamento de porta |
+| 4.5 | `iam-provisionamento-contas` | Provisionamento, comprovação de identidade, tipos de conta |
+| 4.5 | `iam-autenticacao-mfa-senhas` | Fatores, MFA, senhas, passkey, gerenciadores |
+| 4.5 | `iam-federacao-sso` | Federação, SSO, SAML, LDAP, OAuth |
+| 4.5 | `iam-modelos-acesso-revisao` | RBAC, DAC, MAC, regras, tempo, JIT; gestão e revisão de acesso |
+| 4.6 | `automacao-orquestracao` | Casos de uso, considerações, IA, SecOps, CI/CD |
+| 4.7 | `incidentes-preparacao-deteccao` | Preparação e identificação |
+| 4.7 | `incidentes-contencao-recuperacao-pos` | Investigação, contenção, erradicação, notificação, pós-incidente |
+| 4.8 | `investigacao-logs-fontes` | Tipos de log e rastros, fontes de dados, análise de logs |
+| 4.8 | `investigacao-forense-evidencias` | Integridade, imagem de sistema, dump de memória, cadeia de custódia, partes interessadas |

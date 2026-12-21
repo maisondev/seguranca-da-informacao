@@ -102,7 +102,7 @@ Tópicos da Dion sem item oficial próprio, tratados como complemento: ciclo de 
 
 ## Domínios 4 e 5
 
-Pendentes de cruzamento. O índice `indice-topicos-dion.tsv` (fora do repositório) lista 299 tópicos, com destaque para 4.1 (19 tópicos).
+Domínio 4 em andamento (abaixo); domínio 5 pendente de cruzamento. O índice `indice-topicos-dion.tsv` (fora do repositório) lista 299 tópicos, com destaque para 4.1 (19 tópicos).
 
 ## Domínio 2 (concluído)
 
@@ -157,3 +157,15 @@ Conferência dupla: bullets do PDF oficial e seções do guia da Dion (lidas por
 | 3.4 | Recovery metrics (RTO, RPO, MTTR, MTBF) | `arquitetura/resiliencia-metricas` | ✅ |
 
 Divergências a registrar: no guia, o 3.1 enumera IaaS/PaaS/SaaS (o PDF lista só serverless, multicloud e modelos de implantação; mantidos por serem a base da responsabilidade). O guia usa exemplos dos EUA (HIPAA, GLBA, COPPA); foram acrescentados LGPD, LAI e Marco Civil para concursos brasileiros.
+
+## Domínio 4 (em andamento)
+
+| Objetivo | Item oficial | Página | Status |
+|---|---|---|---|
+| 4.1 | Segmentation, Access controls, Hardening, Sandboxing | `operacoes/controles-acesso-hardening-sandbox` | ✅ |
+| 4.1 | Deception and disruption (5 tipos), Monitoring/alerting | `operacoes/controles-engano-monitoramento` | ✅ (monitoramento detalhado no 4.4) |
+| 4.1 | IDS/IPS (NIDS/NIPS, HIDS/HIPS, WIPS), Firewalls (WAF, UTM, L4/L7, regras, limitação de taxa), Content filter, DLP | `operacoes/controles-ids-firewall-filtro` | ✅ |
+| 4.1 | MDM, Application control (allow/block), Endpoint security (EDR, XDR, antivírus), NAC (portal cativo, 802.1X, postura) | `operacoes/controles-endpoint-nac-mdm` | ✅ |
+| 4.1 | Repositories/Secrets scanning, Application security, Email security (SPF, DKIM, DMARC, BIMI), OS security (GPO, SELinux) | `operacoes/controles-aplicacao-email-so` | ✅ |
+
+Guia da Dion: seções "Hardening" a "Deception Technology" lidas por inteiro. Pendentes: 4.2 a 4.8.

@@ -44,7 +44,7 @@ O ataque mira a infraestrutura: comprometer **um** roteador ou *firewall* pode d
 | Vetor | O que inclui | Por que é frágil | Controle |
 |---|---|---|---|
 | **Dispositivos de infraestrutura** | Roteadores, *switches*, *firewalls*, balanceadores, controladoras de Wi-Fi, concentradores de VPN | Firmware desatualizado ou sem suporte, e sem proteção de [EDR](../../glossario/#edr) | Rede de administração dedicada, MFA, correção rápida dos equipamentos de borda |
-| **Dispositivos virtualizados** | Máquinas virtuais, *switches* e *firewalls* virtuais, *hypervisors*, *hosts* de contêineres | Falha no *hypervisor* afeta todas as máquinas; VMs ilícitas escapam do EDR | Atualizar o *hypervisor*, isolar a rede de gerenciamento, alertar para VMs novas |
+| **Dispositivos virtualizados** | Máquinas virtuais, *switches* e *firewalls* virtuais, *hypervisors*, *hosts* de contêineres | Falha no *hypervisor* afeta todas as máquinas; VMs ilícitas escapam do [EDR](../../glossario/#edr-xdr-e-antivírus) | Atualizar o *hypervisor*, isolar a rede de gerenciamento, alertar para VMs novas |
 | **Chaves de sessão** | A chave criada para **cifrar uma conversa** (TLS, IPsec, SSH, Kerberos) | Quem a obtém **decifra** o tráfego | [HSM](../../glossario/#hsm), rotação de chaves valiosas e detecção de uso anormal |
 
 Dois exemplos clássicos de ataque a chaves: a extração da chave do Kerberos para forjar tíquetes (***Golden Ticket***) e o roubo de chaves de assinatura SAML para forjar tokens federados.

@@ -28,7 +28,7 @@ import Teste from '../../../components/Teste.astro';
 | **Injeção** | O atacante insere **instruções** em um campo de entrada, e a aplicação as executa como se fossem código | **Validar e sanear** a entrada; **consultas parametrizadas**; menor privilégio |
 | **Estouro de buffer** | Escrever mais dados do que a área de memória comporta, **sobrescrevendo** memória vizinha e podendo executar código | Validar o tamanho, linguagens com memória segura, ASLR e proteções do compilador |
 | **Replay** | **Capturar** uma mensagem válida (por exemplo, uma autenticação) e **reenviá-la** depois | [Tokens](../../glossario/#token) de uso único, **marca de tempo** e números de sequência, [criptografia](../../glossario/#criptografia) |
-| **Escalada de privilégio** | Obter **mais permissões** que as concedidas | Menor privilégio, correções e hardening |
+| **Escalada de privilégio** | Obter **mais permissões** que as concedidas | Menor privilégio, correções e [hardening](../../glossario/#hardening) |
 | **Falsificação** (*forgery*) | Fazer o servidor ou o navegador **realizar uma ação em nome da vítima** | Tokens anti-CSRF; validar as URLs que o servidor consulta |
 | ***Directory traversal*** | Usar sequências como `../` para **sair da pasta permitida** e ler arquivos do servidor | Validar caminhos, restringir o acesso a arquivos |
 
