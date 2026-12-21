@@ -13,6 +13,8 @@
 	--cx-exemplo-bg: #e5f6eb;
 	--cx-pegadinha-fg: #b91c1c;
 	--cx-pegadinha-bg: #fdeaea;
+	--cx-definicao-fg: #0b5cad;
+	--cx-definicao-bg: #e3f0fd;
 	--cx-prova-fg: #a15c07;
 	--cx-prova-bg: #fff3d6;
 	--cx-referencias-fg: #475569;
@@ -38,6 +40,8 @@
 	--cx-exemplo-bg: #10281a;
 	--cx-pegadinha-fg: #ff9a9a;
 	--cx-pegadinha-bg: #2f1515;
+	--cx-definicao-fg: #8ec5ff;
+	--cx-definicao-bg: #10243a;
 	--cx-prova-fg: #f7c566;
 	--cx-prova-bg: #2c2210;
 	--cx-referencias-fg: #b5c0cf;
@@ -64,6 +68,7 @@
 	padding: 0.9rem 1.2rem;
 	margin: 1.5rem 0;
 }
+.caixa-definicao { --fg: var(--cx-definicao-fg); --bg: var(--cx-definicao-bg); }
 .caixa-resumo { --fg: var(--cx-resumo-fg); --bg: var(--cx-resumo-bg); }
 .caixa-analogia { --fg: var(--cx-analogia-fg); --bg: var(--cx-analogia-bg); }
 .caixa-exemplo { --fg: var(--cx-exemplo-fg); --bg: var(--cx-exemplo-bg); }

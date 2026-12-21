@@ -1,7 +1,7 @@
 ---
 // Caixa didática com cor FIXA por tipo (padrão visual do site).
 interface Props {
-	tipo: 'resumo' | 'analogia' | 'exemplo' | 'pegadinha' | 'prova';
+	tipo: 'definicao' | 'resumo' | 'analogia' | 'exemplo' | 'pegadinha' | 'prova';
 	titulo?: string;
 }
 
@@ -9,6 +9,10 @@ const { tipo, titulo } = Astro.props;
 
 // Ícones flat (traço único, herdam a cor do tipo).
 const META = {
+	definicao: {
+		titulo: 'Definição',
+		icone: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
+	},
 	resumo: {
 		titulo: 'Resumo rápido',
 		icone: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
