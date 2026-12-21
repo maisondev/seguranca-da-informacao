@@ -1,0 +1,164 @@
+---
+title: "Gestão de vulnerabilidades: identificação e priorização"
+description: "O ciclo de gestão de vulnerabilidades; varreduras (autenticada, passiva), IPAM, CSPM, revisão de código (SAST, DAST, IAST, SCA), severidade (CVSS, KEV) e relatório de teste de invasão."
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Video from '../../../components/Video.astro';
+import Referencias from '../../../components/Referencias.astro';
+import Teste from '../../../components/Teste.astro';
+
+<Foco objetivo="4.3" item="Identification methods: Scanning, IPAM, CSPM, Source code review; Prioritization: Severity assessment, Penetration test report review" concursos="Varredura autenticada acha mais e erra menos; passiva em sistemas frágeis; IPAM para IP, CSPM para nuvem; SAST × DAST × SCA; faixas do CVSS; KEV tem prioridade imediata." />
+
+<Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/vulnerability-scanning-sy0-701/" nota="Vídeo do SY0-701 (objetivo 4.3); a teoria é a mesma." />
+
+<Caixa tipo="resumo">
+
+- Gestão de [vulnerabilidades](../../glossario/#vulnerabilidade) é um **ciclo contínuo**, não um evento: **identificar → priorizar → corrigir → verificar → reportar**. O objetivo é **encurtar a janela** entre o surgimento da falha e a sua correção.
+- **Identificar:** varredura, [IPAM](../../glossario/#ipam-e-cspm), CSPM e revisão de código. **Priorizar:** [CVSS](../../glossario/#cvss) ajustado por contexto (exposição, exploração ativa, [KEV](../../glossario/#kev)) e relatórios de teste de invasão.
+
+</Caixa>
+
+## 1. O ciclo
+
+| Etapa | Pergunta | Página |
+|---|---|---|
+| **Identificar** | O que está vulnerável? | Esta página |
+| **Priorizar** | O que corrigir primeiro? | Esta página |
+| **Corrigir e verificar** | Como e com que prova? | [Remediação e relatórios](../vulnerabilidades-remediacao-relatorio/) |
+| **Reportar** | Quem precisa saber? | [Remediação e relatórios](../vulnerabilidades-remediacao-relatorio/) |
+
+## 2. Varredura de vulnerabilidades
+
+O *scanner* envia sondas a cada alvo, compara as respostas com uma base de falhas conhecidas e gera um relatório com severidade por achado.
+
+| Ferramenta | Perfil |
+|---|---|
+| **Nessus** (Tenable) | Comercial, baseado em *plugins*; muito difundido |
+| **Qualys** | Plataforma em nuvem ([SaaS](../../glossario/#iaas-paas-e-saas)); varre da nuvem ou por agentes leves |
+| **OpenVAS** (Greenbone) | Principal opção de código aberto |
+| **Nmap** | Mapeador de rede e portas; o NSE faz verificações leves e mapeia a superfície antes de uma varredura pesada |
+
+| Tipo | Como é | Resultado |
+|---|---|---|
+| **Sem credencial** (*unauthenticated*) | Vê o que um atacante **externo** vê: portas, serviços, *banners* | Perde falhas internas e gera **mais falsos positivos** |
+| **Autenticada** (*credentialed*) | Entra no alvo com credenciais e inspeciona arquivos, registro, *[patches](../../glossario/#patch)*, configurações e *software* | **Mais achados e bem menos falsos positivos** |
+| **Ativa** | Envia tráfego ao alvo (Nessus, Nmap) | Pode derrubar dispositivo frágil |
+| **Passiva** | Só **escuta** o tráfego e infere o que existe | Preferida em **sistemas industriais** e sensíveis |
+
+Autenticada e *credentialed* são sinônimos. Organizações maduras varrem sistemas internos **diária ou semanalmente** e [ativos](../../glossario/#ativo) expostos à internet **continuamente**.
+
+<Caixa tipo="prova">
+
+"Qual varredura acha mais falhas com menos falsos positivos?" → **autenticada (com credencial)**. "Sistema industrial frágil" → **passiva**.
+
+</Caixa>
+
+## 3. IPAM e CSPM: enxergar o que existe
+
+O *scanner* só varre o que **sabe que existe**. Instâncias de nuvem esquecidas e dispositivos não gerenciados escapam. Duas ferramentas fecham a lacuna:
+
+| | **IPAM** | **CSPM** |
+|---|---|---|
+| Nome | *IP Address Management* | *Cloud Security Posture Management* |
+| Responde | **O que há nas redes tradicionais**: qual IP está em uso e quem é o dono | **O que há (e o que está errado) na nuvem** |
+| Como | Integra DHCP, DNS e *switches*; mantém lista em tempo real | Conecta-se às APIs do provedor com credencial **somente leitura**, inventaria recursos e compara com regras (CIS, NIST 800-53, [PCI DSS](../../glossario/#hipaa-gdpr-e-pci-dss), HIPAA) |
+| Acha | Dispositivos novos ou não autorizados, endereços abandonados | *Bucket* público, grupo de segurança liberando SSH ao mundo, VM sem [criptografia](../../glossario/#criptografia) de disco |
+| Exemplos | Infoblox, BlueCat, phpIPAM | Wiz, Prisma Cloud, Defender for Cloud, AWS Security Hub |
+
+O IPAM também ajuda na resposta a [incidentes](../../glossario/#incidente): identifica na hora **de quem é** um IP malicioso e onde ele está. A violação da Capital One (2019) nasceu de um [WAF](../../glossario/#waf) mal configurado na AWS, o tipo de erro que o CSPM procura.
+
+## 4. Revisão de código-fonte
+
+Acha o que o *scanner* de rede não acha, como uma injeção SQL embutida pelos desenvolvedores.
+
+| Técnica | Também chamada | Como | Acha |
+|---|---|---|---|
+| **SAST** | Caixa-branca | Lê o código **sem executar** | Padrões inseguros, senhas fixas, criptografia ultrapassada, cedo e barato |
+| **DAST** | Caixa-preta | Testa a aplicação **em execução**, de fora, como atacante (OWASP ZAP, Burp Suite) | XSS, autenticação quebrada, injeção em tempo de execução |
+| **IAST** | Híbrida | Combina as duas visões | Contexto |
+| **SCA** | Composição | Examina **bibliotecas de terceiros** e alerta ao surgir um [CVE](../../glossario/#cve) | Falhas em [dependências](../../glossario/#dependência) (Log4Shell) |
+| **Revisão por pares** | *Peer review* | Outro desenvolvedor inspeciona o *pull request* | Falhas de **lógica de negócio** e de projeto |
+
+Para lembrar: **SAST = planta da casa** (código parado); **DAST = andar pela casa testando portas e janelas** (código em movimento).
+
+## 5. Priorização
+
+Um *scan* pode gerar milhares de achados, e nem todos são igualmente perigosos. Os recursos de pontuação (detalhados em [vulnerabilidades: CVE e CVSS](../../ameacas/vulnerabilidades-pontuacao/)) são:
+
+- **CVE** (MITRE): identificador único (`CVE-ano-número`);
+- **[NVD](../../glossario/#nvd)** (NIST): base enriquecida com CVSS, produtos afetados e *patches*;
+- **CVSS**: nota de 0 a 10 (atacar por rede, complexidade, privilégios, interação, [impacto](../../glossario/#impacto) em C/I/D).
+
+| Nota CVSS | Severidade |
+|---|---|
+| 0 | Nenhuma |
+| 0,1 a 3,9 | **Baixa** |
+| 4,0 a 6,9 | **Média** |
+| 7,0 a 8,9 | **Alta** |
+| 9,0 a 10,0 | **Crítica** |
+
+O CVSS 3.1 é o mais usado e o 4.0 (2023) acrescentou requisitos do ataque, potencial de automação e impacto de segurança em OT.
+
+### Avaliação de severidade (contexto)
+
+O CVSS mede a **gravidade técnica**, não o **[risco](../../glossario/#risco) para a sua organização**. Ajuste por: ativo **exposto à internet**? Trata **dados sensíveis**? Existe **exploração pública**? Está sendo **explorada de fato**? O catálogo **KEV** da CISA lista CVEs com exploração ativa confirmada: **corrija já, qualquer que seja a nota**.
+
+### Relatório de teste de invasão
+
+Testadores costumam **encadear** achados individualmente baixos ou médios até uma invasão completa. Por isso o **relatório de *pentest*** entra na priorização e pode **subir** a prioridade de falhas que, isoladas, pareciam pequenas.
+
+Um processo robusto: nota CVSS do NVD → ajuste por exposição e sensibilidade → aumento por KEV ou *exploit* público → somar achados do *pentest* → definir prazos (por exemplo, crítico em 7 dias, alto em 30, médio em 60, baixo em 90; esses prazos são **exemplo do guia**, cada organização define os seus).
+
+<Caixa tipo="pegadinha">
+
+Nota alta **não** é sinônimo de risco alto para você, e nota baixa **não** é sinônimo de ignorar. A **exploração ativa** (KEV) e o **contexto** mudam a ordem.
+
+</Caixa>
+
+## 6. Teste rápido
+
+<Teste pergunta="Qual ferramenta encontra um bucket de nuvem público e qual lista os IPs da rede interna?">
+
+**CSPM** para a nuvem; **IPAM** para os IPs e dispositivos das redes tradicionais.
+
+</Teste>
+
+<Teste pergunta="Um CVE com nota 9,8 aparece. Qual a severidade?">
+
+**Crítica** (9,0 a 10,0).
+
+</Teste>
+
+<Teste pergunta="Certo ou errado: o CVSS mede o risco real da vulnerabilidade para a organização.">
+
+**Errado.** Mede a severidade técnica; o risco depende do contexto (exposição, dados, exploração ativa, KEV).
+
+</Teste>
+
+<Teste pergunta="Qual técnica verifica dependências de código aberto contra CVEs conhecidos?">
+
+**SCA** (análise de composição de software).
+
+</Teste>
+
+<Referencias
+	videos={[
+		{
+			titulo: 'Professor Messer — Vulnerability Scanning (SY0-701)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/vulnerability-scanning-sy0-701/',
+			nota: 'em inglês; vídeo do SY0-701, teoria equivalente',
+		},
+		{
+			titulo: 'Professor Messer — Analyzing Vulnerabilities (SY0-701)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/analyzing-vulnerabilities-sy0-701/',
+			nota: 'em inglês; vídeo do SY0-701, teoria equivalente',
+		},
+	]}
+	links={[
+		{ titulo: 'NVD — National Vulnerability Database', url: 'https://nvd.nist.gov/' },
+		{ titulo: 'FIRST — CVSS', url: 'https://www.first.org/cvss/' },
+		{ titulo: 'CISA — Catálogo KEV', url: 'https://www.cisa.gov/known-exploited-vulnerabilities-catalog' },
+	]}
+/>

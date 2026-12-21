@@ -2650,27 +2650,33 @@ export const DOMINIOS = [
     "itens": [
      {
       "t": "Ciclo de vida da gestão de ativos",
-      "en": "Asset management life cycle"
+      "en": "Asset management life cycle",
+      "p": "operacoes/ativos-ciclo-de-vida"
      },
      {
       "t": "Planejamento e definição de escopo",
-      "en": "Planning/scoping"
+      "en": "Planning/scoping",
+      "p": "operacoes/ativos-ciclo-de-vida"
      },
      {
       "t": "Processo de aquisição e compra",
-      "en": "Acquisition/procurement process"
+      "en": "Acquisition/procurement process",
+      "p": "operacoes/ativos-ciclo-de-vida"
      },
      {
       "t": "Atribuição e contabilização",
-      "en": "Assignment/accounting"
+      "en": "Assignment/accounting",
+      "p": "operacoes/ativos-ciclo-de-vida"
      },
      {
       "t": "Monitoramento e rastreamento de ativos",
-      "en": "Monitoring/asset tracking"
+      "en": "Monitoring/asset tracking",
+      "p": "operacoes/ativos-ciclo-de-vida"
      },
      {
       "t": "Descarte e desativação",
-      "en": "Disposal/decommissioning"
+      "en": "Disposal/decommissioning",
+      "p": "operacoes/ativos-ciclo-de-vida"
      }
     ]
    },
@@ -2685,21 +2691,26 @@ export const DOMINIOS = [
       "f": [
        {
         "t": "Varredura (scanning)",
-        "en": "Scanning"
+        "en": "Scanning",
+        "p": "operacoes/vulnerabilidades-identificacao-priorizacao"
        },
        {
         "t": "Gerenciamento de endereços IP (IPAM)",
-        "en": "Internet Protocol Address Management (IPAM)"
+        "en": "Internet Protocol Address Management (IPAM)",
+        "p": "operacoes/vulnerabilidades-identificacao-priorizacao"
        },
        {
         "t": "Gerenciamento da postura de segurança em nuvem (CSPM)",
-        "en": "Cloud security posture management (CSPM)"
+        "en": "Cloud security posture management (CSPM)",
+        "p": "operacoes/vulnerabilidades-identificacao-priorizacao"
        },
        {
         "t": "Revisão de código-fonte",
-        "en": "Source code review"
+        "en": "Source code review",
+        "p": "operacoes/vulnerabilidades-identificacao-priorizacao"
        }
-      ]
+      ],
+      "p": "operacoes/vulnerabilidades-identificacao-priorizacao"
      },
      {
       "t": "Priorização",
@@ -2707,21 +2718,26 @@ export const DOMINIOS = [
       "f": [
        {
         "t": "Avaliação de severidade",
-        "en": "Severity assessment"
+        "en": "Severity assessment",
+        "p": "operacoes/vulnerabilidades-identificacao-priorizacao"
        },
        {
         "t": "Revisão de relatório de teste de intrusão",
-        "en": "Penetration test report review"
+        "en": "Penetration test report review",
+        "p": "operacoes/vulnerabilidades-identificacao-priorizacao"
        }
-      ]
+      ],
+      "p": "operacoes/vulnerabilidades-identificacao-priorizacao"
      },
      {
       "t": "Remediação",
-      "en": "Remediation"
+      "en": "Remediation",
+      "p": "operacoes/vulnerabilidades-remediacao-relatorio"
      },
      {
       "t": "Verificação",
-      "en": "Verification"
+      "en": "Verification",
+      "p": "operacoes/vulnerabilidades-remediacao-relatorio"
      },
      {
       "t": "Relatórios",
@@ -2729,7 +2745,8 @@ export const DOMINIOS = [
       "f": [
        {
         "t": "Interno",
-        "en": "Internal"
+        "en": "Internal",
+        "p": "operacoes/vulnerabilidades-remediacao-relatorio"
        },
        {
         "t": "Externo",
@@ -2737,15 +2754,19 @@ export const DOMINIOS = [
         "f": [
          {
           "t": "Programa de recompensas (bug bounty)",
-          "en": "Bounty program"
+          "en": "Bounty program",
+          "p": "operacoes/vulnerabilidades-remediacao-relatorio"
          },
          {
           "t": "Políticas de divulgação responsável",
-          "en": "Responsible disclosure policies"
+          "en": "Responsible disclosure policies",
+          "p": "operacoes/vulnerabilidades-remediacao-relatorio"
          }
-        ]
+        ],
+        "p": "operacoes/vulnerabilidades-remediacao-relatorio"
        }
-      ]
+      ],
+      "p": "operacoes/vulnerabilidades-remediacao-relatorio"
      }
     ]
    },

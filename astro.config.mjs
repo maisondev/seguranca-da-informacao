@@ -129,6 +129,17 @@ export default defineConfig({
 								{ label: '5. Aplicações, e-mail e SO', slug: 'operacoes/controles-aplicacao-email-so' },
 							],
 						},
+						{
+							label: '4.2 Gestão de ativos',
+							items: [{ label: '1. Ciclo de vida dos ativos', slug: 'operacoes/ativos-ciclo-de-vida' }],
+						},
+						{
+							label: '4.3 Gestão de vulnerabilidades',
+							items: [
+								{ label: '1. Identificação e priorização', slug: 'operacoes/vulnerabilidades-identificacao-priorizacao' },
+								{ label: '2. Remediação, verificação e relatórios', slug: 'operacoes/vulnerabilidades-remediacao-relatorio' },
+							],
+						},
 					],
 				},
 				{

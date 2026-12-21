@@ -85,6 +85,10 @@ Autenticação por característica física ou comportamental (impressão digital
 
 Código **dormente** que só dispara quando uma condição é cumprida (data, evento, ausência de uma conta). Comum em [ameaças](#ameaça) internas. Veja [malware](../ameacas/ataques-malware/).
 
+## Bug bounty e divulgação responsável
+
+Divulgação responsável (coordenada): reportar a falha em privado ao fabricante e dar prazo para corrigir antes de tornar público. *Bug bounty*: programa que soma recompensa financeira, pago por resultado. Ver [relatórios externos](../operacoes/vulnerabilidades-remediacao-relatorio/).
+
 ## CAB
 
 *Change Advisory Board* (comitê consultivo de mudanças). Grupo que avalia e aprova mudanças relevantes, considerando [impacto](#impacto), [risco](#risco) e recursos. Veja [visão geral do gerenciamento de mudanças](../fundamentos/mudancas-visao-geral/).
@@ -112,6 +116,10 @@ Garantia de que a informação só chega a quem tem autorização. Primeiro pila
 ## Controle
 
 Medida que reduz [risco](#risco): pode ser uma tecnologia, um procedimento, uma regra ou uma barreira física. Veja [categorias e tipos de controles](../fundamentos/controles/).
+
+## Controle compensatório
+
+Medida alternativa usada quando a falha não pode ser corrigida ([WAF](#waf), [VLAN](#vlan) isolada, [MFA](#mfa), monitoramento extra); a [vulnerabilidade](#vulnerabilidade) continua, mas fica mais difícil de explorar. Ver [remediação](../operacoes/vulnerabilidades-remediacao-relatorio/).
 
 ## Controle de acesso
 
@@ -171,7 +179,7 @@ Sistema, serviço ou componente de que outro precisa para funcionar. Mudar um po
 
 ## Dia zero (zero-day)
 
-[Vulnerabilidade](#vulnerabilidade) **desconhecida do fabricante**, sem correção disponível quando começa a ser explorada. Pede controles compensatórios. Veja [vulnerabilidades](../ameacas/vulnerabilidades-pontuacao/).
+[Vulnerabilidade](#vulnerabilidade) **desconhecida do fabricante**, sem correção disponível quando começa a ser explorada. Pede [controles compensatórios](#controle-compensatório). Veja [vulnerabilidades](../ameacas/vulnerabilidades-pontuacao/).
 
 ## Disponibilidade
 
@@ -324,6 +332,10 @@ Garantia de que a informação é exata e só muda por quem tem autorização. S
 ## IoT
 
 *Internet of Things*. Dispositivos conectados que não são computadores tradicionais (câmeras, sensores, impressoras). Defesas: trocar credencial padrão e segmentar. Veja [vetores IoT](../ameacas/vetores-iot-ot-fisico-sinal/).
+
+## IPAM e CSPM
+
+IPAM (*IP Address Management*) rastreia todos os endereços IP e seus donos nas redes tradicionais; CSPM (*Cloud Security Posture Management*) inventaria recursos de nuvem e acha configurações erradas (bucket público, SSH aberto). Ver [identificação de vulnerabilidades](../operacoes/vulnerabilidades-identificacao-priorizacao/).
 
 ## ISAC
 
@@ -544,6 +556,10 @@ Valor **aleatório e único** por senha, misturado a ela antes do [hash](#hash).
 ## Sandboxing
 
 Execução de código ou arquivo suspeito em ambiente isolado para observar o comportamento sem afetar o sistema. Ver [hardening e sandboxing](../operacoes/controles-acesso-hardening-sandbox/).
+
+## Sanitização de mídias (clear, purge e destroy)
+
+Níveis da NIST SP 800-88: *clear* (lógica), *purge* (resiste a laboratório) e *destroy* (inutiliza a mídia). Desmagnetização só atua em mídia magnética; SSD pede apagamento criptográfico ou trituração. Ver [descarte de ativos](../operacoes/ativos-ciclo-de-vida/).
 
 ## SBOM
 

@@ -1,0 +1,133 @@
+---
+title: "Gestão de vulnerabilidades: remediação, verificação e relatórios"
+description: "Correção (patch, configuração, controle compensatório, aceitação de risco), verificação, relatórios internos e externos, programa de recompensas e divulgação responsável."
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Video from '../../../components/Video.astro';
+import Referencias from '../../../components/Referencias.astro';
+import Teste from '../../../components/Teste.astro';
+
+<Foco objetivo="4.3" item="Remediation; Verification; Reporting: Internal, External: Bounty program, Responsible disclosure policies" concursos="Quatro formas de remediar; aceitação de risco exige dono, documento e reavaliação; verificar = rescan, regressão e validação; bug bounty paga por resultado; divulgação responsável dá prazo ao fabricante." />
+
+<Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/vulnerability-remediation-sy0-701/" nota="Vídeo do SY0-701 (objetivo 4.3); a teoria é a mesma." />
+
+<Caixa tipo="resumo">
+
+- **Remediar:** *[patch](../../glossario/#patch)*, mudança de configuração, **[controle compensatório](../../glossario/#controle-compensatório)** ou **aceitação de [risco](../../glossario/#risco)**.
+- **Verificar:** **rescan** (a falha sumiu?), **[teste de regressão](../../glossario/#teste-de-regressão)** (nada quebrou?) e **validação** (o resultado de segurança foi atingido?).
+- **Reportar:** internamente (painéis, métricas, tendências) e externamente (**divulgação responsável** e ***[bug bounty](../../glossario/#bug-bounty-e-divulgação-responsável)***).
+
+</Caixa>
+
+## 1. Remediação
+
+Remediar é o trabalho de **corrigir** o que foi identificado e priorizado ([página anterior](../vulnerabilidades-identificacao-priorizacao/)). Escolha pela situação:
+
+| Forma | Quando | Exemplo |
+|---|---|---|
+| ***Patch*** | Há correção do fabricante e ela é suportada | Testar em laboratório, implantar em ondas (Intune, Ansible, Jamf); processo de emergência para *zero-days* e [KEV](../../glossario/#kev) |
+| **Mudança de configuração** | A falha é **configuração insegura**, não *bug* | Desativar TLS 1.0, colocar o banco exposto atrás de *[firewall](../../glossario/#firewall)*, tornar privado um *bucket* público (muitas vezes por [IaC](../../glossario/#infraestrutura-como-código-iac): Terraform, Ansible, CloudFormation) |
+| **Controle compensatório** | **Não dá** para corrigir (sistema fim de vida, legado industrial, *patch* quebra aplicação crítica) | [WAF](../../glossario/#waf), [VLAN](../../glossario/#vlan) isolada, assinaturas de [IDS](../../glossario/#ids-e-ips), [MFA](../../glossario/#mfa), monitoramento extra. A falha **continua**, mas fica bem mais difícil de alcançar |
+| **Aceitação de risco** | O custo de corrigir **supera o risco** | Decisão formal do **dono do risco**, registrada no **registro de riscos**, com **data de reavaliação** |
+
+<Caixa tipo="pegadinha">
+
+**Ignorar não é aceitar.** Aceitação de risco só vale se o risco foi **avaliado, entendido, documentado e assinado** por quem tem autoridade, com data de reavaliação.
+
+</Caixa>
+
+A remediação passa pela [gestão de mudanças](../../fundamentos/mudancas-processo/): avaliar o risco, agendar e preparar o **[plano de retorno](../../glossario/#plano-de-retorno-backout)** (*backout*).
+
+## 2. Verificação
+
+Um *patch* pode falhar, faltar um reinício, a configuração ser revertida ou a correção gerar outro problema. **Sem verificação você só tem esperança, não correção.**
+
+| Atividade | Pergunta | Como |
+|---|---|---|
+| ***Rescan*** | A falha **sumiu**? | Mesma ferramenta, mesmo perfil e idealmente as mesmas credenciais; Nessus e Qualys têm *rescan* diferencial. Achado que persiste = *patch* falhou ou versão errada |
+| **Teste de regressão** | **Nada quebrou**? | Percorrer fluxos críticos, suítes automatizadas, *health checks* e transações sintéticas |
+| **Validação** | O resultado de segurança foi **atingido**? | Tentativa manual de exploração, *pentest* dirigido, revisão de [logs](../../glossario/#log); em ambientes regulados, auditor externo |
+
+Fluxo: aplicar o *patch* → reiniciar se preciso → **rescan** → **regressão** → **validar** e atualizar o chamado. Só então a falha passa de **aberta** a **fechada**. Registre quem aplicou, quando e qual teste comprovou: é a trilha que sustenta as métricas.
+
+## 3. Relatórios internos
+
+Comunicam achados, progresso e tendências para as pessoas certas, com três ferramentas:
+
+- **Painéis (*dashboards*):** visão rápida, **adaptada ao público**: administrador (host e [CVE](../../glossario/#cve)), analista (cobertura e fila de triagem), executivo (risco e conformidade).
+- **Métricas:** **MTTD** (tempo médio de detecção), **[MTTR](../../glossario/#mttr-e-mtbf)** (tempo médio de remediação), número de críticos abertos, **cobertura de varredura**, **conformidade de patches**, [CVSS](../../glossario/#cvss) médio dos abertos.
+- **Análise de tendência:** mostra se o programa **melhora, estagna ou piora**. Queda de críticos/altos = correção mais rápida que as descobertas. Picos aparecem após o *Patch Tuesday* e divulgações como Log4Shell e MOVEit.
+
+Relatórios escritos variam conforme o leitor: equipes técnicas (lista por host e severidade), gerência (resumo por unidade e orçamento), executivos (uma a duas páginas de principais riscos) e conselho (risco residual, exposição regulatória). E são **confidenciais**: um relatório de [vulnerabilidades](../../glossario/#vulnerabilidade) é **um mapa para invadir a rede**, então deve ser cifrado, guardado com acesso controlado e compartilhado só por necessidade de saber. O ideal é integrar a **ticketagem** e a gestão de mudanças.
+
+## 4. Relatórios externos
+
+### Divulgação responsável (coordenada)
+
+Prática ética de **reportar a falha em privado** ao fabricante, dar **prazo razoável** para correção e só divulgar publicamente **depois do *patch*** ou do prazo combinado. Protege os usuários.
+
+A **política de divulgação** é um documento (muitas vezes em `/.well-known/security.txt`) que define escopo dentro e fora, canal, **proteção legal (*safe harbor*)** para pesquisadores de boa-fé e prazos de resposta.
+
+### Programa de recompensas (*bug bounty*)
+
+**Soma recompensas financeiras** à divulgação responsável, com valores proporcionais à severidade. Roda em plataformas (HackerOne, Bugcrowd) ou próprias (Apple, Google, Microsoft, Meta).
+
+| Característica | *Bug bounty* | *Pentest* |
+|---|---|---|
+| Pagamento | **Por resultado** (só falhas reais e inéditas) | Por tempo/escopo |
+| Cobertura | **Contínua**, talento global | **Foto** de um momento |
+| Substitui o time interno? | **Não**: complementa varredura, revisão de código e *pentest* | |
+
+Exige **escopo claro**, regras (sem [engenharia social](../../glossario/#engenharia-social), sem DoS, sem acesso a dados reais de clientes), *safe harbor* e **equipe de triagem** para validar e remover duplicatas.
+
+<Caixa tipo="prova">
+
+**Divulgação responsável** = reportar em privado e dar tempo ao fabricante. **Bug bounty** = divulgação responsável **+ dinheiro**, via plataforma.
+
+</Caixa>
+
+## 5. Teste rápido
+
+<Teste pergunta="O sistema operacional é fim de vida e não recebe mais patches. Qual remediação?">
+
+**Controle compensatório** (isolar em VLAN, WAF, IDS, MFA, monitoramento extra). Se o custo superar o risco e a direção assinar, pode haver **aceitação de risco** formal.
+
+</Teste>
+
+<Teste pergunta="Qual a diferença entre rescan e teste de regressão?">
+
+O *rescan* confirma que a **falha sumiu**; a regressão confirma que **nada mais quebrou**.
+
+</Teste>
+
+<Teste pergunta="Certo ou errado: um programa de bug bounty substitui o teste de invasão e a equipe interna.">
+
+**Errado.** Ele complementa: dá cobertura contínua, mas não substitui varredura, revisão de código, *pentest* nem a equipe interna.
+
+</Teste>
+
+<Teste pergunta="Por que relatórios de vulnerabilidade devem ser cifrados e de acesso restrito?">
+
+Porque são, na prática, um **roteiro de como invadir** a rede.
+
+</Teste>
+
+<Referencias
+	videos={[
+		{
+			titulo: 'Professor Messer — Vulnerability Remediation (SY0-701)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/vulnerability-remediation-sy0-701/',
+			nota: 'em inglês; vídeo do SY0-701, teoria equivalente',
+		},
+		{
+			titulo: 'Professor Messer — Penetration Testing (SY0-701)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/penetration-testing-sy0-701/',
+			nota: 'em inglês; vídeo do SY0-701, teoria equivalente',
+		},
+	]}
+	links={[
+		{ titulo: 'RFC 9116 — security.txt', url: 'https://www.rfc-editor.org/rfc/rfc9116' },
+	]}
+/>

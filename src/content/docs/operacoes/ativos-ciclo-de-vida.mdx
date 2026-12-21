@@ -1,0 +1,127 @@
+---
+title: "Gestão de ativos e seu ciclo de vida"
+description: "As cinco fases do ciclo de vida de ativos (planejamento, aquisição, atribuição, monitoramento e descarte), enumeração, shadow IT e sanitização de mídias segundo a NIST SP 800-88."
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Video from '../../../components/Video.astro';
+import Referencias from '../../../components/Referencias.astro';
+import Teste from '../../../components/Teste.astro';
+
+<Foco objetivo="4.2" item="Asset management life cycle: Planning/scoping, Acquisition/procurement process, Assignment/accounting, Monitoring/asset tracking, Disposal/decommissioning" concursos="Ordem das cinco fases; ativo fantasma e shadow IT; limpar, expurgar e destruir (NIST 800-88); desmagnetização só funciona em mídia magnética; certificado de destruição como prova." />
+
+<Video url="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/asset-management-sy0-701/" nota="Vídeo do SY0-701 (objetivo 4.2); a teoria é a mesma." />
+
+<Caixa tipo="resumo">
+
+- **Gestão de [ativos](../../glossario/#ativo)** é identificar, rastrear, manter e, por fim, descartar todo ativo de *hardware*, *software* e **dados**. **Quem não sabe o que tem não consegue proteger.**
+- **Cinco fases, em ordem:** planejamento e escopo → aquisição e compras → atribuição e contabilização → monitoramento e rastreio → descarte e desativação.
+- As falhas de segurança costumam acontecer **nas emendas** entre as fases.
+
+</Caixa>
+
+## 1. Gestão de ativos × gestão de mudanças
+
+São disciplinas vizinhas, cobradas em objetivos diferentes. **Gestão de ativos** (4.2) é saber e controlar **o que você possui**. **Gestão de mudanças** (1.2, ver [processo de mudança](../../fundamentos/mudancas-processo/)) é **alterar o ambiente com segurança**. O caso da atualização defeituosa da CrowdStrike (julho de 2024), que derrubou milhões de máquinas Windows, é um exemplo de mudança sem [análise de impacto](../../glossario/#análise-de-impacto), implantação em etapas e [plano de retorno](../../glossario/#plano-de-retorno-backout).
+
+## 2. As cinco fases
+
+| Fase | O que acontece | [Risco](../../glossario/#risco) típico |
+|---|---|---|
+| **1. Planejamento e escopo** | Define necessidade, quantidade, requisitos de segurança e regulatórios, orçamento | Comprar o que **não atende** aos requisitos de segurança |
+| **2. Aquisição e compras** | Escolha do fornecedor, diligência, contrato, compra | **Risco na [cadeia de suprimentos](../../glossario/#ataque-à-cadeia-de-suprimentos)** (SolarWinds, XZ Utils): vetar fornecedor é controle de segurança |
+| **3. Atribuição e contabilização** | O ativo ganha **dono** e entra no inventário | **Ativos fantasma**: existem fisicamente, mas sem registro, e permitem movimento lateral sem ser notado |
+| **4. Monitoramento e rastreio** | Fase mais longa; visibilidade contínua ([MDM](../../glossario/#mdm-e-mam), [CMDB](../../glossario/#cmdb), ferramentas de nuvem) | Ativo monitorado, mas **nunca reclassificado** |
+| **5. Descarte e desativação** | [Sanitização](../../glossario/#sanitização-de-mídias-clear-purge-e-destroy), destruição, baixa do inventário, cancelamento de licenças, certificado de destruição | Ativo desativado, **mas nunca apagado** (o banco Morgan Stanley foi multado por discos descartados sem sanitização) |
+
+### Aquisição × compras (*procurement*)
+
+**Aquisição** é o ato de obter; ***procurement*** é o **processo estruturado** em torno dele (requisitos, fornecedores, diligência, contrato, compra). A revisão muda por tipo de ativo:
+
+- **Hardware:** revisão de segurança (*firmware*, procedência, [TPM](../../glossario/#tpm));
+- **Software:** modelo de licenciamento e revisão do **[SBOM](../../glossario/#sbom)** (lista de componentes);
+- **Dados:** revisão de privacidade, acordo de compartilhamento e conformidade ([LGPD](../../glossario/#lgpd), [GDPR](../../glossario/#hipaa-gdpr-e-pci-dss)).
+
+### Atribuição e contabilização
+
+Atribuir liga o ativo a uma pessoa, equipe ou sistema; sem isso, a [responsabilidade compartilhada](../../glossario/#responsabilidade-compartilhada) vira responsabilidade nenhuma. A contabilização registra etiqueta, número de série, MAC, IP, SO, *software* instalado, **classificação**, dono e local. A classificação por sensibilidade define frequência de correções, intensidade de monitoramento, *[backups](../../glossario/#backup)* e acessos.
+
+### Enumeração
+
+***Enumeration*** é **descobrir sistematicamente** todos os ativos da rede (Nmap, Tenable, Qualys, runZero, Axonius). Ela revela o ***[shadow IT](../../glossario/#shadow-it)***, grande fonte de [incidentes](../../glossario/#incidente): a violação do suporte da Okta (2023) teve origem numa conta Google pessoal não gerenciada em um notebook corporativo.
+
+<Caixa tipo="pegadinha">
+
+Aquisição ≠ *procurement*. Aquisição é **obter**; *procurement* é o **processo completo**. E "enumeração" é a palavra-chave para **descobrir ativos e expor shadow IT**.
+
+</Caixa>
+
+## 3. Descarte e desativação
+
+A referência é a **NIST SP 800-88 Rev. 1** (sanitização de mídias), com três níveis:
+
+| Nível | O que é | Exemplo |
+|---|---|---|
+| ***Clear*** (limpar) | Sanitização **lógica**, protege contra recuperação simples | Sobrescrever dados |
+| ***Purge*** (expurgar) | Mais agressiva, resiste a recuperação em **laboratório** | Apagamento criptográfico, desmagnetização |
+| ***Destroy*** (destruir) | A mídia fica **fisicamente inutilizável** | Trituração, incineração |
+
+| Técnica | Como funciona | Limite |
+|---|---|---|
+| **Apagamento (*wiping*)** | Sobrescreve com padrões de bits. A NIST considera **uma passagem verificada** suficiente em discos magnéticos modernos (métodos antigos usavam 3, 7 ou 35 passagens) | Em **SSD**, o nivelamento de desgaste torna o método pouco confiável: use **apagamento criptográfico** ou ATA Secure Erase |
+| **Desmagnetização** (*degaussing*) | Campo magnético forte embaralha os domínios magnéticos e destrói dados e função do disco | **Só funciona em mídia magnética** (HD, fita); não faz nada em SSD, óptico ou *flash* |
+| **Destruição física** | Trituração, furos, desintegração, pulverização, fusão, incineração | Padrão-ouro para dados de alta classificação; em SSD, **triturar** (furar pode deixar células funcionais) |
+
+O **certificado de destruição** (CoD) prova que **um ativo específico** (por número de série) foi destruído em **data**, por **método** e **operador** determinados. É evidência auditável exigida por normas como HIPAA, PCI DSS, GDPR e SOX; sem ele, não há como provar o descarte correto. Escolha o método pela **classificação do dado** e por o equipamento **ser reaproveitado ou não**.
+
+<Caixa tipo="prova">
+
+Decore: **clear, purge, destroy**. Desmagnetizar **SSD** é pegadinha clássica: não funciona.
+
+</Caixa>
+
+## 4. Como isso se liga ao resto
+
+- Não se protege o que não se conhece: o inventário alimenta as **varreduras de [vulnerabilidades](../../glossario/#vulnerabilidade)** (próxima página) e o monitoramento.
+- O descarte aplica o fim do [ciclo de vida dos dados](../../arquitetura/dados-ciclo-vida-conformidade/) ao *hardware* que os guardava.
+- *Shadow IT* e dispositivos não gerenciados aparecem como [tipos de vulnerabilidade](../../ameacas/vulnerabilidades-sistemas-configuracao/).
+
+## 5. Teste rápido
+
+<Teste pergunta="Em qual fase surgem os ativos fantasma?">
+
+Na **atribuição e contabilização**: o ativo existe, mas não tem dono nem registro.
+
+</Teste>
+
+<Teste pergunta="Certo ou errado: desmagnetizar um SSD é um método válido de sanitização.">
+
+**Errado.** A desmagnetização só atua em mídia **magnética**. Em SSD use apagamento criptográfico, ATA Secure Erase ou trituração.
+
+</Teste>
+
+<Teste pergunta="Qual documento prova que um disco específico foi destruído?">
+
+O **certificado de destruição**, com série, data, método e operador.
+
+</Teste>
+
+<Teste pergunta="Quais são os três níveis de sanitização da NIST SP 800-88?">
+
+***Clear***, ***purge*** e ***destroy***.
+
+</Teste>
+
+<Referencias
+	videos={[
+		{
+			titulo: 'Professor Messer — Asset Management (SY0-701)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/asset-management-sy0-701/',
+			nota: 'em inglês; vídeo do SY0-701, teoria equivalente',
+		},
+	]}
+	links={[
+		{ titulo: 'NIST SP 800-88 Rev. 1 — Sanitização de mídias', url: 'https://csrc.nist.gov/pubs/sp/800/88/r1/final' },
+	]}
+/>
