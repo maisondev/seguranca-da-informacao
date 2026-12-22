@@ -14,7 +14,8 @@
 
 	function criar() {
 		if (document.querySelector('.btn-barra-lateral')) return;
-		var cab = document.querySelector('header.header .header');
+		// Fica à esquerda, dentro do bloco do título: o cabeçalho é um grid de 3 colunas e um quarto item o quebraria em duas linhas.
+		var cab = document.querySelector('header.header .title-wrapper');
 		if (!cab) return;
 		var btn = document.createElement('button');
 		btn.type = 'button';

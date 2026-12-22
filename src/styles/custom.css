@@ -436,12 +436,16 @@ a.home-card:hover { border-color: var(--sl-color-accent); transform: translateY(
 @media (min-width: 50rem) {
 	.btn-barra-lateral {
 		display: inline-flex; align-items: center; justify-content: center; flex: none;
-		width: 2.25rem; height: 2.25rem; margin-inline-end: .5rem; padding: 0; cursor: pointer;
+		width: 2.25rem; height: 2.25rem; margin-inline-end: .5rem; padding: 0; align-self: center; cursor: pointer;
 		color: var(--sl-color-gray-2); background: transparent;
 		border: 1px solid var(--sl-color-hairline); border-radius: .4rem;
 	}
 	.btn-barra-lateral:hover { color: var(--sl-color-white); border-color: var(--sl-color-gray-3); }
 	.btn-barra-lateral[aria-pressed='true'] { color: var(--sl-color-accent-high); }
-	html.sem-barra { --sl-sidebar-width: 0rem; --sl-content-inline-start: 0rem; }
+	/* Não zerar --sl-sidebar-width: ele também dá a largura do painel "Nesta página". */
+	html.sem-barra { --sl-content-inline-start: 0rem; }
 	html.sem-barra .sidebar-pane { display: none; }
+	html.sem-barra .main-frame { padding-inline-start: 0; }
+	/* Sem o menu, o texto se centraliza no espaço liberado. */
+	html.sem-barra .main-pane { --sl-content-margin-inline: auto; }
 }
