@@ -17,14 +17,31 @@ const temas = [
 		objetivos: EXTRAS.map((e) => ({ cod: e.cod, titulo: e.nome, total: (QUESTOES[e.cod] ?? []).length })),
 	},
 ];
+// Para onde ir a partir de cada tema: a primeira página dele e a do tema seguinte (na ordem da barra lateral).
+type Entrada = { type: string; label: string; href?: string; entries?: Entrada[] };
+type Destino = { cod: string; titulo: string; href: string };
+const links = (es: Entrada[]): Entrada[] => es.flatMap((e) => (e.type === 'group' ? links(e.entries!) : [e]));
+const grupos = (es: Entrada[]): Destino[] =>
+	es.flatMap((e) => {
+		if (e.type !== 'group') return [];
+		const cod = e.label.match(/^(\d\.\d+) /)?.[1];
+		return cod ? [{ cod, titulo: e.label, href: links(e.entries!)[0].href! }] : grupos(e.entries!);
+	});
+const sequencias: Destino[][] = [
+	grupos(Astro.locals.starlightRoute.sidebar as Entrada[]),
+	EXTRAS.map((e) => ({ cod: e.cod, titulo: `${e.cod} ${e.nome}`, href: `${base}/${e.itens[0].p}/` })),
+];
+const navegacao: Record<string, { atual: Destino; proximo?: Destino }> = {};
+for (const seq of sequencias) seq.forEach((d, i) => (navegacao[d.cod] = { atual: d, proximo: seq[i + 1] }));
 // Só as questões vão para o navegador (sem a ordem de alternativas: o script embaralha).
-const dados = { base, temas, questoes: QUESTOES };
+const dados = { base, temas, questoes: QUESTOES, navegacao };
 ---
 
 <div class="quiz" id="quiz">
 	<script type="application/json" id="quiz-dados" set:html={JSON.stringify(dados)}></script>
 	<noscript>O quiz precisa de JavaScript ativado.</noscript>
 	<div class="quiz__tela" id="quiz-tela"></div>
+	<nav class="quiz__navegacao" id="quiz-navegacao" aria-label="Assunto do quiz" hidden></nav>
 </div>
 
 <script>
@@ -33,7 +50,9 @@ const dados = { base, temas, questoes: QUESTOES };
 		base: string;
 		temas: { n: number | string; nome: string; objetivos: { cod: string; titulo: string; total: number }[] }[];
 		questoes: Record<string, Q[]>;
+		navegacao: Record<string, { atual: Destino; proximo?: Destino }>;
 	};
+	type Destino = { cod: string; titulo: string; href: string };
 	const raiz = document.getElementById('quiz-tela')!;
 	const dados: Dados = JSON.parse(document.getElementById('quiz-dados')!.textContent!);
 	const NIVEIS = ['', 'Fácil', 'Médio', 'Difícil'];
@@ -64,6 +83,18 @@ const dados = { base, temas, questoes: QUESTOES };
 		const txt = cod ? `Quiz ${cod}: ${tituloDe(cod).replace(/\.$/, '')}` : tituloOriginal;
 		if (h1) h1.textContent = txt;
 		document.title = cod ? tituloDocOriginal.replace(tituloOriginal, txt) : tituloDocOriginal;
+		navegar(cod);
+	}
+
+	function navegar(cod: string | null) {
+		const nav = document.getElementById('quiz-navegacao')!;
+		const n = cod ? dados.navegacao[cod] : undefined;
+		nav.hidden = !n;
+		const botao = (d: Destino, rotulo: string, classe: string) =>
+			`<a class="${classe}" href="${d.href}"><span>${rotulo}</span><strong>${esc(d.titulo)}</strong></a>`;
+		nav.innerHTML = n
+			? botao(n.atual, '&larr; Revisar o assunto', 'quiz__nav-atual') + (n.proximo ? botao(n.proximo, 'Próximo assunto &rarr;', 'quiz__nav-proximo') : '')
+			: '';
 	}
 
 	function temas() {

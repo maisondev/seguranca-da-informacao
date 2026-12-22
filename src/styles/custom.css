@@ -302,6 +302,12 @@ mark.destaque-busca { background: #ffd54a; color: #1a1a1a; border-radius: 3px; p
 .quiz__veredito--ok { color: var(--sl-color-green-high); }
 .quiz__veredito--erro { color: var(--sl-color-red-high); }
 .quiz__acoes { display: flex; gap: 1.2rem; align-items: center; flex-wrap: wrap; }
+.quiz__navegacao { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2.5rem; }
+.quiz__navegacao[hidden] { display: none; }
+.quiz__navegacao a { flex: 1 1 14rem; display: flex; flex-direction: column; gap: .25rem; padding: .8rem 1rem; border: 1px solid var(--sl-color-gray-5); border-radius: .5rem; text-decoration: none; color: var(--sl-color-white); }
+.quiz__navegacao a:hover { border-color: var(--sl-color-accent); }
+.quiz__navegacao a span { font-size: var(--sl-text-xs); color: var(--sl-color-gray-3); }
+.quiz__navegacao .quiz__nav-proximo { text-align: end; }
 .quiz__prox { all: unset; cursor: pointer; padding: .45rem 1rem; border-radius: .4rem; background: var(--sl-color-accent); color: var(--sl-color-black); font-weight: 600; }
 .quiz__resultado { margin: .5rem 0 1rem; }
 .quiz__revisar { padding-left: 1.2rem; display: grid; gap: .9rem; }
