@@ -66,11 +66,11 @@ O **SIM swapping** engana a operadora para transferir o número da vítima a um 
 
 Como lembrar: **passkey** = **uma** credencial criptográfica atrelada ao dispositivo; **gerenciador** = **muitas** senhas atrás de **uma** credencial mestra; **sem senha** = **guarda-chuva** que elimina a senha digitada.
 
-## 4. Boas práticas de senha (NIST SP 800-63B)
+## 4. Boas práticas de senha (NIST SP 800-63B-4)
 
 | Tema | Orientação moderna |
 |---|---|
-| **Comprimento** | O mais importante (cada caractere amplia exponencialmente o espaço). NIST: mínimo de **8** e permitir **ao menos 64**; na prática, **12 a 15 ou mais**, com *passphrases* |
+| **Comprimento** | O mais importante (cada caractere amplia exponencialmente o espaço). NIST (SP 800-63B-4): mínimo de **15** quando a senha é o **único fator**; como parte de **MFA** pode ser menor, mas não abaixo de **8**; permitir **ao menos 64**, com *passphrases* |
 | **Complexidade** | A NIST **abandonou regras arbitrárias** (levam a padrões previsíveis); em vez disso, **barrar senhas** fracas, comuns ou vazadas com **lista de bloqueio** |
 | **Reutilização** | **Proibir**: o *[credential stuffing](../../glossario/#credential-stuffing)* depende dela; gerenciadores facilitam senhas únicas |
 | **Expiração** | A NIST **recomenda contra a troca periódica arbitrária** (gera "senha1, senha2"); trocar **só com evidência de comprometimento** |
@@ -116,7 +116,7 @@ A prova antiga dizia "troque a senha a cada 90 dias e exija símbolos". A orient
 		},
 	]}
 	links={[
-		{ titulo: 'NIST SP 800-63B — Autenticação e gestão do ciclo de vida', url: 'https://csrc.nist.gov/pubs/sp/800/63/b/upd2/final' },
+		{ titulo: 'NIST SP 800-63B-4 — Autenticação e gestão do ciclo de vida', url: 'https://csrc.nist.gov/pubs/sp/800/63/b/4/final' },
 		{ titulo: 'FIDO Alliance — Passkeys', url: 'https://fidoalliance.org/passkeys/' },
 	]}
 />

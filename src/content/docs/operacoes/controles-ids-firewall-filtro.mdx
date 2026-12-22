@@ -73,7 +73,7 @@ A [Figura 1](#fig-posicao-controles) resume o conteúdo desta seção: Posição
 
 ### WAF (*web application firewall*)
 
-O WAF fica na frente da aplicação web (camada 7) e analisa cada requisição HTTP/HTTPS (URL, cabeçalhos, *cookies*, corpo). É necessário porque a maioria dos ataques da OWASP Top 10 (injeção, [controle de acesso](../../glossario/#controle-de-acesso) quebrado, [XSS](../../glossario/#xss-cross-site-scripting), [SSRF](../../glossario/#csrf-e-ssrf)) viaja em conexões HTTPS perfeitamente válidas que um *firewall* de camada 4 não enxerga.
+O WAF fica na frente da aplicação web (camada 7) e analisa cada requisição HTTP/HTTPS (URL, cabeçalhos, *cookies*, corpo). É necessário porque a maioria dos ataques da OWASP Top 10:2025 ([controle de acesso](../../glossario/#controle-de-acesso) quebrado, que inclui [SSRF](../../glossario/#csrf-e-ssrf), e injeção, que inclui [XSS](../../glossario/#xss-cross-site-scripting)) viaja em conexões HTTPS perfeitamente válidas que um *firewall* de camada 4 não enxerga.
 
 - **Capacidades:** regras por assinatura (ex.: OWASP Core Rule Set), detecção por anomalia, **limitação de taxa**, gestão de *bots* e proteção [DDoS](../../glossario/#ddos), e ***virtual patching*** (regra no WAF que bloqueia a exploração enquanto os desenvolvedores corrigem o código).
 - **Implantação:** proxy reverso, em linha como ponte transparente ou serviço em nuvem (Cloudflare, Akamai, AWS WAF, Imperva).
@@ -123,6 +123,10 @@ Organizações maduras usam **as duas**, empacotadas no **SSE** (*Secure Service
 		},
 	]}
 	links={[
+		{ titulo: 'Lei nº 13.709/2018 (LGPD), texto oficial', url: 'https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm', nota: 'em português' },
+		{ titulo: 'Regulamento (UE) 2016/679 (GDPR), EUR-Lex', url: 'https://eur-lex.europa.eu/eli/reg/2016/679/oj', nota: 'há versão em português' },
+		{ titulo: 'HIPAA, Public Law 104-191 (texto original)', url: 'https://www.govinfo.gov/content/pkg/PLAW-104publ191/pdf/PLAW-104publ191.pdf', nota: 'em inglês' },
+		{ titulo: 'PCI SSC, biblioteca de documentos (PCI DSS)', url: 'https://www.pcisecuritystandards.org/document_library/', nota: 'em inglês' },
 		{ titulo: 'NIST SP 800-94 — Guia de IDPS', url: 'https://csrc.nist.gov/pubs/sp/800/94/final' },
 		{ titulo: 'OWASP Top 10', url: 'https://owasp.org/www-project-top-ten/' },
 	]}
