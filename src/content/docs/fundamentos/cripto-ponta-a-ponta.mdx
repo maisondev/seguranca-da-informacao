@@ -1,0 +1,200 @@
+---
+title: Mensagem de ponta a ponta, passo a passo
+description: Como uma mensagem sai do remetente e chega ao destinatário usando criptografia simétrica e assimétrica, e o papel de cada segredo no caminho.
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Video from '../../../components/Video.astro';
+import Teste from '../../../components/Teste.astro';
+import Referencias from '../../../components/Referencias.astro';
+import QuizLink from '../../../components/QuizLink.astro';
+import DiagramaPontaAPonta from '../../../components/DiagramaPontaAPonta.astro';
+
+<Foco objetivo="1.3" item="Encryption: Algorithms, Key length, Key exchange" concursos="Segredo compartilhado × chave de sessão; o que é transmitido e o que nunca é; ordem das operações; sigilo futuro" />
+
+<Video url="https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/key-exchange-sy0-801/" />
+
+<details class="termos-pagina">
+<summary>Termos usados nesta página e onde estudar cada um</summary>
+
+| Termo | Em uma frase | Onde estudar |
+|---|---|---|
+| Simétrica e assimétrica | Uma chave só, ou um par pública/privada | [Fundamentos](../cripto-fundamentos/) |
+| Diffie-Hellman (ECDH) | Duas partes chegam ao mesmo segredo sem transmiti-lo | [Algoritmos](../cripto-algoritmos-chaves/) |
+| [Hash](../../glossario/#hash) | Resumo de tamanho fixo de um dado | [Hash e salting](../cripto-hash-salting-ofuscacao/) |
+| [Assinatura digital](../../glossario/#assinatura-digital) | Prova de autoria feita com a [chave privada](../../glossario/#chave-pública-e-chave-privada) | [Assinatura digital](../cripto-assinatura-digital/) |
+| Certificado | Liga uma chave pública a um dono | [PKI](../cripto-pki-certificados/) |
+
+</details>
+
+## 1. O que é e para que serve
+
+[Criptografia](../../glossario/#criptografia) de **ponta a ponta** (*end-to-end*) significa que só o remetente e o destinatário conseguem ler a mensagem. Servidores e redes no meio do caminho carregam apenas dados cifrados.
+
+Para isso, o envio precisa resolver quatro problemas:
+
+| Problema | Quem resolve |
+|---|---|
+| Ninguém no caminho pode ler | Cifra **simétrica** (AES) |
+| Os dois precisam da mesma chave sem enviá-la | Troca de chaves **assimétrica** (ECDH) |
+| A mensagem não pode ser alterada | **Tag** de [autenticação](../../glossario/#autenticação) da cifra (AES-GCM) |
+| Bruno precisa saber que foi Ana | **Assinatura digital** |
+
+## 2. Segredo não é só "a chave"
+
+Vários valores diferentes participam do envio, e cada um tem uma função. **Segredo** é tudo o que um terceiro não pode conhecer.
+
+| Valor | É segredo? | Para que serve | Viaja? | Quanto dura |
+|---|---|---|---|---|
+| **Chave privada de assinatura** (Ana) | Sim | Provar a autoria | Nunca | Longo prazo |
+| **Chave privada de acordo**, `b` (Bruno) | Sim | Calcular o segredo compartilhado | Nunca | Longo prazo |
+| **Chave privada temporária**, `a` (Ana) | Sim | Participar de um único acordo | Nunca | Uma mensagem ou sessão |
+| **Segredo compartilhado**, `Z` | Sim | Matéria-prima da chave | Nunca | Apagado após derivar |
+| **Chave de sessão**, `K` | Sim | Cifrar e decifrar o conteúdo | Nunca (com ECDH) | Uma sessão |
+| **Chaves públicas**, `A` e `B` | Não | Calcular `Z` e verificar assinaturas | Sim | Conforme a privada |
+| **[Salt](../../glossario/#salt)** e **nonce** | Não | Evitar resultados repetidos | Sim | Nonce: nunca repetir com a mesma `K` |
+| **Tag** e **assinatura** | Não | Detectar alteração e falsificação | Sim | A própria mensagem |
+
+### Por que o segredo compartilhado não é usado direto como chave
+
+O resultado do Diffie-Hellman, `Z`, é um número secreto, mas com formato e distribuição que não servem como chave. Uma **função de derivação de chave** (*KDF*), como a **HKDF**, transforma `Z` em uma ou várias chaves do tamanho certo.
+
+A HKDF recebe ainda um **salt** e um texto de **contexto** (quem fala com quem, para qual finalidade). Assim, o mesmo `Z` pode gerar chaves diferentes: uma para cada direção da conversa, por exemplo.
+
+<Caixa tipo="analogia">
+
+`Z` é a **massa** que só Ana e Bruno sabem preparar. A KDF é a **fôrma**: dela saem chaves do tamanho exato, uma para cada fechadura.
+
+</Caixa>
+
+## 3. O caminho completo
+
+A [Figura 1](#fig-ponta-a-ponta) mostra o envio de uma mensagem de Ana para Bruno. Observe a coluna central: ali está tudo o que um interceptador consegue capturar.
+
+<DiagramaPontaAPonta />
+
+### Antes da mensagem
+
+- Bruno cria um par de chaves de acordo (privada `b`, pública `B`) e publica `B`.
+- Ana cria um par de assinatura e publica a parte pública.
+- Cada um confere que a chave pública do outro é **verdadeira**, por [certificado](../cripto-pki-certificados/) ou comparando um código de segurança por outro canal.
+
+Sem essa conferência, um [atacante](../../glossario/#atacante) no meio pode entregar a chave dele no lugar da de Bruno (ataque [on-path](../../ameacas/ataques-fisicos-e-rede/)).
+
+### No remetente
+
+1. **Gera um par temporário** (`a`, `A`), só para esta mensagem.
+2. **Calcula `Z`** combinando o seu `a` com o `B` de Bruno.
+3. **Obtém `K`** passando `Z` pela KDF.
+4. **Cifra** com AES-256-GCM: entram texto claro, `K` e um nonce; saem o texto cifrado e a tag.
+5. **Assina** `A`, salt, nonce, texto cifrado, tag e a identidade do destinatário.
+6. **Envia** esses valores públicos e a assinatura.
+
+### No destinatário
+
+7. **Verifica a assinatura** com a chave pública de Ana. Se falhar, descarta.
+8. **Calcula `Z`** combinando o seu `b` com o `A` recebido.
+9. **Obtém `K`** pela KDF, com os mesmos salt e contexto.
+10. **Decifra** e confere a tag. Se um único bit mudou, a decifragem é rejeitada.
+
+## 4. Como os dois chegam ao mesmo segredo
+
+Um exemplo com números minúsculos, só para enxergar a conta. Os valores públicos são o primo `p = 23` e a base `g = 5`.
+
+| Etapa | Ana | Bruno | Quem vê |
+|---|---|---|---|
+| Escolhe o número secreto | `a = 6` | `b = 15` | Só o dono |
+| Calcula o valor público | `A = 5⁶ mod 23 = 8` | `B = 5¹⁵ mod 23 = 19` | Todos |
+| Trocam os valores públicos | recebe `19` | recebe `8` | Todos |
+| Calcula o segredo | `19⁶ mod 23 = 2` | `8¹⁵ mod 23 = 2` | Só os dois |
+
+Os dois chegam a `Z = 2` sem nunca enviar o `2`. Com números reais, de centenas ou milhares de bits, recuperar `a` ou `b` a partir dos valores públicos é inviável para os computadores atuais.
+
+## 5. A variante com RSA: o envelope
+
+Há outro jeito de fazer os dois terem a mesma chave. Ana **sorteia** `K`, cifra `K` com a chave **pública** RSA de Bruno e envia junto da mensagem. É o **envelope digital**.
+
+| | Acordo (ECDH) | Envelope (RSA) |
+|---|---|---|
+| **Quem cria o segredo** | Os dois, cada um do seu lado | Só o remetente |
+| **`K` viaja?** | Não | Sim, **cifrada** |
+| **Onde aparece** | [TLS](../../glossario/#tls-e-https) 1.3, Signal | E-mail cifrado com chaves RSA (S/MIME, OpenPGP) |
+| **Se a privada de longo prazo vazar** | Depende: veja abaixo | Mensagens gravadas podem ser lidas |
+
+<Caixa tipo="pegadinha">
+
+**Usar ECDH não garante sigilo futuro sozinho.** No roteiro acima, só Ana usa chave temporária. Se a privada `b` de Bruno vazar depois, quem gravou o tráfego consegue recalcular `Z`. O [sigilo futuro](../cripto-algoritmos-chaves/) completo exige chaves **efêmeras dos dois lados**, como no TLS 1.3 (conexão ao vivo) ou com chaves de uso único publicadas antes, como no Signal.
+
+</Caixa>
+
+## 6. "Secrets" fora da mensagem
+
+Em desenvolvimento e nuvem, *secrets* também são **senhas, chaves de API, [tokens](../../glossario/#token) e chaves privadas** usados por sistemas. Eles ficam em um **cofre de segredos**, e nunca escritos no código.
+
+Veja [gestão de chaves](../cripto-gestao-chaves/) e [segredos fixos no código](../../ameacas/vulnerabilidades-aplicacao-codigo-so/).
+
+## 7. Teste rápido
+
+<Teste pergunta="Certo ou errado: no Diffie-Hellman, a chave de sessão é cifrada e enviada ao destinatário.">
+
+**Errado.** Cada lado **calcula** o segredo. Só os valores públicos viajam. Quem envia a chave cifrada é a variante do envelope, com RSA.
+
+</Teste>
+
+<Teste pergunta="Um interceptador capturou A, salt, nonce, texto cifrado, tag e assinatura. O que falta para ele ler a mensagem?">
+
+Falta `K`. Para chegar a ela, precisaria de `Z`, e portanto de `a` ou de `b`, que nunca foram transmitidos.
+
+</Teste>
+
+<Teste pergunta="Qual é a diferença entre o segredo compartilhado e a chave de sessão?">
+
+O **segredo compartilhado** é o resultado do acordo de chaves. A **chave de sessão** é derivada dele por uma KDF e é a que de fato cifra os dados.
+
+</Teste>
+
+<Teste pergunta="Qual chave Ana usa para assinar, e qual Bruno usa para verificar?">
+
+Ana assina com a **privada dela**. Bruno verifica com a **pública de Ana**.
+
+</Teste>
+
+## 8. Conceitos relacionados
+
+- [Fundamentos da criptografia](../cripto-fundamentos/): o modelo híbrido, base deste roteiro.
+- [Assinatura digital](../cripto-assinatura-digital/): os passos 5 e 7 em detalhe.
+- [PKI e certificados](../cripto-pki-certificados/): como confiar em uma chave pública.
+- [Níveis e transporte](../cripto-niveis-transporte/): o TLS 1.3 na prática.
+
+<Caixa tipo="resumo">
+
+- A **assimétrica** serve para combinar o segredo e assinar; a **simétrica** cifra o conteúdo.
+- **Segredo compartilhado** → **KDF** → **chave de sessão**.
+- Viajam só valores **públicos**, o texto cifrado, a tag e a assinatura.
+- **Sigilo futuro** completo pede chaves efêmeras dos dois lados.
+
+</Caixa>
+
+## 9. Quiz deste assunto
+
+<QuizLink objetivo="1.3" />
+
+<Referencias
+	videos={[
+		{
+			titulo: 'Professor Messer — Key Exchange (SY0-701, objetivo 1.4)',
+			url: 'https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/key-exchange-sy0-701/',
+			nota: 'em inglês; no SY0-701 o tema era o objetivo 1.4, e na V8 passou a ser o 1.3',
+		},
+	]}
+	links={[
+		{ titulo: 'Figura de apoio: Diffie-Hellman com tintas (A. J. Vinck e Flugaal, Wikimedia Commons, domínio público)', url: 'https://commons.wikimedia.org/wiki/File:Diffie-Hellman_Key_Exchange.svg' },
+		{ titulo: 'RFC 9846 — TLS 1.3', url: 'https://www.rfc-editor.org/rfc/rfc9846' },
+		{ titulo: 'RFC 9180 — HPKE (cifragem híbrida com chave pública)', url: 'https://www.rfc-editor.org/rfc/rfc9180' },
+		{ titulo: 'RFC 5869 — HKDF, derivação de chaves', url: 'https://www.rfc-editor.org/rfc/rfc5869' },
+		{ titulo: 'RFC 8017 — RSA (PKCS #1)', url: 'https://www.rfc-editor.org/rfc/rfc8017' },
+		{ titulo: 'NIST SP 800-56A Rev. 3 — Acordo de chaves', url: 'https://csrc.nist.gov/pubs/sp/800/56/a/r3/final' },
+		{ titulo: 'NIST SP 800-38D — Modo GCM', url: 'https://csrc.nist.gov/pubs/sp/800/38/d/final' },
+	]}
+/>

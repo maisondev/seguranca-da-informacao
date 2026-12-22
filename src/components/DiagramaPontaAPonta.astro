@@ -1,0 +1,74 @@
+---
+// Sequência de uma mensagem cifrada e assinada: o que fica com cada lado e o que viaja.
+const ana = [
+	{ y: 118, t: '1. Gera par temporário', s: 'privado a, público A' },
+	{ y: 190, t: '2. Calcula o segredo Z', s: 'com a + público B de Bruno' },
+	{ y: 262, t: '3. Deriva a chave K', s: 'KDF(Z, salt, contexto)' },
+	{ y: 334, t: '4. Cifra a mensagem', s: 'K + nonce → cifrado + tag' },
+	{ y: 406, t: '5. Assina o pacote', s: 'com a privada de assinatura' },
+];
+const bruno = [
+	{ y: 490, t: '7. Verifica a assinatura', s: 'com a pública de Ana' },
+	{ y: 562, t: '8. Calcula o mesmo Z', s: 'com b + público A recebido' },
+	{ y: 634, t: '9. Deriva a mesma K', s: 'KDF(Z, salt, contexto)' },
+	{ y: 706, t: '10. Decifra e confere a tag', s: 'K + nonce → texto claro' },
+];
+---
+
+<figure class="figura" id="fig-ponta-a-ponta">
+	<svg class="dg" viewBox="0 0 760 780" role="img" aria-label="Ana gera um par temporário, calcula o segredo compartilhado, deriva a chave, cifra e assina. Só os valores públicos, o texto cifrado, a tag e a assinatura viajam. Bruno verifica a assinatura, calcula o mesmo segredo, deriva a mesma chave e decifra.">
+		<defs>
+			<marker id="seta-pp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+				<path d="M0 0 10 5 0 10z" class="seta"></path>
+			</marker>
+		</defs>
+
+		<text x="140" y="22" text-anchor="middle" class="t">Ana (remetente)</text>
+		<text x="620" y="22" text-anchor="middle" class="t">Bruno (destinatário)</text>
+
+		<rect x="20" y="36" width="240" height="56" rx="10" class="ambar"></rect>
+		<text x="140" y="60" text-anchor="middle" class="t" style="font-size:13px">Já tem: privada de assinatura</text>
+		<text x="140" y="80" text-anchor="middle" class="s">e a pública B de Bruno, conferida</text>
+		<rect x="500" y="36" width="240" height="56" rx="10" class="ambar"></rect>
+		<text x="620" y="60" text-anchor="middle" class="t" style="font-size:13px">Já tem: privada b</text>
+		<text x="620" y="80" text-anchor="middle" class="s">e a pública de assinatura de Ana</text>
+
+		{ana.map((p) => (
+			<g>
+				<rect x="20" y={p.y} width="240" height="56" rx="10" class="azul"></rect>
+				<text x="140" y={p.y + 24} text-anchor="middle" class="t" style="font-size:13px">{p.t}</text>
+				<text x="140" y={p.y + 44} text-anchor="middle" class="s">{p.s}</text>
+				<line x1="140" y1={p.y - 14} x2="140" y2={p.y - 3} class="linha" marker-end="url(#seta-pp)"></line>
+			</g>
+		))}
+
+		<rect x="290" y="392" width="180" height="94" rx="10" class="plano"></rect>
+		<text x="380" y="414" text-anchor="middle" class="t" style="font-size:13px">6. Canal inseguro</text>
+		<text x="380" y="434" text-anchor="middle" class="s">A, salt, nonce</text>
+		<text x="380" y="452" text-anchor="middle" class="s">texto cifrado, tag</text>
+		<text x="380" y="470" text-anchor="middle" class="s">assinatura</text>
+		<line x1="262" y1="434" x2="288" y2="434" class="linha" marker-end="url(#seta-pp)"></line>
+		<line x1="472" y1="472" x2="498" y2="506" class="linha" marker-end="url(#seta-pp)"></line>
+
+		{bruno.map((p, i) => (
+			<g>
+				<rect x="500" y={p.y} width="240" height="56" rx="10" class="verde"></rect>
+				<text x="620" y={p.y + 24} text-anchor="middle" class="t" style="font-size:13px">{p.t}</text>
+				<text x="620" y={p.y + 44} text-anchor="middle" class="s">{p.s}</text>
+				{i > 0 && <line x1="620" y1={p.y - 14} x2="620" y2={p.y - 3} class="linha" marker-end="url(#seta-pp)"></line>}
+			</g>
+		))}
+
+		<rect x="20" y="562" width="440" height="200" rx="10" class="roxo"></rect>
+		<text x="240" y="592" text-anchor="middle" class="t" style="font-size:14px">Nunca passam pelo canal</text>
+		<text x="240" y="624" text-anchor="middle" class="s">chaves privadas (de assinatura, a e b)</text>
+		<text x="240" y="648" text-anchor="middle" class="s">segredo compartilhado Z</text>
+		<text x="240" y="672" text-anchor="middle" class="s">chave de sessão K</text>
+		<text x="240" y="710" text-anchor="middle" class="s">Ana e Bruno chegam a Z cada um do seu lado.</text>
+		<text x="240" y="734" text-anchor="middle" class="s">Ao terminar, a, Z e K são apagados.</text>
+	</svg>
+	<figcaption>
+		Leia de cima para baixo: à esquerda o que Ana faz, ao centro o que um interceptador consegue ver e à direita o que Bruno faz. Nenhum segredo é transmitido.
+		<span class="fonte"> Fonte: elaboração própria.</span>
+	</figcaption>
+</figure>
