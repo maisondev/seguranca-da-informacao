@@ -1,6 +1,50 @@
 // Vídeos (YouTube) usados no site: do Professor Messer e, quando ele não cobre o tema, de canais com áudio em português (campo `canal`). Os IDs foram extraídos da própria página do Messer e confirmados no oEmbed do YouTube.
 // Chave = URL da página do Messer (a mesma usada em <Referencias>).
 export const VIDEOS = {
+ "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/how-to-pass-your-security-sy0-801-v8-exam/": {
+  "id": "frE7-kZRHnQ",
+  "titulo": "How to Pass your Security+ SY0-801 V8 Exam"
+ },
+ "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/certificates-sy0-801/": {
+  "id": "95NEPMw5ghc",
+  "titulo": "Certificates"
+ },
+ "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/obfuscation-sy0-801/": {
+  "id": "OZsjwZTAjUM",
+  "titulo": "Obfuscation"
+ },
+ "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/advanced-persistent-threats-sy0-801/": {
+  "id": "p03_RAwWgcI",
+  "titulo": "Advanced Persistent Threats"
+ },
+ "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/supply-chain-threat-vectors-sy0-801/": {
+  "id": "3D6EoXLLaCI",
+  "titulo": "Supply Chain Threat Vectors"
+ },
+ "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/external-media-threat-vectors-sy0-801/": {
+  "id": "YA4Fad6eCzs",
+  "titulo": "External Media Threat Vectors"
+ },
+ "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/human-threat-vectors-sy0-801/": {
+  "id": "tVp7ItDVY80",
+  "titulo": "Human Threat Vectors"
+ },
+ "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/iot-threat-vectors-sy0-801/": {
+  "id": "AJzFzAB6QWc",
+  "titulo": "IoT Threat Vectors"
+ },
+ "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/operational-technology-threat-vectors-sy0-801/": {
+  "id": "HwVvonoWEHY",
+  "titulo": "Operational Technology Threat Vectors"
+ },
+ "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/physical-threat-vectors-sy0-801/": {
+  "id": "JLetBAEmaCA",
+  "titulo": "Physical Threat Vectors"
+ },
+ "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/signal-threat-vectors-sy0-801/": {
+  "id": "MMM9mazuNPg",
+  "titulo": "Signal Threat Vectors"
+ },
  "https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/the-cia-triad-sy0-801/": {
   "id": "dtxmcv1lBKk",
   "titulo": "The CIA Triad"
