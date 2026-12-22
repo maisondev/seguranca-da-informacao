@@ -30,4 +30,10 @@ export const EXTRAS = [
 			{ t: 'Perfis, níveis (tiers) e como usar o CSF', p: 'extras/nist-csf-perfis-tiers' },
 		],
 	},
+	{
+		cod: 'E3',
+		nome: 'ITIL (Version 5) e segurança',
+		resumo: 'Boas práticas de gestão de serviços de TI no que toca à segurança da informação.',
+		itens: [{ t: 'ITIL 5: segurança da informação e práticas que a sustentam', p: 'extras/itil-seguranca' }],
+	},
 ];

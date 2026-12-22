@@ -304,6 +304,10 @@ export default defineConfig({
 								{ label: '2. Perfis, níveis e como usar', slug: 'extras/nist-csf-perfis-tiers', badge: { text: 'Extra', variant: 'tip' } },
 							],
 						},
+						{
+							label: 'E3 ITIL 5 e segurança',
+							items: [{ label: '1. ITIL 5 e a segurança da informação', slug: 'extras/itil-seguranca', badge: { text: 'Extra', variant: 'tip' } }],
+						},
 					],
 				},
 				{ label: 'Quiz por tema', slug: 'quiz' },

@@ -104,13 +104,41 @@ A [Figura 1](#fig-tecnologicos) agrupa os 34 em seis blocos (agrupamento **didá
 | **8.29** | Testes de segurança no desenvolvimento e na aceitação | Testar **durante** o ciclo e **antes** de aceitar |
 | **8.30** | Desenvolvimento terceirizado | **Dirigir, monitorar e revisar** o que o terceiro entrega |
 | **8.31** | Separação dos ambientes de desenvolvimento, teste e produção | Ambientes **separados** e protegidos |
-| **8.32** | Gestão de mudanças | Mudanças seguem **procedimentos** formais |
+| **8.32** | Gestão de mudanças | Mudanças seguem **procedimentos** formais ([em detalhe](#8-controle-832-em-detalhe-gestão-de-mudanças)) |
 | **8.33** | Informação de teste | **Selecionar, proteger e gerir** os dados usados em teste |
 | **8.34** | Proteção de sistemas durante testes de auditoria | Planejar auditorias para **não derrubar** a produção |
 
 Veja [mudanças: processo](../../fundamentos/mudancas-processo/) (ambientes e testes) e [defesa em profundidade](../../fundamentos/defesa-em-profundidade/).
 
-## 8. Os sete controles tecnológicos novos de 2022
+## 8. Controle 8.32 em detalhe: gestão de mudanças
+
+O **8.32** pede que mudanças em recursos de processamento e em sistemas de informação sigam **procedimentos de gestão de mudanças**. **Para que serve:** evitar que uma alteração derrube um serviço, corrompa dados ou abra uma brecha.
+
+É um controle **preventivo**, ligado a **[confidencialidade](../../glossario/#confidencialidade), [integridade](../../glossario/#integridade) e disponibilidade**. A norma lista **nove elementos** que o procedimento deve incluir; o texto abaixo é um resumo com palavras próprias, a partir de fonte secundária (o texto oficial é pago).
+
+| Nº | O procedimento deve | Na prática | No objetivo 1.2 da CompTIA |
+|---|---|---|---|
+| 1 | **Planejar e avaliar o [impacto](../../glossario/#impacto)**, considerando as [dependências](../../glossario/#dependência) | O que mais para se o banco de dados reiniciar? | [Análise de impacto](../../glossario/#análise-de-impacto) e dependências |
+| 2 | **Autorizar** as mudanças | Decisão do [CAB](../../glossario/#cab) ou de quem tiver alçada | Processo de aprovação |
+| 3 | **Comunicar** as partes internas e externas | Avisar usuários, suporte e fornecedores | [Partes interessadas](../../glossario/#partes-interessadas) |
+| 4 | **Testar e fazer testes de aceitação** (ligado ao 8.29) | Validar em ambiente isolado antes da produção | Resultados de testes |
+| 5 | Definir **como implementar e implantar** | Passos, responsáveis e horário | [Janela de manutenção](../../glossario/#janela-de-manutenção) e [POPs](../../glossario/#pop-e-sop) |
+| 6 | Ter **planos de emergência e contingência**, inclusive de retorno | O que fazer se falhar | [Plano de retorno](../../glossario/#plano-de-retorno-backout) |
+| 7 | **Registrar** as mudanças e as atividades acima | Quem pediu, aprovou, testou e executou | Documentação |
+| 8 | **Atualizar a documentação** de operação (5.37) e os procedimentos dos usuários | Manual e diagrama refletem o ambiente real | Diagramas e procedimentos |
+| 9 | **Revisar os planos de continuidade**, recuperação e resposta | O plano de [recuperação](../../arquitetura/resiliencia-testes-dr-bc/) considera o novo servidor | Sem tópico específico |
+
+<Caixa tipo="pegadinha">
+
+- **Mudança emergencial não dispensa o procedimento:** ela entra pelos planos de emergência (item 6) e continua **registrada** (item 7).
+- **8.32 ≠ 8.9:** a gestão de **mudanças** controla o **processo de alterar**; a gestão de **configuração** mantém o **estado** definido e documentado.
+- Na edição de **2013**, o tema estava espalhado nos controles **12.1.2** e **14.2.2 a 14.2.4**; em 2022 virou **um só**.
+
+</Caixa>
+
+Para o passo a passo do processo, veja [mudanças: processo](../../fundamentos/mudancas-processo/). Para a visão de gestão de serviços, veja [ITIL e segurança](../itil-seguranca/).
+
+## 9. Os sete controles tecnológicos novos de 2022
 
 | Controle | Em uma frase |
 |---|---|
@@ -122,7 +150,7 @@ Veja [mudanças: processo](../../fundamentos/mudancas-processo/) (ambientes e te
 | **8.23** Filtragem da web | Reduzir a exposição a sites maliciosos |
 | **8.28** Codificação segura | Boas práticas no código desde o início |
 
-## 9. Pegadinhas
+## 10. Pegadinhas
 
 <Caixa tipo="pegadinha">
 
@@ -150,7 +178,7 @@ Veja [mudanças: processo](../../fundamentos/mudancas-processo/) (ambientes e te
 
 </Caixa>
 
-## 10. Conceitos relacionados: onde estudar cada um
+## 11. Conceitos relacionados: onde estudar cada um
 
 | Conceito | Onde estudar |
 |---|---|
@@ -160,7 +188,7 @@ Veja [mudanças: processo](../../fundamentos/mudancas-processo/) (ambientes e te
 | Logs e monitoramento | [Monitoramento: atividades](../../operacoes/monitoramento-atividades/) |
 | Segmentação e zonas | [Segmentação](../../arquitetura/segmentacao/) |
 
-## 11. Quiz deste assunto
+## 12. Quiz deste assunto
 
 <QuizLink objetivo="E1" />
 
@@ -170,6 +198,7 @@ Veja [mudanças: processo](../../fundamentos/mudancas-processo/) (ambientes e te
 	]}
 	links={[
 		{ titulo: 'ISO — ISO/IEC 27002:2022 (página oficial)', url: 'https://www.iso.org/standard/27002', nota: 'em inglês; o site da ISO pode bloquear acessos automáticos, mas abre no navegador' },
+		{ titulo: 'ISMS.online — ISO 27002, controle 8.32: gestão de mudanças', url: 'https://www.isms.online/iso-27002/control-8-32-change-management/', nota: 'em inglês; fonte dos nove elementos' },
 		{ titulo: 'WeLiveSecurity (ESET) — ISO 27001:2022: principais mudanças', url: 'https://www.welivesecurity.com/br/2023/02/09/iso-270012022-quais-foram-as-principais-mudancas-na-nova-norma-de-seguranca/', nota: 'em português' },
 	]}
 />

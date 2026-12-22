@@ -1,0 +1,150 @@
+---
+title: "ITIL (Version 5) e a segurança da informação"
+description: "O que é o ITIL (Version 5), o ciclo de vida de produtos e serviços, a prática de gestão de segurança da informação, as práticas que sustentam a segurança (mudanças, incidentes, problemas, ativos, monitoramento e continuidade) e a relação com a ISO/IEC 27001."
+---
+
+import Caixa from '../../../components/Caixa.astro';
+import Foco from '../../../components/Foco.astro';
+import Referencias from '../../../components/Referencias.astro';
+import QuizLink from '../../../components/QuizLink.astro';
+import DiagramaItilSeguranca from '../../../components/DiagramaItilSeguranca.astro';
+
+<Foco encaixe="5.5" item="Frameworks and standards" concursos="ITIL (Version 5): ciclo de vida de oito estágios, prática de gestão de segurança da informação, habilitação de mudanças (change enablement), autoridade de mudança, tipos de mudança e diferença entre incidente e problema" />
+
+<details class="termos-pagina">
+<summary>Termos usados nesta página e onde estudar cada um</summary>
+
+| Termo | Em uma frase | Onde estudar |
+|---|---|---|
+| **[CID](../../glossario/#tríade-cid-cia)** | [Confidencialidade](../../glossario/#confidencialidade), [integridade](../../glossario/#integridade) e [disponibilidade](../../glossario/#disponibilidade) | [Tríade CID](../../fundamentos/cia/) |
+| **[Autenticação](../../glossario/#autenticação)** | Provar quem se é | [AAA](../../fundamentos/aaa/) |
+| **[Não repúdio](../../glossario/#não-repúdio)** | Não poder negar o que fez | [Não repúdio](../../fundamentos/nao-repudio/) |
+| **[CAB](../../glossario/#cab)** | Comitê que avalia mudanças | [Mudanças: visão geral](../../fundamentos/mudancas-visao-geral/) |
+| **[Incidente](../../glossario/#incidente)** | Interrupção ou dano a tratar | [Resposta a incidentes](../../operacoes/incidentes-preparacao-deteccao/) |
+
+</details>
+
+## 1. O que é e para que serve
+
+O **ITIL** é um conjunto de **boas práticas para gerenciar produtos e serviços digitais**, mantido pela PeopleCert. A versão vigente é a **ITIL (Version 5)**, lançada em **2026** de forma gradual.
+
+**Para que serve na segurança:** as normas dizem **o que** proteger; o ITIL ajuda a encaixar a proteção **na rotina de quem cria e opera os serviços**, para que mudar, atender e restaurar não desfaçam os controles.
+
+### O que há na versão 5
+
+| Elemento | ITIL (Version 5) |
+|---|---|
+| **Práticas** | **34**: **22** de gestão de produtos e serviços e **12** de gestão geral |
+| **Princípios orientadores** | **7**, como «foque no valor» e «comece de onde está» |
+| **Dimensões** | **4**: organizações e pessoas; informação e tecnologia; parceiros e fornecedores; fluxos de valor e processos |
+| **Ciclo de vida** | **8** estágios, no lugar das 6 atividades da cadeia de valor do ITIL 4 |
+| **Inteligência artificial** | Orientação incorporada ao conteúdo e um módulo de [governança](../../glossario/#governança) de IA |
+
+Os **oito estágios** são: *Discover*, *Design*, *Acquire*, *Build*, *Transition*, *Operate*, *Deliver* e *Support* (descobrir, projetar, adquirir, construir, fazer a transição, operar, entregar e dar suporte; tradução nossa). A segurança acompanha **todos**: começa nos requisitos e segue até o suporte.
+
+## 2. A prática de gestão de segurança da informação
+
+A prática vem do ITIL 4 e foi mantida na versão 5 com o mesmo nome. A finalidade é **proteger a informação de que a organização precisa para conduzir o negócio**. Isso envolve tratar [riscos](../../glossario/#risco) à **confidencialidade, integridade e disponibilidade**, além de **autenticação** e **não repúdio**.
+
+| Frente | O que busca | Exemplo |
+|---|---|---|
+| **Prevenir** | Que o incidente não aconteça | Exigir [MFA](../../glossario/#mfa) e [menor privilégio](../../glossario/#menor-privilégio) |
+| **Detectar** | Perceber o que a prevenção não segurou | Alertas sobre acesso anormal |
+| **Corrigir** | Recuperar e evitar repetição | Restaurar o [backup](../../glossario/#backup) e tratar a causa |
+
+Na versão 5, ela passou do grupo de gestão geral para o de **gestão de produtos e serviços**: a segurança é tratada como **parte do próprio produto**. E o equilíbrio importa: controle em excesso também prejudica o serviço.
+
+<Caixa tipo="pegadinha">
+
+As finalidades das práticas, os tipos de mudança e a autoridade de mudança descritos nesta página vêm do texto do **ITIL 4**. A versão 5 mantém as práticas, mas fontes secundárias indicam que algumas definições foram revistas; não consultei os guias oficiais da versão 5.
+
+</Caixa>
+
+## 3. Práticas que sustentam a segurança
+
+A [Figura 1](#fig-itil-seguranca) mostra a segurança no centro e as práticas que a alimentam.
+
+<DiagramaItilSeguranca />
+
+| Prática | Finalidade | O que tem a ver com segurança |
+|---|---|---|
+| **Habilitação de mudanças** (*change enablement*) | Aumentar as mudanças bem-sucedidas: avaliar risco, autorizar e manter o cronograma | Impede alteração sem análise de risco |
+| **Monitoramento e gerenciamento de eventos** | Identificar e priorizar eventos e definir a resposta | É onde o sinal de ataque aparece |
+| **Gerenciamento de incidentes** | Restaurar o serviço o mais rápido possível | Reduz o [impacto](../../glossario/#impacto) de um ataque |
+| **Gerenciamento de problemas** | Achar causas, soluções de contorno e erros conhecidos | Corrige a causa da falha explorada |
+| **[Ativos](../../glossario/#ativo) de TI e configuração** | Saber o que existe e como se relaciona | Não se protege o que não se conhece |
+| **Continuidade de serviço** | Manter o serviço em um desastre | Sustenta a disponibilidade |
+
+Também colaboram **gerenciamento de fornecedores** (riscos de terceiros), **gerenciamento de riscos** e **liberação e implantação**.
+
+## 4. Mudanças pela ótica da segurança
+
+O ITIL usa **habilitação de mudanças** (nome adotado no ITIL 4 e mantido na versão 5), para reforçar que o objetivo é **viabilizar** mudanças com risco controlado.
+
+- **Autoridade de mudança** (*change authority*): quem autoriza. Pode ser uma pessoa, um grupo como o CAB ou uma regra automatizada, conforme o risco.
+- **Padrão:** baixo risco e **pré-autorizada**, como um *[patch](../../glossario/#patch)* de rotina.
+- **Normal:** avaliada e autorizada caso a caso.
+- **Emergencial:** urgente, como corrigir uma falha já explorada; é acelerada, mas **registrada e revisada**.
+
+<Caixa tipo="exemplo">
+
+Surge uma falha crítica no servidor web. O **monitoramento** mostra tentativas de exploração. A equipe abre uma **mudança emergencial**, e a autoridade definida aprova o *patch*. Se o ataque já causou dano, há também um **incidente** para restaurar o serviço. Depois, o **gerenciamento de problemas** investiga por que o servidor estava desatualizado.
+
+</Caixa>
+
+## 5. ITIL, ISO/IEC 27001 e 27002
+
+| | **ITIL (Version 5)** | **[ISO/IEC 27001](../../glossario/#isoiec-27000-27001-e-27002)** | **ISO/IEC 27002** |
+|---|---|---|---|
+| **O que é** | Boas práticas de gestão de serviços | Requisitos de um [SGSI](../../glossario/#sgsi) | Guia de controles |
+| **Certifica** | Pessoas | Organizações | Não certifica |
+| **Mudanças** | Prática de habilitação de mudanças | Planejamento de mudanças no SGSI (6.3) | Controle [8.32](../iso-27002-tecnologicos/) |
+
+Eles se complementam: a 27001 define o que o sistema de gestão exige, a 27002 orienta os controles e o ITIL ajuda a executá-los nos serviços.
+
+<Caixa tipo="pegadinha">
+
+- **Incidente ≠ problema:** o incidente **restaura o serviço**; o problema trata a **causa**.
+- **Nem toda mudança passa pelo CAB:** quem decide é a **autoridade de mudança** definida para aquele risco.
+- **A cadeia de valor de 6 atividades é do ITIL 4;** na versão 5 é o **ciclo de vida de 8 estágios**. Confira no edital qual versão é cobrada.
+- **ITIL não certifica organizações:** as certificações são de **pessoas**.
+
+</Caixa>
+
+<Caixa tipo="prova">
+
+«No ITIL, qual prática visa **maximizar o número de mudanças bem-sucedidas**?» (**habilitação de mudanças**). «Qual prática protege a informação de que a organização precisa para conduzir o negócio?» (**gestão de segurança da informação**). «Qual prática busca **restaurar o serviço rapidamente**?» (**gerenciamento de incidentes**).
+
+</Caixa>
+
+## 6. Conceitos relacionados: onde estudar cada um
+
+| Conceito | Onde estudar |
+|---|---|
+| Gestão de mudanças na CompTIA | [Visão geral](../../fundamentos/mudancas-visao-geral/) e [processo](../../fundamentos/mudancas-processo/) |
+| Ciclo de vida de ativos | [Ativos](../../operacoes/ativos-ciclo-de-vida/) |
+| Monitoramento | [Recursos, logs e alertas](../../operacoes/monitoramento-atividades/) |
+| Continuidade e recuperação | [Testes, DR e BC](../../arquitetura/resiliencia-testes-dr-bc/) |
+| Controles da norma | [ISO/IEC 27002: tecnológicos](../iso-27002-tecnologicos/) |
+
+<Caixa tipo="resumo">
+
+- **ITIL (Version 5)** = boas práticas de gestão de produtos e serviços digitais: **34 práticas** (22 + 12), **7 princípios**, **4 dimensões** e **8 estágios** de ciclo de vida.
+- A **gestão de segurança da informação** protege a informação de que o negócio precisa: [CID](../../glossario/#tríade-cid-cia), autenticação e não repúdio, com **prevenção, detecção e correção**.
+- A segurança depende de **mudanças, eventos, incidentes, problemas, ativos, configuração e continuidade**.
+- **Habilitação de mudanças:** tipos **padrão, normal e emergencial**, com **autoridade de mudança** proporcional ao risco.
+- ITIL, 27001 e 27002 **se complementam**.
+
+</Caixa>
+
+## 7. Quiz deste assunto
+
+<QuizLink objetivo="E3" />
+
+<Referencias
+	links={[
+		{ titulo: 'PeopleCert — ITIL (Version 5) explicado a quem já é certificado', url: 'https://www.peoplecert.org/news-and-announcements/itil-version-5-explained', nota: 'em inglês; oficial' },
+		{ titulo: 'Wikipedia — ITIL (práticas da versão 5 por grupo)', url: 'https://en.wikipedia.org/wiki/ITIL', nota: 'em inglês; apoio' },
+		{ titulo: 'Vivantio — ITIL 5: ciclo de vida de 8 estágios e práticas', url: 'https://www.vivantio.com/blog/itil-5/', nota: 'em inglês; fonte secundária' },
+	]}
+/>

@@ -13,6 +13,7 @@ const R1 = 'extras/iso-27005-processo';
 const R2 = 'extras/iso-27005-abordagens-cenarios';
 const N1 = 'extras/nist-csf-funcoes';
 const N2 = 'extras/nist-csf-perfis-tiers';
+const IT = 'extras/itil-seguranca';
 export const EXTRAS_Q = {
  E1: [
   [1, 'Qual norma da família ISO/IEC 27000 especifica os requisitos de um Sistema de Gestão de Segurança da Informação (SGSI) e permite certificação?', ['ISO/IEC 27001', 'ISO/IEC 27002', 'ISO/IEC 27005', 'ISO/IEC 27000'], 'A 27001 é a norma de requisitos do SGSI e a única da família usada para certificar o sistema de gestão.', F],
@@ -51,5 +52,14 @@ export const EXTRAS_Q = {
   [3, 'O que é a análise de lacunas (gap analysis) no uso do CSF?', ['A comparação entre o perfil atual e o perfil alvo, que gera o plano de ação', 'A auditoria feita pelo NIST na organização', 'A soma das vulnerabilidades encontradas', 'A escolha do fornecedor de segurança'], 'A diferença entre o perfil atual e o alvo mostra o que falta e permite priorizar o plano de ação.', N2],
   [3, 'Os níveis (tiers) do CSF, de 1 a 4, descrevem:', ['O rigor das práticas de governança e de gestão de risco, do Parcial ao Adaptável', 'O número de controles implementados', 'O resultado de uma certificação externa', 'O tamanho da equipe de segurança'], 'Os tiers vão de Parcial a Adaptável e não são certificação; o nível-alvo depende do risco de cada organização.', N2],
   [3, 'Qual é a principal diferença entre o NIST CSF e a ISO/IEC 27001?', ['A 27001 exige um sistema de gestão e permite certificação; o CSF é flexível e não certifica', 'O CSF é certificável e a 27001 é apenas um guia', 'A 27001 só vale nos EUA e o CSF só no Brasil', 'Não há diferença: são o mesmo documento'], 'A 27001 é norma de requisitos certificável; o CSF organiza resultados de forma voluntária e flexível.', N2],
+ ],
+ E3: [
+  [1, 'No ITIL (Version 5), qual é a finalidade da prática de gestão de segurança da informação?', ['Proteger a informação de que a organização precisa para conduzir o negócio', 'Certificar a organização em uma norma internacional de segurança da informação', 'Restaurar a operação normal dos serviços o mais rápido possível após falhas', 'Manter o registro dos itens de configuração e de suas relações no ambiente'], 'É a finalidade da prática. Restaurar serviços é de incidentes; registrar itens é de configuração.', IT],
+  [1, 'No ITIL, o antigo gerenciamento de mudanças é chamado de:', ['Habilitação de mudanças', 'Controle de implantação', 'Gestão de liberações', 'Governança de alterações'], 'O nome em inglês é change enablement.', IT],
+  [2, 'Uma mudança de baixo risco, rotineira e pré-autorizada é classificada como:', ['Padrão', 'Normal', 'Emergencial', 'Contínua'], 'A mudança padrão é pré-autorizada; a normal é avaliada caso a caso.', IT],
+  [2, 'Após restaurar um serviço atacado, a equipe investiga por que o servidor estava sem atualização. Qual prática é essa?', ['Gerenciamento de problemas', 'Gerenciamento de incidentes', 'Habilitação de mudanças', 'Continuidade de serviço'], 'Problema trata a causa; incidente restaura o serviço.', IT],
+  [2, 'Na ITIL (Version 5), o ciclo de vida de produtos e serviços tem:', ['Oito estágios, de Discover a Support', 'Seis atividades, na cadeia de valor de serviço', 'Cinco fases, da estratégia à melhoria', 'Quatro ciclos, iguais às quatro dimensões'], 'A versão 5 usa oito estágios; as seis atividades são do ITIL 4 e as cinco fases, do ITIL v3.', IT],
+  [3, 'Sobre a autoridade de mudança no ITIL, é correto afirmar:', ['Varia conforme o risco e pode ser pessoa, grupo ou regra automatizada', 'É sempre o CAB, que deve analisar todas as mudanças antes de executá-las', 'É sempre quem executa a mudança, pois conhece melhor os detalhes técnicos', 'Só existe em mudanças emergenciais, que dispensam qualquer registro posterior'], 'O ITIL não exige que tudo passe pelo CAB.', IT],
+  [3, 'Qual afirmação relaciona corretamente ITIL e ISO/IEC 27001?', ['O ITIL orienta práticas de serviço; a 27001 traz requisitos certificáveis de um SGSI', 'O ITIL certifica organizações; a 27001 certifica somente os profissionais da área', 'A 27001 substituiu o ITIL como referência de gestão de serviços de tecnologia', 'Os dois são catálogos de controles técnicos, sem qualquer processo de certificação'], 'Eles se complementam: o ITIL certifica pessoas, a 27001 certifica o sistema de gestão da organização.', IT],
  ],
 };
